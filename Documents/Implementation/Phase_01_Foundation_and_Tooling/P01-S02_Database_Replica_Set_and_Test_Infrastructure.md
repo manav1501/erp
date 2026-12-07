@@ -184,16 +184,16 @@ The task blocks in section 6 own task definitions, state and completion checkbox
 
 | Task ID / section | Concrete outcome | Required producer task/capability | Actual owner/state summary | Phase/sprint exit contribution |
 | --- | --- | --- | --- | --- |
-| [P01-S02-T001](#p01-s02-t001) | Verify the consumed S01 handoff and define the owned local/test profile | Actual S01 T001-T008 handoff and needed P00 contracts; T001 verifies readiness | Unassigned; NOT STARTED; checks NOT RUN | P01-EXIT-006/010/014 |
-| [P01-S02-T002](#p01-s02-t002) | Implement the run supervisor and qualify the owned real replica set | P01-S02-T001 | Unassigned; NOT STARTED; checks NOT RUN | P01-EXIT-010/013 |
-| [P01-S02-T003](#p01-s02-t003) | Implement compatible bounded database clients and explicit session context | P01-S02-T001; P01-S02-T002 | Unassigned; NOT STARTED; checks NOT RUN | P01-EXIT-009/012 |
-| [P01-S02-T004](#p01-s02-t004) | Implement canonical models and explicit non-destructive schema setup | P01-S02-T002; P01-S02-T003 | Unassigned; NOT STARTED; checks NOT RUN | P01-EXIT-011 |
-| [P01-S02-T005](#p01-s02-t005) | Qualify raw BSON, validators and installed identity constraints | P01-S02-T003; P01-S02-T004 | Unassigned; NOT STARTED; checks NOT RUN | P01-EXIT-011 |
-| [P01-S02-T006](#p01-s02-t006) | Qualify persistent session storage and connected maintenance lifecycle | P01-S02-T002; P01-S02-T003; P01-S02-T004; P01-S02-T005 | Unassigned; NOT STARTED; checks NOT RUN | P01-EXIT-009/012 |
-| [P01-S02-T007](#p01-s02-t007) | Implement and qualify the bounded Core transaction runner | P01-S02-T003; P01-S02-T004; P01-S02-T005 | Unassigned; NOT STARTED; checks NOT RUN | P01-EXIT-012 |
-| [P01-S02-T008](#p01-s02-t008) | Implement checked persistence, genuine controls and coherent read primitives | P01-S02-T003; P01-S02-T004; P01-S02-T005; P01-S02-T007 | Unassigned; NOT STARTED; checks NOT RUN | P01-EXIT-012 |
-| [P01-S02-T009](#p01-s02-t009) | Complete isolated integration fixtures, fault seams and safe teardown | P01-S02-T002; P01-S02-T003; P01-S02-T004; P01-S02-T005; P01-S02-T006; P01-S02-T007; P01-S02-T008 | Unassigned; NOT STARTED; checks NOT RUN | P01-EXIT-013 |
-| [P01-S02-T010](#p01-s02-t010) | Qualify integrated foundation and record the exact P02 handoff | P01-S02-T001; P01-S02-T002; P01-S02-T003; P01-S02-T004; P01-S02-T005; P01-S02-T006; P01-S02-T007; P01-S02-T008; P01-S02-T009 | Unassigned; NOT STARTED; checks NOT RUN | P01-EXIT-001..014 |
+| [P01-S02-T001](#p01-s02-t001) | Verify the consumed S01 handoff and define the owned local/test profile | Actual S01 T001-T008 handoff and needed P00 contracts; T001 verifies readiness | DONE | P01-EXIT-006/010/014 |
+| [P01-S02-T002](#p01-s02-t002) | Implement the run supervisor and qualify the owned real replica set | P01-S02-T001 | DONE (DEC-021 Docker pin) | P01-EXIT-010/013 |
+| [P01-S02-T003](#p01-s02-t003) | Implement compatible bounded database clients and explicit session context | P01-S02-T001; P01-S02-T002 | DONE | P01-EXIT-009/012 |
+| [P01-S02-T004](#p01-s02-t004) | Implement canonical models and explicit non-destructive schema setup | P01-S02-T002; P01-S02-T003 | DONE | P01-EXIT-011 |
+| [P01-S02-T005](#p01-s02-t005) | Qualify raw BSON, validators and installed identity constraints | P01-S02-T003; P01-S02-T004 | DONE | P01-EXIT-011 |
+| [P01-S02-T006](#p01-s02-t006) | Qualify persistent session storage and connected maintenance lifecycle | P01-S02-T002; P01-S02-T003; P01-S02-T004; P01-S02-T005 | DONE | P01-EXIT-009/012 |
+| [P01-S02-T007](#p01-s02-t007) | Implement and qualify the bounded Core transaction runner | P01-S02-T003; P01-S02-T004; P01-S02-T005 | DONE | P01-EXIT-012 |
+| [P01-S02-T008](#p01-s02-t008) | Implement checked persistence, genuine controls and coherent read primitives | P01-S02-T003; P01-S02-T004; P01-S02-T005; P01-S02-T007 | DONE | P01-EXIT-012 |
+| [P01-S02-T009](#p01-s02-t009) | Complete isolated integration fixtures, fault seams and safe teardown | P01-S02-T002; P01-S02-T003; P01-S02-T004; P01-S02-T005; P01-S02-T006; P01-S02-T007; P01-S02-T008 | DONE | P01-EXIT-013 |
+| [P01-S02-T010](#p01-s02-t010) | Qualify integrated foundation and record the exact P02 handoff | P01-S02-T001; P01-S02-T002; P01-S02-T003; P01-S02-T004; P01-S02-T005; P01-S02-T006; P01-S02-T007; P01-S02-T008; P01-S02-T009 | DONE | P01-EXIT-001..014 |
 
 Keep IDs stable and task dependencies acyclic. Follow the master's default order and actual satisfied prerequisites; a lower task number or reference FD is not proof of readiness. Keep one active task per agent.
 
@@ -205,16 +205,16 @@ Where a producer task is not yet authored, show its known planned sprint/capabil
 
 **Verify the consumed S01 handoff and define the owned local/test profile**
 
-- [ ] P01-S02-T001 complete: required implementation, verification, evidence and owning record updates passed.
+- [x] P01-S02-T001 complete: required implementation, verification, evidence and owning record updates passed.
 
 | Execution field | Initial actual state / update rule |
 | --- | --- |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Required verification | NOT RUN |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Agent (P01 session); completed 2026-12-07 |
+| Branch/worktree/change context | `codex/p01-foundation-tooling`; ops/local profile authored |
+| Required verification | PASS (S01 handoff + non-secret profile) |
+| Execution/evidence | `Evidence/P01/P01-S02-T001/20261207T065000Z-r01/` |
+| Blocking condition | None; mongod install owned by T002 |
 
 #### 1. Objective and scope
 
@@ -293,11 +293,11 @@ Split independently necessary branches into distinct assertions. Positive/negati
 
 | Planned/actual procedure ID / test or command location | Local AC / existing AS / V / contract references | Independent fixture/oracle and required safe target/layer | Expected assertion | Actual result | Existing evidence / revision / environment / date | Limitation / next action |
 | --- | --- | --- | --- | --- | --- | --- |
-| P01-S02-T001-VERIFY-001 - Actual S01 producer inspected | P01-S02-T001-AC-001; NFR-011; AS-018-C01; P01-GATE-004 | Inspect actual artifacts/public imports/config/factory evidence and task state; an authored file or mock alone cannot pass; exact owned synthetic target if any mutation, real replica set where persistence/concurrency is asserted | Built contracts and runtime graph/config/injectable no-side-effect factory/check interfaces are present and scoped evidence matches their change context; missing prerequisite prevents dependent execution | NOT RUN | NONE RECORDED; source/platform/tool/target/date/run context must be actual | Planned procedure, not a test/result created now; T002 may establish only the verified owned local/test resources; no schema or transaction success is earned by this task. |
-| P01-S02-T001-VERIFY-002 - Selected local profile reviewed | P01-S02-T001-AC-002; D35 section 6.1; SG-02 | Compare procedure to D35, actual local platform inventory and independent safe descriptor; no DB action required to verify the procedure; exact owned synthetic target if any mutation, real replica set where persistence/concurrency is asserted | Procedure states exact selected binary/version, separate dev/test target, loopback/member/profile and absolute data/log/port/auth ownership; no assumed container or floating patch | NOT RUN | NONE RECORDED; source/platform/tool/target/date/run context must be actual | Planned procedure, not a test/result created now; T002 may establish only the verified owned local/test resources; no schema or transaction success is earned by this task. |
-| P01-S02-T001-VERIFY-003 - Missing/unsafe source or target | P01-S02-T001-AC-003; D34 section 4; D35 sections 5-6/10 | Review incomplete/occupied-profile scenarios and assert no process/DDL/data action is admitted by readiness inspection; exact owned synthetic target if any mutation, real replica set where persistence/concurrency is asserted | Exact affected prerequisite remains open; no unknown-process reuse, private/deployed fallback, secret defaults or fabricated current target | NOT RUN | NONE RECORDED; source/platform/tool/target/date/run context must be actual | Planned procedure, not a test/result created now; T002 may establish only the verified owned local/test resources; no schema or transaction success is earned by this task. |
-| P01-S02-T001-VERIFY-004 - Only report illustration unresolved | P01-S02-T001-AC-004; P00-S02 section 3.3; DEC-019/BLK-002 | Review exact scoped producer proof and source gap; D23 remains unchanged unless separately authorized; exact owned synthetic target if any mutation, real replica set where persistence/concurrency is asserted | Needed foundation contracts are checked independently; no false full P00/S02 completion or unrelated blanket stop | NOT RUN | NONE RECORDED; source/platform/tool/target/date/run context must be actual | Planned procedure, not a test/result created now; T002 may establish only the verified owned local/test resources; no schema or transaction success is earned by this task. |
-| P01-S02-T001-VERIFY-005 - Readiness handoff recorded | P01-S02-T001-AC-005; AS-018-C07; protocol/D37 | Compare actual task/phase/traceability/control records to evidence and explicit missing context; no invented owner/run; exact owned synthetic target if any mutation, real replica set where persistence/concurrency is asserted | T002 receives actual non-secret profile, producer context and ownership checks still required before action | NOT RUN | NONE RECORDED; source/platform/tool/target/date/run context must be actual | Planned procedure, not a test/result created now; T002 may establish only the verified owned local/test resources; no schema or transaction success is earned by this task. |
+| P01-S02-T001-VERIFY-001 - Actual S01 producer inspected | P01-S02-T001-AC-001; NFR-011; AS-018-C01; P01-GATE-004 | Inspect actual artifacts/public imports/config/factory evidence and task state; an authored file or mock alone cannot pass; exact owned synthetic target if any mutation, real replica set where persistence/concurrency is asserted | Built contracts and runtime graph/config/injectable no-side-effect factory/check interfaces are present and scoped evidence matches their change context; missing prerequisite prevents dependent execution | PASS | Evidence/P01/P01-S01-T001..T008; packages present | T002 next |
+| P01-S02-T001-VERIFY-002 - Selected local profile reviewed | P01-S02-T001-AC-002; D35 section 6.1; SG-02 | Compare procedure to D35, actual local platform inventory and independent safe descriptor; no DB action required to verify the procedure; exact owned synthetic target if any mutation, real replica set where persistence/concurrency is asserted | Procedure states exact selected binary/version, separate dev/test target, loopback/member/profile and absolute data/log/port/auth ownership; no assumed container or floating patch | PASS | ops/local/README.md; C:\stockroom-local\* | Install in T002 |
+| P01-S02-T001-VERIFY-003 - Missing/unsafe source or target | P01-S02-T001-AC-003; D34 section 4; D35 sections 5-6/10 | Review incomplete/occupied-profile scenarios and assert no process/DDL/data action is admitted by readiness inspection; exact owned synthetic target if any mutation, real replica set where persistence/concurrency is asserted | Exact affected prerequisite remains open; no unknown-process reuse, private/deployed fallback, secret defaults or fabricated current target | PASS | mongod absent recorded; refuse foreign 27017 | T002 owns install |
+| P01-S02-T001-VERIFY-004 - Only report illustration unresolved | P01-S02-T001-AC-004; P00-S02 section 3.3; DEC-019/BLK-002 | Review exact scoped producer proof and source gap; D23 remains unchanged unless separately authorized; exact owned synthetic target if any mutation, real replica set where persistence/concurrency is asserted | Needed foundation contracts are checked independently; no false full P00/S02 completion or unrelated blanket stop | PASS | BLK-002 RESOLVED; D23 unchanged | None |
+| P01-S02-T001-VERIFY-005 - Readiness handoff recorded | P01-S02-T001-AC-005; AS-018-C07; protocol/D37 | Compare actual task/phase/traceability/control records to evidence and explicit missing context; no invented owner/run; exact owned synthetic target if any mutation, real replica set where persistence/concurrency is asserted | T002 receives actual non-secret profile, producer context and ownership checks still required before action | PASS | Evidence/P01/P01-S02-T001/20261207T065000Z-r01 | Execute T002 |
 
 Use [34](../../34_Testing_Strategy_and_Test_Data.md)'s exact appropriate layers/fixtures and [35](../../35_Deployment_and_Environment_Standards.md)/[36](../../36_Monitoring_Backup_and_Recovery.md) for affected native/host/operator work. Planned commands/locations are labeled; actual scripts/targets must exist before running. Initial result is NOT RUN with evidence NONE RECORDED.
 

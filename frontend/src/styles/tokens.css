@@ -1,0 +1,6 @@
+/* Semantic token placeholders — D26 owns the full design system in P02. */
+:root {
+  --color-foreground: var(--stockroom-ink);
+  --color-background: var(--stockroom-paper);
+  --color-accent: var(--stockroom-accent);
+}

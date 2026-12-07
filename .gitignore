@@ -1,0 +1,41 @@
+# Dependencies and package managers
+node_modules/
+.pnpm-store/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Build outputs and caches
+dist/
+coverage/
+*.tsbuildinfo
+.turbo/
+.vite/
+.cache/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Test and browser artifacts
+playwright-report/
+test-results/
+blob-report/
+.nyc_output/
+
+# Editor and OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Local database data/logs (never under repo)
+# Actual paths live outside the repository per D35
+
+# Logs
+*.log
+logs/

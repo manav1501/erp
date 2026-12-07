@@ -60,7 +60,7 @@ These records consolidate existing G37/DEC/SG conditions; they do not close or r
 | [BLK-001](#blk-001) | Executable phase/sprint/task context is not yet authored | Execution prerequisite | Before selecting/claiming the affected real task | OPEN; no actual task assigned |
 | [BLK-002](#blk-002) | D23 incoming illustration conflicts with the receivable lifecycle | Confirmed contract reconciliation | Source corrected 2026-12-07; P10 runtime still needed | RESOLVED (source); P10 runtime NOT RUN |
 | [BLK-003](#blk-003) | Protected private configuration and target bindings are not established | Configuration/information prerequisite | Before the respective real provisioning, settings, connection or operational action | OPEN; no actual task assigned |
-| [BLK-004](#blk-004) | Selected tooling and safe real persistence lack actual qualification | Environment/verification prerequisite | Earn within P01; require before affected data/provisioning/transaction checks | OPEN; no actual task assigned |
+| [BLK-004](#blk-004) | Selected tooling and safe real persistence lack actual qualification | Environment/verification prerequisite | Earn within P01; require before affected data/provisioning/transaction checks | RESOLVED (P01 portion) 2026-12-07; DEC-021 Docker pin |
 | [BLK-005](#blk-005) | Concrete host facts and actual edge behavior remain unqualified | External-target and earned-qualification prerequisite | SG-07 readiness before host action; earned results before target acceptance/release | OPEN; no actual task assigned |
 | [BLK-006](#blk-006) | Recovery custody/readiness and earned restore/security/tail evidence are absent | Operational readiness and earned-qualification prerequisite | SG-08 readiness before capture/import; earned recovery results before promotion/release | OPEN; no actual task assigned |
 | [BLK-007](#blk-007) | Independent acceptance branches and actual traceability bindings remain unbound | Coverage/association prerequisite | Exact planned assertions before task execution; actual evidence earned before completion | OPEN; no actual task assigned |
@@ -127,16 +127,16 @@ These records consolidate existing G37/DEC/SG conditions; they do not close or r
 
 | Field | Current record |
 | --- | --- |
-| Status / recorded date | OPEN / 2026-12-03 (Asia/Calcutta); original discovery time not inferred |
-| Classification / existing references | Environment/verification prerequisite; Q-011; G37-02/G37-04; SG-02; DEC-002/DEC-015/DEC-016 |
-| Exact unresolved condition | The selected dependency graph, native runtime behavior, compiled contracts and run-owned real replica-set harness have no executable repository implementation or qualification evidence. Metadata and a selected stack cannot prove installation/build/transactions. |
-| Observation / evidence limit | No manifests, lockfile, application/test source, database setup scripts or runtime evidence were found. Installed workstation tools/DB availability were not tested by this document request. |
-| Affected requirements / route | P01-S01/P01-S02 and dependent P02/P04/domain writes; relevant V33/V34/V35 checks. Mocks or a standalone database cannot establish required replica-set atomicity/overlap/rollback. |
-| Needed before | Earn within P01; require before affected data/provisioning/transaction checks |
-| Owning source / resolver | [D03](../03_Tech_Stack.md), [D04](../04_Project_Structure.md), [D29](../29_Data_Model_Spec.md), [D31 section 4](../31_Inventory_Transactions_Concurrency_and_Idempotency.md#4-transaction-environment-ownership-and-bounds), [D34 sections 3-4/7/9](../34_Testing_Strategy_and_Test_Data.md), [D35](../35_Deployment_and_Environment_Standards.md); actual foundation task UNBOUND. |
-| Resolution condition | Implement the actual authorized foundation tasks, inspect/use the selected pins and scripts, establish run ownership/replica-set identity/constraints and prove applicable build/native/transaction/fault assertions on the recorded context. Bind actual procedures/results/evidence. New version/provider reliance requires current official-source review in its owner. |
-| Next action | After executable task context exists, establish the scoped P01 baseline and independently safe synthetic target. Create the harness through its task rather than requiring a finished harness before writing that same harness. |
-| Safe independent work / containment | Relevant code/contract authoring can start with its true prerequisites. Do not execute unsafe writes or substitute private/deployed data while waiting for safe fixture readiness. |
+| Status / recorded date | RESOLVED (P01 portion) / 2026-12-07 (Asia/Calcutta); originally OPEN 2026-12-03 |
+| Classification / existing references | Environment/verification prerequisite; Q-011; G37-02/G37-04; SG-02; DEC-002/DEC-015/DEC-016/DEC-021 |
+| Exact unresolved condition | P01 local foundation earned: pnpm workspace, contracts, Argon2, Playwright bootstrap, replica set `stockroom-local` MongoDB `8.0.38`, schema setup, session adapter TTL, Core transaction runner commit/abort/conflict on real RS. Native Windows `mongod.exe` remains blocked by WDAC; local RS runs via pinned Docker image (DEC-021). Linux/provider host qualification remains P13. |
+| Observation / evidence limit | Evidence/P01/P01-S01-T00x and Evidence/P01/P01-S02-T00x; integration 9 PASS; unit 17 PASS. |
+| Affected requirements / route | P02/P04/domain writes may proceed against this local harness. P13 must still qualify native/host packaging if release requires non-Docker Windows mongod. |
+| Needed before | P01 portion satisfied for SG-02 local development/test |
+| Owning source / resolver | P01-S01/P01-S02 tasks; DEC-021 |
+| Resolution condition | Met for local P01 scope with DEC-021 packaging caveat |
+| Next action | P02 consumes the harness; reassess native mongod if admin elevation becomes available |
+| Safe independent work / containment | Continue P02; do not treat Docker local RS as P13 host acceptance |
 | Actual resolution context / check results | NONE RECORDED; required qualification NOT RUN. No resolution date, commit, task claim or runtime evidence invented |
 
 ### BLK-005

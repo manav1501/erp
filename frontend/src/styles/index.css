@@ -1,0 +1,24 @@
+@import 'tailwindcss';
+
+:root {
+  --stockroom-ink: #14213d;
+  --stockroom-paper: #f7f4ef;
+  --stockroom-accent: #0f766e;
+  --stockroom-line: #d6d0c4;
+  color-scheme: light;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', 'Helvetica Neue', sans-serif;
+  color: var(--stockroom-ink);
+  background:
+    radial-gradient(circle at top left, rgba(15, 118, 110, 0.12), transparent 40%),
+    linear-gradient(180deg, #fbf8f2 0%, var(--stockroom-paper) 100%);
+}

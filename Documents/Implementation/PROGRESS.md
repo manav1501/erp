@@ -4,9 +4,9 @@
 > Document version: 1.0.0  
 > Snapshot / last updated: 2026-12-07 (Asia/Calcutta)  
 > Location: Documents/Implementation/PROGRESS.md  
-> Current stage: P00 complete; awaiting authorized P01  
-> Implementation status: P00 DONE (planning/contracts); application code NOT STARTED  
-> Required runtime verification: NOT RUN  
+> Current stage: P01 DONE; ready for authorized P02  
+> Implementation status: P00 DONE; P01-S01 DONE; P01-S02 DONE  
+> Required runtime verification: S01 unit/native/Playwright PASS; S02 integration PASS (stockroom-local)  
 > Release disposition: OPEN; readiness not established
 
 ## 1. Purpose, authority and scope of this snapshot
@@ -24,17 +24,17 @@ The current request creates only PROGRESS.md. It does not assign a task, execute
 | Field | Inspected current value |
 | --- | --- |
 | Repository/worktree | D:\POC\ERP; current working directory inspected |
-| Git branch | master |
-| HEAD / release revision | 0168939 (`first commit`) plus uncommitted P00-S01-T001 updates |
-| Git status at inspection | Working tree had been clean at T001 start; task updates pending commit |
-| Application/source/tooling baseline | Documentation only; no application manifests, lockfile, source or executable test suite found |
-| Active implementation phase/sprint/task | None; P00 complete; next planned P01-S01 |
-| Active implementer / task claim | None (P00 session completed) |
-| Assigned branch/worktree | main |
-| Last runtime command / evidence | Content/contract inspection; Evidence/P00/P00-S01-* and P00-S02-*; D23 C32-01 corrected |
-| Business-operation uncertainty | No runtime mutation performed; no operation outcome claimed |
-| Next default execution route | P01-S01 when authorized |
-| Current authorized work | P00 assignment complete |
+| Git branch | `codex/p01-foundation-tooling` |
+| HEAD / release revision | `258de87` plus uncommitted P01-S01 implementation |
+| Git status at inspection | Active P01 foundation work in progress on isolated branch |
+| Application/source/tooling baseline | pnpm workspace; contracts/api/web packages; lockfile; Vitest/Playwright |
+| Active implementation phase/sprint/task | None; P01 complete; next planned P02 |
+| Active implementer / task claim | None (P01 session completing) |
+| Assigned branch/worktree | `codex/p01-foundation-tooling` |
+| Last runtime command / evidence | Evidence/P01/P01-S01-* and P01-S02-*; unit 17 + integration 9 PASS; DEC-020/021 |
+| Business-operation uncertainty | No owner provisioned; no stock posting engine |
+| Next default execution route | P02 when authorized |
+| Current authorized work | P01 assignment complete |
 
 No application or operational command is run by this authoring request. A reference branch name, future task link or schedule position grants no authority to commit, push, merge, deploy, reset or purchase anything.
 
@@ -44,14 +44,12 @@ These are planned grouping counts and actual authored-task counts, not effort or
 
 | Inventory | Registered groupings / authored tasks | NOT STARTED | IN PROGRESS | BLOCKED | DONE |
 | --- | --- | --- | --- | --- | --- |
-| Milestones | 5 agreed | 5 | 0 | 0 | 0 |
-| Phases | 14 agreed | 13 | 0 | 0 | 1 (P00) |
-| Sprints | 30 agreed (P00-S01/S02 + additional P01-P05 sprint files authored) | 28 | 0 | 0 | 2 (P00-S01, P00-S02) |
-| Actual authored atomic tasks | 14 in P00 (6 S01 + 8 S02); full release task total not yet established beyond authored sprints | 0 (of P00) | 0 | 0 | 14 (all P00 tasks) |
+| Milestones | 5 agreed | 4 | 1 (M1 in progress via P00-P01) | 0 | 0 |
+| Phases | 14 agreed | 12 | 0 | 0 | 2 (P00, P01) |
+| Sprints | 30 agreed (incl. P00/P01 authored) | 26 | 0 | 0 | 4 (P00-S01/S02, P01-S01/S02) |
+| Actual authored atomic tasks | P00 14 + P01 18 authored | 0 (of P00/P01) | 0 | 0 | 32 (P00 14 + P01 18) |
 
-All 14 P00 tasks are DONE. P00-EXIT-001..012 PASS (content/contract layer). Application phases P01+ remain NOT STARTED for code work. Runtime checks remain NOT RUN. BLK-002 RESOLVED; DEC-019 RECONCILED.
-
-Task completion percentage against the full release is **not calculable** until all release tasks are authored; within authored P00 inventory, 14 of 14 tasks are DONE.
+P00 DONE. P01 DONE (18/18). DEC-020/021 recorded. BLK-004 P01 portion RESOLVED. P02 next.
 
 ### 2.2 Requirement and acceptance baseline
 

@@ -141,7 +141,7 @@ Do not log the entire parsed config or Zod input on failure. Emit the key name a
 | Key | Type / initial rule | Required context and handling |
 | --- | --- | --- |
 | NODE_ENV | development, test or production | All Node entry points; validate pair with environment |
-| NODE_VERSION | Exact 24.23.0 | Provider build selection; compare actual executable |
+| NODE_VERSION | Exact 24.22.1 (DEC-020 local P01 pin; originally 24.23.0) | Provider build selection; compare actual executable |
 | STOCKROOM_ENVIRONMENT | local, test, staging or production | Every server/operator entry point; no default |
 | PORT | Canonical integer 1..65535 | Deployed provider value; local API selects 3000 explicitly |
 | STOCKROOM_ORIGIN | One canonical origin with no user info, path, query, fragment or trailing slash | Runtime; HTTPS for staging/production; local HTTP only loopback at the selected web port |
