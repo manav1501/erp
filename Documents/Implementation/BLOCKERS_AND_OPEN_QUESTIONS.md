@@ -75,8 +75,8 @@ These records consolidate existing G37/DEC/SG conditions; they do not close or r
 | --- | --- |
 | Status / recorded date | OPEN / 2026-12-03 (Asia/Calcutta); original discovery time not inferred |
 | Classification / existing references | Execution prerequisite; G37-01; SG-01; DEC-018 |
-| Exact unresolved condition | The agreed phase plans and sprint files do not yet exist. There are no actual atomic tasks, owners or dependency-ready assignments. Template examples, planned paths and requirement rows cannot substitute for them. |
-| Observation / evidence limit | File inventory contains specifications and controls, with zero phase plans and zero sprint task files. The current request adds this register only. The remaining agreed control files are RELEASE_ACCEPTANCE_CHECKLIST.md and Evidence/README.md; both remain planned. |
+| Exact unresolved condition | P00 phase plan and both P00 sprint files with 14 atomic tasks now exist and P00-S01-T001 has executed. Remaining phase/sprint files beyond currently authored P00-P05 inventories, and actual runtime task bindings for later phases, are still incomplete relative to the full 14-phase release. Template examples and requirement rows still cannot substitute for missing later-phase tasks. |
+| Observation / evidence limit | As of 2026-12-07: P00 plan + S01/S02 authored; P01-P05 phase/sprint files also present on disk; RELEASE_ACCEPTANCE_CHECKLIST.md and Evidence/README.md exist. Application code/tests still absent. BLK-001 remains OPEN for the incomplete full-release task inventory, not as a P00-S01-T001 blocker. |
 | Affected requirements / route | All future execution routes; first default planning route P00/P00-S01. All 102 included requirements/114 child criteria lack actual task bindings. This is not an assignment of all work as BLOCKED. |
 | Needed before | Before selecting/claiming the affected real task |
 | Owning source / resolver | [Master sections 3/7](00_Master_Implementation_Plan.md), [protocol sections 4-5](AGENT_PROTOCOL.md), [templates](SPRINT_AND_TASK_TEMPLATE.md); actual resolving task/implementer UNBOUND/Unassigned. |

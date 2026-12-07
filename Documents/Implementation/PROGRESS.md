@@ -2,10 +2,10 @@
 
 > Project: Stockroom - Inventory & Warehouse ERP  
 > Document version: 1.0.0  
-> Snapshot / last updated: 2026-12-03 (Asia/Calcutta)  
+> Snapshot / last updated: 2026-12-07 (Asia/Calcutta)  
 > Location: Documents/Implementation/PROGRESS.md  
-> Current stage: one-file-at-a-time documentation authoring  
-> Implementation status: NOT STARTED  
+> Current stage: authorized P00 planning/contract execution  
+> Implementation status: P00 IN PROGRESS (application code NOT STARTED)  
 > Required runtime verification: NOT RUN  
 > Release disposition: OPEN; readiness not established
 
@@ -24,17 +24,17 @@ The current request creates only PROGRESS.md. It does not assign a task, execute
 | Field | Inspected current value |
 | --- | --- |
 | Repository/worktree | D:\POC\ERP; current working directory inspected |
-| Git branch | master, as reported by Git; no branch switch performed |
-| HEAD / release revision | No resolvable HEAD commit; no implementation/release revision established |
-| Git status at inspection | AGENTS.md, Documents/ and proposal Markdown/PDF are untracked; preserve these existing files |
+| Git branch | master |
+| HEAD / release revision | 0168939 (`first commit`) plus uncommitted P00-S01-T001 updates |
+| Git status at inspection | Working tree had been clean at T001 start; task updates pending commit |
 | Application/source/tooling baseline | Documentation only; no application manifests, lockfile, source or executable test suite found |
-| Active implementation phase/sprint/task | None selected; atomic task association UNBOUND |
-| Active implementer / task claim | None recorded; documentation authorship is not an implementation claim |
-| Assigned branch/worktree | No implementation assignment established; current branch is observation, not approval of a future Git workflow |
-| Last runtime command / evidence | NONE RECORDED |
-| Business-operation uncertainty | No runtime evaluation performed; no operation outcome or recovery state claimed |
-| Next default execution route | P00, beginning with the actual P00-S01 tasks once authored, authorized and ready |
-| Current authorized work | This progress document only |
+| Active implementation phase/sprint/task | P00 / P00-S01; last completed P00-S01-T001; next P00-S01-T002 |
+| Active implementer / task claim | Cursor agent (P00 execution authorized 2026-12-07) |
+| Assigned branch/worktree | master (no separate phase branch required for documentation tasks) |
+| Last runtime command / evidence | Content inspection only; Evidence/P00/P00-S01-T001/20261207T051632Z-r01 |
+| Business-operation uncertainty | No runtime mutation performed; no operation outcome claimed |
+| Next default execution route | P00-S01-T002 |
+| Current authorized work | Full P00-S01 and P00-S02 task execution with control-record sync and per-task commits |
 
 No application or operational command is run by this authoring request. A reference branch name, future task link or schedule position grants no authority to commit, push, merge, deploy, reset or purchase anything.
 
@@ -45,13 +45,13 @@ These are planned grouping counts and actual authored-task counts, not effort or
 | Inventory | Registered groupings / authored tasks | NOT STARTED | IN PROGRESS | BLOCKED | DONE |
 | --- | --- | --- | --- | --- | --- |
 | Milestones | 5 agreed | 5 | 0 | 0 | 0 |
-| Phases | 14 agreed | 14 | 0 | 0 | 0 |
-| Sprints | 30 agreed | 30 | 0 | 0 | 0 |
-| Actual authored atomic tasks | 0; complete release task total not established | 0 | 0 | 0 | 0 |
+| Phases | 14 agreed | 13 | 1 (P00) | 0 | 0 |
+| Sprints | 30 agreed (P00-S01/S02 authored with 14 tasks; additional P01-P05 sprint files also authored) | 29 | 1 (P00-S01) | 0 | 0 |
+| Actual authored atomic tasks | 14 in P00 (6 S01 + 8 S02); full release task total not yet established beyond authored sprints | 13 | 0 | 0 | 1 (P00-S01-T001) |
 
-No assigned task is BLOCKED because no real task has yet been authored/claimed. This does not imply that execution prerequisites or known gaps are resolved. All planned phases/sprints remain NOT STARTED and their required checks NOT RUN; absent files are not automatically blocked assignments.
+P00-S01-T001 is DONE. Remaining P00 tasks are NOT STARTED. No assigned task is BLOCKED. Application phases P01+ remain NOT STARTED for code work. Runtime checks remain NOT RUN.
 
-Task completion percentage is **not calculable**: zero authored tasks is an empty inventory, not a complete release backlog or a zero-denominator success. Do not invent task counts from document sections, template example IDs, requirements, V checks or planned filenames.
+Task completion percentage against the full release is **not calculable** until all release tasks are authored; within authored P00 inventory, 1 of 14 tasks is DONE.
 
 ### 2.2 Requirement and acceptance baseline
 
@@ -324,6 +324,7 @@ The future implementation record-update obligations do not expand the current re
 | Date / timezone | Actual change context | Consolidated observation | Verification boundary |
 | --- | --- | --- | --- |
 | 2026-12-03 / Asia/Calcutta | Initial PROGRESS.md authoring; uncommitted documentation worktree, no HEAD revision | Read-only inventory found specifications 01-37 and six earlier implementation controls/templates; this file becomes the seventh. No phase/sprint task records or application/runtime evidence found | Repository/file/Git inspection performed; no runtime result, requirement verification, implementation milestone or release acceptance credited |
+| 2026-12-07 / Asia/Calcutta | Authorized P00 execution; P00-S01-T001 complete | HEAD 0168939 baseline present; P00 phase/sprint tasks authored; T001 content checks PASS with evidence run 20261207T051632Z-r01; next T002 | Documentation/content inspection only; no application runtime PASS |
 
-Next action remains the next specifically requested documentation file. No implementation task is active or selected by this snapshot.
+Next action: execute P00-S01-T002.
 
