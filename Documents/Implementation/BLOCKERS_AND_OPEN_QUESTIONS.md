@@ -58,7 +58,7 @@ These records consolidate existing G37/DEC/SG conditions; they do not close or r
 | ID | Recorded condition | Classification | Needed stage | Status / assigned task impact |
 | --- | --- | --- | --- | --- |
 | [BLK-001](#blk-001) | Executable phase/sprint/task context is not yet authored | Execution prerequisite | Before selecting/claiming the affected real task | OPEN; no actual task assigned |
-| [BLK-002](#blk-002) | D23 incoming illustration conflicts with the receivable lifecycle | Confirmed contract reconciliation | Before affected P10 report implementation/qualification | OPEN; no actual task assigned |
+| [BLK-002](#blk-002) | D23 incoming illustration conflicts with the receivable lifecycle | Confirmed contract reconciliation | Source corrected 2026-12-07; P10 runtime still needed | RESOLVED (source); P10 runtime NOT RUN |
 | [BLK-003](#blk-003) | Protected private configuration and target bindings are not established | Configuration/information prerequisite | Before the respective real provisioning, settings, connection or operational action | OPEN; no actual task assigned |
 | [BLK-004](#blk-004) | Selected tooling and safe real persistence lack actual qualification | Environment/verification prerequisite | Earn within P01; require before affected data/provisioning/transaction checks | OPEN; no actual task assigned |
 | [BLK-005](#blk-005) | Concrete host facts and actual edge behavior remain unqualified | External-target and earned-qualification prerequisite | SG-07 readiness before host action; earned results before target acceptance/release | OPEN; no actual task assigned |

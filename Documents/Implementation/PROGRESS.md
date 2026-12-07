@@ -201,7 +201,7 @@ The central schedule owns SG definitions. This table reports their present quali
 | SG-02 Safe real persistence | NOT RUN; replica-set target/constraints/fixtures not established | Earn safe persistence/test-target evidence in P01 before affected data/provisioning actions |
 | SG-03 Current access and plan controls | NOT RUN; no implementation | Establish genuine owner/session/CSRF/user/workspace/plan ordering in P02 before consumers |
 | SG-04 Safe first accepted action | NOT RUN; no implementation | Safe coordinator/key/stock path before first P04-S01 opening; browser unknown-outcome recovery before later protected UI |
-| SG-05 Reconciled report oracle | NOT RUN; G37-03/C32-01 remains unresolved in D23 | Correct the owning example and bind legal D32/F34-09 assertions before affected P10 implementation |
+| SG-05 Reconciled report oracle | Source RECONCILED 2026-12-07 (D23 legal open7+open2=9); P10 runtime assertions NOT RUN | Bind legal oracle assertions in actual P10 tasks when executed |
 | SG-06 Complete safe sample | NOT RUN; no seeded data/services/verification | Verify exact sample while unpublished before demo enablement or real captures |
 | SG-07 Target readiness and earned qualification | NOT RUN; concrete target readiness and host results not established | Establish scoped authority/config/target/tools before host action; earn actual results before target acceptance |
 | SG-08 Recovery readiness and safe promotion | NOT RUN; custody/targets/tools/readiness and earned recovery evidence not established | Establish protected keys/copies/owned empty target before procedure; earn restore/security/tail results before promotion |
@@ -224,7 +224,7 @@ No assigned BLOCKED task exists. The following are open baseline dependencies fr
 | G37-06 Branch expansion | Actual independent actor/access/plan/lifecycle/fault/race/rollback/uncertain/UI assertions remain unbound | Bind exact child/contract branches in real tasks/tests/evidence; family-level prose cannot pass them |
 | G37-07 Earlier forward references | Earlier availability/Q text can differ from later owning contracts | Use inspected availability/later exact owners; correct historical wording only within authorized scope |
 
-For G37-03, legal incoming9 is one PO ordered10/received3/closed0 (open7) plus another ordered2/received0/closed0 (open2). Draft100 and genuinely Closed8/3/5 contribute zero. Do not introduce partial closure or fabricate an invalid fixture to retain the older example. Unrelated foundation work need not wait for this report-only correction.
+For G37-03, the owning D23 illustration was corrected 2026-12-07 to legal incoming9 (open7+open2). Draft100 and genuinely Closed8/3/5 contribute zero. P10 runtime query/oracle evidence remains required before report acceptance.
 
 D37's Q disposition register remains authoritative about later authored answers and remaining target facts. For example D23-D25/D30 deny public demo CSV despite the sample's Pro plan, and downgrade requires exactly one active warehouse with no Draft/In Transit transfers. Earlier forward-Q wording does not reopen those contracts.
 
