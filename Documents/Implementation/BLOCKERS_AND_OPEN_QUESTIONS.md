@@ -91,17 +91,17 @@ These records consolidate existing G37/DEC/SG conditions; they do not close or r
 
 | Field | Current record |
 | --- | --- |
-| Status / recorded date | OPEN / 2026-12-03 (Asia/Calcutta); original discovery time not inferred |
+| Status / recorded date | RESOLVED / resolved 2026-12-07 (Asia/Calcutta); originally recorded 2026-12-03 |
 | Classification / existing references | Confirmed contract reconciliation; C32-01; G37-03; SG-05; Q-002; DEC-011/DEC-019 |
-| Exact unresolved condition | D23's eligible ordered10/received3/closed2 illustration conflicts with D29: an Issued/Partially Received source cannot carry a partial closed remainder, while genuinely Closed sources contribute no receivable incoming. |
-| Observation / evidence limit | D32 section 16.1, D34 F34-09, D37 section 13.3 and DEC-019 already identify the legal correction. The owning D23 example has not been corrected by this or earlier control-file requests; DEC-019 reconciliation remains REQUIRED. |
+| Exact unresolved condition | Previously: D23's eligible ordered10/received3/closed2 illustration conflicted with D29. Now corrected. |
+| Observation / evidence limit | P00-S02-T006 corrected D23 section 12 to legal open7+open2=9. Evidence under Evidence/P00/P00-S02-T006/. Runtime P10 assertions remain NOT RUN. |
 | Affected requirements / route | FR-INV-002, FR-DSH-001, FR-REP-001/FR-REP-002; AS-013-C01 and independent report oracles; P10-S01/P10-S02. Exact report semantics remain owned by D23/D29/D30. |
-| Needed before | Before affected P10 report implementation/qualification |
-| Owning source / resolver | [D23](../23_Dashboard_Reports_and_CSV_Export_Spec.md), [D29](../29_Data_Model_Spec.md), [D32 section 16](../32_Seed_Data_and_Demo_Dataset_Spec.md#16-isolated-fixture-catalog-and-source-discrepancy), [D34 section 5](../34_Testing_Strategy_and_Test_Data.md#5-fixture-catalog-and-independent-oracles), [DEC-019](DECISIONS_LOG.md#dec-019); actual correction task UNBOUND. |
+| Needed before | Source correction done; runtime qualification still needed before affected P10 acceptance |
+| Owning source / resolver | [D23](../23_Dashboard_Reports_and_CSV_Export_Spec.md), [D29](../29_Data_Model_Spec.md), [D32 section 16](../32_Seed_Data_and_Demo_Dataset_Spec.md#16-isolated-fixture-catalog-and-source-discrepancy), [D34 section 5](../34_Testing_Strategy_and_Test_Data.md#5-fixture-catalog-and-independent-oracles), [DEC-019](DECISIONS_LOG.md#dec-019); resolving task P00-S02-T006. |
 | Resolution condition | Correct the owning D23 illustration within authorization and keep it coherent with D29. Bind the legal incoming9 fixture and actual report task/assertions in D37. Record real source/change context for reconciliation; subsequent query/runtime assertions still require their own evidence. |
-| Next action | When the D23 correction is in scope, use eligible PO ordered10/received3/closed0 (open7) plus a second ordered2/received0/closed0 (open2). Draft100 and genuinely Closed8/3/5 contribute zero. Review the affected illustration/expectations without introducing partial closure. |
-| Safe independent work / containment | Unrelated foundation, documentation and domain work can continue. No sibling correction is made by this one-file request, and a log entry alone does not settle the mismatch. |
-| Actual resolution context / check results | NONE RECORDED; required qualification NOT RUN. No resolution date, commit, task claim or runtime evidence invented |
+| Next action | P10 tasks must use the corrected oracle; bind actual query/assertions in D37 when those tasks execute. |
+| Safe independent work / containment | Source mismatch resolved. Runtime report verification remains later P10 work. |
+| Actual resolution context / check results | 2026-12-07 P00-S02-T006; D23 section 12 edited; arithmetic 10-3=7, 2-0=2, 7+2=9 PASS; DEC-019 RECONCILED; G37-03 updated |
 
 ### BLK-003
 

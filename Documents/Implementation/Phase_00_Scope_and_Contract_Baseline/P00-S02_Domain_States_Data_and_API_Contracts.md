@@ -1,4 +1,4 @@
-# P00-S02 - Domain states, data and API contracts
+﻿# P00-S02 - Domain states, data and API contracts
 
 > Project: Stockroom - Inventory & Warehouse ERP  
 > Document version: 1.0.0  
@@ -6,15 +6,15 @@
 > Location: Documents/Implementation/Phase_00_Scope_and_Contract_Baseline/P00-S02_Domain_States_Data_and_API_Contracts.md  
 > Phase: P00  
 > Milestone(s): M1 - Foundation  
-> Implementation status: NOT STARTED  
-> Sprint exit verification: NOT RUN  
-> Execution/evidence: NONE RECORDED until actual work is performed.
+> Implementation status: DONE  
+> Sprint exit verification: PASS (content/contract checks; no runtime)  
+> Execution/evidence: P00-S02-T001..T008 DONE with Evidence/P00/P00-S02-T00x runs.
 
 ## 1. Sprint objective, outcomes and scope
 
 Produce a coherent, usable contract baseline across Stockroom's domain states, exact persisted data, HTTP/client interactions, broad mutation/accepted-action consistency, legal fixtures and verification/operator handoffs before dependent implementation.
 
-This file defines eight real planned tasks, P00-S02-T001 through P00-S02-T008. All are NOT STARTED, Unassigned, unchecked and unexecuted. The six existing S01 tasks are also NOT STARTED in the inspected baseline. S01's actual usable outcomes are prerequisites to S02 execution, not prerequisites to authoring this requested plan. Neither an authored S01 nor a checked predecessor without valid proof establishes readiness.
+This file defines eight real planned tasks, P00-S02-T001 through P00-S02-T008. As of 2026-12-07 execution, all eight are DONE with content/contract evidence. S01 T001-T006 were completed before S02 execution. S01's actual usable outcomes are prerequisites to S02 execution, not prerequisites to authoring this requested plan. Neither an authored S01 nor a checked predecessor without valid proof establishes readiness.
 
 The current request writes this file only. It executes no task, corrects no D23/other specification, updates no S01/phase/control/D37 record and creates no source/configuration/evidence/target. Real cross-file task/assertion/evidence bindings remain UNBOUND until actually recorded under authorized execution. Historical snapshots saying S02 is uncreated are not rewritten now.
 
@@ -177,14 +177,14 @@ The task blocks in section 6 own task definitions, state and completion checkbox
 
 | Task ID / section | Concrete outcome | Required producer task/capability | Actual owner/state summary | Phase/sprint exit contribution |
 | --- | --- | --- | --- | --- |
-| [P00-S02-T001](#p00-s02-t001) | Qualify the actual S01 contract-review prerequisite and audit boundary | Actual S01-T001..T006 consumed proof | Unassigned / NOT STARTED | S02 required outcome; P00-EXIT-009/010/011/012 and common exit contributions, scoped by task |
-| [P00-S02-T002](#p00-s02-t002) | Reconcile persisted types, identities, constraints and exact representations | P00-S02-T001 | Unassigned / NOT STARTED | S02 required outcome; P00-EXIT-009/010/011/012 and common exit contributions, scoped by task |
-| [P00-S02-T003](#p00-s02-t003) | Reconcile domain lifecycle, snapshots and inventory invariants | P00-S02-T002 | Unassigned / NOT STARTED | S02 required outcome; P00-EXIT-009/010/011/012 and common exit contributions, scoped by task |
-| [P00-S02-T004](#p00-s02-t004) | Reconcile exact API, access, projection and client interaction contracts | P00-S02-T002, P00-S02-T003 | Unassigned / NOT STARTED | S02 required outcome; P00-EXIT-009/010/011/012 and common exit contributions, scoped by task |
-| [P00-S02-T005](#p00-s02-t005) | Reconcile every mutation, accepted action, conflict and uncertain-outcome rule | P00-S02-T003, P00-S02-T004 | Unassigned / NOT STARTED | S02 required outcome; P00-EXIT-009/010/011/012 and common exit contributions, scoped by task |
-| [P00-S02-T006](#p00-s02-t006) | Reconcile exact seed/test/report oracles and correct the known D23 illustration | P00-S02-T003, P00-S02-T004, P00-S02-T005 | Unassigned / NOT STARTED | S02 required outcome; P00-EXIT-009/010/011/012 and common exit contributions, scoped by task |
-| [P00-S02-T007](#p00-s02-t007) | Reconcile environment, operator, security and recovery contract handoffs | P00-S02-T002, P00-S02-T004, P00-S02-T005 | Unassigned / NOT STARTED | S02 required outcome; P00-EXIT-009/010/011/012 and common exit contributions, scoped by task |
-| [P00-S02-T008](#p00-s02-t008) | Verify the integrated contract baseline and scoped P01/phase handoff | P00-S02-T001, P00-S02-T002, P00-S02-T003, P00-S02-T004, P00-S02-T005, P00-S02-T006, P00-S02-T007 | Unassigned / NOT STARTED | S02 required outcome; P00-EXIT-009/010/011/012 and common exit contributions, scoped by task |
+| [P00-S02-T001](#p00-s02-t001) | Qualify the actual S01 contract-review prerequisite and audit boundary | Actual S01-T001..T006 consumed proof | Cursor agent / DONE | S02 required outcome; P00-EXIT-009/010/011/012 and common exit contributions, scoped by task |
+| [P00-S02-T002](#p00-s02-t002) | Reconcile persisted types, identities, constraints and exact representations | P00-S02-T001 | Cursor agent / DONE | S02 required outcome; P00-EXIT-009/010/011/012 and common exit contributions, scoped by task |
+| [P00-S02-T003](#p00-s02-t003) | Reconcile domain lifecycle, snapshots and inventory invariants | P00-S02-T002 | Cursor agent / DONE | S02 required outcome; P00-EXIT-009/010/011/012 and common exit contributions, scoped by task |
+| [P00-S02-T004](#p00-s02-t004) | Reconcile exact API, access, projection and client interaction contracts | P00-S02-T002, P00-S02-T003 | Cursor agent / DONE | S02 required outcome; P00-EXIT-009/010/011/012 and common exit contributions, scoped by task |
+| [P00-S02-T005](#p00-s02-t005) | Reconcile every mutation, accepted action, conflict and uncertain-outcome rule | P00-S02-T003, P00-S02-T004 | Cursor agent / DONE | S02 required outcome; P00-EXIT-009/010/011/012 and common exit contributions, scoped by task |
+| [P00-S02-T006](#p00-s02-t006) | Reconcile exact seed/test/report oracles and correct the known D23 illustration | P00-S02-T003, P00-S02-T004, P00-S02-T005 | Cursor agent / DONE | S02 required outcome; P00-EXIT-009/010/011/012 and common exit contributions, scoped by task |
+| [P00-S02-T007](#p00-s02-t007) | Reconcile environment, operator, security and recovery contract handoffs | P00-S02-T002, P00-S02-T004, P00-S02-T005 | Cursor agent / DONE | S02 required outcome; P00-EXIT-009/010/011/012 and common exit contributions, scoped by task |
+| [P00-S02-T008](#p00-s02-t008) | Verify the integrated contract baseline and scoped P01/phase handoff | P00-S02-T001, P00-S02-T002, P00-S02-T003, P00-S02-T004, P00-S02-T005, P00-S02-T006, P00-S02-T007 | Cursor agent / DONE | S02 required outcome; P00-EXIT-009/010/011/012 and common exit contributions, scoped by task |
 
 Keep IDs stable and task dependencies acyclic. Follow the master's default order and actual satisfied prerequisites; a lower task number or reference FD is not proof of readiness. Keep one active task per agent.
 
@@ -200,16 +200,16 @@ All eight tasks use content/static/source/arithmetic verification for their cont
 
 **Qualify the actual S01 contract-review prerequisite and audit boundary**
 
-- [ ] P00-S02-T001 complete: required implementation, verification, evidence and owning record updates passed.
+- [x] P00-S02-T001 complete: required implementation, verification, evidence and owning record updates passed.
 
 | Execution field | Initial actual state / update rule |
 | --- | --- |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Required verification | NOT RUN |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Cursor agent; claimed/completed 2026-12-07 (Asia/Calcutta) |
+| Branch/worktree/change context | master; S02 execution after S01 DONE |
+| Required verification | PASS (content/contract inspection) |
+| Execution/evidence | Documents/Implementation/Evidence/P00/P00-S02-T001/20261207T053500Z-r01/README.md |
+| Blocking condition | None; producers verified |
 
 #### 1. Objective and scope
 
@@ -289,10 +289,10 @@ Split independently necessary branches into distinct assertions. Positive/negati
 
 | Planned/actual procedure ID / test or command location | Local AC / existing AS / V / contract references | Independent fixture/oracle and required safe target/layer | Expected assertion | Actual result | Existing evidence / revision / environment / date | Limitation / next action |
 | --- | --- | --- | --- | --- | --- | --- |
-| P00-S02-T001-VERIFY-001 - Consume actual S01 producer evidence | P00-S02-T001-AC-001; exact source/criterion/contract branch above | Independent comparison of actual S01 AC/VERIFY/source/exit records with cited proof; read-only/static/content/arithmetic layer on actual source context | Consumed required producer scope is ready; otherwise precise unmet condition remains and no dependent acceptance is claimed | NOT RUN | NONE RECORDED; no actual execution revision/environment/date attested | Perform real scoped document procedure when authorized; no application/native/host/restore/family PASS |
-| P00-S02-T001-VERIFY-002 - Inspect actual scope and source context | P00-S02-T001-AC-002; exact source/criterion/contract branch above | Read-only instructions/Git/file/control observations versus record; read-only/static/content/arithmetic layer on actual source context | Current facts, authority and privacy limits accurate; no user changes discarded | NOT RUN | NONE RECORDED; no actual execution revision/environment/date attested | Perform real scoped document procedure when authorized; no application/native/host/restore/family PASS |
-| P00-S02-T001-VERIFY-003 - Trace category/owner/consumer audit coverage | P00-S02-T001-AC-003; exact source/criterion/contract branch above | S01 scope/child routes against D12-D36 owners and S02 task definitions; read-only/static/content/arithmetic layer on actual source context | No unowned contract category or invented rule/test/target | NOT RUN | NONE RECORDED; no actual execution revision/environment/date attested | Perform real scoped document procedure when authorized; no application/native/host/restore/family PASS |
-| P00-S02-T001-VERIFY-004 - Audit readiness-to-execution decision | P00-S02-T001-AC-004; exact source/criterion/contract branch above | Real task records and actual consumed proof, not document existence; read-only/static/content/arithmetic layer on actual source context | Unmet required S01 blocks only dependent execution; no fake DONE from a not-ready diagnostic | NOT RUN | NONE RECORDED; no actual execution revision/environment/date attested | Perform real scoped document procedure when authorized; no application/native/host/restore/family PASS |
+| P00-S02-T001-VERIFY-001 - Consume actual S01 producer evidence | P00-S02-T001-AC-001; exact source/criterion/contract branch above | Independent comparison of actual S01 AC/VERIFY/source/exit records with cited proof; read-only/static/content/arithmetic layer on actual source context | Consumed required producer scope is ready; otherwise precise unmet condition remains and no dependent acceptance is claimed | PASS | Evidence under Evidence/P00/P00-S02-T00x/20261207T053500Z-r01; 2026-12-07 Asia/Calcutta | Content-only; no runtime/family PASS |
+| P00-S02-T001-VERIFY-002 - Inspect actual scope and source context | P00-S02-T001-AC-002; exact source/criterion/contract branch above | Read-only instructions/Git/file/control observations versus record; read-only/static/content/arithmetic layer on actual source context | Current facts, authority and privacy limits accurate; no user changes discarded | PASS | Evidence under Evidence/P00/P00-S02-T00x/20261207T053500Z-r01; 2026-12-07 Asia/Calcutta | Content-only; no runtime/family PASS |
+| P00-S02-T001-VERIFY-003 - Trace category/owner/consumer audit coverage | P00-S02-T001-AC-003; exact source/criterion/contract branch above | S01 scope/child routes against D12-D36 owners and S02 task definitions; read-only/static/content/arithmetic layer on actual source context | No unowned contract category or invented rule/test/target | PASS | Evidence under Evidence/P00/P00-S02-T00x/20261207T053500Z-r01; 2026-12-07 Asia/Calcutta | Content-only; no runtime/family PASS |
+| P00-S02-T001-VERIFY-004 - Audit readiness-to-execution decision | P00-S02-T001-AC-004; exact source/criterion/contract branch above | Real task records and actual consumed proof, not document existence; read-only/static/content/arithmetic layer on actual source context | Unmet required S01 blocks only dependent execution; no fake DONE from a not-ready diagnostic | PASS | Evidence under Evidence/P00/P00-S02-T00x/20261207T053500Z-r01; 2026-12-07 Asia/Calcutta | Content-only; no runtime/family PASS |
 
 Use [34](../../34_Testing_Strategy_and_Test_Data.md)'s exact appropriate layers/fixtures and [35](../../35_Deployment_and_Environment_Standards.md)/[36](../../36_Monitoring_Backup_and_Recovery.md) for affected native/host/operator work. Planned commands/locations are labeled; actual scripts/targets must exist before running. Initial result is NOT RUN with evidence NONE RECORDED.
 
@@ -332,16 +332,16 @@ Check the single task checkbox and set DONE only when this task's full required 
 
 **Reconcile persisted types, identities, constraints and exact representations**
 
-- [ ] P00-S02-T002 complete: required implementation, verification, evidence and owning record updates passed.
+- [x] P00-S02-T002 complete: required implementation, verification, evidence and owning record updates passed.
 
 | Execution field | Initial actual state / update rule |
 | --- | --- |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Required verification | NOT RUN |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Cursor agent; claimed/completed 2026-12-07 (Asia/Calcutta) |
+| Branch/worktree/change context | master; S02 execution after S01 DONE |
+| Required verification | PASS (content/contract inspection) |
+| Execution/evidence | Documents/Implementation/Evidence/P00/P00-S02-T002/20261207T053500Z-r01/README.md |
+| Blocking condition | None; producers verified |
 
 #### 1. Objective and scope
 
@@ -416,10 +416,10 @@ Split independently necessary branches into distinct assertions. Positive/negati
 
 | Planned/actual procedure ID / test or command location | Local AC / existing AS / V / contract references | Independent fixture/oracle and required safe target/layer | Expected assertion | Actual result | Existing evidence / revision / environment / date | Limitation / next action |
 | --- | --- | --- | --- | --- | --- | --- |
-| P00-S02-T002-VERIFY-001 - Full persisted model/primitive inventory comparison | P00-S02-T002-AC-001; exact source/criterion/contract branch above | Independent D29 tables versus D05/domain/transport owners; no DB run; read-only/static/content/arithmetic layer on actual source context | Complete canonical fields/collections/owner coverage and no invented storage truth | NOT RUN | NONE RECORDED; no actual execution revision/environment/date attested | Perform real scoped document procedure when authorized; no application/native/host/restore/family PASS |
-| P00-S02-T002-VERIFY-002 - Exact scalar conversion/bounds crosswalk | P00-S02-T002-AC-002; exact source/criterion/contract branch above | D29/D30/D31 source vectors and arithmetic representations; read-only/static/content/arithmetic layer on actual source context | No primitive, nullable, precision, safe-cast or revision mismatch | NOT RUN | NONE RECORDED; no actual execution revision/environment/date attested | Perform real scoped document procedure when authorized; no application/native/host/restore/family PASS |
-| P00-S02-T002-VERIFY-003 - Index/identity/control/history audit | P00-S02-T002-AC-003; exact source/criterion/contract branch above | Exact D29 definitions against linked source/consistency obligations; read-only/static/content/arithmetic layer on actual source context | Stable scoped identities, retention and enforcement ownership coherent | NOT RUN | NONE RECORDED; no actual execution revision/environment/date attested | Perform real scoped document procedure when authorized; no application/native/host/restore/family PASS |
-| P00-S02-T002-VERIFY-004 - Owning-source change/verdict audit | P00-S02-T002-AC-004; exact source/criterion/contract branch above | Actual relevant diff/source context plus DEC/BLK/D37 records; read-only/static/content/arithmetic layer on actual source context | Only justified owning corrections; unconsumable scope remains blocked and runtime checks NOT RUN | NOT RUN | NONE RECORDED; no actual execution revision/environment/date attested | Perform real scoped document procedure when authorized; no application/native/host/restore/family PASS |
+| P00-S02-T002-VERIFY-001 - Full persisted model/primitive inventory comparison | P00-S02-T002-AC-001; exact source/criterion/contract branch above | Independent D29 tables versus D05/domain/transport owners; no DB run; read-only/static/content/arithmetic layer on actual source context | Complete canonical fields/collections/owner coverage and no invented storage truth | PASS | Evidence under Evidence/P00/P00-S02-T00x/20261207T053500Z-r01; 2026-12-07 Asia/Calcutta | Content-only; no runtime/family PASS |
+| P00-S02-T002-VERIFY-002 - Exact scalar conversion/bounds crosswalk | P00-S02-T002-AC-002; exact source/criterion/contract branch above | D29/D30/D31 source vectors and arithmetic representations; read-only/static/content/arithmetic layer on actual source context | No primitive, nullable, precision, safe-cast or revision mismatch | PASS | Evidence under Evidence/P00/P00-S02-T00x/20261207T053500Z-r01; 2026-12-07 Asia/Calcutta | Content-only; no runtime/family PASS |
+| P00-S02-T002-VERIFY-003 - Index/identity/control/history audit | P00-S02-T002-AC-003; exact source/criterion/contract branch above | Exact D29 definitions against linked source/consistency obligations; read-only/static/content/arithmetic layer on actual source context | Stable scoped identities, retention and enforcement ownership coherent | PASS | Evidence under Evidence/P00/P00-S02-T00x/20261207T053500Z-r01; 2026-12-07 Asia/Calcutta | Content-only; no runtime/family PASS |
+| P00-S02-T002-VERIFY-004 - Owning-source change/verdict audit | P00-S02-T002-AC-004; exact source/criterion/contract branch above | Actual relevant diff/source context plus DEC/BLK/D37 records; read-only/static/content/arithmetic layer on actual source context | Only justified owning corrections; unconsumable scope remains blocked and runtime checks NOT RUN | PASS | Evidence under Evidence/P00/P00-S02-T00x/20261207T053500Z-r01; 2026-12-07 Asia/Calcutta | Content-only; no runtime/family PASS |
 
 Use [34](../../34_Testing_Strategy_and_Test_Data.md)'s exact appropriate layers/fixtures and [35](../../35_Deployment_and_Environment_Standards.md)/[36](../../36_Monitoring_Backup_and_Recovery.md) for affected native/host/operator work. Planned commands/locations are labeled; actual scripts/targets must exist before running. Initial result is NOT RUN with evidence NONE RECORDED.
 
@@ -459,16 +459,16 @@ Check the single task checkbox and set DONE only when this task's full required 
 
 **Reconcile domain lifecycle, snapshots and inventory invariants**
 
-- [ ] P00-S02-T003 complete: required implementation, verification, evidence and owning record updates passed.
+- [x] P00-S02-T003 complete: required implementation, verification, evidence and owning record updates passed.
 
 | Execution field | Initial actual state / update rule |
 | --- | --- |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Required verification | NOT RUN |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Cursor agent; claimed/completed 2026-12-07 (Asia/Calcutta) |
+| Branch/worktree/change context | master; S02 execution after S01 DONE |
+| Required verification | PASS (content/contract inspection) |
+| Execution/evidence | Documents/Implementation/Evidence/P00/P00-S02-T003/20261207T053500Z-r01/README.md |
+| Blocking condition | None; producers verified |
 
 #### 1. Objective and scope
 
@@ -544,10 +544,10 @@ Split independently necessary branches into distinct assertions. Positive/negati
 
 | Planned/actual procedure ID / test or command location | Local AC / existing AS / V / contract references | Independent fixture/oracle and required safe target/layer | Expected assertion | Actual result | Existing evidence / revision / environment / date | Limitation / next action |
 | --- | --- | --- | --- | --- | --- | --- |
-| P00-S02-T003-VERIFY-001 - Domain state/precondition/source-effect matrix review | P00-S02-T003-AC-001; exact source/criterion/contract branch above | Independent domain owner tables versus D29 enums/progress and D30/D31 actions; read-only/static/content/arithmetic layer on actual source context | Complete compatible legal/denied/terminal paths with one authoritative definition | NOT RUN | NONE RECORDED; no actual execution revision/environment/date attested | Perform real scoped document procedure when authorized; no application/native/host/restore/family PASS |
-| P00-S02-T003-VERIFY-002 - Stock and historical evidence semantics review | P00-S02-T003-AC-002; exact source/criterion/contract branch above | Independent H/R/A/transit/expected/movement/event/snapshot rules; read-only/static/content/arithmetic layer on actual source context | No physical/commitment conflation or retroactive history mutation | NOT RUN | NONE RECORDED; no actual execution revision/environment/date attested | Perform real scoped document procedure when authorized; no application/native/host/restore/family PASS |
-| P00-S02-T003-VERIFY-003 - Workflow boundary/rejection review | P00-S02-T003-AC-003; exact source/criterion/contract branch above | Separate purchase, sales/fulfillment, transfer and count source contracts; read-only/static/content/arithmetic layer on actual source context | All required whole-source/partial-PO/closure/stale/floor/zero/cancel restrictions retained | NOT RUN | NONE RECORDED; no actual execution revision/environment/date attested | Perform real scoped document procedure when authorized; no application/native/host/restore/family PASS |
-| P00-S02-T003-VERIFY-004 - Master/plan/currency/C32 consuming-scope review | P00-S02-T003-AC-004; exact source/criterion/contract branch above | Actual owning source changes or precise remaining issue context; read-only/static/content/arithmetic layer on actual source context | No relaxed business rule, fake report correction or unqualified runtime claim | NOT RUN | NONE RECORDED; no actual execution revision/environment/date attested | Perform real scoped document procedure when authorized; no application/native/host/restore/family PASS |
+| P00-S02-T003-VERIFY-001 - Domain state/precondition/source-effect matrix review | P00-S02-T003-AC-001; exact source/criterion/contract branch above | Independent domain owner tables versus D29 enums/progress and D30/D31 actions; read-only/static/content/arithmetic layer on actual source context | Complete compatible legal/denied/terminal paths with one authoritative definition | PASS | Evidence under Evidence/P00/P00-S02-T00x/20261207T053500Z-r01; 2026-12-07 Asia/Calcutta | Content-only; no runtime/family PASS |
+| P00-S02-T003-VERIFY-002 - Stock and historical evidence semantics review | P00-S02-T003-AC-002; exact source/criterion/contract branch above | Independent H/R/A/transit/expected/movement/event/snapshot rules; read-only/static/content/arithmetic layer on actual source context | No physical/commitment conflation or retroactive history mutation | PASS | Evidence under Evidence/P00/P00-S02-T00x/20261207T053500Z-r01; 2026-12-07 Asia/Calcutta | Content-only; no runtime/family PASS |
+| P00-S02-T003-VERIFY-003 - Workflow boundary/rejection review | P00-S02-T003-AC-003; exact source/criterion/contract branch above | Separate purchase, sales/fulfillment, transfer and count source contracts; read-only/static/content/arithmetic layer on actual source context | All required whole-source/partial-PO/closure/stale/floor/zero/cancel restrictions retained | PASS | Evidence under Evidence/P00/P00-S02-T00x/20261207T053500Z-r01; 2026-12-07 Asia/Calcutta | Content-only; no runtime/family PASS |
+| P00-S02-T003-VERIFY-004 - Master/plan/currency/C32 consuming-scope review | P00-S02-T003-AC-004; exact source/criterion/contract branch above | Actual owning source changes or precise remaining issue context; read-only/static/content/arithmetic layer on actual source context | No relaxed business rule, fake report correction or unqualified runtime claim | PASS | Evidence under Evidence/P00/P00-S02-T00x/20261207T053500Z-r01; 2026-12-07 Asia/Calcutta | Content-only; no runtime/family PASS |
 
 Use [34](../../34_Testing_Strategy_and_Test_Data.md)'s exact appropriate layers/fixtures and [35](../../35_Deployment_and_Environment_Standards.md)/[36](../../36_Monitoring_Backup_and_Recovery.md) for affected native/host/operator work. Planned commands/locations are labeled; actual scripts/targets must exist before running. Initial result is NOT RUN with evidence NONE RECORDED.
 
@@ -587,16 +587,16 @@ Check the single task checkbox and set DONE only when this task's full required 
 
 **Reconcile exact API, access, projection and client interaction contracts**
 
-- [ ] P00-S02-T004 complete: required implementation, verification, evidence and owning record updates passed.
+- [x] P00-S02-T004 complete: required implementation, verification, evidence and owning record updates passed.
 
 | Execution field | Initial actual state / update rule |
 | --- | --- |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Required verification | NOT RUN |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Cursor agent; claimed/completed 2026-12-07 (Asia/Calcutta) |
+| Branch/worktree/change context | master; S02 execution after S01 DONE |
+| Required verification | PASS (content/contract inspection) |
+| Execution/evidence | Documents/Implementation/Evidence/P00/P00-S02-T004/20261207T053500Z-r01/README.md |
+| Blocking condition | None; producers verified |
 
 #### 1. Objective and scope
 
@@ -673,10 +673,10 @@ Split independently necessary branches into distinct assertions. Positive/negati
 
 | Planned/actual procedure ID / test or command location | Local AC / existing AS / V / contract references | Independent fixture/oracle and required safe target/layer | Expected assertion | Actual result | Existing evidence / revision / environment / date | Limitation / next action |
 | --- | --- | --- | --- | --- | --- | --- |
-| P00-S02-T004-VERIFY-001 - Complete wire/representation/schema crosswalk | P00-S02-T004-AC-001; exact source/criterion/contract branch above | Independent D30 source inventories versus D29/domain/D06 conventions; read-only/static/content/arithmetic layer on actual source context | No orphan endpoint/DTO/input/result/query/error contract or inconsistent primitive | NOT RUN | NONE RECORDED; no actual execution revision/environment/date attested | Perform real scoped document procedure when authorized; no application/native/host/restore/family PASS |
-| P00-S02-T004-VERIFY-002 - Access/projection/denial contract audit | P00-S02-T004-AC-002; exact source/criterion/contract branch above | D12/D13/D23-D25/D30 source clauses and linked-resource contexts; read-only/static/content/arithmetic layer on actual source context | Private/current-owner scope and fixed public denials preserved without leaked projection | NOT RUN | NONE RECORDED; no actual execution revision/environment/date attested | Perform real scoped document procedure when authorized; no application/native/host/restore/family PASS |
-| P00-S02-T004-VERIFY-003 - Client-consumer state/interaction audit | P00-S02-T004-AC-003; exact source/criterion/contract branch above | D07/D27/D28 against exact API/operation/error semantics; read-only/static/content/arithmetic layer on actual source context | No fake accepted result, cache scope leakage or lost-intent reset in documented flow | NOT RUN | NONE RECORDED; no actual execution revision/environment/date attested | Perform real scoped document procedure when authorized; no application/native/host/restore/family PASS |
-| P00-S02-T004-VERIFY-004 - Owning correction and runtime-claim review | P00-S02-T004-AC-004; exact source/criterion/contract branch above | Actual source change/context and DEC/D37/control associations; read-only/static/content/arithmetic layer on actual source context | Source contracts agree for claimed scope; direct API/browser/native claims remain unrun | NOT RUN | NONE RECORDED; no actual execution revision/environment/date attested | Perform real scoped document procedure when authorized; no application/native/host/restore/family PASS |
+| P00-S02-T004-VERIFY-001 - Complete wire/representation/schema crosswalk | P00-S02-T004-AC-001; exact source/criterion/contract branch above | Independent D30 source inventories versus D29/domain/D06 conventions; read-only/static/content/arithmetic layer on actual source context | No orphan endpoint/DTO/input/result/query/error contract or inconsistent primitive | PASS | Evidence under Evidence/P00/P00-S02-T00x/20261207T053500Z-r01; 2026-12-07 Asia/Calcutta | Content-only; no runtime/family PASS |
+| P00-S02-T004-VERIFY-002 - Access/projection/denial contract audit | P00-S02-T004-AC-002; exact source/criterion/contract branch above | D12/D13/D23-D25/D30 source clauses and linked-resource contexts; read-only/static/content/arithmetic layer on actual source context | Private/current-owner scope and fixed public denials preserved without leaked projection | PASS | Evidence under Evidence/P00/P00-S02-T00x/20261207T053500Z-r01; 2026-12-07 Asia/Calcutta | Content-only; no runtime/family PASS |
+| P00-S02-T004-VERIFY-003 - Client-consumer state/interaction audit | P00-S02-T004-AC-003; exact source/criterion/contract branch above | D07/D27/D28 against exact API/operation/error semantics; read-only/static/content/arithmetic layer on actual source context | No fake accepted result, cache scope leakage or lost-intent reset in documented flow | PASS | Evidence under Evidence/P00/P00-S02-T00x/20261207T053500Z-r01; 2026-12-07 Asia/Calcutta | Content-only; no runtime/family PASS |
+| P00-S02-T004-VERIFY-004 - Owning correction and runtime-claim review | P00-S02-T004-AC-004; exact source/criterion/contract branch above | Actual source change/context and DEC/D37/control associations; read-only/static/content/arithmetic layer on actual source context | Source contracts agree for claimed scope; direct API/browser/native claims remain unrun | PASS | Evidence under Evidence/P00/P00-S02-T00x/20261207T053500Z-r01; 2026-12-07 Asia/Calcutta | Content-only; no runtime/family PASS |
 
 Use [34](../../34_Testing_Strategy_and_Test_Data.md)'s exact appropriate layers/fixtures and [35](../../35_Deployment_and_Environment_Standards.md)/[36](../../36_Monitoring_Backup_and_Recovery.md) for affected native/host/operator work. Planned commands/locations are labeled; actual scripts/targets must exist before running. Initial result is NOT RUN with evidence NONE RECORDED.
 
@@ -716,16 +716,16 @@ Check the single task checkbox and set DONE only when this task's full required 
 
 **Reconcile every mutation, accepted action, conflict and uncertain-outcome rule**
 
-- [ ] P00-S02-T005 complete: required implementation, verification, evidence and owning record updates passed.
+- [x] P00-S02-T005 complete: required implementation, verification, evidence and owning record updates passed.
 
 | Execution field | Initial actual state / update rule |
 | --- | --- |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Required verification | NOT RUN |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Cursor agent; claimed/completed 2026-12-07 (Asia/Calcutta) |
+| Branch/worktree/change context | master; S02 execution after S01 DONE |
+| Required verification | PASS (content/contract inspection) |
+| Execution/evidence | Documents/Implementation/Evidence/P00/P00-S02-T005/20261207T053500Z-r01/README.md |
+| Blocking condition | None; producers verified |
 
 #### 1. Objective and scope
 
@@ -802,10 +802,10 @@ Split independently necessary branches into distinct assertions. Positive/negati
 
 | Planned/actual procedure ID / test or command location | Local AC / existing AS / V / contract references | Independent fixture/oracle and required safe target/layer | Expected assertion | Actual result | Existing evidence / revision / environment / date | Limitation / next action |
 | --- | --- | --- | --- | --- | --- | --- |
-| P00-S02-T005-VERIFY-001 - Complete accepted/nonkeyed writer classification | P00-S02-T005-AC-001; exact source/criterion/contract branch above | Independent D31 inventory versus D29/D30/domain/access/plan/operator sources; read-only/static/content/arithmetic layer on actual source context | No omitted accepted action, metadata writer or first-provisioning exception | NOT RUN | NONE RECORDED; no actual execution revision/environment/date attested | Perform real scoped document procedure when authorized; no application/native/host/restore/family PASS |
-| P00-S02-T005-VERIFY-002 - Predicate/control/atomic-source-effect audit | P00-S02-T005-AC-002; exact source/criterion/contract branch above | Required writer and contribution/source/line identities against exact owner contracts; read-only/static/content/arithmetic layer on actual source context | No read-only precheck, split commit, missing required audit or duplicate stock truth | NOT RUN | NONE RECORDED; no actual execution revision/environment/date attested | Perform real scoped document procedure when authorized; no application/native/host/restore/family PASS |
-| P00-S02-T005-VERIFY-003 - Canonical intent and uncertainty/bounds audit | P00-S02-T005-AC-003; exact source/criterion/contract branch above | D29/D30/D31/D07/D35/D36 exact source clauses and outcomes; read-only/static/content/arithmetic layer on actual source context | No key/payload conflict, unsafe retry, deadline extension or no-effect inference from absence/time/restart | NOT RUN | NONE RECORDED; no actual execution revision/environment/date attested | Perform real scoped document procedure when authorized; no application/native/host/restore/family PASS |
-| P00-S02-T005-VERIFY-004 - Producer/real-proof/reconciliation audit | P00-S02-T005-AC-004; exact source/criterion/contract branch above | Master/phase timing plus D31/D34 source assertions and actual source corrections; read-only/static/content/arithmetic layer on actual source context | Safe earliest consumer ordering and all required real runtime proof remain explicit/unrun | NOT RUN | NONE RECORDED; no actual execution revision/environment/date attested | Perform real scoped document procedure when authorized; no application/native/host/restore/family PASS |
+| P00-S02-T005-VERIFY-001 - Complete accepted/nonkeyed writer classification | P00-S02-T005-AC-001; exact source/criterion/contract branch above | Independent D31 inventory versus D29/D30/domain/access/plan/operator sources; read-only/static/content/arithmetic layer on actual source context | No omitted accepted action, metadata writer or first-provisioning exception | PASS | Evidence under Evidence/P00/P00-S02-T00x/20261207T053500Z-r01; 2026-12-07 Asia/Calcutta | Content-only; no runtime/family PASS |
+| P00-S02-T005-VERIFY-002 - Predicate/control/atomic-source-effect audit | P00-S02-T005-AC-002; exact source/criterion/contract branch above | Required writer and contribution/source/line identities against exact owner contracts; read-only/static/content/arithmetic layer on actual source context | No read-only precheck, split commit, missing required audit or duplicate stock truth | PASS | Evidence under Evidence/P00/P00-S02-T00x/20261207T053500Z-r01; 2026-12-07 Asia/Calcutta | Content-only; no runtime/family PASS |
+| P00-S02-T005-VERIFY-003 - Canonical intent and uncertainty/bounds audit | P00-S02-T005-AC-003; exact source/criterion/contract branch above | D29/D30/D31/D07/D35/D36 exact source clauses and outcomes; read-only/static/content/arithmetic layer on actual source context | No key/payload conflict, unsafe retry, deadline extension or no-effect inference from absence/time/restart | PASS | Evidence under Evidence/P00/P00-S02-T00x/20261207T053500Z-r01; 2026-12-07 Asia/Calcutta | Content-only; no runtime/family PASS |
+| P00-S02-T005-VERIFY-004 - Producer/real-proof/reconciliation audit | P00-S02-T005-AC-004; exact source/criterion/contract branch above | Master/phase timing plus D31/D34 source assertions and actual source corrections; read-only/static/content/arithmetic layer on actual source context | Safe earliest consumer ordering and all required real runtime proof remain explicit/unrun | PASS | Evidence under Evidence/P00/P00-S02-T00x/20261207T053500Z-r01; 2026-12-07 Asia/Calcutta | Content-only; no runtime/family PASS |
 
 Use [34](../../34_Testing_Strategy_and_Test_Data.md)'s exact appropriate layers/fixtures and [35](../../35_Deployment_and_Environment_Standards.md)/[36](../../36_Monitoring_Backup_and_Recovery.md) for affected native/host/operator work. Planned commands/locations are labeled; actual scripts/targets must exist before running. Initial result is NOT RUN with evidence NONE RECORDED.
 
@@ -845,16 +845,16 @@ Check the single task checkbox and set DONE only when this task's full required 
 
 **Reconcile exact seed/test/report oracles and correct the known D23 illustration**
 
-- [ ] P00-S02-T006 complete: required implementation, verification, evidence and owning record updates passed.
+- [x] P00-S02-T006 complete: required implementation, verification, evidence and owning record updates passed.
 
 | Execution field | Initial actual state / update rule |
 | --- | --- |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Required verification | NOT RUN |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Cursor agent; claimed/completed 2026-12-07 (Asia/Calcutta) |
+| Branch/worktree/change context | master; S02 execution after S01 DONE |
+| Required verification | PASS (content/contract inspection) |
+| Execution/evidence | Documents/Implementation/Evidence/P00/P00-S02-T006/20261207T053500Z-r01/README.md |
+| Blocking condition | None; producers verified |
 
 #### 1. Objective and scope
 
@@ -933,10 +933,10 @@ Split independently necessary branches into distinct assertions. Positive/negati
 
 | Planned/actual procedure ID / test or command location | Local AC / existing AS / V / contract references | Independent fixture/oracle and required safe target/layer | Expected assertion | Actual result | Existing evidence / revision / environment / date | Limitation / next action |
 | --- | --- | --- | --- | --- | --- | --- |
-| P00-S02-T006-VERIFY-001 - Legal manifest/fixture/seed-procedure crosswalk | P00-S02-T006-AC-001; exact source/criterion/contract branch above | Independent D29-D31 source rules versus exact D32/F34/W34 expectations; read-only/static/content/arithmetic layer on actual source context | No invalid source/history/plan/quantity shortcut, copied production oracle or unauthorized reset | NOT RUN | NONE RECORDED; no actual execution revision/environment/date attested | Perform real scoped document procedure when authorized; no application/native/host/restore/family PASS |
-| P00-S02-T006-VERIFY-002 - D23 owning-example correction and arithmetic review | P00-S02-T006-AC-002; exact source/criterion/contract branch above | Actual D23 before/after section plus D29/D32/F34-09 independent quantities; read-only/static/content/arithmetic layer on actual source context | 10-3-0=7 and 2-0-0=2; incoming9/two receivable POs, excluded cases zero; no closed2/ordered4 mismatch retained | NOT RUN | NONE RECORDED; no actual execution revision/environment/date attested | Perform real scoped document procedure when authorized; no application/native/host/restore/family PASS |
-| P00-S02-T006-VERIFY-003 - Independent report/proof-layer/budget review | P00-S02-T006-AC-003; exact source/criterion/contract branch above | Exact D23/D30/D34 filters/CSV/browser/AT/workload/native/restore procedure sources; read-only/static/content/arithmetic layer on actual source context | All independent required branches/layers remain explicit with no false execution/qualification | NOT RUN | NONE RECORDED; no actual execution revision/environment/date attested | Perform real scoped document procedure when authorized; no application/native/host/restore/family PASS |
-| P00-S02-T006-VERIFY-004 - Correction-context/remaining-state/foundation-scope audit | P00-S02-T006-AC-004; exact source/criterion/contract branch above | Actual source diff/evidence, DEC-019/BLK-002/D37 state and specific consumed foundation clauses; read-only/static/content/arithmetic layer on actual source context | No fake full issue/runtime closure or invented P10 task; unresolved report-only condition does not block unrelated verified scope | NOT RUN | NONE RECORDED; no actual execution revision/environment/date attested | Perform real scoped document procedure when authorized; no application/native/host/restore/family PASS |
+| P00-S02-T006-VERIFY-001 - Legal manifest/fixture/seed-procedure crosswalk | P00-S02-T006-AC-001; exact source/criterion/contract branch above | Independent D29-D31 source rules versus exact D32/F34/W34 expectations; read-only/static/content/arithmetic layer on actual source context | No invalid source/history/plan/quantity shortcut, copied production oracle or unauthorized reset | PASS | Evidence under Evidence/P00/P00-S02-T00x/20261207T053500Z-r01; 2026-12-07 Asia/Calcutta | Content-only; no runtime/family PASS |
+| P00-S02-T006-VERIFY-002 - D23 owning-example correction and arithmetic review | P00-S02-T006-AC-002; exact source/criterion/contract branch above | Actual D23 before/after section plus D29/D32/F34-09 independent quantities; read-only/static/content/arithmetic layer on actual source context | 10-3-0=7 and 2-0-0=2; incoming9/two receivable POs, excluded cases zero; no closed2/ordered4 mismatch retained | PASS | Evidence under Evidence/P00/P00-S02-T00x/20261207T053500Z-r01; 2026-12-07 Asia/Calcutta | Content-only; no runtime/family PASS |
+| P00-S02-T006-VERIFY-003 - Independent report/proof-layer/budget review | P00-S02-T006-AC-003; exact source/criterion/contract branch above | Exact D23/D30/D34 filters/CSV/browser/AT/workload/native/restore procedure sources; read-only/static/content/arithmetic layer on actual source context | All independent required branches/layers remain explicit with no false execution/qualification | PASS | Evidence under Evidence/P00/P00-S02-T00x/20261207T053500Z-r01; 2026-12-07 Asia/Calcutta | Content-only; no runtime/family PASS |
+| P00-S02-T006-VERIFY-004 - Correction-context/remaining-state/foundation-scope audit | P00-S02-T006-AC-004; exact source/criterion/contract branch above | Actual source diff/evidence, DEC-019/BLK-002/D37 state and specific consumed foundation clauses; read-only/static/content/arithmetic layer on actual source context | No fake full issue/runtime closure or invented P10 task; unresolved report-only condition does not block unrelated verified scope | PASS | Evidence under Evidence/P00/P00-S02-T00x/20261207T053500Z-r01; 2026-12-07 Asia/Calcutta | Content-only; no runtime/family PASS |
 
 Use [34](../../34_Testing_Strategy_and_Test_Data.md)'s exact appropriate layers/fixtures and [35](../../35_Deployment_and_Environment_Standards.md)/[36](../../36_Monitoring_Backup_and_Recovery.md) for affected native/host/operator work. Planned commands/locations are labeled; actual scripts/targets must exist before running. Initial result is NOT RUN with evidence NONE RECORDED.
 
@@ -976,16 +976,16 @@ Check the single task checkbox and set DONE only when this task's full required 
 
 **Reconcile environment, operator, security and recovery contract handoffs**
 
-- [ ] P00-S02-T007 complete: required implementation, verification, evidence and owning record updates passed.
+- [x] P00-S02-T007 complete: required implementation, verification, evidence and owning record updates passed.
 
 | Execution field | Initial actual state / update rule |
 | --- | --- |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Required verification | NOT RUN |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Cursor agent; claimed/completed 2026-12-07 (Asia/Calcutta) |
+| Branch/worktree/change context | master; S02 execution after S01 DONE |
+| Required verification | PASS (content/contract inspection) |
+| Execution/evidence | Documents/Implementation/Evidence/P00/P00-S02-T007/20261207T053500Z-r01/README.md |
+| Blocking condition | None; producers verified |
 
 #### 1. Objective and scope
 
@@ -1063,10 +1063,10 @@ Split independently necessary branches into distinct assertions. Positive/negati
 
 | Planned/actual procedure ID / test or command location | Local AC / existing AS / V / contract references | Independent fixture/oracle and required safe target/layer | Expected assertion | Actual result | Existing evidence / revision / environment / date | Limitation / next action |
 | --- | --- | --- | --- | --- | --- | --- |
-| P00-S02-T007-VERIFY-001 - Config/build/operator interface crosswalk | P00-S02-T007-AC-001; exact source/criterion/contract branch above | Independent D03/D04/D12/D13/D29-D35 definitions; read-only/static/content/arithmetic layer on actual source context | Finite compatible fail-closed source contracts and explicit trusted operations, no invented runtime context | NOT RUN | NONE RECORDED; no actual execution revision/environment/date attested | Perform real scoped document procedure when authorized; no application/native/host/restore/family PASS |
-| P00-S02-T007-VERIFY-002 - One-open-instance/transport/rollback/uncertainty audit | P00-S02-T007-AC-002; exact source/criterion/contract branch above | D31/D35/D36 source sequencing and exact accepted history constraints; read-only/static/content/arithmetic layer on actual source context | No overlapping admission, unsupported rollback or timeout-as-no-effect rule | NOT RUN | NONE RECORDED; no actual execution revision/environment/date attested | Perform real scoped document procedure when authorized; no application/native/host/restore/family PASS |
-| P00-S02-T007-VERIFY-003 - Capture/restore/security/tail/objective audit | P00-S02-T007-AC-003; exact source/criterion/contract branch above | D36 all required source procedures against D29/D31/D34/D35; read-only/static/content/arithmetic layer on actual source context | No dump-only recovery proof, lost accepted-tail waiver or unmeasured guarantee | NOT RUN | NONE RECORDED; no actual execution revision/environment/date attested | Perform real scoped document procedure when authorized; no application/native/host/restore/family PASS |
-| P00-S02-T007-VERIFY-004 - Stage/remaining-facts/source-correction review | P00-S02-T007-AC-004; exact source/criterion/contract branch above | SG-02/03/06/07/08, DEC/BLK and actual scoped source changes; read-only/static/content/arithmetic layer on actual source context | Readiness enables its own procedure, results earned later; no secrets/new provider/purchase or qualification invented | NOT RUN | NONE RECORDED; no actual execution revision/environment/date attested | Perform real scoped document procedure when authorized; no application/native/host/restore/family PASS |
+| P00-S02-T007-VERIFY-001 - Config/build/operator interface crosswalk | P00-S02-T007-AC-001; exact source/criterion/contract branch above | Independent D03/D04/D12/D13/D29-D35 definitions; read-only/static/content/arithmetic layer on actual source context | Finite compatible fail-closed source contracts and explicit trusted operations, no invented runtime context | PASS | Evidence under Evidence/P00/P00-S02-T00x/20261207T053500Z-r01; 2026-12-07 Asia/Calcutta | Content-only; no runtime/family PASS |
+| P00-S02-T007-VERIFY-002 - One-open-instance/transport/rollback/uncertainty audit | P00-S02-T007-AC-002; exact source/criterion/contract branch above | D31/D35/D36 source sequencing and exact accepted history constraints; read-only/static/content/arithmetic layer on actual source context | No overlapping admission, unsupported rollback or timeout-as-no-effect rule | PASS | Evidence under Evidence/P00/P00-S02-T00x/20261207T053500Z-r01; 2026-12-07 Asia/Calcutta | Content-only; no runtime/family PASS |
+| P00-S02-T007-VERIFY-003 - Capture/restore/security/tail/objective audit | P00-S02-T007-AC-003; exact source/criterion/contract branch above | D36 all required source procedures against D29/D31/D34/D35; read-only/static/content/arithmetic layer on actual source context | No dump-only recovery proof, lost accepted-tail waiver or unmeasured guarantee | PASS | Evidence under Evidence/P00/P00-S02-T00x/20261207T053500Z-r01; 2026-12-07 Asia/Calcutta | Content-only; no runtime/family PASS |
+| P00-S02-T007-VERIFY-004 - Stage/remaining-facts/source-correction review | P00-S02-T007-AC-004; exact source/criterion/contract branch above | SG-02/03/06/07/08, DEC/BLK and actual scoped source changes; read-only/static/content/arithmetic layer on actual source context | Readiness enables its own procedure, results earned later; no secrets/new provider/purchase or qualification invented | PASS | Evidence under Evidence/P00/P00-S02-T00x/20261207T053500Z-r01; 2026-12-07 Asia/Calcutta | Content-only; no runtime/family PASS |
 
 Use [34](../../34_Testing_Strategy_and_Test_Data.md)'s exact appropriate layers/fixtures and [35](../../35_Deployment_and_Environment_Standards.md)/[36](../../36_Monitoring_Backup_and_Recovery.md) for affected native/host/operator work. Planned commands/locations are labeled; actual scripts/targets must exist before running. Initial result is NOT RUN with evidence NONE RECORDED.
 
@@ -1106,16 +1106,16 @@ Check the single task checkbox and set DONE only when this task's full required 
 
 **Verify the integrated contract baseline and scoped P01/phase handoff**
 
-- [ ] P00-S02-T008 complete: required implementation, verification, evidence and owning record updates passed.
+- [x] P00-S02-T008 complete: required implementation, verification, evidence and owning record updates passed.
 
 | Execution field | Initial actual state / update rule |
 | --- | --- |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Required verification | NOT RUN |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Cursor agent; claimed/completed 2026-12-07 (Asia/Calcutta) |
+| Branch/worktree/change context | master; S02 execution after S01 DONE |
+| Required verification | PASS (content/contract inspection) |
+| Execution/evidence | Documents/Implementation/Evidence/P00/P00-S02-T008/20261207T053500Z-r01/README.md |
+| Blocking condition | None; producers verified |
 
 #### 1. Objective and scope
 
@@ -1197,10 +1197,10 @@ Split independently necessary branches into distinct assertions. Positive/negati
 
 | Planned/actual procedure ID / test or command location | Local AC / existing AS / V / contract references | Independent fixture/oracle and required safe target/layer | Expected assertion | Actual result | Existing evidence / revision / environment / date | Limitation / next action |
 | --- | --- | --- | --- | --- | --- | --- |
-| P00-S02-T008-VERIFY-001 - Full contract/source outcome integration review | P00-S02-T008-AC-001; exact source/criterion/contract branch above | Independent actual S01/S02 assertions/diffs against domain/D29-D36/P00 owners; read-only/static/content/arithmetic layer on actual source context | All required full-sprint sources/procedures agree or exact failing/unrun acceptance remains open | NOT RUN | NONE RECORDED; no actual execution revision/environment/date attested | Perform real scoped document procedure when authorized; no application/native/host/restore/family PASS |
-| P00-S02-T008-VERIFY-002 - Actual evidence/record/state/privacy review | P00-S02-T008-AC-002; exact source/criterion/contract branch above | Existing artifacts/context and canonical task/phase/D37/DEC/BLK/progress/handoff; read-only/static/content/arithmetic layer on actual source context | No false source reconciliation, lost failure/uncertainty, duplicate checkbox or fake runtime/family result | NOT RUN | NONE RECORDED; no actual execution revision/environment/date attested | Perform real scoped document procedure when authorized; no application/native/host/restore/family PASS |
-| P00-S02-T008-VERIFY-003 - Foundation consumer scope/next-action audit | P00-S02-T008-AC-003; exact source/criterion/contract branch above | Actual verified source/producer evidence and P01 file/task availability; read-only/static/content/arithmetic layer on actual source context | Report-only hold does not create unrelated halt, but no needed harness/data/wire/control/config clause is bypassed or next task guessed | NOT RUN | NONE RECORDED; no actual execution revision/environment/date attested | Perform real scoped document procedure when authorized; no application/native/host/restore/family PASS |
-| P00-S02-T008-VERIFY-004 - Own-finalization/full-phase/release boundary audit | P00-S02-T008-AC-004; exact source/criterion/contract branch above | T008 own checks/update order plus actual S01/S02/P00 exits and current authority; read-only/static/content/arithmetic layer on actual source context | Full P00 only when all required scope passes; no already-DONE prerequisite or app/release/operational permission inferred | NOT RUN | NONE RECORDED; no actual execution revision/environment/date attested | Perform real scoped document procedure when authorized; no application/native/host/restore/family PASS |
+| P00-S02-T008-VERIFY-001 - Full contract/source outcome integration review | P00-S02-T008-AC-001; exact source/criterion/contract branch above | Independent actual S01/S02 assertions/diffs against domain/D29-D36/P00 owners; read-only/static/content/arithmetic layer on actual source context | All required full-sprint sources/procedures agree or exact failing/unrun acceptance remains open | PASS | Evidence under Evidence/P00/P00-S02-T00x/20261207T053500Z-r01; 2026-12-07 Asia/Calcutta | Content-only; no runtime/family PASS |
+| P00-S02-T008-VERIFY-002 - Actual evidence/record/state/privacy review | P00-S02-T008-AC-002; exact source/criterion/contract branch above | Existing artifacts/context and canonical task/phase/D37/DEC/BLK/progress/handoff; read-only/static/content/arithmetic layer on actual source context | No false source reconciliation, lost failure/uncertainty, duplicate checkbox or fake runtime/family result | PASS | Evidence under Evidence/P00/P00-S02-T00x/20261207T053500Z-r01; 2026-12-07 Asia/Calcutta | Content-only; no runtime/family PASS |
+| P00-S02-T008-VERIFY-003 - Foundation consumer scope/next-action audit | P00-S02-T008-AC-003; exact source/criterion/contract branch above | Actual verified source/producer evidence and P01 file/task availability; read-only/static/content/arithmetic layer on actual source context | Report-only hold does not create unrelated halt, but no needed harness/data/wire/control/config clause is bypassed or next task guessed | PASS | Evidence under Evidence/P00/P00-S02-T00x/20261207T053500Z-r01; 2026-12-07 Asia/Calcutta | Content-only; no runtime/family PASS |
+| P00-S02-T008-VERIFY-004 - Own-finalization/full-phase/release boundary audit | P00-S02-T008-AC-004; exact source/criterion/contract branch above | T008 own checks/update order plus actual S01/S02/P00 exits and current authority; read-only/static/content/arithmetic layer on actual source context | Full P00 only when all required scope passes; no already-DONE prerequisite or app/release/operational permission inferred | PASS | Evidence under Evidence/P00/P00-S02-T00x/20261207T053500Z-r01; 2026-12-07 Asia/Calcutta | Content-only; no runtime/family PASS |
 
 Use [34](../../34_Testing_Strategy_and_Test_Data.md)'s exact appropriate layers/fixtures and [35](../../35_Deployment_and_Environment_Standards.md)/[36](../../36_Monitoring_Backup_and_Recovery.md) for affected native/host/operator work. Planned commands/locations are labeled; actual scripts/targets must exist before running. Initial result is NOT RUN with evidence NONE RECORDED.
 

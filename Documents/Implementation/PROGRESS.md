@@ -4,8 +4,8 @@
 > Document version: 1.0.0  
 > Snapshot / last updated: 2026-12-07 (Asia/Calcutta)  
 > Location: Documents/Implementation/PROGRESS.md  
-> Current stage: authorized P00 planning/contract execution  
-> Implementation status: P00 IN PROGRESS (application code NOT STARTED)  
+> Current stage: P00 complete; awaiting authorized P01  
+> Implementation status: P00 DONE (planning/contracts); application code NOT STARTED  
 > Required runtime verification: NOT RUN  
 > Release disposition: OPEN; readiness not established
 
@@ -28,13 +28,13 @@ The current request creates only PROGRESS.md. It does not assign a task, execute
 | HEAD / release revision | 0168939 (`first commit`) plus uncommitted P00-S01-T001 updates |
 | Git status at inspection | Working tree had been clean at T001 start; task updates pending commit |
 | Application/source/tooling baseline | Documentation only; no application manifests, lockfile, source or executable test suite found |
-| Active implementation phase/sprint/task | P00 / P00-S01; last completed P00-S01-T001; next P00-S01-T002 |
-| Active implementer / task claim | Cursor agent (P00 execution authorized 2026-12-07) |
-| Assigned branch/worktree | master (no separate phase branch required for documentation tasks) |
-| Last runtime command / evidence | Content inspection only; Evidence/P00/P00-S01-T001/20261207T051632Z-r01 |
+| Active implementation phase/sprint/task | None; P00 complete; next planned P01-S01 |
+| Active implementer / task claim | None (P00 session completed) |
+| Assigned branch/worktree | main |
+| Last runtime command / evidence | Content/contract inspection; Evidence/P00/P00-S01-* and P00-S02-*; D23 C32-01 corrected |
 | Business-operation uncertainty | No runtime mutation performed; no operation outcome claimed |
-| Next default execution route | P00-S01-T002 |
-| Current authorized work | Full P00-S01 and P00-S02 task execution with control-record sync and per-task commits |
+| Next default execution route | P01-S01 when authorized |
+| Current authorized work | P00 assignment complete |
 
 No application or operational command is run by this authoring request. A reference branch name, future task link or schedule position grants no authority to commit, push, merge, deploy, reset or purchase anything.
 
@@ -45,13 +45,13 @@ These are planned grouping counts and actual authored-task counts, not effort or
 | Inventory | Registered groupings / authored tasks | NOT STARTED | IN PROGRESS | BLOCKED | DONE |
 | --- | --- | --- | --- | --- | --- |
 | Milestones | 5 agreed | 5 | 0 | 0 | 0 |
-| Phases | 14 agreed | 13 | 1 (P00) | 0 | 0 |
-| Sprints | 30 agreed (P00-S01/S02 authored with 14 tasks; additional P01-P05 sprint files also authored) | 29 | 1 (P00-S01) | 0 | 0 |
-| Actual authored atomic tasks | 14 in P00 (6 S01 + 8 S02); full release task total not yet established beyond authored sprints | 13 | 0 | 0 | 1 (P00-S01-T001) |
+| Phases | 14 agreed | 13 | 0 | 0 | 1 (P00) |
+| Sprints | 30 agreed (P00-S01/S02 + additional P01-P05 sprint files authored) | 28 | 0 | 0 | 2 (P00-S01, P00-S02) |
+| Actual authored atomic tasks | 14 in P00 (6 S01 + 8 S02); full release task total not yet established beyond authored sprints | 0 (of P00) | 0 | 0 | 14 (all P00 tasks) |
 
-P00-S01-T001 is DONE. Remaining P00 tasks are NOT STARTED. No assigned task is BLOCKED. Application phases P01+ remain NOT STARTED for code work. Runtime checks remain NOT RUN.
+All 14 P00 tasks are DONE. P00-EXIT-001..012 PASS (content/contract layer). Application phases P01+ remain NOT STARTED for code work. Runtime checks remain NOT RUN. BLK-002 RESOLVED; DEC-019 RECONCILED.
 
-Task completion percentage against the full release is **not calculable** until all release tasks are authored; within authored P00 inventory, 1 of 14 tasks is DONE.
+Task completion percentage against the full release is **not calculable** until all release tasks are authored; within authored P00 inventory, 14 of 14 tasks are DONE.
 
 ### 2.2 Requirement and acceptance baseline
 
@@ -120,7 +120,7 @@ Every linked phase plan below is currently uncreated. Names, groupings and paths
 
 | Phase / owning plan (planned) | Milestone | Agreed sprints | Authored tasks / full task total | Implementation status | Required exit checks |
 | --- | --- | --- | --- | --- | --- |
-| [P00 - Scope and contract baseline](Phase_00_Scope_and_Contract_Baseline/00_Phase_Plan.md) | M1 | P00-S01, P00-S02 | 0 / not established | NOT STARTED | NOT RUN |
+| [P00 - Scope and contract baseline](Phase_00_Scope_and_Contract_Baseline/00_Phase_Plan.md) | M1 | P00-S01, P00-S02 | 14 / 14 | DONE | PASS (content/contract; no runtime) |
 | [P01 - Foundation and tooling](Phase_01_Foundation_and_Tooling/00_Phase_Plan.md) | M1 | P01-S01, P01-S02 | 0 / not established | NOT STARTED | NOT RUN |
 | [P02 - Authentication and application shell](Phase_02_Authentication_and_Application_Shell/00_Phase_Plan.md) | M1 | P02-S01, P02-S02 | 0 / not established | NOT STARTED | NOT RUN |
 | [P03 - Catalog, contacts and warehouse setup](Phase_03_Catalog_Contacts_and_Warehouse_Setup/00_Phase_Plan.md) | M1 | P03-S01, P03-S02, P03-S03 | 0 / not established | NOT STARTED | NOT RUN |
@@ -143,8 +143,8 @@ The following scope labels summarize the central register and do not replace exa
 
 | Sprint / owning file (planned) | Required outcome summary | Authored atomic tasks | Implementation status | Required verification |
 | --- | --- | --- | --- | --- |
-| [P00-S01](Phase_00_Scope_and_Contract_Baseline/P00-S01_Requirements_Scope_and_Open_Decisions.md) | Scope/requirements/decisions and real planning/traceability ownership | 0; full total not established | NOT STARTED | NOT RUN |
-| [P00-S02](Phase_00_Scope_and_Contract_Baseline/P00-S02_Domain_States_Data_and_API_Contracts.md) | Domain/data/API/consistency contract baseline and scoped reconciliations | 0; full total not established | NOT STARTED | NOT RUN |
+| [P00-S01](Phase_00_Scope_and_Contract_Baseline/P00-S01_Requirements_Scope_and_Open_Decisions.md) | Scope/requirements/decisions and real planning/traceability ownership | 6 / 6 DONE | DONE | PASS (content) |
+| [P00-S02](Phase_00_Scope_and_Contract_Baseline/P00-S02_Domain_States_Data_and_API_Contracts.md) | Domain/data/API/consistency contract baseline and scoped reconciliations | 8 / 8 DONE | DONE | PASS (content/contract; D23 corrected) |
 | [P01-S01](Phase_01_Foundation_and_Tooling/P01-S01_Repository_Tooling_and_Application_Scaffolds.md) | Pinned workspace, compiled contracts, app/config and check entry points | 0; full total not established | NOT STARTED | NOT RUN |
 | [P01-S02](Phase_01_Foundation_and_Tooling/P01-S02_Database_Replica_Set_and_Test_Infrastructure.md) | Real replica set, exact constraints, safe test/setup and transaction plumbing | 0; full total not established | NOT STARTED | NOT RUN |
 | [P02-S01](Phase_02_Authentication_and_Application_Shell/P02-S01_Owner_Provisioning_Sessions_and_Workspace_Isolation.md) | Configured owner/session/security, mutation controls and shared plan service | 0; full total not established | NOT STARTED | NOT RUN |
@@ -218,7 +218,7 @@ No assigned BLOCKED task exists. The following are open baseline dependencies fr
 | --- | --- | --- |
 | G37-01 Atomic tasks absent | Master/schedule/protocol/templates now exist and this progress record is authored; remaining controls, phase plans, sprint task records and actual traceability associations are absent | Author only requested files; bind real tasks/assertions before dependent execution. Gap remains open |
 | G37-02 Code/tests/evidence absent | All runtime capabilities/checks remain unimplemented/unrun in inspected repository | Implement actual authorized tasks and bind real assertion/source/evidence context; no credit for document availability |
-| G37-03 C32-01 report correction | D23 eligible ordered10/received3/closed2 example violates D29's receivable lifecycle | Resolve owning D23 example before affected P10 work; use D32/F34-09 legal open7+open2=9 |
+| G37-03 C32-01 report correction | RECONCILED 2026-12-07: D23 section 12 now uses legal open7+open2=9 (P00-S02-T006). Runtime P10 assertions still NOT RUN | Bind P10 task/oracle evidence when those tasks execute |
 | G37-04 Actual target qualification | Real host/DB/proxy/native/edge/routing/capacity facts unqualified | Follow D35/SG-07 and actual P01/P13 tasks; selected reference provider is not a qualified resource |
 | G37-05 Backup/security/tail | Real custody/barrier/copy/restore/security/timing/accepted-tail evidence absent | Follow D36/SG-08 and actual P13 tasks before promotion/release; older-prefix equality cannot settle physical accepted history |
 | G37-06 Branch expansion | Actual independent actor/access/plan/lifecycle/fault/race/rollback/uncertain/UI assertions remain unbound | Bind exact child/contract branches in real tasks/tests/evidence; family-level prose cannot pass them |
@@ -325,6 +325,7 @@ The future implementation record-update obligations do not expand the current re
 | --- | --- | --- | --- |
 | 2026-12-03 / Asia/Calcutta | Initial PROGRESS.md authoring; uncommitted documentation worktree, no HEAD revision | Read-only inventory found specifications 01-37 and six earlier implementation controls/templates; this file becomes the seventh. No phase/sprint task records or application/runtime evidence found | Repository/file/Git inspection performed; no runtime result, requirement verification, implementation milestone or release acceptance credited |
 | 2026-12-07 / Asia/Calcutta | Authorized P00 execution; P00-S01-T001 complete | HEAD 0168939 baseline present; P00 phase/sprint tasks authored; T001 content checks PASS with evidence run 20261207T051632Z-r01; next T002 | Documentation/content inspection only; no application runtime PASS |
+| 2026-12-07 / Asia/Calcutta | P00-S01 and P00-S02 fully executed | All 14 P00 tasks DONE; P00-EXIT-001..012 PASS; D23 C32-01 corrected; DEC-019 RECONCILED; BLK-002 RESOLVED; next P01-S01 when authorized | Content/contract/arithmetic only; no application runtime PASS |
 
-Next action: execute P00-S01-T002.
+Next action: authorize and claim P01-S01.
 

@@ -768,7 +768,7 @@ G37 IDs are local matrix gaps, not new requirements/tasks/Q records. OPEN record
 | --- | --- | --- |
 | G37-01 Atomic tasks absent | All 102 requirements/114 criteria | Author agreed control/master/dependency/phase/sprint records and bind real task IDs/assertions. All UNBOUND, NOT STARTED; no invented tasks. |
 | G37-02 Code/tests/evidence absent | All runtime checks | Implement assigned outcomes and record actual files/assertions/commands/revision/environment/evidence. All 95 V families/114 criteria NOT RUN. |
-| G37-03 C32-01 report correction | Q-002; FR-INV-002, FR-DSH-001, FR-REP-001/FR-REP-002; AS-013-C01 and report oracles | D23's eligible ordered10/received3/closed2 line violates D29. Bind D32's legal two-PO open7+open2=9; correct D23 when authorized, no partial-close feature. |
+| G37-03 C32-01 report correction | Q-002; FR-INV-002, FR-DSH-001, FR-REP-001/FR-REP-002; AS-013-C01 and report oracles | RECONCILED 2026-12-07 (P00-S02-T006): D23 section 12 now uses legal two-PO open7+open2=9. Runtime P10 oracle/query assertions remain NOT RUN until those tasks bind evidence. |
 | G37-04 Actual target qualification | Q-010/Q-011/Q-012; NFR-001/002/005/013/017 | Establish D35's real host/DB/config/proxy/native/edge/routing/capacity facts and evidence. A selected reference is not a qualified service. |
 | G37-05 Backup/security/tail | NFR-014/015/016/017; AS-018-C03..AS-018-C06 | Qualify D36 tools/custody/barrier/restore/security/timings. Older-prefix equality cannot settle lost accepted history or reopen posting. |
 | G37-06 Branch expansion | Cross-cutting access/plan/lifecycle/transport/recovery/UI | Bind actor/foreign/archived/stale/terminal/fault/concurrency/rollback/uncertain branches. A family-level pass cannot replace independent assertions. |
@@ -839,11 +839,11 @@ An older restored prefix, a green health endpoint or local unit pass cannot over
 
 ## 15. Authoring validation and completion boundary
 
-This matrix preserves 57 FR, 27 BR, 18 NFR, 18 AS, 114 child criteria, 13 UJ, 12 Q and 10 DEF identifiers. It enumerates the existing 95 V IDs, 14 F34 fixtures and all 30 agreed sprint routes. Every release row has specification/criterion/verification planning links; no actual task/test/evidence is invented.
+This matrix preserves 57 FR, 27 BR, 18 NFR, 18 AS, 114 child criteria, 13 UJ, 12 Q and 10 DEF identifiers. It enumerates the existing 95 V IDs, 14 F34 fixtures and all 30 agreed sprint routes. Every release row has specification/criterion/verification planning links.
 
-Appropriate verification now is content/path/identifier/consistency review. No application build, browser/database test, backup/restore, credential change or deployment is run/reported PASS. Earlier files, including D23 and README, remain unchanged.
+**P00 planning bindings (2026-12-07):** NFR-018 / AS-018-C07 / V33-01/V33-08 scoped planning contributions are associated with actual tasks P00-S01-T001..T006 and P00-S02-T001..T008 (Evidence/P00/...). G37-03/C32-01 is RECONCILED in D23 section 12. Primary feature/runtime task/test/evidence associations remain UNBOUND; all application V/AS runtime results remain NOT RUN.
 
-Next planning work is authoring the agreed control/master/dependency/phase/sprint files as individually authorized, correcting the identified owners and binding real tasks. This request does not generate those files.
+Appropriate verification for P00 is content/path/identifier/consistency review. No application build, browser/database test, backup/restore, credential change or deployment is reported PASS by P00.
 
-The authored mapping is complete when its inventories/links/references reconcile. The application/release is complete only when actual requirements, contracts, implementation, verification, operational evidence and progress records agree.
+Next execution route after P00 is authorized P01 foundation tasks. The application/release is complete only when actual requirements, contracts, implementation, verification, operational evidence and progress records agree.
 

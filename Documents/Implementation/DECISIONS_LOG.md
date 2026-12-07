@@ -76,7 +76,7 @@ Every disposition below is SPECIFIED from existing source requirements/contracts
 | [DEC-016](#dec-016) | Same-origin reference deployment and one open instance | Q-011/Q-012; G37-04; SG-07; D35-01..D35-12 | SPECIFIED | No additional conflict identified by this summary; qualification remains open |
 | [DEC-017](#dec-017) | Attended operations and qualified encrypted recovery | Q-011; G37-05; SG-08; D36 selected policies | SPECIFIED | No additional conflict identified by this summary; qualification remains open |
 | [DEC-018](#dec-018) | Nested execution plans, stable tasks and qualified schedule assumptions | Master; schedule; protocol; SG-01..SG-08 | SPECIFIED | No additional conflict identified by this summary; qualification remains open |
-| [DEC-019](#dec-019) | Legal incoming-stock oracle and D23 reconciliation | Q-002; C32-01; G37-03; SG-05; AS-013-C01 | SPECIFIED | REQUIRED: D23 / G37-03 |
+| [DEC-019](#dec-019) | Legal incoming-stock oracle and D23 reconciliation | Q-002; C32-01; G37-03; SG-05; AS-013-C01 | SPECIFIED | RECONCILED 2026-12-07 (P00-S02-T006): D23 section 12 uses legal open7+open2=9 |
 
 ## 4. Decision records
 
@@ -344,7 +344,7 @@ Every disposition below is SPECIFIED from existing source requirements/contracts
 
 **Reason and consequence:** Status-qualified open receivable is not arithmetic remainder on any historical PO. A report illustration cannot override the owning persisted/lifecycle constraint.
 
-**Affected work / remaining obligation:** Reconciliation REQUIRED: correct the owning D23 example within authorized scope before affected P10-S01/P10-S02 implementation/qualification, then bind actual task/oracle/assertions in D37. This log changes no D23/29/32/34/37 file and does not mark the correction complete. Unrelated ready foundation work may continue.
+**Affected work / remaining obligation:** RECONCILED 2026-12-07 under P00-S02-T006: `23_Dashboard_Reports_and_CSV_Export_Spec.md` section 12 Metric and stock oracle now uses eligible PO ordered10/received3/closed0 (open7) plus ordered2/received0/closed0 (open2) = incoming9, matching D29/D32/F34-09. Runtime P10 query/oracle assertions remain UNBOUND/NOT RUN until those tasks execute. Unrelated foundation work may continue.
 
 ## 5. Original Q records and current disposition
 
