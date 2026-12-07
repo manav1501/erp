@@ -5,8 +5,8 @@
 > Recorded / last reviewed: 2026-12-03 (Asia/Calcutta)  
 > Location: Documents/Implementation/BLOCKERS_AND_OPEN_QUESTIONS.md  
 > Stage: one-file-at-a-time documentation authoring  
-> Register: seven OPEN records; no assigned BLOCKED implementation task  
-> Implementation: NOT STARTED; actual task/test/evidence associations UNBOUND  
+> Register: six OPEN records + BLK-002 RESOLVED (source); no assigned BLOCKED implementation task  
+> Implementation: P00 DONE (planning); application NOT STARTED; runtime associations largely UNBOUND  
 > Required runtime qualification: NOT RUN
 
 ## 1. Purpose, authority and current scope
