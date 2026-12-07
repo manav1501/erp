@@ -5,16 +5,16 @@
 > Last updated: 2026-12-07 (Asia/Calcutta)  
 > Location: Documents/Implementation/HANDOFF.md  
 > Current stage: authorized P00 planning/contract execution  
-> Active implementation task: none (last completed P00-S01-T001); next P00-S01-T002  
+> Active implementation task: none (last completed P00-S01-T002); next P00-S01-T003  
 > Implementation status: P00 IN PROGRESS; application code NOT STARTED  
 > Required runtime checks: NOT RUN  
 > Release disposition: OPEN
 
 ## 1. Resume here
 
-Authorized P00 execution is in progress under the approved MASTER_EXECUTION_PROMPT plan. P00-S01-T001 completed with content-inspection PASS (Evidence/P00/P00-S01-T001/20261207T051632Z-r01). Application source/manifests remain absent; runtime checks remain NOT RUN.
+Authorized P00 execution is in progress. Completed: P00-S01-T001, P00-S01-T002 (102-row scope inventory PASS). Application source/manifests remain absent; runtime checks remain NOT RUN.
 
-**Immediate next action:** claim and execute **P00-S01-T002** (reconcile included scope, exclusions and requirement ownership for all 102 required rows). Continue through remaining P00-S01 then P00-S02 tasks without re-asking for routine approval.
+**Immediate next action:** claim and execute **P00-S01-T003** (map 114 AS children and 95 V obligations). Continue through remaining P00-S01 then P00-S02 tasks without re-asking for routine approval.
 
 [PROGRESS.md](PROGRESS.md) owns consolidated counts/status; this file owns the latest resumable context and next action. Its creation does not complete P00, verify a requirement or change any earlier record.
 

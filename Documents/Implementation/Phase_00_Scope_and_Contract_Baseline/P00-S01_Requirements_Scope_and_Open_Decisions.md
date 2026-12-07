@@ -190,7 +190,7 @@ The task blocks in section 6 own task definitions, state and completion checkbox
 | Task ID / section | Concrete outcome | Required producer task/capability | Actual owner/state summary | Phase/sprint exit contribution |
 | --- | --- | --- | --- | --- |
 | [P00-S01-T001](#p00-s01-t001) | Verify the source baseline, record ownership and execution readiness | No predecessor sprint/task; actual scope/readiness | Cursor agent / DONE | S01 gates and P00-EXIT-007/008/012 scoped contribution; later S02 required |
-| [P00-S01-T002](#p00-s01-t002) | Reconcile included scope, exclusions and requirement ownership | P00-S01-T001 | Unassigned / NOT STARTED | S01 gates and P00-EXIT-007/008/012 scoped contribution; later S02 required |
+| [P00-S01-T002](#p00-s01-t002) | Reconcile included scope, exclusions and requirement ownership | P00-S01-T001 | Cursor agent / DONE | S01 gates and P00-EXIT-007/008/012 scoped contribution; later S02 required |
 | [P00-S01-T003](#p00-s01-t003) | Map every acceptance child and verification obligation to independent proof | P00-S01-T002 | Unassigned / NOT STARTED | S01 gates and P00-EXIT-007/008/012 scoped contribution; later S02 required |
 | [P00-S01-T004](#p00-s01-t004) | Reconcile original question dispositions and precise decision/gap handling | P00-S01-T002, P00-S01-T003 | Unassigned / NOT STARTED | S01 gates and P00-EXIT-007/008/012 scoped contribution; later S02 required |
 | [P00-S01-T005](#p00-s01-t005) | Verify execution ownership and acyclic producer handoffs | P00-S01-T004 | Unassigned / NOT STARTED | S01 gates and P00-EXIT-007/008/012 scoped contribution; later S02 required |
@@ -334,16 +334,16 @@ Check the single task checkbox and set DONE only when this task's full required 
 
 **Reconcile included scope, exclusions and requirement ownership**
 
-- [ ] P00-S01-T002 complete: required implementation, verification, evidence and owning record updates passed.
+- [x] P00-S01-T002 complete: required implementation, verification, evidence and owning record updates passed.
 
 | Execution field | Initial actual state / update rule |
 | --- | --- |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Required verification | NOT RUN |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Cursor agent; claimed/completed 2026-12-07 (Asia/Calcutta) |
+| Branch/worktree/change context | master after 2f36cfd; task updates pending commit |
+| Required verification | PASS (VERIFY-001..004 content inventory) |
+| Execution/evidence | Documents/Implementation/Evidence/P00/P00-S01-T002/20261207T052000Z-r01/README.md |
+| Blocking condition | None; T001 producer verified |
 
 #### 1. Objective and scope
 
@@ -371,7 +371,7 @@ Read applicable root/phase/protocol instructions and actual existing code/tests 
 
 | Producer task or planned locator/capability | Stage: entry/before action/exit/downstream | Required observable capability / exact contract | Actual inspected proof/result | Missing condition / resolution | Safe next action |
 | --- | --- | --- | --- | --- | --- |
-| P00-S01-T001 | Entry before this dependent task's work | Verified source/control baseline enables T002 only after actual checks pass. Scope/requirements/decisions remain unreviewed by T001; real runtime is still unqualified. | NOT RUN; actual producer evidence NONE RECORDED | Verify real producer acceptance/record context; checkbox alone is insufficient | Wait for that consumed capability; no task starts from this plan's existence |
+| P00-S01-T001 | Entry before this dependent task's work | Verified source/control baseline enables T002 only after actual checks pass. Scope/requirements/decisions remain unreviewed by T001; real runtime is still unqualified. | PASS; T001 DONE with Evidence ...T001/20261207T051632Z-r01 | None | Proceeded to T002 inventory comparison |
 
 Verify the capability rather than trusting a checkbox. Classify internal action readiness and earned acceptance correctly; do not add a self-dependency or require this task's own future output before beginning it.
 
@@ -418,10 +418,10 @@ Split independently necessary branches into distinct assertions. Positive/negati
 
 | Planned/actual procedure ID / test or command location | Local AC / existing AS / V / contract references | Independent fixture/oracle and required safe target/layer | Expected assertion | Actual result | Existing evidence / revision / environment / date | Limitation / next action |
 | --- | --- | --- | --- | --- | --- | --- |
-| P00-S01-T002-VERIFY-001 - Set-compare source requirement IDs/counts and owning-route completeness | P00-S01-T002-AC-001; NFR-018/AS-018-C07 scoped planning; exact source branch above | Independent D02 row identity versus D37/master/tree; read-only/scripted content comparison if available; documentation/content layer only, actual repository | Exactly 102 included IDs with no orphan owner/route or invented task | NOT RUN | NONE RECORDED; no actual run/revision/environment/date attested | Execute the independent content procedure when authorized; no runtime/family/global release PASS |
-| P00-S01-T002-VERIFY-002 - Compare deliverables/actor/commercial boundaries | P00-S01-T002-AC-002; NFR-018/AS-018-C07 scoped planning; exact source branch above | Proposal + D02/D11 + current DEC, not copied reference-project requirements; documentation/content layer only, actual repository | All three deliverables and selected POC boundaries retained; Core/Showcase both included | NOT RUN | NONE RECORDED; no actual run/revision/environment/date attested | Execute the independent content procedure when authorized; no runtime/family/global release PASS |
-| P00-S01-T002-VERIFY-003 - Compare explicit exclusions and later-owner routes | P00-S01-T002-AC-003; NFR-018/AS-018-C07 scoped planning; exact source branch above | Independent ten-DEF source list plus included boundary obligations; documentation/content layer only, actual repository | Exactly ten exclusions; no later included feature mislabeled deferred | NOT RUN | NONE RECORDED; no actual run/revision/environment/date attested | Execute the independent content procedure when authorized; no runtime/family/global release PASS |
-| P00-S01-T002-VERIFY-004 - Review real planning associations and unresolved scope context | P00-S01-T002-AC-004; NFR-018/AS-018-C07 scoped planning; exact source branch above | D37 schema/phase contribution and actual changes/evidence; documentation/content layer only, actual repository | No runtime DONE/PASS, false source correction or fabricated future assignment | NOT RUN | NONE RECORDED; no actual run/revision/environment/date attested | Execute the independent content procedure when authorized; no runtime/family/global release PASS |
+| P00-S01-T002-VERIFY-001 - Set-compare source requirement IDs/counts and owning-route completeness | P00-S01-T002-AC-001; NFR-018/AS-018-C07 scoped planning; exact source branch above | Independent D02 row identity versus D37/master/tree; read-only/scripted content comparison if available; documentation/content layer only, actual repository | Exactly 102 included IDs with no orphan owner/route or invented task | PASS | Evidence/...T002/20261207T052000Z-r01; D02+D37 = 57+27+18; 2026-12-07 Asia/Calcutta | Content-only; no runtime PASS |
+| P00-S01-T002-VERIFY-002 - Compare deliverables/actor/commercial boundaries | P00-S01-T002-AC-002; NFR-018/AS-018-C07 scoped planning; exact source branch above | Proposal + D02/D11 + current DEC, not copied reference-project requirements; documentation/content layer only, actual repository | All three deliverables and selected POC boundaries retained; Core/Showcase both included | PASS | Same evidence; DEC-001 / D02/D11 boundaries retained | Content-only |
+| P00-S01-T002-VERIFY-003 - Compare explicit exclusions and later-owner routes | P00-S01-T002-AC-003; NFR-018/AS-018-C07 scoped planning; exact source branch above | Independent ten-DEF source list plus included boundary obligations; documentation/content layer only, actual repository | Exactly ten exclusions; no later included feature mislabeled deferred | PASS | Same evidence; DEF-001..010 present | Content-only |
+| P00-S01-T002-VERIFY-004 - Review real planning associations and unresolved scope context | P00-S01-T002-AC-004; NFR-018/AS-018-C07 scoped planning; exact source branch above | D37 schema/phase contribution and actual changes/evidence; documentation/content layer only, actual repository | No runtime DONE/PASS, false source correction or fabricated future assignment | PASS | Same evidence; primary bindings UNBOUND; C32-01 held | Content-only; next T003 |
 
 Use [34](../../34_Testing_Strategy_and_Test_Data.md)'s exact appropriate layers/fixtures and [35](../../35_Deployment_and_Environment_Standards.md)/[36](../../36_Monitoring_Backup_and_Recovery.md) for affected native/host/operator work. Planned commands/locations are labeled; actual scripts/targets must exist before running. Initial result is NOT RUN with evidence NONE RECORDED.
 
@@ -433,11 +433,11 @@ Use owned synthetic targets for destructive tests and actual replica-set overlap
 
 | Owning record | Required update / triggering condition | Actual association or evidence to bind | Planned versus actual completion / limitation |
 | --- | --- | --- | --- |
-| This canonical P00-S01-T002 block / derived task index | Actual claim/state/checks/evidence/limitations and checked completion only after this task's full scope passes | Exact P00-S01-T002-AC/VERIFY rows and existing safe proof; index derives from block | PLANNED; no execution/update performed by current authoring |
-| Parent P00 phase plan / Documents/37_Requirements_Traceability_Matrix.md | Actual S01 contribution/entry-exit impact and real supporting planning associations when earned | Existing source/requirement/child/assertion links; retain future primary task/test/evidence UNBOUND and runtime NOT RUN | PLANNED; no full P00/AS/V/G11/REL completion inferred |
-| PROGRESS.md / HANDOFF.md | Current actual authored-task inventory/state/context, completed/pending checks and exact next action during execution | Actual branch/worktree/change context; existing proof; no fake dates/commits/targets | PLANNED; current file request updates neither |
-| DECISIONS_LOG.md / BLOCKERS_AND_OPEN_QUESTIONS.md | Only actual affected choice/reconciliation/dependency disposition; preserve history and required C32-01 hold | Real existing DEC/BLK/G37 references and exact condition/resolution evidence | PLANNED as applicable; no source correction/issue closure invented |
-| Evidence/ actual task-run record | Only actual authorized content procedure with safe metadata/expected/actual/result and real artifacts if needed | Primary actual task P00-S01-T002 under Evidence guide; no placeholder filename linked as existing | NONE RECORDED; NOT RUN, no run folder created now |
+| This canonical P00-S01-T002 block / derived task index | Actual claim/state/checks/evidence/limitations and checked completion only after this task's full scope passes | Exact P00-S01-T002-AC/VERIFY rows and Evidence/...T002/20261207T052000Z-r01; index derives from block | DONE this execution |
+| Parent P00 phase plan / Documents/37_Requirements_Traceability_Matrix.md | Actual S01 contribution/entry-exit impact and real supporting planning associations when earned | Supporting scope/ownership planning association; retain future primary task/test/evidence UNBOUND and runtime NOT RUN | Updated for T002 contribution; no full P00/AS/V/G11/REL completion |
+| PROGRESS.md / HANDOFF.md | Current actual authored-task inventory/state/context, completed/pending checks and exact next action during execution | T002 DONE; next T003 | Updated this session |
+| DECISIONS_LOG.md / BLOCKERS_AND_OPEN_QUESTIONS.md | Only actual affected choice/reconciliation/dependency disposition; preserve history and required C32-01 hold | DEC-001 confirmed SPECIFIED; C32-01/BLK-002 hold preserved | No new conflict; C32-01 unchanged |
+| Evidence/ actual task-run record | Only actual authorized content procedure with safe metadata/expected/actual/result and real artifacts if needed | Primary actual task P00-S01-T002 under Evidence guide | Evidence/P00/P00-S01-T002/20261207T052000Z-r01/README.md created |
 
 During authorized execution, this task block owns its state/checkbox; the task index derives its summary. Update affected phase/progress/traceability/contracts/decisions/blockers and existing handoff under the protocol. A document-only request defining this task does not perform those updates or create missing controls.
 
@@ -445,11 +445,11 @@ During authorized execution, this task block owns its state/checkbox; the task i
 
 | Actual run/change context | Observed procedure/change | Local AC/check reference | Expected / actual observation | Result | Existing evidence / limitation / next action |
 | --- | --- | --- | --- | --- | --- |
-| NONE RECORDED | Not executed; task definition authored only | P00-S01-T002-AC/VERIFY references above | Expected assertions are planned; no actual execution observation | NOT RUN | NONE RECORDED; select/claim only under real authorization/readiness |
+| 2026-12-07 Asia/Calcutta; after T001 DONE | Scripted unique-ID counts in D02/D37; DEF and deliverable review | P00-S01-T002-AC-001..004 / VERIFY-001..004 | Expected 102 IDs + 10 DEF + retained boundaries; observed exact match | PASS | Evidence/...T002/20261207T052000Z-r01; next T003 |
 
 | Remaining step or receiving owner | Earned capability / current state | Evidence or exact dependency | Required follow-up / unqualified branch | Concrete next action |
 | --- | --- | --- | --- | --- |
-| P00-S01-T003 / other actual dependency-ready task | No earned task capability recorded; NOT STARTED | All 57 FR IDs listed in section 3.1; BR-001..BR-027; NFR-001..NFR-018; AS-018-C07 planning contribution; DEF-001..DEF-010; P00-EXIT-007/008; DEC-001/DEC-018; actual evidence NONE RECORDED | A verified included/excluded/owner/route inventory supports T003. Exact domain/data/wire reconciliation remains P00-S02; application outcomes remain NOT STARTED. | Execute/verify this producer within scope before claiming dependent work |
+| P00-S01-T003 | Verified included/excluded/owner/route inventory earned; T002 DONE | Evidence/...T002/20261207T052000Z-r01; 102 rows + DEF-001..010 | AS/V independent routing still unexecuted until T003; application NOT STARTED; S02 crosswalk later | Claim and execute P00-S01-T003 |
 
 Use real observed facts; until execution, state no run/evidence recorded without inventing a date, commit, test result or owner. Keep credentials/session/CSRF/private payloads and operation keys/digests out of ordinary notes/evidence.
 
