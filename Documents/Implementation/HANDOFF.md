@@ -6,13 +6,13 @@
 > Location: Documents/Implementation/HANDOFF.md  
 > Current stage: P01 and P02 closed for authorized local scope\
 > Next task: P03 catalog/contacts/warehouse setup\
-> Implementation status: P01 DONE (local); P02 DONE (local); phase merge to main pending in close-out\
+> Implementation status: P01 DONE (local); P02 DONE (local); merge into main completed for local close-out\
 > Required runtime checks: desktop Firefox and NVDA+Edge remain NOT RUN; P13 host work open\
 > Release disposition: OPEN
 
 ## 1. Resume here
 
-**Checkout** `D:\POC\ERP` on `codex/p02-auth-shell` after local Phase 01/02 close-out. Prefer GPT‑6.1 Sol for continued work. Development-first and task-wise commit rules apply.
+**Checkout** `D:\POC\ERP` on `main` after the Phase 01/02 merge, then branch `codex/p03-…` for catalog work. Prefer GPT‑6.1 Sol for continued work. Development-first and task-wise commit rules apply.
 
 - Phase 01 local foundation and Phase 02 auth/shell/settings are implemented and recorded DONE for authorized local scope.
 - Maintenance startup now performs a bounded DB probe when a Mongo URI is configured.
@@ -29,7 +29,7 @@ Follow [AGENTS.md](../../AGENTS.md), [MASTER_EXECUTION_PROMPT.md](MASTER_EXECUTI
 | Field | Observed state |
 | --- | --- |
 | Repository/worktree | D:\POC\ERP |
-| Git branch | `codex/p02-auth-shell` closing into `main` |
+| Git branch | `main` (merged from `codex/p02-auth-shell`) |
 | Local DB | Docker `stockroom-local-mongo` (DEC-021) |
 | DEC-020 | Node 24.22.1 / pnpm 10.34.5 |
 
@@ -49,5 +49,5 @@ Follow [AGENTS.md](../../AGENTS.md), [MASTER_EXECUTION_PROMPT.md](MASTER_EXECUTI
 
 ## 6. Exact next action
 
-1. Finish the authorized merge of `codex/p02-auth-shell` into `main` if not already done.
-2. Start Phase 03 from `main` on a new `codex/p03-…` branch.
+1. Start Phase 03 from `main` on a new `codex/p03-…` branch.
+2. Keep desktop Firefox, NVDA+Edge, and P13 host qualifications open until separately run.
