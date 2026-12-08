@@ -24,43 +24,49 @@ async function main(): Promise<void> {
   }
   const config = loadConfig(environment);
   const logger = createLogger(config);
-  const db =
-    config.STOCKROOM_SERVE_MODE === 'open'
-      ? await connectDatabase({
-          uri: config.STOCKROOM_MONGODB_URI!,
-          dbName: config.STOCKROOM_DB_NAME!,
-        })
-      : undefined;
+  const uri = config.STOCKROOM_MONGODB_URI;
+  const dbName = config.STOCKROOM_DB_NAME;
+  // Open mode always connects. Maintenance probes when a URI is configured, then releases it.
+  const needsDatabase = config.STOCKROOM_SERVE_MODE === 'open' || Boolean(uri && dbName);
+  type Connected = NonNullable<Awaited<ReturnType<typeof connectDatabase>>>;
+  let liveDb: Connected | undefined;
   let access;
-  try {
-    if (db) {
+  if (needsDatabase) {
+    const db = await connectDatabase({ uri: uri!, dbName: dbName! });
+    try {
       await setupVerifiedSchema(db.db, 'verify');
-      const binding = {
-        workspaceId: new ObjectId(config.STOCKROOM_PRIVATE_WORKSPACE_ID!),
-        userId: new ObjectId(config.STOCKROOM_OWNER_USER_ID!),
-      };
-      if (!(await readCurrentOwner(db.db, binding)))
-        throw new Error('Configured owner access is unavailable');
-      const store = createMongoSessionStore({
-        client: db.mongoClient,
-        dbName: db.db.databaseName,
-        ttlSeconds: 8 * 60 * 60,
-      });
-      await new Promise<void>((resolve, reject) =>
-        store.get('startup-readiness', (error) => (error ? reject(error) : resolve())),
-      );
-      access = {
-        client: db.mongoClient,
-        db: db.db,
-        binding,
-        store,
-        dummyHash: await makeDummyHash(),
-        now: Date.now,
-      };
+      if (config.STOCKROOM_SERVE_MODE === 'open') {
+        const binding = {
+          workspaceId: new ObjectId(config.STOCKROOM_PRIVATE_WORKSPACE_ID!),
+          userId: new ObjectId(config.STOCKROOM_OWNER_USER_ID!),
+        };
+        if (!(await readCurrentOwner(db.db, binding)))
+          throw new Error('Configured owner access is unavailable');
+        const store = createMongoSessionStore({
+          client: db.mongoClient,
+          dbName: db.db.databaseName,
+          ttlSeconds: 8 * 60 * 60,
+        });
+        await new Promise<void>((resolve, reject) =>
+          store.get('startup-readiness', (error) => (error ? reject(error) : resolve())),
+        );
+        access = {
+          client: db.mongoClient,
+          db: db.db,
+          binding,
+          store,
+          dummyHash: await makeDummyHash(),
+          now: Date.now,
+        };
+        liveDb = db;
+      } else {
+        await db.db.command({ ping: 1 });
+        await disconnectDatabase(db);
+      }
+    } catch (error) {
+      if (!liveDb) await disconnectDatabase(db).catch(() => undefined);
+      throw error;
     }
-  } catch (error) {
-    if (db) await disconnectDatabase(db);
-    throw error;
   }
   const app = createApp(access ? { config, logger, access } : { config, logger });
 
@@ -84,9 +90,9 @@ async function main(): Promise<void> {
     logger.info({ signal }, 'Shutting down');
     server.close(() => {
       void (async () => {
-        if (db) {
-          await drainCoreTransactions(db.mongoClient);
-          await disconnectDatabase(db);
+        if (liveDb) {
+          await drainCoreTransactions(liveDb.mongoClient);
+          await disconnectDatabase(liveDb);
         }
       })().catch(() => {
         process.exitCode = 1;
