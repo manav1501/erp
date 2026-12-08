@@ -1,18 +1,25 @@
-import { BrowserRouter, Link, Route, Routes } from 'react-router-dom';
+﻿import { BrowserRouter, Link, Route, Routes } from 'react-router-dom';
 import { PublicLayout } from '../layouts/PublicLayout';
 import { PrivateLayout } from '../layouts/PrivateLayout';
 import { AppProviders } from '../providers/AppProviders';
 import { FoundationHomePage } from '../../pages/public/FoundationHomePage';
 import { LoginPage } from '../../pages/public/LoginPage';
 import { SettingsPage } from '../../pages/private/SettingsPage';
+import { ProductsListPage } from '../../pages/private/products/ProductsListPage';
+import { ProductDetailPage } from '../../pages/private/products/ProductDetailPage';
+import { ProductFormPage } from '../../pages/private/products/ProductFormPage';
+import { ContactsListPage } from '../../pages/private/contacts/ContactsListPage';
+import { ContactDetailPage } from '../../pages/private/contacts/ContactDetailPage';
+import { ContactFormPage } from '../../pages/private/contacts/ContactFormPage';
+import { WarehousesListPage } from '../../pages/private/warehouses/WarehousesListPage';
+import { WarehouseDetailPage } from '../../pages/private/warehouses/WarehouseDetailPage';
+import { WarehouseFormPage } from '../../pages/private/warehouses/WarehouseFormPage';
+import { BinDetailPage } from '../../pages/private/warehouses/BinDetailPage';
+import { BinFormPage } from '../../pages/private/warehouses/BinFormPage';
 import { privateHome, settingsSegment } from './privateReadRoutes';
 
 const plannedRoutes = [
-  ['products', 'Products'],
-  ['suppliers', 'Suppliers'],
-  ['customers', 'Customers'],
   ['inventory', 'Inventory'],
-  ['warehouses', 'Warehouses'],
   ['transfers', 'Transfers'],
   ['counts', 'Counts'],
   ['movements', 'Movements'],
@@ -71,6 +78,25 @@ function AccessRoutes() {
             }
           />
           <Route path={settingsSegment} element={<SettingsPage />} />
+          <Route path="products" element={<ProductsListPage />} />
+          <Route path="products/new" element={<ProductFormPage mode="create" />} />
+          <Route path="products/:productId" element={<ProductDetailPage />} />
+          <Route path="products/:productId/edit" element={<ProductFormPage mode="edit" />} />
+          <Route path="suppliers" element={<ContactsListPage family="suppliers" />} />
+          <Route path="suppliers/new" element={<ContactFormPage family="suppliers" mode="create" />} />
+          <Route path="suppliers/:supplierId" element={<ContactDetailPage family="suppliers" />} />
+          <Route path="suppliers/:supplierId/edit" element={<ContactFormPage family="suppliers" mode="edit" />} />
+          <Route path="customers" element={<ContactsListPage family="customers" />} />
+          <Route path="customers/new" element={<ContactFormPage family="customers" mode="create" />} />
+          <Route path="customers/:customerId" element={<ContactDetailPage family="customers" />} />
+          <Route path="customers/:customerId/edit" element={<ContactFormPage family="customers" mode="edit" />} />
+          <Route path="warehouses" element={<WarehousesListPage />} />
+          <Route path="warehouses/new" element={<WarehouseFormPage mode="create" />} />
+          <Route path="warehouses/:warehouseId" element={<WarehouseDetailPage />} />
+          <Route path="warehouses/:warehouseId/edit" element={<WarehouseFormPage mode="edit" />} />
+          <Route path="warehouses/:warehouseId/bins/new" element={<BinFormPage mode="create" />} />
+          <Route path="warehouses/:warehouseId/bins/:binId" element={<BinDetailPage />} />
+          <Route path="warehouses/:warehouseId/bins/:binId/edit" element={<BinFormPage mode="edit" />} />
           {plannedRoutes.map(([path, title]) => (
             <Route key={path} path={path} element={<Unavailable title={title} />} />
           ))}
