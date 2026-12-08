@@ -27,7 +27,19 @@ The proposal describes intended requirements. Its approval language does not req
 - Defer public signup, invitations, portal logins, additional staff roles, live payments, accounting, tax invoicing, payroll, manufacturing, AI forecasting, storefront/carrier integrations, barcode scanning, returns, expiry/serial tracking, partial sales shipments, and split fulfillment.
 - Record new feature requests against scope before adding them to implementation. Do not import features merely because a reference project implements them.
 
-## 3. Source authority and document ownership
+## 3. Development-first mode (all agents)
+
+Every agent working in this repository must prioritize application development over testing and verification cadence unless the user explicitly asks for tests, evidence, or record reconciliation.
+
+- Implement requested behavior in `backend/`, `frontend/`, and `packages/` first.
+- Fix compile/type errors needed to keep the change buildable, then continue development.
+- Do not default to running unit, integration, or Playwright suites; expanding test matrices; writing `Documents/Implementation/Evidence/**`; or closing sprint AC/VERIFY, phase exits, D37, HANDOFF, or PROGRESS as part of ordinary coding.
+- Do not block feature work on unavailable browser, AT, or host lanes.
+- This section overrides routine verification language elsewhere in this file, `Documents/Implementation/AGENT_PROTOCOL.md`, and sprint/phase plans until the user re-enables full test-and-evidence mode.
+
+Companion Cursor rule: `.cursor/rules/development-first.mdc` (`alwaysApply: true`).
+
+## 4. Source authority and document ownership
 
 Follow platform instructions and the user's explicit directions. This file supplies Stockroom-wide guardrails. Applicable scoped instructions and `Documents/Implementation/AGENT_PROTOCOL.md` refine execution within those boundaries.
 
@@ -62,7 +74,7 @@ Domain specifications define behavior. Documents 29 and 30 define exact storage 
 
 `Implementation/00_Master_Implementation_Plan.md` owns execution order. `01_Milestones_Sprint_Schedule_and_Dependencies.md` owns milestone/sprint scheduling and dependency summaries. Sprint files own atomic task definitions and checkboxes; phase plans own phase scope and exits. `PROGRESS.md` owns consolidated status. Keep these views consistent without maintaining competing task lists.
 
-## 4. Startup and missing documents
+## 5. Startup and missing documents
 
 For documentation authoring, read this file, the proposal, the agreed tree, and any existing specifications needed by the requested file. Keep filenames and cross-references consistent. Label proposed choices and unresolved questions explicitly. Do not require the entire planned document set before authoring the next requested document.
 
@@ -79,7 +91,7 @@ All `Implementation/` paths above are relative to `Documents/`. Read relevant se
 
 When a required file is absent, search for a moved or renamed equivalent. During implementation, record the exact missing contract and affected task in existing control records. Continue independent work within the user's scope. Ask a focused question only when a material decision cannot be resolved from available requirements. Do not silently invent stock rules, endpoint schemas, enum values, allocation policies, or deployment choices.
 
-## 5. Architecture, stack and coding
+## 6. Architecture, stack and coding
 
 The proposal establishes this baseline:
 
@@ -103,7 +115,7 @@ Exact versions, package manager, scripts, source directories, hosting target, an
 - Validate money conversions and arithmetic for exactness and supported range. Stock balances and reservations are nonnegative whole units; signed movement deltas follow the documented movement contract.
 - Prefer complete, reviewable changes. Avoid unrelated refactors, speculative infrastructure, duplicate implementations and hidden required TODOs.
 
-## 6. Inventory invariants and posting rules
+## 7. Inventory invariants and posting rules
 
 ### Quantities and movement history
 
@@ -146,7 +158,7 @@ Exact versions, package manager, scripts, source directories, hosting target, an
 - Use unique operation keys under document 31's scope and payload rules. A retry of the same accepted action returns its existing result without duplicate movements or quantity changes. Reject conflicting key reuse under the API contract.
 - Treat a lost response as an uncertain outcome. Reconcile through the documented operation/document lookup or safe retry; do not start a new posting to guess whether the original committed.
 
-## 7. Access, subscription and public-demo rules
+## 8. Access, subscription and public-demo rules
 
 - Derive private workspace access from the authenticated server session. Scope reads, writes, aggregates, linked-resource lookups and exports to that workspace. A client-supplied ID never proves authorization.
 - Validate linked resources belong to the same authorized workspace and correct warehouse. Enforce lifecycle, archive and entitlement checks on the server, including direct API calls.
@@ -161,7 +173,7 @@ Exact versions, package manager, scripts, source directories, hosting target, an
 - Use a visible demo indicator, redacted synthetic contacts, searchable read-only views and documented report access. Keep demo and private response caches correctly separated.
 - Keep public landing content independent of private operational data. Use actual WebP captures of the seeded dashboard, warehouse inventory and sales-order/picking or shipment views when those screens are ready. Do not present mockups as captured application evidence.
 
-## 8. UX, reporting and seed data
+## 9. UX, reporting and seed data
 
 - Preserve the proposed routes and navigation through document 28. Group receipts under Purchasing, fulfillment under Sales, and transfers/counts/movements under Inventory.
 - Provide searchable, paginated lists with loading, empty, error and success states. Support keyboard operation, responsive layouts, clear validation and a review step before posting stock operations.
@@ -172,7 +184,7 @@ Exact versions, package manager, scripts, source directories, hosting target, an
 - Seed sample workflows through the same stock invariants and auditable posting rules as normal operations. Seed reruns must be idempotent and must not duplicate stock, reservations, movements or documents.
 - Separate synthetic demo data, isolated test fixtures and real owner data. Preserve user edits on normal seed runs. Destructive reset behavior requires explicit scope and authorization; never run it implicitly.
 
-## 9. Phase, sprint and task execution
+## 10. Phase, sprint and task execution
 
 Follow the agreed nested structure: `Documents/Implementation/Phase_XX_<Name>/00_Phase_Plan.md` and its `PXX-SYY_<Sprint_Name>.md` files. Do not switch to the reference repositories' flat phase layout or invent duplicate task trackers.
 
@@ -192,9 +204,11 @@ Phase completion requires its defined exit checks and reconciled task/requiremen
 
 Inspect Git status before editing. Use an assigned branch/worktree; when phase implementation needs isolation, prefer `codex/pXX-<short-name>` from the current agreed integration branch. Do not assume `main`, Git initialization, commits, automatic merges or remote access exist. Follow the documented authorized Git workflow, use Conventional Commit descriptions with task IDs when committing, and preserve unrelated changes.
 
+**Task-wise commits (all agents):** After each completed atomic task (or tightly coupled sprint slice), create a local Conventional Commit that includes the task/sprint ID, for example `feat(P02-S01-T006): …`. Do not accumulate an entire phase as one uncommitted working tree. Do not commit secrets or unrelated files. Do not push, merge, or open a PR unless the user asks. Companion Cursor rule: `.cursor/rules/task-wise-commits.mdc` (`alwaysApply: true`). This authorizes ordinary implementation commits without a separate “commit now” request; an explicit user “do not commit” override still wins.
+
 Do not spawn subagents or parallel writers unless explicitly authorized by the user or an applicable workflow. When authorized, assign task/file ownership, isolate concurrent code changes where appropriate, and coordinate shared contracts. Do not copy automatic merge, push or branch-deletion policies from the reference projects.
 
-## 10. Verification and evidence
+## 11. Verification and evidence
 
 - Use Vitest for appropriate unit/component/service tests, Supertest for API behavior and Playwright for the required browser workflows. Confirm actual scripts before running them.
 - Prioritize real assertions for stock conservation, partial receipt bounds, shortage rollback, competing last-unit requests, duplicate posting, cancellation releases, transfer receipt, stale counts, reservation floors, immutable history, workspace isolation and plan/demo enforcement.
@@ -206,7 +220,7 @@ Do not spawn subagents or parallel writers unless explicitly authorized by the u
 - Store implementation evidence under `Documents/Implementation/Evidence/` according to its README, using phase/task IDs. Record the revision or change context, date, environment, procedure/command, expected assertion, actual result and limitations. Keep secrets out.
 - If a required check cannot run, record the reason and leave the affected acceptance open. A mock, planned command, screenshot slot or prose claim is not a passed check.
 
-## 11. Changes, research, handoff and delivery
+## 12. Changes, research, handoff and delivery
 
 Resolve routine reversible choices within existing authorization. Ask only for a material missing decision or an action outside that scope. Respect authorizations already given; proposal language and reference rules do not create extra approval gates.
 

@@ -1,0 +1,35 @@
+---
+description: Commit after each completed sprint task (or sprint) with Conventional Commits and task IDs
+alwaysApply: true
+---
+
+# Task-wise and sprint-wise commits
+
+Every agent must create Git commits as work finishes. Do not leave a whole phase as one uncommitted pile.
+
+## When to commit
+
+- After each completed atomic task (`PXX-SYY-TNNN`), commit that task’s source (and only its related files).
+- If several tiny tightly coupled tasks land in one sitting, one commit per sprint slice is acceptable (`PXX-SYY`), but prefer task-level commits.
+- Do not wait for phase exit, full test matrix, or user “please commit” for ordinary implementation commits.
+- Never commit secrets, `.env`, private credentials, session material, or unrelated Phase 07–11 docs the user did not ask to include.
+
+## How to commit
+
+- Follow the user’s Git safety protocol (status/diff/log, stage relevant files only, no amend/force/hooks skip unless explicitly requested).
+- Use Conventional Commits with the task or sprint ID:
+
+```text
+feat(P02-S01-T006): add native login and current-access API
+
+fix(P02-S02): polish settings currency conflict handling
+```
+
+- Keep the subject focused on why; one logical change set per commit.
+- Do not push, merge, or open a PR unless the user asks.
+
+## Conflict with other rules
+
+- This rule authorizes implementation commits without a separate “commit now” request.
+- Development-first still applies: do not expand testing/evidence just to justify a commit. Commit the code that landed.
+- If the user explicitly says not to commit for a session, honor that override.
