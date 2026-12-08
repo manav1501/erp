@@ -1,4 +1,4 @@
-import { Outlet } from 'react-router-dom';
+import { Link, Outlet } from 'react-router-dom';
 
 export function PublicLayout() {
   return (
@@ -7,7 +7,7 @@ export function PublicLayout() {
         <p className="text-2xl font-semibold tracking-tight text-[var(--stockroom-ink)]">
           Stockroom
         </p>
-        <p className="text-sm text-[color:rgba(20,33,61,0.7)]">Foundation bootstrap</p>
+        <Link to="/login">Sign in</Link>
       </header>
       <main className="mx-auto max-w-5xl">
         <Outlet />

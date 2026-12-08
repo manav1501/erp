@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@hookform/resolvers": "7.0.10",
+    "@radix-ui/react-dialog": "1.3.4",
     "@stockroom/contracts": "workspace:*",
     "@tanstack/react-query": "5.108.4",
     "@tanstack/react-table": "8.21.3",
