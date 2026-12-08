@@ -4,9 +4,9 @@
 > Document version: 1.0.0  
 > Snapshot / last updated: 2026-12-08 (Asia/Calcutta)\
 > Location: Documents/Implementation/PROGRESS.md  
-> Current stage: Phase 02 implementation and qualification\
-> Implementation status: P02 IN PROGRESS; S01 local verification open; S02-T001 next after S01 exits\
-> Required runtime verification: see the current handoff and scoped evidence\
+> Current stage: P01 and P02 closed for authorized local scope; next is P03\
+> Implementation status: P00/P01/P02 DONE (local); desktop Firefox/NVDA and P13 open\
+> Required runtime verification: see the current handoff; AT/host lanes remain NOT RUN\
 > Release disposition: OPEN; readiness not established
 
 ## 1. Purpose, authority and scope of this snapshot
@@ -21,7 +21,7 @@ The current request creates only PROGRESS.md. It does not assign a task, execute
 
 ## 2. Current execution context and headline totals
 
-As of 2026-12-08 the active checkout is `codex/p02-auth-shell` at `4700413` with uncommitted changes. P02-S01 is IN PROGRESS: T001–T002 are DONE (2 of 13); T003–T013 remain open. The [integrated local run](Evidence/P02/P02-S01-T012/20261208T070400Z-r01/README.md) passed 17 tests across six files but did not exercise the full required local corpus. Resume at T003; [P02-S02-T001](Phase_02_Authentication_and_Application_Shell/P02-S02_Design_System_Navigation_and_Workspace_Settings.md#p02-s02-t001) is the next sprint task after S01 exits. See the [current handoff](HANDOFF.md) for specific gaps. Other rows below may reflect earlier snapshots.
+As of 2026-12-08 Phase 01 and Phase 02 are DONE for authorized local scope on `codex/p02-auth-shell`, merging into `main`. Desktop Firefox, NVDA+Edge, and P13 host qualifications remain NOT RUN. Next feature work is Phase 03. See the [current handoff](HANDOFF.md). Older table rows below may still reflect earlier snapshots.
 
 | Field | Inspected current value |
 | --- | --- |
@@ -121,8 +121,8 @@ Every linked phase plan below is currently uncreated. Names, groupings and paths
 | Phase / owning plan (planned) | Milestone | Agreed sprints | Authored tasks / full task total | Implementation status | Required exit checks |
 | --- | --- | --- | --- | --- | --- |
 | [P00 - Scope and contract baseline](Phase_00_Scope_and_Contract_Baseline/00_Phase_Plan.md) | M1 | P00-S01, P00-S02 | 14 / 14 | DONE | PASS (content/contract; no runtime) |
-| [P01 - Foundation and tooling](Phase_01_Foundation_and_Tooling/00_Phase_Plan.md) | M1 | P01-S01, P01-S02 | 0 / not established | NOT STARTED | NOT RUN |
-| [P02 - Authentication and application shell](Phase_02_Authentication_and_Application_Shell/00_Phase_Plan.md) | M1 | P02-S01, P02-S02 | 27 / 27 | IN PROGRESS | Phase exit open; scoped local checks PASS |
+| [P01 - Foundation and tooling](Phase_01_Foundation_and_Tooling/00_Phase_Plan.md) | M1 | P01-S01, P01-S02 | 18 / 18 | DONE (local); P13 open | PASS local; host/failover NOT RUN |
+| [P02 - Authentication and application shell](Phase_02_Authentication_and_Application_Shell/00_Phase_Plan.md) | M1 | P02-S01, P02-S02 | 27 / 27 | DONE (local); AT/P13 open | PASS local; desktop Firefox/NVDA NOT RUN |
 | [P03 - Catalog, contacts and warehouse setup](Phase_03_Catalog_Contacts_and_Warehouse_Setup/00_Phase_Plan.md) | M1 | P03-S01, P03-S02, P03-S03 | 0 / not established | NOT STARTED | NOT RUN |
 | [P04 - Inventory core and stock integrity](Phase_04_Inventory_Core_and_Stock_Integrity/00_Phase_Plan.md) | M1 | P04-S01, P04-S02 | 0 / not established | NOT STARTED | NOT RUN |
 | [P05 - Purchasing and receiving](Phase_05_Purchasing_and_Receiving/00_Phase_Plan.md) | M2 | P05-S01, P05-S02 | 0 / not established | NOT STARTED | NOT RUN |

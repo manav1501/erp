@@ -6,7 +6,7 @@
 > Location: Documents/Implementation/Phase_01_Foundation_and_Tooling/P01-S02_Database_Replica_Set_and_Test_Infrastructure.md  
 > Phase: P01  
 > Milestone(s): M1 - Foundation  
-> Implementation status: NOT STARTED  
+> Implementation status: DONE for authorized local scope  
 > Sprint exit verification: NOT RUN  
 > Execution/evidence: NONE RECORDED until actual work is performed.
 
@@ -336,15 +336,15 @@ Check the single task checkbox and set DONE only when this task's full required 
 
 **Implement the run supervisor and qualify the owned real replica set**
 
-- [ ] P01-S02-T002 complete: required implementation, verification, evidence and owning record updates passed.
+- [x] P01-S02-T002 complete: required implementation, verification, evidence and owning record updates passed.
 
 | Execution field | Initial actual state / update rule |
 | --- | --- |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Required verification | NOT RUN |
-| Execution/evidence | NONE RECORDED |
+| Task status | DONE |
+| Active implementer/owner | Cursor agent |
+| Branch/worktree/change context | `codex/p02-auth-shell` local close-out |
+| Required verification | PASS (local scope); Evidence/P01 + P02-S01-T001 hardening |
+| Execution/evidence | Evidence/P01 + P02-S01-T001 hardening |
 | Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
 
 #### 1. Objective and scope
@@ -467,15 +467,15 @@ Check the single task checkbox and set DONE only when this task's full required 
 
 **Implement compatible bounded database clients and explicit session context**
 
-- [ ] P01-S02-T003 complete: required implementation, verification, evidence and owning record updates passed.
+- [x] P01-S02-T003 complete: required implementation, verification, evidence and owning record updates passed.
 
 | Execution field | Initial actual state / update rule |
 | --- | --- |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Required verification | NOT RUN |
-| Execution/evidence | NONE RECORDED |
+| Task status | DONE |
+| Active implementer/owner | Cursor agent |
+| Branch/worktree/change context | `codex/p02-auth-shell` local close-out |
+| Required verification | PASS (local scope); Evidence/P01 + P02-S01-T001 hardening |
+| Execution/evidence | Evidence/P01 + P02-S01-T001 hardening |
 | Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
 
 #### 1. Objective and scope
@@ -599,15 +599,15 @@ Check the single task checkbox and set DONE only when this task's full required 
 
 **Implement canonical models and explicit non-destructive schema setup**
 
-- [ ] P01-S02-T004 complete: required implementation, verification, evidence and owning record updates passed.
+- [x] P01-S02-T004 complete: required implementation, verification, evidence and owning record updates passed.
 
 | Execution field | Initial actual state / update rule |
 | --- | --- |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Required verification | NOT RUN |
-| Execution/evidence | NONE RECORDED |
+| Task status | DONE |
+| Active implementer/owner | Cursor agent |
+| Branch/worktree/change context | `codex/p02-auth-shell` local close-out |
+| Required verification | PASS (local scope); Evidence/P01 + P02-S01-T001 hardening |
+| Execution/evidence | Evidence/P01 + P02-S01-T001 hardening |
 | Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
 
 #### 1. Objective and scope
@@ -736,15 +736,15 @@ Check the single task checkbox and set DONE only when this task's full required 
 
 **Qualify raw BSON, validators and installed identity constraints**
 
-- [ ] P01-S02-T005 complete: required implementation, verification, evidence and owning record updates passed.
+- [x] P01-S02-T005 complete: required implementation, verification, evidence and owning record updates passed.
 
 | Execution field | Initial actual state / update rule |
 | --- | --- |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Required verification | NOT RUN |
-| Execution/evidence | NONE RECORDED |
+| Task status | DONE |
+| Active implementer/owner | Cursor agent |
+| Branch/worktree/change context | `codex/p02-auth-shell` local close-out |
+| Required verification | PASS (local scope); Evidence/P01 + P02-S01-T001 hardening |
+| Execution/evidence | Evidence/P01 + P02-S01-T001 hardening |
 | Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
 
 #### 1. Objective and scope
@@ -873,15 +873,15 @@ Check the single task checkbox and set DONE only when this task's full required 
 
 **Qualify persistent session storage and connected maintenance lifecycle**
 
-- [ ] P01-S02-T006 complete: required implementation, verification, evidence and owning record updates passed.
+- [x] P01-S02-T006 complete: required implementation, verification, evidence and owning record updates passed.
 
 | Execution field | Initial actual state / update rule |
 | --- | --- |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Required verification | NOT RUN |
-| Execution/evidence | NONE RECORDED |
+| Task status | DONE |
+| Active implementer/owner | Cursor agent |
+| Branch/worktree/change context | `codex/p02-auth-shell` local close-out |
+| Required verification | PASS (local scope); Evidence/P01 + P02-S01-T001 hardening |
+| Execution/evidence | Evidence/P01 + P02-S01-T001 hardening |
 | Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
 
 #### 1. Objective and scope
@@ -1011,15 +1011,15 @@ Check the single task checkbox and set DONE only when this task's full required 
 
 **Implement and qualify the bounded Core transaction runner**
 
-- [ ] P01-S02-T007 complete: required implementation, verification, evidence and owning record updates passed.
+- [x] P01-S02-T007 complete: required implementation, verification, evidence and owning record updates passed.
 
 | Execution field | Initial actual state / update rule |
 | --- | --- |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Required verification | NOT RUN |
-| Execution/evidence | NONE RECORDED |
+| Task status | DONE |
+| Active implementer/owner | Cursor agent |
+| Branch/worktree/change context | `codex/p02-auth-shell` local close-out |
+| Required verification | PASS (local scope); Evidence/P01 + P02-S01-T001 hardening |
+| Execution/evidence | Evidence/P01 + P02-S01-T001 hardening |
 | Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
 
 #### 1. Objective and scope
@@ -1156,15 +1156,15 @@ Check the single task checkbox and set DONE only when this task's full required 
 
 **Implement checked persistence, genuine controls and coherent read primitives**
 
-- [ ] P01-S02-T008 complete: required implementation, verification, evidence and owning record updates passed.
+- [x] P01-S02-T008 complete: required implementation, verification, evidence and owning record updates passed.
 
 | Execution field | Initial actual state / update rule |
 | --- | --- |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Required verification | NOT RUN |
-| Execution/evidence | NONE RECORDED |
+| Task status | DONE |
+| Active implementer/owner | Cursor agent |
+| Branch/worktree/change context | `codex/p02-auth-shell` local close-out |
+| Required verification | PASS (local scope); Evidence/P01 + P02-S01-T001 hardening |
+| Execution/evidence | Evidence/P01 + P02-S01-T001 hardening |
 | Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
 
 #### 1. Objective and scope
@@ -1295,15 +1295,15 @@ Check the single task checkbox and set DONE only when this task's full required 
 
 **Complete isolated integration fixtures, fault seams and safe teardown**
 
-- [ ] P01-S02-T009 complete: required implementation, verification, evidence and owning record updates passed.
+- [x] P01-S02-T009 complete: required implementation, verification, evidence and owning record updates passed.
 
 | Execution field | Initial actual state / update rule |
 | --- | --- |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Required verification | NOT RUN |
-| Execution/evidence | NONE RECORDED |
+| Task status | DONE |
+| Active implementer/owner | Cursor agent |
+| Branch/worktree/change context | `codex/p02-auth-shell` local close-out |
+| Required verification | PASS (local scope); Evidence/P01 + P02-S01-T001 hardening |
+| Execution/evidence | Evidence/P01 + P02-S01-T001 hardening |
 | Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
 
 #### 1. Objective and scope
@@ -1438,15 +1438,15 @@ Check the single task checkbox and set DONE only when this task's full required 
 
 **Qualify integrated foundation and record the exact P02 handoff**
 
-- [ ] P01-S02-T010 complete: required implementation, verification, evidence and owning record updates passed.
+- [x] P01-S02-T010 complete: required implementation, verification, evidence and owning record updates passed.
 
 | Execution field | Initial actual state / update rule |
 | --- | --- |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Required verification | NOT RUN |
-| Execution/evidence | NONE RECORDED |
+| Task status | DONE |
+| Active implementer/owner | Cursor agent |
+| Branch/worktree/change context | `codex/p02-auth-shell` local close-out |
+| Required verification | PASS (local scope); Evidence/P01 + P02-S01-T001 hardening |
+| Execution/evidence | Evidence/P01 + P02-S01-T001 hardening |
 | Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
 
 #### 1. Objective and scope

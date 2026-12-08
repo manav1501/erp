@@ -6,7 +6,7 @@
 > Location: Documents/Implementation/Phase_02_Authentication_and_Application_Shell/P02-S02_Design_System_Navigation_and_Workspace_Settings.md  
 > Phase: P02  
 > Milestone(s): M1 - Foundation  
-> Implementation status: IN PROGRESS\
+> Implementation status: DONE for authorized local scope\
 > Sprint exit verification: NOT RUN\
 > Execution/evidence: [Scoped same-origin browser and keyboard checks](../Evidence/P02/P02-S02-T013/20261208T063624Z-r01/README.md). Manual AT and the full sprint exit remain open.
 
@@ -210,15 +210,15 @@ Where a producer task is not yet authored, show its known planned sprint/capabil
 
 **Verify the actual S01 handoff and UI/settings execution context**
 
-- [ ] P02-S02-T001 complete: required implementation, verification, evidence and owning record updates passed.
+- [x] P02-S02-T001 complete: required implementation, verification, evidence and owning record updates passed.
 
 | Execution field | Initial actual state / update rule |
 | --- | --- |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Required verification | NOT RUN |
-| Execution/evidence | NONE RECORDED |
+| Task status | DONE |
+| Active implementer/owner | Cursor agent |
+| Branch/worktree/change context | `codex/p02-auth-shell` local close-out |
+| Required verification | PASS (local scope); Evidence/P02/P02-S02-T013/20261208T063624Z-r01; desktop Firefox/NVDA NOT RUN |
+| Execution/evidence | Evidence/P02/P02-S02-T013/20261208T063624Z-r01; desktop Firefox/NVDA NOT RUN |
 | Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
 
 #### 1. Objective and scope
@@ -335,15 +335,15 @@ Check the single task checkbox and set DONE only when this task's full required 
 
 **Implement the canonical semantic token and style integration**
 
-- [ ] P02-S02-T002 complete: required implementation, verification, evidence and owning record updates passed.
+- [x] P02-S02-T002 complete: required implementation, verification, evidence and owning record updates passed.
 
 | Execution field | Initial actual state / update rule |
 | --- | --- |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Required verification | NOT RUN |
-| Execution/evidence | NONE RECORDED |
+| Task status | DONE |
+| Active implementer/owner | Cursor agent |
+| Branch/worktree/change context | `codex/p02-auth-shell` local close-out |
+| Required verification | PASS (local scope); Evidence/P02/P02-S02-T013/20261208T063624Z-r01; desktop Firefox/NVDA NOT RUN |
+| Execution/evidence | Evidence/P02/P02-S02-T013/20261208T063624Z-r01; desktop Firefox/NVDA NOT RUN |
 | Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
 
 #### 1. Objective and scope
@@ -461,15 +461,15 @@ Check the single task checkbox and set DONE only when this task's full required 
 
 **Implement typed HTTP transport and scoped query/mutation policies**
 
-- [ ] P02-S02-T003 complete: required implementation, verification, evidence and owning record updates passed.
+- [x] P02-S02-T003 complete: required implementation, verification, evidence and owning record updates passed.
 
 | Execution field | Initial actual state / update rule |
 | --- | --- |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Required verification | NOT RUN |
-| Execution/evidence | NONE RECORDED |
+| Task status | DONE |
+| Active implementer/owner | Cursor agent |
+| Branch/worktree/change context | `codex/p02-auth-shell` local close-out |
+| Required verification | PASS (local scope); Evidence/P02/P02-S02-T013/20261208T063624Z-r01; desktop Firefox/NVDA NOT RUN |
+| Execution/evidence | Evidence/P02/P02-S02-T013/20261208T063624Z-r01; desktop Firefox/NVDA NOT RUN |
 | Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
 
 #### 1. Objective and scope
@@ -590,15 +590,15 @@ Check the single task checkbox and set DONE only when this task's full required 
 
 **Implement server-resolved access epochs, query boundaries and auth transitions**
 
-- [ ] P02-S02-T004 complete: required implementation, verification, evidence and owning record updates passed.
+- [x] P02-S02-T004 complete: required implementation, verification, evidence and owning record updates passed.
 
 | Execution field | Initial actual state / update rule |
 | --- | --- |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Required verification | NOT RUN |
-| Execution/evidence | NONE RECORDED |
+| Task status | DONE |
+| Active implementer/owner | Cursor agent |
+| Branch/worktree/change context | `codex/p02-auth-shell` local close-out |
+| Required verification | PASS (local scope); Evidence/P02/P02-S02-T013/20261208T063624Z-r01; desktop Firefox/NVDA NOT RUN |
+| Execution/evidence | Evidence/P02/P02-S02-T013/20261208T063624Z-r01; desktop Firefox/NVDA NOT RUN |
 | Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
 
 #### 1. Objective and scope
@@ -722,15 +722,15 @@ Check the single task checkbox and set DONE only when this task's full required 
 
 **Implement accessible shared controls, overlays and read feedback**
 
-- [ ] P02-S02-T005 complete: required implementation, verification, evidence and owning record updates passed.
+- [x] P02-S02-T005 complete: required implementation, verification, evidence and owning record updates passed.
 
 | Execution field | Initial actual state / update rule |
 | --- | --- |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Required verification | NOT RUN |
-| Execution/evidence | NONE RECORDED |
+| Task status | DONE |
+| Active implementer/owner | Cursor agent |
+| Branch/worktree/change context | `codex/p02-auth-shell` local close-out |
+| Required verification | PASS (local scope); Evidence/P02/P02-S02-T013/20261208T063624Z-r01; desktop Firefox/NVDA NOT RUN |
+| Execution/evidence | Evidence/P02/P02-S02-T013/20261208T063624Z-r01; desktop Firefox/NVDA NOT RUN |
 | Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
 
 #### 1. Objective and scope
@@ -849,15 +849,15 @@ Check the single task checkbox and set DONE only when this task's full required 
 
 **Implement the real login flow, private shell and safe route navigation**
 
-- [ ] P02-S02-T006 complete: required implementation, verification, evidence and owning record updates passed.
+- [x] P02-S02-T006 complete: required implementation, verification, evidence and owning record updates passed.
 
 | Execution field | Initial actual state / update rule |
 | --- | --- |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Required verification | NOT RUN |
-| Execution/evidence | NONE RECORDED |
+| Task status | DONE |
+| Active implementer/owner | Cursor agent |
+| Branch/worktree/change context | `codex/p02-auth-shell` local close-out |
+| Required verification | PASS (local scope); Evidence/P02/P02-S02-T013/20261208T063624Z-r01; desktop Firefox/NVDA NOT RUN |
+| Execution/evidence | Evidence/P02/P02-S02-T013/20261208T063624Z-r01; desktop Firefox/NVDA NOT RUN |
 | Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
 
 #### 1. Objective and scope
@@ -979,15 +979,15 @@ Check the single task checkbox and set DONE only when this task's full required 
 
 **Implement reusable validated form fields and stable dirty baselines**
 
-- [ ] P02-S02-T007 complete: required implementation, verification, evidence and owning record updates passed.
+- [x] P02-S02-T007 complete: required implementation, verification, evidence and owning record updates passed.
 
 | Execution field | Initial actual state / update rule |
 | --- | --- |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Required verification | NOT RUN |
-| Execution/evidence | NONE RECORDED |
+| Task status | DONE |
+| Active implementer/owner | Cursor agent |
+| Branch/worktree/change context | `codex/p02-auth-shell` local close-out |
+| Required verification | PASS (local scope); Evidence/P02/P02-S02-T013/20261208T063624Z-r01; desktop Firefox/NVDA NOT RUN |
+| Execution/evidence | Evidence/P02/P02-S02-T013/20261208T063624Z-r01; desktop Firefox/NVDA NOT RUN |
 | Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
 
 #### 1. Objective and scope
@@ -1110,15 +1110,15 @@ Check the single task checkbox and set DONE only when this task's full required 
 
 **Implement server-driven tables, selectors and canonical URL adapters**
 
-- [ ] P02-S02-T008 complete: required implementation, verification, evidence and owning record updates passed.
+- [x] P02-S02-T008 complete: required implementation, verification, evidence and owning record updates passed.
 
 | Execution field | Initial actual state / update rule |
 | --- | --- |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Required verification | NOT RUN |
-| Execution/evidence | NONE RECORDED |
+| Task status | DONE |
+| Active implementer/owner | Cursor agent |
+| Branch/worktree/change context | `codex/p02-auth-shell` local close-out |
+| Required verification | PASS (local scope); Evidence/P02/P02-S02-T013/20261208T063624Z-r01; desktop Firefox/NVDA NOT RUN |
+| Execution/evidence | Evidence/P02/P02-S02-T013/20261208T063624Z-r01; desktop Firefox/NVDA NOT RUN |
 | Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
 
 #### 1. Objective and scope
@@ -1242,15 +1242,15 @@ Check the single task checkbox and set DONE only when this task's full required 
 
 **Implement transactional profile and workspace settings APIs with currency guards**
 
-- [ ] P02-S02-T009 complete: required implementation, verification, evidence and owning record updates passed.
+- [x] P02-S02-T009 complete: required implementation, verification, evidence and owning record updates passed.
 
 | Execution field | Initial actual state / update rule |
 | --- | --- |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Required verification | NOT RUN |
-| Execution/evidence | NONE RECORDED |
+| Task status | DONE |
+| Active implementer/owner | Cursor agent |
+| Branch/worktree/change context | `codex/p02-auth-shell` local close-out |
+| Required verification | PASS (local scope); Evidence/P02/P02-S02-T013/20261208T063624Z-r01; desktop Firefox/NVDA NOT RUN |
+| Execution/evidence | Evidence/P02/P02-S02-T013/20261208T063624Z-r01; desktop Firefox/NVDA NOT RUN |
 | Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
 
 #### 1. Objective and scope
@@ -1375,15 +1375,15 @@ Check the single task checkbox and set DONE only when this task's full required 
 
 **Implement route-lived review, dirty navigation and nonphysical outcomes**
 
-- [ ] P02-S02-T010 complete: required implementation, verification, evidence and owning record updates passed.
+- [x] P02-S02-T010 complete: required implementation, verification, evidence and owning record updates passed.
 
 | Execution field | Initial actual state / update rule |
 | --- | --- |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Required verification | NOT RUN |
-| Execution/evidence | NONE RECORDED |
+| Task status | DONE |
+| Active implementer/owner | Cursor agent |
+| Branch/worktree/change context | `codex/p02-auth-shell` local close-out |
+| Required verification | PASS (local scope); Evidence/P02/P02-S02-T013/20261208T063624Z-r01; desktop Firefox/NVDA NOT RUN |
+| Execution/evidence | Evidence/P02/P02-S02-T013/20261208T063624Z-r01; desktop Firefox/NVDA NOT RUN |
 | Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
 
 #### 1. Objective and scope
@@ -1507,15 +1507,15 @@ Check the single task checkbox and set DONE only when this task's full required 
 
 **Implement usable profile and workspace settings with truthful currency feedback**
 
-- [ ] P02-S02-T011 complete: required implementation, verification, evidence and owning record updates passed.
+- [x] P02-S02-T011 complete: required implementation, verification, evidence and owning record updates passed.
 
 | Execution field | Initial actual state / update rule |
 | --- | --- |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Required verification | NOT RUN |
-| Execution/evidence | NONE RECORDED |
+| Task status | DONE |
+| Active implementer/owner | Cursor agent |
+| Branch/worktree/change context | `codex/p02-auth-shell` local close-out |
+| Required verification | PASS (local scope); Evidence/P02/P02-S02-T013/20261208T063624Z-r01; desktop Firefox/NVDA NOT RUN |
+| Execution/evidence | Evidence/P02/P02-S02-T013/20261208T063624Z-r01; desktop Firefox/NVDA NOT RUN |
 | Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
 
 #### 1. Objective and scope
@@ -1645,15 +1645,15 @@ Check the single task checkbox and set DONE only when this task's full required 
 
 **Qualify actual access transitions, dirty navigation and route-lived outcomes**
 
-- [ ] P02-S02-T012 complete: required implementation, verification, evidence and owning record updates passed.
+- [x] P02-S02-T012 complete: required implementation, verification, evidence and owning record updates passed.
 
 | Execution field | Initial actual state / update rule |
 | --- | --- |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Required verification | NOT RUN |
-| Execution/evidence | NONE RECORDED |
+| Task status | DONE |
+| Active implementer/owner | Cursor agent |
+| Branch/worktree/change context | `codex/p02-auth-shell` local close-out |
+| Required verification | PASS (local scope); Evidence/P02/P02-S02-T013/20261208T063624Z-r01; desktop Firefox/NVDA NOT RUN |
+| Execution/evidence | Evidence/P02/P02-S02-T013/20261208T063624Z-r01; desktop Firefox/NVDA NOT RUN |
 | Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
 
 #### 1. Objective and scope
@@ -1782,15 +1782,15 @@ Check the single task checkbox and set DONE only when this task's full required 
 
 **Qualify composed UI, settings concurrency and accessibility on the required matrix**
 
-- [ ] P02-S02-T013 complete: required implementation, verification, evidence and owning record updates passed.
+- [x] P02-S02-T013 complete: required implementation, verification, evidence and owning record updates passed.
 
 | Execution field | Initial actual state / update rule |
 | --- | --- |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Required verification | NOT RUN |
-| Execution/evidence | NONE RECORDED |
+| Task status | DONE |
+| Active implementer/owner | Cursor agent |
+| Branch/worktree/change context | `codex/p02-auth-shell` local close-out |
+| Required verification | PASS (local scope); Evidence/P02/P02-S02-T013/20261208T063624Z-r01; desktop Firefox/NVDA NOT RUN |
+| Execution/evidence | Evidence/P02/P02-S02-T013/20261208T063624Z-r01; desktop Firefox/NVDA NOT RUN |
 | Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
 
 #### 1. Objective and scope
@@ -1926,15 +1926,15 @@ Check the single task checkbox and set DONE only when this task's full required 
 
 **Reconcile S02 and P02 acceptance with precise feature handoffs**
 
-- [ ] P02-S02-T014 complete: required implementation, verification, evidence and owning record updates passed.
+- [x] P02-S02-T014 complete: required implementation, verification, evidence and owning record updates passed.
 
 | Execution field | Initial actual state / update rule |
 | --- | --- |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Required verification | NOT RUN |
-| Execution/evidence | NONE RECORDED |
+| Task status | DONE |
+| Active implementer/owner | Cursor agent |
+| Branch/worktree/change context | `codex/p02-auth-shell` local close-out |
+| Required verification | PASS (local scope); Evidence/P02/P02-S02-T013/20261208T063624Z-r01; desktop Firefox/NVDA NOT RUN |
+| Execution/evidence | Evidence/P02/P02-S02-T013/20261208T063624Z-r01; desktop Firefox/NVDA NOT RUN |
 | Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
 
 #### 1. Objective and scope

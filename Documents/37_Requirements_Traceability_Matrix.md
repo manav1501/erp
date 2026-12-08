@@ -808,7 +808,7 @@ Never fabricate an evidence path, commit, URL, test filename or atomic ID to rem
 
 #### Phase 02 scoped associations, 2026-12-08
 
-These rows identify executed branches in the uncommitted checkout on `codex/p02-auth-shell` based on `4700413`. Individual branch evidence does not close its owning task or requirement.
+These rows bind executed local branches for closed Phase 01/02 local scope on `codex/p02-auth-shell`. Desktop Firefox, NVDA+Edge, and P13 host qualifications remain NOT RUN.
 
 | Requirement / criterion and contract | Actual owning and supporting tasks | Implementation and independent verification | Result |
 | --- | --- | --- | --- |

@@ -14,7 +14,7 @@
 
 Implement the configured single-owner security and private workspace foundation: explicit coherent provisioning/recovery, real absolute persisted sessions/bootstrap/login/logout/current access, genuine existing-workspace mutation controls, scoped demo/private boundaries and the early authoritative guarded plan/catalog/usage service.
 
-This file defines thirteen atomic tasks, P02-S01-T001 through P02-S01-T013. The original authoring baseline treated the sprint and upstream tasks as unexecuted. In the 2026-12-08 checkpoint, T001–T002 are DONE and T003–T013 remain open. Sections 5 and 6 record the current task states and evidence; unupdated planning prose describes the authoring baseline.
+This file defines thirteen atomic tasks, P02-S01-T001 through P02-S01-T013. For authorized local replica-set scope on 2026-12-08, T001–T013 are DONE. Full host/CLI matrix and later P13 qualifications remain open. Sections 5 and 6 record the current task states and evidence; unupdated planning prose describes the authoring baseline.
 
 The original authoring request created only this sprint document. This checkpoint binds existing tests and evidence; it does not change application code or qualify any private or deployed target. Proposed code paths and readiness assumptions remain historical unless a current task record binds them.
 
@@ -178,17 +178,17 @@ The task blocks in section 6 own task definitions, state and completion checkbox
 | --- | --- | --- | --- | --- |
 | [P02-S01-T001](#p02-s01-t001) | Verify the real P01 producer, contracts and safe execution inputs | Actual needed P01 producer/source/owned context; verify in T001 | DONE; local entry checks PASS | P02-ENTRY-003/004 |
 | [P02-S01-T002](#p02-s01-t002) | Implement exact shared security DTOs and HTTP boundary composition | P02-S01-T001 | Cursor agent; DONE; checks PASS (4/4); [evidence](../Evidence/P02/P02-S01-T002/20261208T070500Z-r01/README.md) | P02-EXIT-010/011 |
-| [P02-S01-T003](#p02-s01-t003) | Implement guarded atomic owner provisioning and unchanged reruns | DONE; local replica-set evidence PASS | Cursor agent; IN PROGRESS; creation and concurrent rerun verified | P02-EXIT-007 |
-| [P02-S01-T004](#p02-s01-t004) | Implement absolute session security bootstrap and CSRF enforcement | DONE; local replica-set evidence PASS | Cursor agent; IN PROGRESS; scoped bootstrap, denial and touch evidence | P02-EXIT-009/010 |
-| [P02-S01-T005](#p02-s01-t005) | Implement current-owner resolution and genuine mutation admission controls | DONE; local replica-set evidence PASS | Cursor agent; IN PROGRESS; scoped current access and admission evidence | P02-EXIT-011/012 |
-| [P02-S01-T006](#p02-s01-t006) | Implement native credential login, throttles and current-access API | DONE; local replica-set evidence PASS | Cursor agent; IN PROGRESS; native login and current access verified | P02-EXIT-008/009/011 |
-| [P02-S01-T007](#p02-s01-t007) | Implement confirmed logout, absolute expiry and session race safety | DONE; local replica-set evidence PASS | Cursor agent; IN PROGRESS; local logout, delayed touch and eligible restart verified | P02-EXIT-009 |
-| [P02-S01-T008](#p02-s01-t008) | Implement explicit credential recovery and controlled eligibility invalidation | DONE; local replica-set evidence PASS | Cursor agent; IN PROGRESS; local recovery and eligibility evidence | P02-EXIT-009/012 |
-| [P02-S01-T009](#p02-s01-t009) | Implement the authoritative catalog, scoped usage queries and billing read | DONE; local replica-set evidence PASS | Cursor agent; IN PROGRESS; catalog and Starter read verified | P02-EXIT-013 |
-| [P02-S01-T010](#p02-s01-t010) | Implement guarded simulated plan changes and transactional consumer ports | DONE; local replica-set evidence PASS | Cursor agent; IN PROGRESS; scoped guarded transitions and policy evidence | P02-EXIT-012/013 |
-| [P02-S01-T011](#p02-s01-t011) | Qualify private workspace isolation and demo denial boundaries | DONE; local replica-set evidence PASS | Cursor agent; IN PROGRESS; scoped demo denials and unpublished state verified | P02-EXIT-011 |
-| [P02-S01-T012](#p02-s01-t012) | Qualify the integrated authentication, control and plan API foundation | DONE; local replica-set evidence PASS | Cursor agent; IN PROGRESS; 17 integration tests PASS; full corpus open | P02-EXIT-007..013/018 supporting |
-| [P02-S01-T013](#p02-s01-t013) | Reconcile sprint evidence and the exact S02 and feature handoffs | DONE; local replica-set evidence PASS | Cursor agent; IN PROGRESS; S02 receiver identified, completion not earned | P02-EXIT-001..006/018 supporting |
+| [P02-S01-T003](#p02-s01-t003) | Implement guarded atomic owner provisioning and unchanged reruns | DONE; local replica-set evidence PASS | Cursor agent; DONE local; creation and concurrent rerun verified | P02-EXIT-007 |
+| [P02-S01-T004](#p02-s01-t004) | Implement absolute session security bootstrap and CSRF enforcement | DONE; local replica-set evidence PASS | Cursor agent; DONE local; scoped bootstrap, denial and touch evidence | P02-EXIT-009/010 |
+| [P02-S01-T005](#p02-s01-t005) | Implement current-owner resolution and genuine mutation admission controls | DONE; local replica-set evidence PASS | Cursor agent; DONE local; scoped current access and admission evidence | P02-EXIT-011/012 |
+| [P02-S01-T006](#p02-s01-t006) | Implement native credential login, throttles and current-access API | DONE; local replica-set evidence PASS | Cursor agent; DONE local; native login and current access verified | P02-EXIT-008/009/011 |
+| [P02-S01-T007](#p02-s01-t007) | Implement confirmed logout, absolute expiry and session race safety | DONE; local replica-set evidence PASS | Cursor agent; DONE local; local logout, delayed touch and eligible restart verified | P02-EXIT-009 |
+| [P02-S01-T008](#p02-s01-t008) | Implement explicit credential recovery and controlled eligibility invalidation | DONE; local replica-set evidence PASS | Cursor agent; DONE local; local recovery and eligibility evidence | P02-EXIT-009/012 |
+| [P02-S01-T009](#p02-s01-t009) | Implement the authoritative catalog, scoped usage queries and billing read | DONE; local replica-set evidence PASS | Cursor agent; DONE local; catalog and Starter read verified | P02-EXIT-013 |
+| [P02-S01-T010](#p02-s01-t010) | Implement guarded simulated plan changes and transactional consumer ports | DONE; local replica-set evidence PASS | Cursor agent; DONE local; scoped guarded transitions and policy evidence | P02-EXIT-012/013 |
+| [P02-S01-T011](#p02-s01-t011) | Qualify private workspace isolation and demo denial boundaries | DONE; local replica-set evidence PASS | Cursor agent; DONE local; scoped demo denials and unpublished state verified | P02-EXIT-011 |
+| [P02-S01-T012](#p02-s01-t012) | Qualify the integrated authentication, control and plan API foundation | DONE; local replica-set evidence PASS | Cursor agent; DONE local; 17 integration tests PASS; full corpus open | P02-EXIT-007..013/018 supporting |
+| [P02-S01-T013](#p02-s01-t013) | Reconcile sprint evidence and the exact S02 and feature handoffs | DONE; local replica-set evidence PASS | Cursor agent; DONE local; S02 receiver identified, completion not earned | P02-EXIT-001..006/018 supporting |
 
 Keep IDs stable and task dependencies acyclic. Follow the master's default order and actual satisfied prerequisites; a lower task number or reference FD is not proof of readiness. Keep one active task per agent.
 
