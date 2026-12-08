@@ -1,25 +1,70 @@
 import { Router } from 'express';
 import type { AppConfig } from '../config/env.js';
+import { ApiProblem, methods } from './apiResponse.js';
+import { mountAccessRoutes, type AccessDependencies } from '../modules/auth/accessRoutes.js';
+import { mountWorkspaceRoutes } from '../modules/workspaces/settingsRoutes.js';
 
-export function createRouter(config: AppConfig): Router {
-  const router = Router();
+const demoWrites = [
+  /^\/(?:products|suppliers|customers|warehouses)(?:\/[0-9a-f]{24}(?:\/archive)?)?$/,
+  /^\/warehouses\/[0-9a-f]{24}\/bins(?:\/[0-9a-f]{24}(?:\/archive)?)?$/,
+  /^\/purchase-orders(?:\/[0-9a-f]{24}(?:\/(?:issue|cancel|close-remainder|receipts))?)?$/,
+  /^\/receipts$/,
+  /^\/sales-orders(?:\/[0-9a-f]{24}(?:\/(?:confirm|pick|shipments|cancel))?)?$/,
+  /^\/transfers(?:\/[0-9a-f]{24}(?:\/(?:dispatch|receive|cancel))?)?$/,
+  /^\/stock-counts(?:\/[0-9a-f]{24}(?:\/(?:review|recount|cancel|post))?)?$/,
+  /^\/(?:billing\/change-plan|workspace|me)$/,
+];
 
-  router.get('/health', (_req, res) => {
-    if (config.STOCKROOM_SERVE_MODE === 'maintenance') {
-      res.status(200).json({
-        status: 'maintenance',
-        environment: config.STOCKROOM_ENVIRONMENT,
-        database: 'not_probed',
+export function createRouter(
+  config: AppConfig,
+  access?: Omit<AccessDependencies, 'config'>,
+): Router {
+  const router = Router({ caseSensitive: true, strict: true });
+
+  methods(router, '/health', {
+    GET: (_req, res) => {
+      if (config.STOCKROOM_SERVE_MODE === 'maintenance') {
+        res.status(200).json({
+          status: 'maintenance',
+          environment: config.STOCKROOM_ENVIRONMENT,
+          database: 'not_probed',
+        });
+        return;
+      }
+
+      if (access) {
+        res.status(200).json({ status: 'ready', mode: 'open' });
+        return;
+      }
+      res.status(503).json({
+        status: 'not_ready',
+        reason: 'Open mode is unavailable',
       });
-      return;
-    }
-
-    // Open mode still requires later P02 owner/session wiring before private admission.
-    res.status(503).json({
-      status: 'not_ready',
-      reason: 'Open mode prerequisites (owner/session/schema) are not established in P01-S01',
-    });
+    },
   });
 
+  router.use('/demo', (req, _res, next) => {
+    if (
+      ['GET', 'HEAD', 'POST'].includes(req.method) &&
+      /^\/reports\/(?:current-inventory|low-stock|outstanding-purchases|movements)\/export$/.test(
+        req.path,
+      )
+    ) {
+      return next(
+        new ApiProblem(403, 'DEMO_EXPORT_DISABLED', 'CSV export is unavailable in demo mode.'),
+      );
+    }
+    if (
+      ['POST', 'PATCH', 'PUT', 'DELETE'].includes(req.method) &&
+      demoWrites.some((pattern) => pattern.test(req.path))
+    ) {
+      return next(new ApiProblem(403, 'DEMO_READ_ONLY', 'The demo workspace is read-only.'));
+    }
+    next();
+  });
+  if (config.STOCKROOM_SERVE_MODE === 'open' && access) {
+    const deps = { ...access, config };
+    mountWorkspaceRoutes(router, deps, mountAccessRoutes(router, deps));
+  }
   return router;
 }

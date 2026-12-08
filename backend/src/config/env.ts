@@ -1,6 +1,24 @@
 import { z } from 'zod';
+import { isIP } from 'node:net';
 
 const ObjectIdHex = z.string().regex(/^[0-9a-f]{24}$/);
+const Cidr = z.string().refine((value) => {
+  const [ip, mask, extra] = value.split('/');
+  if (!ip || !mask || extra !== undefined || !/^[1-9][0-9]{0,2}$/.test(mask)) return false;
+  const family = isIP(ip);
+  return family === 4 ? Number(mask) <= 32 : family === 6 && Number(mask) <= 128;
+});
+const Cidrs = z
+  .string()
+  .transform((value, context): unknown => {
+    try {
+      return JSON.parse(value) as unknown;
+    } catch {
+      context.addIssue({ code: 'custom', message: 'Supply a JSON array of literal CIDRs' });
+      return undefined;
+    }
+  })
+  .pipe(z.array(Cidr).min(1).max(32));
 
 const OriginSchema = z
   .string()
@@ -40,6 +58,12 @@ const EnvSchema = z
       .transform((value) => value === 'true'),
     STOCKROOM_DEMO_WORKSPACE_ID: ObjectIdHex.optional(),
     STOCKROOM_TRUST_PROXY_MODE: z.enum(['off', 'cidr', 'hops']).default('off'),
+    STOCKROOM_TRUST_PROXY_CIDRS: Cidrs.optional(),
+    STOCKROOM_TRUST_PROXY_HOPS: z
+      .string()
+      .regex(/^[1-4]$/)
+      .transform(Number)
+      .optional(),
     STOCKROOM_LOG_LEVEL: z.enum(['debug', 'info', 'warn', 'error']).default('info'),
     STOCKROOM_RELEASE_ID: z
       .string()
@@ -47,6 +71,17 @@ const EnvSchema = z
       .optional(),
   })
   .superRefine((value, ctx) => {
+    const proxy = value.STOCKROOM_TRUST_PROXY_MODE;
+    if (
+      (proxy === 'cidr') !== (value.STOCKROOM_TRUST_PROXY_CIDRS !== undefined) ||
+      (proxy === 'hops') !== (value.STOCKROOM_TRUST_PROXY_HOPS !== undefined)
+    ) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['STOCKROOM_TRUST_PROXY_MODE'],
+        message: 'Supply only the settings for the selected proxy mode',
+      });
+    }
     if (value.STOCKROOM_SERVE_MODE === 'open') {
       if (!value.STOCKROOM_MONGODB_URI) {
         ctx.addIssue({
@@ -117,12 +152,14 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
     'STOCKROOM_DEMO_ENABLED',
     'STOCKROOM_DEMO_WORKSPACE_ID',
     'STOCKROOM_TRUST_PROXY_MODE',
+    'STOCKROOM_TRUST_PROXY_CIDRS',
+    'STOCKROOM_TRUST_PROXY_HOPS',
     'STOCKROOM_LOG_LEVEL',
     'STOCKROOM_RELEASE_ID',
   ]);
 
   for (const key of Object.keys(env)) {
-    if (key.startsWith('STOCKROOM_') && !knownKeys.has(key) && !key.endsWith('_FILE')) {
+    if (key.startsWith('STOCKROOM_') && !knownKeys.has(key)) {
       throw new Error(`Unknown STOCKROOM_ environment key: ${key}`);
     }
   }

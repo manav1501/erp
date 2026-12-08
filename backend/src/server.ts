@@ -1,17 +1,73 @@
 import { loadConfig } from './config/env.js';
 import { createApp } from './app.js';
 import { createLogger } from './infrastructure/logging/logger.js';
+import { ObjectId } from 'mongodb';
+import { connectDatabase, disconnectDatabase } from './infrastructure/database/client.js';
+import { drainCoreTransactions } from './infrastructure/database/transactionRunner.js';
+import { createMongoSessionStore } from './infrastructure/sessions/mongoSessionStore.js';
+import { makeDummyHash } from './modules/auth/credentials.js';
+import { readCurrentOwner } from './modules/auth/ownerRepository.js';
+import { setupVerifiedSchema } from './scripts/database/setupDatabase.js';
+import { readSecret } from './scripts/ownerCommand.js';
 
 /**
  * Process entry. Explicit startup only — no implicit schema/seed/reset.
  * Connected DB/session wiring is established in P01-S02 / P02.
  */
 async function main(): Promise<void> {
-  const config = loadConfig();
+  const environment = { ...process.env };
+  for (const name of ['STOCKROOM_MONGODB_URI', 'STOCKROOM_SESSION_SECRETS']) {
+    if (environment[name + '_FILE'] !== undefined) {
+      environment[name] = await readSecret(name, environment);
+      delete environment[name + '_FILE'];
+    }
+  }
+  const config = loadConfig(environment);
   const logger = createLogger(config);
-  const app = createApp({ config, logger });
+  const db =
+    config.STOCKROOM_SERVE_MODE === 'open'
+      ? await connectDatabase({
+          uri: config.STOCKROOM_MONGODB_URI!,
+          dbName: config.STOCKROOM_DB_NAME!,
+        })
+      : undefined;
+  let access;
+  try {
+    if (db) {
+      await setupVerifiedSchema(db.db, 'verify');
+      const binding = {
+        workspaceId: new ObjectId(config.STOCKROOM_PRIVATE_WORKSPACE_ID!),
+        userId: new ObjectId(config.STOCKROOM_OWNER_USER_ID!),
+      };
+      if (!(await readCurrentOwner(db.db, binding)))
+        throw new Error('Configured owner access is unavailable');
+      const store = createMongoSessionStore({
+        client: db.mongoClient,
+        dbName: db.db.databaseName,
+        ttlSeconds: 8 * 60 * 60,
+      });
+      await new Promise<void>((resolve, reject) =>
+        store.get('startup-readiness', (error) => (error ? reject(error) : resolve())),
+      );
+      access = {
+        client: db.mongoClient,
+        db: db.db,
+        binding,
+        store,
+        dummyHash: await makeDummyHash(),
+        now: Date.now,
+      };
+    }
+  } catch (error) {
+    if (db) await disconnectDatabase(db);
+    throw error;
+  }
+  const app = createApp(access ? { config, logger, access } : { config, logger });
 
-  const host = config.STOCKROOM_ENVIRONMENT === 'local' ? '127.0.0.1' : '0.0.0.0';
+  const host =
+    config.STOCKROOM_ENVIRONMENT === 'local' || config.STOCKROOM_ENVIRONMENT === 'test'
+      ? '127.0.0.1'
+      : '0.0.0.0';
   const server = app.listen(config.PORT, host, () => {
     logger.info(
       {
@@ -26,15 +82,25 @@ async function main(): Promise<void> {
 
   const shutdown = (signal: string) => {
     logger.info({ signal }, 'Shutting down');
-    server.close(() => process.exit(0));
+    server.close(() => {
+      void (async () => {
+        if (db) {
+          await drainCoreTransactions(db.mongoClient);
+          await disconnectDatabase(db);
+        }
+      })().catch(() => {
+        process.exitCode = 1;
+      });
+    });
   };
 
   process.on('SIGINT', () => shutdown('SIGINT'));
   process.on('SIGTERM', () => shutdown('SIGTERM'));
 }
 
-main().catch((error: unknown) => {
-  const message = error instanceof Error ? error.message : 'Unknown startup failure';
-  console.error(message);
-  process.exit(1);
+main().catch(() => {
+  console.error(
+    'Stockroom startup could not complete. Check the runtime configuration and database readiness.',
+  );
+  process.exitCode = 1;
 });

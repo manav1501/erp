@@ -13,7 +13,7 @@ export type CreateSessionStoreInput = {
  * stringify:true, timestamps:false, touchAfter:0, native TTL.
  */
 export function createMongoSessionStore(input: CreateSessionStoreInput) {
-  return MongoStore.create({
+  const store = MongoStore.create({
     client: input.client,
     dbName: input.dbName,
     collectionName: 'sessions',
@@ -22,4 +22,15 @@ export function createMongoSessionStore(input: CreateSessionStoreInput) {
     ttl: input.ttlSeconds,
     autoRemove: 'native',
   });
+  const touch = store.touch.bind(store);
+  store.touch = (id, data, done) => {
+    if (!data.expiresAt) return touch(id, data, done);
+    // express-session resets its in-memory Cookie before calling touch.
+    return touch(
+      id,
+      { ...data, cookie: { ...data.cookie, expires: new Date(data.expiresAt) } },
+      done,
+    );
+  };
+  return store;
 }
