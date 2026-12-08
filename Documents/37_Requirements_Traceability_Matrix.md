@@ -806,6 +806,18 @@ A requirement can need several tasks/tests; one task can serve several requireme
 
 Never fabricate an evidence path, commit, URL, test filename or atomic ID to remove UNBOUND. Content review of this matrix may pass while all application requirements stay NOT STARTED/NOT RUN.
 
+#### Phase 02 scoped associations, 2026-12-08
+
+These rows identify executed branches in the uncommitted checkout on `codex/p02-auth-shell` based on `4700413`. Individual branch evidence does not close its owning task or requirement.
+
+| Requirement / criterion and contract | Actual owning and supporting tasks | Implementation and independent verification | Result |
+| --- | --- | --- | --- |
+| NFR-005, AS-018-C01/C06/C07, D31 §§4/15/16, D34 and D35 | P02-S01-T001, P01-S02-T004/T007/T009 | Inspected compiled packages, schema setup, test target guards, session adapter and Core runner. Independent local tests observed isolated ownership, after-write rollback, deadline refusal, commit retry and preserved uncertainty. | PASS and T001 DONE for isolated entry. [Entry evidence](Implementation/Evidence/P02/P02-S01-T001/20261208T063330Z-r01/README.md) |
+| FR-ACC-001/002, AS-014-C01 through C04, D12 §§5–8, D29 §14, D30 §7 | P02-S01-T003/T004/T006/T007/T008/T012 | Owner and access services. `owner.access.test.ts` verifies guarded provisioning, persistent token rotation, exact adapter expiry, delayed touch after logout, and earlier-session invalidation after recovery. `runtime.restart.test.ts` verifies the eligible session across a restart of the compiled API. | PASS for these local branches. [Replica-set evidence](Implementation/Evidence/P02/P02-S01-T012/20261208T062707Z-r01/README.md) |
+| FR-ACC-003, BR-005, AS-015-C01/C06, D12 §§9–10, D29 §5.2, D31 §6 | P02-S02-T009/T011 | Transactional workspace and profile saves. API assertions verify stale revision and whole-card rejection with a zero-valued currency-bearing product. Browser assertions verify independent profile save, explicit currency review and authoritative reload. | PASS for these branches. [Replica-set evidence](Implementation/Evidence/P02/P02-S01-T012/20261208T062707Z-r01/README.md) · [Browser evidence](Implementation/Evidence/P02/P02-S02-T013/20261208T062707Z-r01/README.md) |
+| FR-ACC-004, NFR-008, AS-010-C05, AS-017-C07/C08, D07 and D28 §6 | P02-S02-T004/T010/T012 | Access boundary and settings coordinator. `owner-access-lifecycle.spec.mts` suppresses real accepted save delivery, observes one dispatch, reconciles through fresh read, and verifies another tab retires after confirmed logout. | PASS in Chromium for those branches. [Browser evidence](Implementation/Evidence/P02/P02-S02-T013/20261208T062707Z-r01/README.md) |
+| NFR-006, AS-017-C09/C10, D34 §§11/13 | P02-S02-T013 | Available automated channels and widths are recorded in the browser run. Manual NVDA with Edge and current desktop Firefox are unqualified. | NOT RUN for the missing lanes. [Browser evidence](Implementation/Evidence/P02/P02-S02-T013/20261208T062707Z-r01/README.md) |
+
 ### 14.2 Forward and reverse update procedure
 
 1. Identify changed requirements/children and exact owning behavior/data/API/consistency/UI/testing sections.

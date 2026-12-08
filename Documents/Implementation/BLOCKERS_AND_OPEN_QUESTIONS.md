@@ -179,6 +179,8 @@ These records consolidate existing G37/DEC/SG conditions; they do not close or r
 
 **Independent acceptance branches and actual traceability bindings remain unbound**
 
+2026-12-08 Phase 02 update. D37 §14.1 now binds the executed local API, replica-set and browser branches to the actual sprint tasks and evidence. P02-S02-T013 still requires a qualified current desktop Firefox lane and manual NVDA with Edge. The user-scope NVDA package had no applicable installer and runtime policy rejected the current Mozilla installer command. Automated tests ran with the installed Chrome and Edge channels and Playwright's matched Chromium, Firefox and WebKit. Keep the unrun lanes and remaining independent cases open. [Phase 02 browser evidence](Evidence/P02/P02-S02-T013/20261208T062707Z-r01/README.md)
+
 | Field | Current record |
 | --- | --- |
 | Status / recorded date | OPEN / 2026-12-03 (Asia/Calcutta); original discovery time not inferred |

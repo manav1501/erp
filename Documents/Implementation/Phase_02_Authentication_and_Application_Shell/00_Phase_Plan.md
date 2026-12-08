@@ -5,9 +5,9 @@
 > Date: 2026-12-04 (Asia/Calcutta)  
 > Location: Documents/Implementation/Phase_02_Authentication_and_Application_Shell/00_Phase_Plan.md  
 > Milestone(s): M1 - Foundation  
-> Implementation status: NOT STARTED  
+> Implementation status: IN PROGRESS, see the [current handoff](../HANDOFF.md)\
 > Phase exit verification: NOT RUN  
-> Atomic task/evidence bindings: UNBOUND until actual owning records exist.
+> Atomic task definitions: 27 across the two owning sprints. Actual verification bindings are recorded as checks run.
 
 ## 1. Phase purpose, outcomes and scope
 
@@ -164,10 +164,10 @@ Inspect the current repository, code/tests/constraints, applicable instructions 
 
 | Gate ID | Required entry capability/condition | Producer task/contract/target reference | Actual evidence / context | Result | Unmet condition / next action |
 | --- | --- | --- | --- | --- | --- |
-| P02-ENTRY-001 | Authorized execution scope, relevant real task/context and applicable instructions are established | Owning sprint/protocol context; actual task binding UNBOUND until authored | NONE RECORDED | NOT RUN | Establish before application execution; phase-plan authoring alone is not task assignment |
-| P02-ENTRY-002 | Required owning contracts and consumed producer capabilities are usable and verified for this phase's entry | Sections 2-3 and the master/schedule prerequisite references | NONE RECORDED | NOT RUN | Resolve only the missing dependency affecting the selected work; do not invent it |
-| P02-ENTRY-003 | Actual consumed P01 packages/config/app/schema/client/store/bounded runner/read/control/harness are available with real isolated proof | P01-S01 actual T001-T008 and P01-S02 actual T001-T010, especially T003-T009/T010 handoff | NONE RECORDED; upstream tasks NOT STARTED | NOT RUN | Verify actual required interfaces/evidence before dependent P02 execution; this plan authoring remains allowed |
-| P02-ENTRY-004 | Selected isolated test execution has explicit synthetic owner/workspace/profile inputs and exact target/run capability | D12/D29/D34/D35; P01 supervisor/constraints | NONE RECORDED | NOT RUN | Resolve safe test input/ownership before test/data action; no live private credential/currency/timezone inference |
+| P02-ENTRY-001 | Authorized execution scope, real task context and applicable instructions are established | Owning sprint and protocol | [Authorized plan](P02_CURSOR_IMPLEMENTATION_PLAN.md); [handoff](../HANDOFF.md) | PASS | Local Phase 02 execution |
+| P02-ENTRY-002 | Required owning contracts and consumed producer capabilities are usable for phase entry | Sections 2–3 and master/schedule prerequisites | [T001 entry evidence](../Evidence/P02/P02-S01-T001/20261208T063330Z-r01/README.md) | PASS | Isolated local scope |
+| P02-ENTRY-003 | Consumed packages, schema, client, session adapter, bounded runner, read/control primitives and harness are available with real isolated proof | P01-S01 and P01-S02, including the scoped foundation repairs | [T001 entry evidence](../Evidence/P02/P02-S01-T001/20261208T063330Z-r01/README.md) | PASS | Deployed topology and multi-member failover remain later |
+| P02-ENTRY-004 | Isolated test execution has explicit synthetic profile inputs and exact target/run capability | D12/D29/D34/D35 | [T001 entry evidence](../Evidence/P02/P02-S01-T001/20261208T063330Z-r01/README.md) | PASS | Synthetic profiles only |
 
 Entry gates contain conditions required before the consuming work begins. An internal task's future successful output is not a prerequisite to starting that same task. Place action-specific and earned exit conditions in sections 6 and 9.
 

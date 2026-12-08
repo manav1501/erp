@@ -2,11 +2,11 @@
 
 > Project: Stockroom - Inventory & Warehouse ERP  
 > Document version: 1.0.0  
-> Snapshot / last updated: 2026-12-07 (Asia/Calcutta)  
+> Snapshot / last updated: 2026-12-08 (Asia/Calcutta)\
 > Location: Documents/Implementation/PROGRESS.md  
-> Current stage: P01 DONE; ready for authorized P02  
-> Implementation status: P00 DONE; P01-S01 DONE; P01-S02 DONE  
-> Required runtime verification: S01 unit/native/Playwright PASS; S02 integration PASS (stockroom-local)  
+> Current stage: Phase 02 implementation and qualification\
+> Implementation status: P02 IN PROGRESS; S01 local verification open; S02-T001 next after S01 exits\
+> Required runtime verification: see the current handoff and scoped evidence\
 > Release disposition: OPEN; readiness not established
 
 ## 1. Purpose, authority and scope of this snapshot
@@ -20,6 +20,8 @@ This initial snapshot comes from read-only repository/file/Git inspection on the
 The current request creates only PROGRESS.md. It does not assign a task, execute an implementation phase, bind document 37, create missing controls, modify a sibling or authorize provisioning/seeding/deployment. Earlier documents' availability statements describe their own authoring dates; this inspected snapshot supersedes them for current availability without editing their historical text. Authored specifications have not thereby completed P00 or any application requirement.
 
 ## 2. Current execution context and headline totals
+
+As of 2026-12-08 the active checkout is `codex/p02-auth-shell` at `4700413` with uncommitted changes. P02-S01 is IN PROGRESS: T001–T002 are DONE (2 of 13); T003–T013 remain open. The [integrated local run](Evidence/P02/P02-S01-T012/20261208T070400Z-r01/README.md) passed 17 tests across six files but did not exercise the full required local corpus. Resume at T003; [P02-S02-T001](Phase_02_Authentication_and_Application_Shell/P02-S02_Design_System_Navigation_and_Workspace_Settings.md#p02-s02-t001) is the next sprint task after S01 exits. See the [current handoff](HANDOFF.md) for specific gaps. Other rows below may reflect earlier snapshots.
 
 | Field | Inspected current value |
 | --- | --- |
@@ -120,7 +122,7 @@ Every linked phase plan below is currently uncreated. Names, groupings and paths
 | --- | --- | --- | --- | --- | --- |
 | [P00 - Scope and contract baseline](Phase_00_Scope_and_Contract_Baseline/00_Phase_Plan.md) | M1 | P00-S01, P00-S02 | 14 / 14 | DONE | PASS (content/contract; no runtime) |
 | [P01 - Foundation and tooling](Phase_01_Foundation_and_Tooling/00_Phase_Plan.md) | M1 | P01-S01, P01-S02 | 0 / not established | NOT STARTED | NOT RUN |
-| [P02 - Authentication and application shell](Phase_02_Authentication_and_Application_Shell/00_Phase_Plan.md) | M1 | P02-S01, P02-S02 | 0 / not established | NOT STARTED | NOT RUN |
+| [P02 - Authentication and application shell](Phase_02_Authentication_and_Application_Shell/00_Phase_Plan.md) | M1 | P02-S01, P02-S02 | 27 / 27 | IN PROGRESS | Phase exit open; scoped local checks PASS |
 | [P03 - Catalog, contacts and warehouse setup](Phase_03_Catalog_Contacts_and_Warehouse_Setup/00_Phase_Plan.md) | M1 | P03-S01, P03-S02, P03-S03 | 0 / not established | NOT STARTED | NOT RUN |
 | [P04 - Inventory core and stock integrity](Phase_04_Inventory_Core_and_Stock_Integrity/00_Phase_Plan.md) | M1 | P04-S01, P04-S02 | 0 / not established | NOT STARTED | NOT RUN |
 | [P05 - Purchasing and receiving](Phase_05_Purchasing_and_Receiving/00_Phase_Plan.md) | M2 | P05-S01, P05-S02 | 0 / not established | NOT STARTED | NOT RUN |
@@ -145,7 +147,7 @@ The following scope labels summarize the central register and do not replace exa
 | [P00-S02](Phase_00_Scope_and_Contract_Baseline/P00-S02_Domain_States_Data_and_API_Contracts.md) | Domain/data/API/consistency contract baseline and scoped reconciliations | 8 / 8 DONE | DONE | PASS (content/contract; D23 corrected) |
 | [P01-S01](Phase_01_Foundation_and_Tooling/P01-S01_Repository_Tooling_and_Application_Scaffolds.md) | Pinned workspace, compiled contracts, app/config and check entry points | 0; full total not established | NOT STARTED | NOT RUN |
 | [P01-S02](Phase_01_Foundation_and_Tooling/P01-S02_Database_Replica_Set_and_Test_Infrastructure.md) | Real replica set, exact constraints, safe test/setup and transaction plumbing | 0; full total not established | NOT STARTED | NOT RUN |
-| [P02-S01](Phase_02_Authentication_and_Application_Shell/P02-S01_Owner_Provisioning_Sessions_and_Workspace_Isolation.md) | Configured owner/session/security, mutation controls and shared plan service | 0; full total not established | NOT STARTED | NOT RUN |
+| [P02-S01](Phase_02_Authentication_and_Application_Shell/P02-S01_Owner_Provisioning_Sessions_and_Workspace_Isolation.md) | Configured owner/session/security, mutation controls and shared plan service | 2 / 13 DONE | IN PROGRESS | 17 integrated tests PASS; required local checks remain open |
 | [P02-S02](Phase_02_Authentication_and_Application_Shell/P02-S02_Design_System_Navigation_and_Workspace_Settings.md) | Shared shell/tokens/forms/lists/access epochs and profile/workspace settings | 0; full total not established | NOT STARTED | NOT RUN |
 | [P03-S01](Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S01_Products_Categories_Units_and_Pricing.md) | Products, SKU/precision/snapshot/archive and searchable stock context | 0; full total not established | NOT STARTED | NOT RUN |
 | [P03-S02](Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S02_Suppliers_Customers_and_Addresses.md) | Contacts/addresses/history selection and archive without portal accounts | 0; full total not established | NOT STARTED | NOT RUN |

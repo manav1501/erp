@@ -6,9 +6,9 @@
 > Location: Documents/Implementation/Phase_02_Authentication_and_Application_Shell/P02-S02_Design_System_Navigation_and_Workspace_Settings.md  
 > Phase: P02  
 > Milestone(s): M1 - Foundation  
-> Implementation status: NOT STARTED  
-> Sprint exit verification: NOT RUN  
-> Execution/evidence: NONE RECORDED until actual work is performed.
+> Implementation status: IN PROGRESS\
+> Sprint exit verification: NOT RUN\
+> Execution/evidence: [Scoped same-origin browser and keyboard checks](../Evidence/P02/P02-S02-T013/20261208T063624Z-r01/README.md). Manual AT and the full sprint exit remain open.
 
 ## 1. Sprint objective, outcomes and scope
 

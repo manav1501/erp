@@ -38,7 +38,9 @@ pnpm run dev:api
 
 ## Local database
 
-Development and integration tests use a self-managed MongoDB Community `8.0.38` single-member replica set (`stockroom-local` on `127.0.0.1:27017`). Data and logs stay outside this repository. See `ops/local/` after P01-S02 setup.
+Development and integration tests use MongoDB Community `8.0.38` on the single-member `stockroom-local` replica set at `127.0.0.1:27017`. Data and logs stay outside the repository. See [the local replica-set and synthetic owner procedures](ops/local/README.md).
+
+Run `pnpm run build` before `pnpm run test:integration` and `pnpm run test:e2e`. The restart check uses the compiled API. The authenticated browser tests start a loopback application and use a fresh synthetic database for each test. Use `pnpm exec playwright install chromium firefox webkit` to install the matching Playwright engines. The `chrome` and `edge` projects also use their installed desktop browser channels.
 
 ## Documentation
 
