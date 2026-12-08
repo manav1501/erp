@@ -3,6 +3,7 @@ import type { AppConfig } from '../config/env.js';
 import { ApiProblem, methods } from './apiResponse.js';
 import { mountAccessRoutes, type AccessDependencies } from '../modules/auth/accessRoutes.js';
 import { mountWorkspaceRoutes } from '../modules/workspaces/settingsRoutes.js';
+import { mountProductRoutes } from '../modules/products/productRoutes.js';
 
 const demoWrites = [
   /^\/(?:products|suppliers|customers|warehouses)(?:\/[0-9a-f]{24}(?:\/archive)?)?$/,
@@ -64,7 +65,9 @@ export function createRouter(
   });
   if (config.STOCKROOM_SERVE_MODE === 'open' && access) {
     const deps = { ...access, config };
-    mountWorkspaceRoutes(router, deps, mountAccessRoutes(router, deps));
+    const accessRoutes = mountAccessRoutes(router, deps);
+    mountWorkspaceRoutes(router, deps, accessRoutes);
+    mountProductRoutes(router, deps, accessRoutes);
   }
   return router;
 }

@@ -1,9 +1,14 @@
 import { randomUUID } from 'node:crypto';
 import { STATUS_CODES } from 'node:http';
-import type { FieldError, ObservationSchema } from '@stockroom/contracts';
-import { accessSuccessSchema, type AttemptOutcome, type ProblemCode } from '@stockroom/contracts';
+import type { FieldError, ObservationSchema, Page } from '@stockroom/contracts';
+import {
+  accessSuccessSchema,
+  createSuccessMetaSchema,
+  type AttemptOutcome,
+  type ProblemCode,
+} from '@stockroom/contracts';
 import type { ErrorRequestHandler, Request, Response, RequestHandler, Router } from 'express';
-import type { z } from 'zod';
+import { z } from 'zod';
 
 export class ApiProblem extends Error {
   constructor(
@@ -88,16 +93,26 @@ export const handleApiError: ErrorRequestHandler = (error: unknown, req, res, ne
   );
 };
 
-export function success<T extends z.ZodType>(
+type SuccessOptions = {
+  changed?: boolean;
+  observation?: z.infer<typeof ObservationSchema>;
+};
+
+function sendEnvelope(res: Response, status: number, envelope: unknown) {
+  const json = JSON.stringify(envelope);
+  if (Buffer.byteLength(json) > 2_097_152) {
+    throw new ApiProblem(503, 'RESPONSE_LIMIT', 'The response exceeded the allowed size.');
+  }
+  res.status(status).type('application/json').send(json);
+}
+
+function detailEnvelope<T extends z.ZodType>(
   res: Response,
   schema: T,
   data: z.input<T>,
-  options?: {
-    changed?: boolean;
-    observation?: z.infer<typeof ObservationSchema>;
-  },
+  options?: SuccessOptions,
 ) {
-  const envelope = accessSuccessSchema(schema).parse({
+  return accessSuccessSchema(schema).parse({
     data,
     meta: {
       requestId: res.locals.requestId,
@@ -110,15 +125,77 @@ export function success<T extends z.ZodType>(
       summary: null,
     },
   });
-  const json = JSON.stringify(envelope);
-  if (Buffer.byteLength(json) > 2_097_152) {
-    throw new ApiProblem(503, 'RESPONSE_LIMIT', 'The response exceeded the allowed size.');
-  }
-  res.status(200).type('application/json').send(json);
 }
 
-export function input<T extends z.ZodType>(req: Request, schema: T): z.output<T> {
-  const parsed = schema.safeParse(req.body);
+export function success<T extends z.ZodType>(
+  res: Response,
+  schema: T,
+  data: z.input<T>,
+  options?: SuccessOptions,
+) {
+  sendEnvelope(res, 200, detailEnvelope(res, schema, data, options));
+}
+
+export function created<T extends z.ZodType>(
+  res: Response,
+  schema: T,
+  data: z.input<T>,
+  location: string,
+) {
+  const envelope = detailEnvelope(res, schema, data, { changed: true });
+  res.set('Location', location);
+  sendEnvelope(res, 201, envelope);
+}
+
+export function pageMeta(number: number, size: number, totalRows: number): Page {
+  const totalPages = Math.ceil(totalRows / size);
+  return {
+    number,
+    size,
+    totalRows,
+    totalPages,
+    hasNext: number < totalPages,
+    hasPrevious: number > 1,
+  };
+}
+
+type ListOptions<S extends z.ZodType> = SuccessOptions & {
+  summary?: { schema: S; value: z.input<S> };
+};
+
+export function listSuccess<T extends z.ZodType, Q extends z.ZodType, S extends z.ZodType = z.ZodNull>(
+  res: Response,
+  rowSchema: T,
+  appliedSchema: Q,
+  rows: z.input<T>[],
+  applied: z.input<Q>,
+  page: Page,
+  options?: ListOptions<S>,
+) {
+  const summarySchema: z.ZodType = options?.summary?.schema ?? z.null();
+  const envelope = z
+    .strictObject({
+      data: z.array(rowSchema).max(100),
+      meta: createSuccessMetaSchema(appliedSchema, summarySchema),
+    })
+    .parse({
+      data: rows,
+      meta: {
+        requestId: res.locals.requestId,
+        applied,
+        page,
+        observation: options?.observation ?? null,
+        replayed: null,
+        changed: options?.changed ?? null,
+        assignments: [],
+        summary: options?.summary?.value ?? null,
+      },
+    });
+  sendEnvelope(res, 200, envelope);
+}
+
+function parseInput<T extends z.ZodType>(value: unknown, schema: T): z.output<T> {
+  const parsed = schema.safeParse(value);
   if (!parsed.success) {
     const fields: FieldError[] = parsed.error.issues.map((issue) => {
       const path = issue.path.map((segment) =>
@@ -146,10 +223,38 @@ export function input<T extends z.ZodType>(req: Request, schema: T): z.output<T>
   return parsed.data;
 }
 
+export function input<T extends z.ZodType>(req: Request, schema: T): z.output<T> {
+  return parseInput(req.body, schema);
+}
+
+/** Parses the raw query string; repeated keys become arrays so singleton schemas reject them. */
+export function queryInput<T extends z.ZodType>(req: Request, schema: T): z.output<T> {
+  const start = req.originalUrl.indexOf('?');
+  const params = new URLSearchParams(start === -1 ? '' : req.originalUrl.slice(start + 1));
+  const values = new Map<string, string | string[]>();
+  let entries = 0;
+  for (const [key, value] of params) {
+    entries += 1;
+    const previous = values.get(key);
+    values.set(
+      key,
+      previous === undefined
+        ? value
+        : Array.isArray(previous)
+          ? [...previous, value]
+          : [previous, value],
+    );
+  }
+  if (entries > 32)
+    throw new ApiProblem(422, 'INPUT_INVALID', 'The request has too many query parameters.');
+  return parseInput(Object.fromEntries(values), schema);
+}
+
 export function methods(
   router: Router,
   path: string,
   handlers: Partial<Record<'GET' | 'HEAD' | 'POST' | 'PATCH', RequestHandler>>,
+  options: { allowQuery?: boolean } = {},
 ) {
   const allows = [...Object.keys(handlers), 'OPTIONS'].join(', ');
   router.all(path, async (req, res, next) => {
@@ -163,7 +268,8 @@ export function methods(
         'The request method is unavailable for this route.',
       );
     }
-    if (req.originalUrl.includes('?'))
+    const queryAllowed = options.allowQuery && (req.method === 'GET' || req.method === 'HEAD');
+    if (req.originalUrl.includes('?') && !queryAllowed)
       throw new ApiProblem(422, 'INPUT_INVALID', 'This route does not accept query parameters.');
     if (req.headers['idempotency-key'] !== undefined) {
       throw new ApiProblem(

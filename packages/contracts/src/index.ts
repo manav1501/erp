@@ -5,3 +5,7 @@
  */
 export * from './common/index.js';
 export * from './access.js';
+export * from './archive.js';
+export * from './products.js';
+export * from './contacts.js';
+export * from './locations.js';
