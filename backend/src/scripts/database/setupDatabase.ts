@@ -2,6 +2,19 @@
  * Idempotent plan/apply/verify schema setup (D35).
  * Never auto-drops or repairs on drift — reports mismatch and exits non-zero.
  */
+import { readFile } from 'node:fs/promises';
+import { isAbsolute } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { isDeepStrictEqual } from 'node:util';
+import { STOCKROOM_MONGO_CLIENT_OPTIONS } from '../../infrastructure/database/client.js';
+import {
+  InvalidDatabaseTarget,
+  LOCAL_REPLICA_URI,
+  parseLocalTarget,
+  verifyLocalConfiguration,
+  verifyLocalPrimary,
+  verifyTestRun,
+} from '../../infrastructure/database/target.js';
 import { MongoClient, type Db, type Document } from 'mongodb';
 import { APPLICATION_COLLECTIONS } from '../../infrastructure/database/registerModels.js';
 
@@ -14,7 +27,7 @@ function arg(name: string): string | undefined {
 
 function requireArg(name: string): string {
   const value = arg(name);
-  if (!value) throw new Error(`Missing --${name}`);
+  if (!value) throw new InvalidDatabaseTarget(`Missing --${name}`);
   return value;
 }
 
@@ -26,9 +39,21 @@ const UNIQUE_INDEXES: Record<
     { name: 'uq_users_email', key: { emailKey: 1 }, unique: true },
     { name: 'uq_users_workspace_owner', key: { workspaceId: 1 }, unique: true },
   ],
-  products: [{ name: 'uq_products_workspace_sku', key: { workspaceId: 1, sku: 1 }, unique: true }],
+  workspaces: [
+    {
+      name: 'uq_workspaces_seed',
+      key: { 'seed.datasetKey': 1, 'seed.entityKey': 1 },
+      unique: true,
+      partial: { 'seed.datasetKey': { $type: 'string' }, 'seed.entityKey': { $type: 'string' } },
+    },
+  ],
+  products: [
+    { name: 'uq_products_workspace_sku', key: { workspaceId: 1, sku: 1 }, unique: true },
+    { name: 'ix_products_status_sku', key: { workspaceId: 1, status: 1, sku: 1, _id: 1 } },
+  ],
   warehouses: [
     { name: 'uq_warehouses_workspace_code', key: { workspaceId: 1, code: 1 }, unique: true },
+    { name: 'ix_warehouses_active', key: { workspaceId: 1, status: 1, code: 1, _id: 1 } },
   ],
   bins: [
     {
@@ -112,24 +137,117 @@ function baseValidator(required: string[]): Document {
   };
 }
 
+const oid = { bsonType: 'objectId' };
+const date = { bsonType: 'date' };
+const revision = { bsonType: 'long', minimum: 1, maximum: Number.MAX_SAFE_INTEGER };
+const name = { bsonType: 'string', minLength: 1, maxLength: 120 };
+const status = { enum: ['active', 'disabled'] };
+const planName = { enum: ['starter', 'pro'] };
+
+function exactObject(properties: Document) {
+  return {
+    bsonType: 'object',
+    required: Object.keys(properties),
+    additionalProperties: false,
+    properties,
+  };
+}
+
+const actor = exactObject({
+  kind: { enum: ['owner', 'operator', 'seed'] },
+  userId: { bsonType: ['objectId', 'null'] },
+  displayName: name,
+});
+const mutable = {
+  _id: oid,
+  schemaVersion: { bsonType: 'int', enum: [1] },
+  createdAt: date,
+  createdBy: actor,
+  updatedAt: date,
+  updatedBy: actor,
+  revision,
+};
+
 const COLLECTION_VALIDATORS: Record<string, Document> = {
-  users: baseValidator([
-    'schemaVersion',
-    'workspaceId',
-    'email',
-    'emailKey',
-    'passwordHash',
-    'status',
-  ]),
-  workspaces: baseValidator([
-    'schemaVersion',
-    'kind',
-    'status',
-    'name',
-    'timezone',
-    'currency',
-    'plan',
-  ]),
+  users: {
+    $and: [
+      {
+        $jsonSchema: exactObject({
+          ...mutable,
+          workspaceId: oid,
+          seed: { bsonType: 'null' },
+          name,
+          email: { bsonType: 'string', minLength: 1, maxLength: 254 },
+          emailKey: { bsonType: 'string', minLength: 1, maxLength: 254 },
+          passwordHash: { bsonType: 'string', maxLength: 512, pattern: '^\\$argon2id\\$' },
+          status,
+          membership: exactObject({ role: { enum: ['owner'] }, status }),
+          authVersion: revision,
+          eligibilityRevision: revision,
+        }),
+      },
+      { $expr: { $eq: ['$email', '$emailKey'] } },
+    ],
+  },
+  workspaces: {
+    $jsonSchema: exactObject({
+      ...mutable,
+      kind: { enum: ['private', 'demo'] },
+      status,
+      name,
+      timezone: { bsonType: 'string', minLength: 1, maxLength: 100 },
+      seed: {
+        ...exactObject({
+          datasetKey: { bsonType: 'string', maxLength: 80, pattern: '^[a-z0-9][a-z0-9._-]*$' },
+          entityKey: { bsonType: 'string', maxLength: 160, pattern: '^[a-z0-9][a-z0-9._-]*$' },
+          version: { bsonType: 'int', minimum: 1 },
+        }),
+        bsonType: ['object', 'null'],
+      },
+      currency: {
+        oneOf: [
+          exactObject({
+            code: { enum: ['INR', 'USD', 'EUR', 'GBP', 'CAD', 'AUD', 'SGD', 'AED'] },
+            minorUnit: { bsonType: 'int', enum: [2] },
+          }),
+          exactObject({ code: { enum: ['JPY'] }, minorUnit: { bsonType: 'int', enum: [0] } }),
+        ],
+      },
+      plan: planName,
+      subscriptionMode: { enum: ['simulated'] },
+      planRevision: revision,
+      lastPlanChange: {
+        ...exactObject({ from: planName, to: planName, at: date, actor, planRevision: revision }),
+        bsonType: ['object', 'null'],
+      },
+      currencyLock: {
+        ...exactObject({
+          source: exactObject({
+            type: {
+              enum: [
+                'opening',
+                'purchaseOrder',
+                'receipt',
+                'salesOrder',
+                'shipment',
+                'transfer',
+                'stockCount',
+              ],
+            },
+            id: oid,
+            reference: { bsonType: 'string', minLength: 27, maxLength: 27 },
+          }),
+          operationId: oid,
+          at: date,
+          actor,
+        }),
+        bsonType: ['object', 'null'],
+      },
+      eligibilityRevision: revision,
+      planControlRevision: revision,
+      currencyControlRevision: revision,
+    }),
+  },
   products: baseValidator(['schemaVersion', 'workspaceId', 'sku', 'name', 'unit', 'status']),
   suppliers: baseValidator(['schemaVersion', 'workspaceId', 'businessName', 'status']),
   customers: baseValidator(['schemaVersion', 'workspaceId', 'businessName', 'status']),
@@ -182,114 +300,137 @@ const COLLECTION_VALIDATORS: Record<string, Document> = {
   ]),
 };
 
-async function listCollections(db: Db): Promise<Set<string>> {
-  const cols = await db.listCollections().toArray();
-  return new Set(cols.map((c) => c.name));
-}
+class SchemaDrift extends Error {}
 
-async function plan(db: Db): Promise<{ create: string[]; indexes: string[] }> {
-  const existing = await listCollections(db);
-  const create = APPLICATION_COLLECTIONS.filter((name) => !existing.has(name));
-  const indexes: string[] = [];
-  for (const [collection, specs] of Object.entries(UNIQUE_INDEXES)) {
+async function inspect(db: Db) {
+  const existing = new Map(
+    (await db.listCollections({}, { nameOnly: false }).toArray()).map((entry) => [
+      entry.name,
+      entry,
+    ]),
+  );
+  const create: string[] = [];
+  const indexes: { collection: string; spec: (typeof UNIQUE_INDEXES)[string][number] }[] = [];
+  for (const name of APPLICATION_COLLECTIONS) {
+    const validator = COLLECTION_VALIDATORS[name];
+    if (!validator) throw new Error('Missing validator: ' + name);
+    const entry = existing.get(name);
+    if (!entry) create.push(name);
+    const options = entry?.options;
     if (
-      !existing.has(collection) &&
-      !create.includes(collection as (typeof APPLICATION_COLLECTIONS)[number])
-    ) {
-      continue;
+      entry &&
+      (entry.type !== 'collection' ||
+        !isDeepStrictEqual(options?.validator, validator) ||
+        (options?.validationLevel ?? 'strict') !== 'strict' ||
+        (options?.validationAction ?? 'error') !== 'error' ||
+        (options?.collation && options.collation.locale !== 'simple'))
+    )
+      throw new SchemaDrift('Collection metadata differs: ' + name);
+
+    const installedIndexes = entry ? await db.collection(name).indexes() : [];
+    for (const spec of UNIQUE_INDEXES[name] ?? []) {
+      const sameKey = (key: Document) =>
+        isDeepStrictEqual(Object.entries(key), Object.entries(spec.key));
+      const installed = installedIndexes.find((index) => index.name === spec.name);
+      if (!installed) {
+        if (installedIndexes.some((index) => sameKey(index.key))) {
+          throw new SchemaDrift('Index key already uses another name: ' + name + '.' + spec.name);
+        }
+        indexes.push({ collection: name, spec });
+      } else if (
+        !sameKey(installed.key) ||
+        Boolean(installed.unique) !== Boolean(spec.unique) ||
+        !isDeepStrictEqual(installed.partialFilterExpression, spec.partial) ||
+        installed.sparse ||
+        installed.hidden ||
+        installed.expireAfterSeconds !== undefined ||
+        (installed.collation && installed.collation.locale !== 'simple')
+      )
+        throw new SchemaDrift('Index metadata differs: ' + name + '.' + spec.name);
     }
-    for (const spec of specs) indexes.push(`${collection}.${spec.name}`);
+  }
+  if (existing.has('sessions')) {
+    const ttl = (await db.collection('sessions').indexes()).find(
+      (index) => index.name === 'expires_1',
+    );
+    if (
+      !ttl ||
+      !isDeepStrictEqual(ttl.key, { expires: 1 }) ||
+      ttl.expireAfterSeconds !== 0 ||
+      ttl.unique ||
+      ttl.sparse ||
+      ttl.partialFilterExpression ||
+      ttl.hidden
+    ) {
+      throw new SchemaDrift('Session TTL index differs');
+    }
   }
   return { create, indexes };
 }
 
-async function apply(db: Db): Promise<void> {
-  const existing = await listCollections(db);
-  for (const name of APPLICATION_COLLECTIONS) {
-    const validator = COLLECTION_VALIDATORS[name];
-    if (!validator) {
-      throw new Error(`Missing validator for collection ${name}`);
-    }
-    if (!existing.has(name)) {
+export async function setupVerifiedSchema(db: Db, mode: Mode) {
+  const changes = await inspect(db);
+  const counts = { collections: changes.create.length, indexes: changes.indexes.length };
+  if (mode === 'plan') return counts;
+  if (mode === 'apply') {
+    for (const name of changes.create) {
       await db.createCollection(name, {
-        validator,
+        validator: COLLECTION_VALIDATORS[name]!,
         validationLevel: 'strict',
         validationAction: 'error',
       });
-      console.log(JSON.stringify({ created: name }));
-    } else {
-      await db.command({
-        collMod: name,
-        validator,
-        validationLevel: 'strict',
-        validationAction: 'error',
-      });
-      console.log(JSON.stringify({ collMod: name }));
     }
-    for (const spec of UNIQUE_INDEXES[name] ?? []) {
-      await db.collection(name).createIndex(spec.key, {
+    for (const { collection, spec } of changes.indexes) {
+      await db.collection(collection).createIndex(spec.key, {
         name: spec.name,
         unique: spec.unique ?? false,
         ...(spec.partial ? { partialFilterExpression: spec.partial } : {}),
       });
     }
   }
-}
-
-async function verify(db: Db): Promise<void> {
-  const existing = await listCollections(db);
-  const missing = APPLICATION_COLLECTIONS.filter((name) => !existing.has(name));
-  if (missing.length) {
-    throw new Error(`Missing collections: ${missing.join(', ')}`);
+  const remaining = mode === 'apply' ? await inspect(db) : changes;
+  if (remaining.create.length || remaining.indexes.length) {
+    throw new SchemaDrift('Required collections or indexes are missing');
   }
-  for (const name of APPLICATION_COLLECTIONS) {
-    const indexes = await db.collection(name).indexes();
-    const names = new Set(indexes.map((i) => i.name));
-    for (const spec of UNIQUE_INDEXES[name] ?? []) {
-      if (!names.has(spec.name)) {
-        throw new Error(`Missing index ${name}.${spec.name}`);
-      }
-    }
-  }
-  console.log(JSON.stringify({ verify: 'ok', collections: APPLICATION_COLLECTIONS.length }));
+  return counts;
 }
 
 async function main(): Promise<void> {
-  const mode = requireArg('mode') as Mode;
-  if (!['plan', 'apply', 'verify'].includes(mode)) {
-    throw new Error(`Invalid --mode ${mode}`);
+  const mode = requireArg('mode');
+  if (mode !== 'plan' && mode !== 'apply' && mode !== 'verify') {
+    throw new InvalidDatabaseTarget('Invalid setup mode');
   }
   const expectTarget = requireArg('expect-target');
-  const uri = process.env.STOCKROOM_MONGODB_URI;
-  const dbName = process.env.STOCKROOM_DB_NAME;
-  if (!uri || !dbName) {
-    throw new Error('STOCKROOM_MONGODB_URI and STOCKROOM_DB_NAME required');
+  const descriptorPath = process.env.STOCKROOM_TARGET_DESCRIPTOR_FILE;
+  if (!descriptorPath || !isAbsolute(descriptorPath)) {
+    throw new InvalidDatabaseTarget('An absolute target descriptor path is required');
   }
-  // Fingerprint check is non-secret equality of operator-supplied token for this local profile.
-  if (expectTarget !== 'stockroom-local-dev' && expectTarget !== 'stockroom-test') {
-    throw new Error(`Unexpected --expect-target ${expectTarget}`);
-  }
-
-  const client = new MongoClient(uri, {
-    serverSelectionTimeoutMS: 5000,
-    connectTimeoutMS: 5000,
-  });
-  await client.connect();
+  const target = parseLocalTarget(JSON.parse(await readFile(descriptorPath, 'utf8')) as unknown);
+  verifyLocalConfiguration(target, expectTarget, process.env);
+  const client = new MongoClient(LOCAL_REPLICA_URI, STOCKROOM_MONGO_CLIENT_OPTIONS);
   try {
-    const db = client.db(dbName);
-    if (mode === 'plan') {
-      console.log(JSON.stringify(await plan(db), null, 2));
-    } else if (mode === 'apply') {
-      await apply(db);
+    await client.connect();
+    const db = client.db(target.database);
+    if (target.environment === 'test') {
+      await verifyTestRun(db, target, process.env.STOCKROOM_TEST_RUN_CAPABILITY ?? '');
     } else {
-      await verify(db);
+      await verifyLocalPrimary(db, target);
     }
+    const counts = await setupVerifiedSchema(db, mode);
+    console.log(JSON.stringify({ mode, target: expectTarget, result: 'PASS', ...counts }));
   } finally {
     await client.close();
   }
 }
 
-main().catch((error) => {
-  console.error(error instanceof Error ? error.message : error);
-  process.exit(1);
-});
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  main().catch((error: unknown) => {
+    if (error instanceof InvalidDatabaseTarget || error instanceof SchemaDrift) {
+      console.error(error.message);
+      process.exitCode = error instanceof InvalidDatabaseTarget ? 2 : 3;
+    } else {
+      console.error('Schema setup could not complete');
+      process.exitCode = 1;
+    }
+  });
+}

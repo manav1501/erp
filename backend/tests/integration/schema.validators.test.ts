@@ -1,8 +1,45 @@
 import { describe, expect, it } from 'vitest';
 import { ObjectId, Long } from 'mongodb';
 import { withRawClient } from '../support/replicaSet.js';
+import { setupVerifiedSchema } from '../../src/scripts/database/setupDatabase.js';
+import {
+  verifyLocalConfiguration,
+  verifyTestRun,
+} from '../../src/infrastructure/database/target.js';
 
 describe('raw BSON / validator / unique corpus', () => {
+  it('refuses wrong targets and compares actual schema before writing', async () => {
+    await withRawClient(async (_client, db, run) => {
+      expect(() =>
+        verifyLocalConfiguration(run.target, run.fingerprint, {
+          STOCKROOM_ENVIRONMENT: 'test',
+          STOCKROOM_DB_NAME: 'stockroom_local',
+        }),
+      ).toThrow(/does not match/);
+      await expect(verifyTestRun(db, run.target, '0'.repeat(64))).rejects.toThrow(/ownership/);
+
+      const before = await db.listCollections().toArray();
+      expect((await setupVerifiedSchema(db, 'plan')).collections).toBeGreaterThan(0);
+      await expect(setupVerifiedSchema(db, 'verify')).rejects.toThrow(/missing/);
+      expect(await db.listCollections().toArray()).toEqual(before);
+
+      await setupVerifiedSchema(db, 'apply');
+      const installed = await db.listCollections().toArray();
+      expect(await setupVerifiedSchema(db, 'verify')).toEqual({ collections: 0, indexes: 0 });
+      expect(await setupVerifiedSchema(db, 'apply')).toEqual({ collections: 0, indexes: 0 });
+      expect(await db.listCollections().toArray()).toEqual(installed);
+
+      await db.collection('users').dropIndex('uq_users_email');
+      await db.collection('users').createIndex({ emailKey: 1 }, { name: 'uq_users_email' });
+      await expect(setupVerifiedSchema(db, 'verify')).rejects.toThrow(/Index metadata differs/);
+      await expect(setupVerifiedSchema(db, 'apply')).rejects.toThrow(/Index metadata differs/);
+      expect(
+        (await db.collection('users').indexes()).find((index) => index.name === 'uq_users_email')
+          ?.unique,
+      ).toBeUndefined();
+    });
+  });
+
   it('rejects missing required fields and accepts coherent product', async () => {
     await withRawClient(async (_client, db) => {
       await db.createCollection('products', {

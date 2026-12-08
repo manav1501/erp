@@ -1,70 +1,186 @@
-import type { ClientSession, MongoClient } from 'mongodb';
+import { randomInt } from 'node:crypto';
+import { performance } from 'node:perf_hooks';
+import { setTimeout as delay } from 'node:timers/promises';
+import {
+  MongoError,
+  MongoNetworkError,
+  MongoOperationTimeoutError,
+  MongoServerSelectionError,
+  MongoWriteConcernError,
+  type ClientSession,
+  type MongoClient,
+} from 'mongodb';
 
-/** D31 Core transaction budgets (attempt/commit/read). */
 export const CORE_TRANSACTION_BUDGETS = {
   maxAttempts: 3,
-  commitTimeoutMs: 5_000,
-  readBudgetMs: 2_000,
+  maxCommitCalls: 3,
+  bodyMs: 8_000,
+  responseMs: 15_000,
+  minCommitRemainingMs: 2_500,
+  commitTimeoutMs: 2_000,
+  readBudgetMs: 5_000,
 } as const;
+
+export class TransactionDeadline extends Error {
+  constructor() {
+    super('Database transaction deadline exhausted');
+  }
+}
 
 export type CoreTransactionResult<T> =
   | { status: 'committed'; value: T; attempts: number }
-  | { status: 'aborted'; error: unknown; attempts: number };
+  | { status: 'aborted' | 'unknown'; error: unknown; attempts: number };
 
-export type CoreTransactionWork<T> = (session: ClientSession) => Promise<T>;
+export type CoreTransactionWork<T> = (
+  session: ClientSession,
+  remainingBodyMs: () => number,
+) => Promise<T>;
 
-function isTransientTransactionError(error: unknown): boolean {
-  if (!error || typeof error !== 'object') return false;
-  const labeled = error as {
-    hasErrorLabel?: (label: string) => boolean;
-    code?: number;
-    codeName?: string;
-  };
-  if (typeof labeled.hasErrorLabel === 'function') {
-    return (
-      labeled.hasErrorLabel('TransientTransactionError') ||
-      labeled.hasErrorLabel('UnknownTransactionCommitResult')
-    );
-  }
-  return labeled.codeName === 'WriteConflict' || labeled.code === 112;
+const pendingByClient = new WeakMap<MongoClient, Set<Promise<unknown>>>();
+
+export async function drainCoreTransactions(client: MongoClient): Promise<void> {
+  const pending = pendingByClient.get(client);
+  if (pending) await Promise.allSettled(pending);
 }
 
-/**
- * Single canonical Core transaction runner (D31 sections 4/6-8/15-16).
- * Same-session sequential ops; no nested retries inside work.
- */
+function retryBody(error: unknown): boolean {
+  return error instanceof MongoError && error.hasErrorLabel('TransientTransactionError');
+}
+
+function ambiguousCommit(error: unknown): boolean {
+  // The locked driver labels ambiguous commit and transport responses. An
+  // unexpected exception after dispatch cannot establish a definite abort.
+  return (
+    !(error instanceof MongoError) ||
+    error.hasErrorLabel('UnknownTransactionCommitResult') ||
+    error instanceof MongoNetworkError ||
+    error instanceof MongoOperationTimeoutError ||
+    error instanceof MongoServerSelectionError ||
+    error instanceof MongoWriteConcernError
+  );
+}
+
+async function pause(backoff: number, deadline: number, minimumRemaining = 0): Promise<boolean> {
+  const wait = backoff + randomInt(26);
+  if (deadline - performance.now() < wait + minimumRemaining) return false;
+  await delay(wait);
+  return true;
+}
+
 export async function runCoreTransaction<T>(
   client: MongoClient,
   work: CoreTransactionWork<T>,
-  options?: { maxAttempts?: number },
+  options: {
+    admittedAt?: number;
+    kind?: 'mutation' | 'read';
+    onLateResult?: (status: CoreTransactionResult<T>['status']) => void;
+  } = {},
 ): Promise<CoreTransactionResult<T>> {
-  const maxAttempts = options?.maxAttempts ?? CORE_TRANSACTION_BUDGETS.maxAttempts;
+  const start = options.admittedAt ?? performance.now();
+  const readsOnly = options.kind === 'read';
+  const budget = CORE_TRANSACTION_BUDGETS;
+  const responseDeadline = start + (readsOnly ? budget.readBudgetMs : budget.responseMs);
+  const bodyDeadline = readsOnly ? responseDeadline : start + budget.bodyMs;
+  const commitReserve = readsOnly ? 0 : budget.minCommitRemainingMs;
   let attempts = 0;
-  let lastError: unknown;
+  let commitPossible = false;
+  let closed = false;
+  let accepted: { value: T } | undefined;
 
-  while (attempts < maxAttempts) {
-    attempts += 1;
-    const session = client.startSession();
-    try {
-      let value!: T;
-      await session.withTransaction(
-        async () => {
-          value = await work(session);
-        },
-        {
-          maxCommitTimeMS: CORE_TRANSACTION_BUDGETS.commitTimeoutMs,
-        },
-      );
-      return { status: 'committed', value, attempts };
-    } catch (error) {
-      lastError = error;
-      if (!isTransientTransactionError(error) || attempts >= maxAttempts) {
-        return { status: 'aborted', error, attempts };
+  const remainingBodyMs = () => {
+    const remaining = Math.floor(bodyDeadline - performance.now());
+    if (closed || remaining < 1) throw new TransactionDeadline();
+    return remaining;
+  };
+  async function execute(): Promise<CoreTransactionResult<T>> {
+    let error: unknown = new TransactionDeadline();
+    while (!closed && performance.now() < bodyDeadline && attempts < budget.maxAttempts) {
+      const session = client.startSession();
+      attempts += 1;
+      try {
+        session.startTransaction({
+          readPreference: 'primary',
+          readConcern: { level: 'snapshot' },
+          writeConcern: { w: 'majority', j: true },
+          maxCommitTimeMS: budget.commitTimeoutMs,
+        });
+        const value = await work(session, remainingBodyMs);
+        remainingBodyMs();
+        for (let call = 1; call <= budget.maxCommitCalls; call += 1) {
+          if (closed || responseDeadline - performance.now() <= commitReserve) break;
+          const hadUnresolvedCommit = commitPossible;
+          commitPossible = true;
+          try {
+            await session.commitTransaction();
+            accepted = { value };
+            return { status: 'committed', value, attempts };
+          } catch (commitError) {
+            error = commitError;
+            if (!hadUnresolvedCommit && !ambiguousCommit(commitError)) {
+              commitPossible = false;
+              throw commitError;
+            }
+            if (
+              !ambiguousCommit(commitError) ||
+              call === budget.maxCommitCalls ||
+              !(await pause(call === 1 ? 50 : 150, responseDeadline, commitReserve))
+            )
+              break;
+          }
+        }
+        if (commitPossible) return { status: 'unknown', error, attempts };
+        throw new TransactionDeadline();
+      } catch (attemptError) {
+        error = attemptError;
+        if (!retryBody(error) || attempts >= budget.maxAttempts) {
+          return { status: 'aborted', error, attempts };
+        }
+      } finally {
+        if (!commitPossible && session.inTransaction()) {
+          await session.abortTransaction().catch(() => undefined);
+        }
+        await session.endSession().catch(() => undefined);
       }
-    } finally {
-      await session.endSession();
+      if (!(await pause(attempts === 1 ? 25 : 75, bodyDeadline))) break;
     }
+    return { status: 'aborted', error, attempts };
   }
 
-  return { status: 'aborted', error: lastError, attempts };
+  const pending = pendingByClient.get(client) ?? new Set<Promise<unknown>>();
+  pendingByClient.set(client, pending);
+  const running = execute().catch((error: unknown): CoreTransactionResult<T> => ({
+    status: commitPossible ? 'unknown' : 'aborted',
+    error,
+    attempts,
+  }));
+  pending.add(running);
+  void running
+    .then((result) => {
+      pending.delete(running);
+      if (closed && options.onLateResult) options.onLateResult(result.status);
+    })
+    .catch(() => undefined);
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const deadline = new Promise<CoreTransactionResult<T>>((resolve) => {
+    timer = setTimeout(
+      () => {
+        closed = true;
+        resolve(
+          accepted
+            ? { status: 'committed', value: accepted.value, attempts }
+            : {
+                status: commitPossible ? 'unknown' : 'aborted',
+                error: new TransactionDeadline(),
+                attempts,
+              },
+        );
+      },
+      Math.max(0, responseDeadline - performance.now()),
+    );
+  });
+  try {
+    return await Promise.race([running, deadline]);
+  } finally {
+    clearTimeout(timer);
+  }
 }

@@ -31,7 +31,7 @@ Never place data/logs under `D:\POC\ERP` or any public/asset path.
 
 | Profile | Database name | Notes |
 | --- | --- | --- |
-| Local development | `stockroom_local` | Synthetic only; no private/owner records |
+| Local development | `stockroom_local` | Synthetic development data and a configured synthetic owner |
 | Automated test | `stockroom_test_<32hexRunID>` | One DB per parallel worker; never fall back to local/demo/private |
 
 ## Connection shape (non-secret)
@@ -58,9 +58,23 @@ Exact PowerShell helpers live beside this README once T002 lands:
 - `stop-replica-set.ps1` — stop only the owned process
 - `status-replica-set.ps1` — print version/FCV/primary/rs name (non-secret)
 
-## S01 producer prerequisites (verified for T001)
+## Local synthetic owner
 
-- `@stockroom/contracts` dist resolves
-- `@stockroom/api` injectable factory importable without DB connect
-- Root `pnpm run build` / `test:unit` / Playwright bootstrap green
-- `pnpm run test:integration` fails closed until S02 suites exist
+Keep the local operator descriptor in a protected JSON file outside the repo. Set `STOCKROOM_TARGET_DESCRIPTOR_FILE` to its absolute path. The descriptor has fields `environment`, `host`, `replicaSet`, `database`, `privateWorkspaceId`, `ownerUserId`, and `demoWorkspaceId`. Use `local`, `127.0.0.1:27017`, `stockroom-local`, `stockroom_local`, two independently generated lowercase ObjectIds and `null` for the demo binding. Verify the actual local container and bindings independently.
+
+The fingerprint is the lowercase hex SHA-256 of the UTF-8 JSON array `[1, environment, host, replicaSet, database, privateWorkspaceId, ownerUserId, demoWorkspaceId]` serialized without whitespace. Supply the fingerprint of the reviewed descriptor to `--expect-target`. The operator environment must separately specify the same environment, URI, database and identity bindings. The provisioning profile additionally supplies the synthetic names, email, password, timezone and currency described in [D35](../../Documents/35_Deployment_and_Environment_Standards.md). Provide the password through the protected operator environment or its documented file alternative.
+
+From the repository root after a build, replace the placeholder with the reviewed fingerprint.
+
+```text
+pnpm --filter @stockroom/api exec node dist/scripts/database/setupDatabase.js --mode plan --expect-target <fingerprint>
+pnpm --filter @stockroom/api exec node dist/scripts/database/setupDatabase.js --mode apply --expect-target <fingerprint>
+pnpm --filter @stockroom/api exec node dist/scripts/database/setupDatabase.js --mode verify --expect-target <fingerprint>
+pnpm --filter @stockroom/api exec node dist/scripts/provisionOwner.js --mode plan --expect-target <fingerprint>
+pnpm --filter @stockroom/api exec node dist/scripts/provisionOwner.js --mode apply --expect-target <fingerprint>
+pnpm --filter @stockroom/api exec node dist/scripts/provisionOwner.js --mode verify --expect-target <fingerprint>
+```
+
+Setup refuses to overwrite existing validators or indexes that differ from the manifest. If an older local database reports drift, retain its contents and resolve its schema through the reviewed procedure in [D35](../../Documents/35_Deployment_and_Environment_Standards.md). The automated suites use fresh isolated databases.
+
+Use a separate runtime environment with the configured binding, `STOCKROOM_SERVE_MODE=open`, the same-origin Vite URL `http://127.0.0.1:5173`, API port `3000`, and a stable session secret array generated for this environment. Start `pnpm run dev:api` and `pnpm run dev:web`, then open `/login` on the Vite origin. The Vite proxy forwards API calls to the loopback API.
