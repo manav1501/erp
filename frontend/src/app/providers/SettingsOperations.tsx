@@ -56,6 +56,9 @@ function useSave<T, Body>(
       (latest.current?.kind === 'unknown' && !latest.current.reviewed)
     )
       return;
+    // A reviewed unknown save stays authoritative until a later deliberate accept lands.
+    const priorUnknown =
+      latest.current?.kind === 'unknown' && latest.current.reviewed ? latest.current : undefined;
     busy.current = true;
     record({ kind: 'submitting', message: `Saving ${label.toLowerCase()}…` });
     setRefresh('idle');
@@ -67,6 +70,10 @@ function useSave<T, Body>(
       const result = await send(body, token);
       if (!current()) return;
       if (!result) throw new DeliveryUnknown();
+      if (priorUnknown && result.meta.changed !== true) {
+        record(priorUnknown);
+        return;
+      }
       // Record acceptance before attempting any cache work or dependent reads.
       record({
         kind: 'accepted',
@@ -94,6 +101,8 @@ function useSave<T, Body>(
           reviewed: false,
           message: `The ${label.toLowerCase()} save could not be confirmed. Review current settings before saving again.`,
         });
+      } else if (priorUnknown) {
+        record(priorUnknown);
       } else {
         record({
           kind: 'rejected',

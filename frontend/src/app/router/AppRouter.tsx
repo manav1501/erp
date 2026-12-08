@@ -1,4 +1,4 @@
-import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router-dom';
+import { BrowserRouter, Link, Route, Routes } from 'react-router-dom';
 import { PublicLayout } from '../layouts/PublicLayout';
 import { PrivateLayout } from '../layouts/PrivateLayout';
 import { AppProviders } from '../providers/AppProviders';
@@ -35,10 +35,8 @@ function Unavailable({ title }: { title: string }) {
 }
 
 function AccessRoutes() {
-  const location = useLocation();
-  const mode = /^\/demo(?:\/|$)/.test(location.pathname) ? 'demo' : 'owner';
   return (
-    <AppProviders key={mode}>
+    <AppProviders>
       <Routes>
         <Route element={<PublicLayout />}>
           <Route index element={<FoundationHomePage />} />
