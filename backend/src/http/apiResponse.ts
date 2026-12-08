@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { STATUS_CODES } from 'node:http';
-import type { FieldError, ObservationSchema, Page } from '@stockroom/contracts';
+import type { Assignment, FieldError, ObservationSchema, Page } from '@stockroom/contracts';
 import {
   accessSuccessSchema,
   createSuccessMetaSchema,
@@ -141,8 +141,30 @@ export function created<T extends z.ZodType>(
   schema: T,
   data: z.input<T>,
   location: string,
+  options?: { assignments?: Assignment[] },
 ) {
-  const envelope = detailEnvelope(res, schema, data, { changed: true });
+  const assignments = options?.assignments ?? [];
+  const envelope =
+    assignments.length === 0
+      ? detailEnvelope(res, schema, data, { changed: true })
+      : z
+          .strictObject({
+            data: schema,
+            meta: createSuccessMetaSchema(z.strictObject({}), z.null()),
+          })
+          .parse({
+            data,
+            meta: {
+              requestId: res.locals.requestId,
+              applied: {},
+              page: null,
+              observation: null,
+              replayed: null,
+              changed: true,
+              assignments,
+              summary: null,
+            },
+          });
   res.set('Location', location);
   sendEnvelope(res, 201, envelope);
 }

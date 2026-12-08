@@ -196,3 +196,5 @@ export type Contact = z.infer<typeof ContactSchema>;
 export type CustomerContact = z.infer<typeof CustomerContactSchema>;
 export type ContactRow = z.infer<typeof ContactRowSchema>;
 export type CustomerContactRow = z.infer<typeof CustomerContactRowSchema>;
+export type ContactQuery = z.infer<typeof ContactQuerySchema>;
+export type ContactAppliedQuery = z.infer<typeof ContactAppliedQuerySchema>;

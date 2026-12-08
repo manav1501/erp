@@ -3,7 +3,9 @@ import type { AppConfig } from '../config/env.js';
 import { ApiProblem, methods } from './apiResponse.js';
 import { mountAccessRoutes, type AccessDependencies } from '../modules/auth/accessRoutes.js';
 import { mountWorkspaceRoutes } from '../modules/workspaces/settingsRoutes.js';
+import { mountContactRoutes } from '../modules/contacts/contactRoutes.js';
 import { mountProductRoutes } from '../modules/products/productRoutes.js';
+import { mountWarehouseRoutes } from '../modules/warehouses/warehouseRoutes.js';
 
 const demoWrites = [
   /^\/(?:products|suppliers|customers|warehouses)(?:\/[0-9a-f]{24}(?:\/archive)?)?$/,
@@ -68,6 +70,8 @@ export function createRouter(
     const accessRoutes = mountAccessRoutes(router, deps);
     mountWorkspaceRoutes(router, deps, accessRoutes);
     mountProductRoutes(router, deps, accessRoutes);
+    mountContactRoutes(router, deps, accessRoutes);
+    mountWarehouseRoutes(router, deps, accessRoutes);
   }
   return router;
 }
