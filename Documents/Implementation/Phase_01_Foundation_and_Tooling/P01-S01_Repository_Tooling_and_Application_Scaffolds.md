@@ -162,9 +162,9 @@ Inspect actual source, tests, constraints, scripts, targets and producer evidenc
 | P01-S01-GATE-003 | Before dependent scope | P01-S01-T002 -> P01-S01-T003 | Deliver actual finite common schemas/types/constants required by foundation consumers, emitted ESM JavaScript/declarations and explicit runtime exports tested against exact D29/D30 representations. | NOT RUN; actual code/check/evidence NONE RECORDED | Verify each real consumed capability; static index/date/selected metadata is insufficient |
 | P01-S01-GATE-004 | Before dependent scope | P01-S01-T002, P01-S01-T003 -> P01-S01-T004 | Deliver a buildable side-effect-free Express factory, exact finite server configuration and explicit lifecycle/wiring boundaries with meaningful no-database proof, without claiming connected runtime readiness or faking protected access. | NOT RUN; actual code/check/evidence NONE RECORDED | Verify each real consumed capability; static index/date/selected metadata is insufficient |
 | P01-S01-GATE-005 | Before dependent scope | P01-S01-T002, P01-S01-T003 -> P01-S01-T005 | Deliver an actual minimal React/Vite bootstrap and declared providers/router/style/build configuration that consumes compiled contracts and is testable without fabricated owner, demo or operational data. | NOT RUN; actual code/check/evidence NONE RECORDED | Verify each real consumed capability; static index/date/selected metadata is insufficient |
-| P01-S01-GATE-006 | Before dependent scope | P01-S01-T003, P01-S01-T004, P01-S01-T005 -> P01-S01-T006 | Make the selected unit/component/native and explicitly bounded no-DB browser-bootstrap proof executable, while leaving real DB integration and full business/browser/AT journeys honestly owned by S02 and later phases. | NOT RUN; actual code/check/evidence NONE RECORDED | Verify each real consumed capability; static index/date/selected metadata is insufficient |
-| P01-S01-GATE-007 | Before dependent scope | P01-S01-T002, P01-S01-T003, P01-S01-T004, P01-S01-T005, P01-S01-T006 -> P01-S01-T007 | Prove the implemented S01 local build graph and public runtime artifacts reproduce and remain safe, preserving exact unrun connected/Linux-host/release claims and named later ownership. | NOT RUN; actual code/check/evidence NONE RECORDED | Verify each real consumed capability; static index/date/selected metadata is insufficient |
-| P01-S01-GATE-008 | Before dependent scope | P01-S01-T001, P01-S01-T002, P01-S01-T003, P01-S01-T004, P01-S01-T005, P01-S01-T006, P01-S01-T007 -> P01-S01-T008 | Independently verify completed S01 package/code/test/build outcomes and actual records, then hand off a concrete safe interface to S02 without prematurely completing P01 or claiming connected/domain/release acceptance. | NOT RUN; actual code/check/evidence NONE RECORDED | Verify each real consumed capability; static index/date/selected metadata is insufficient |
+| P01-S01-GATE-006 | Before dependent scope | P01-S01-T003, P01-S01-T004, P01-S01-T005 -> P01-S01-T006 | Make the selected unit/component/native and explicitly bounded no-DB browser-bootstrap proof executable, while leaving real DB integration and full business/browser/AT journeys honestly owned by S02 and later phases. | PASS; Evidence/P01/P01-S01-T006/20261207T063354Z-r01 | T007 next |
+| P01-S01-GATE-007 | Before dependent scope | P01-S01-T002, P01-S01-T003, P01-S01-T004, P01-S01-T005, P01-S01-T006 -> P01-S01-T007 | Prove the implemented S01 local build graph and public runtime artifacts reproduce and remain safe, preserving exact unrun connected/Linux-host/release claims and named later ownership. | PASS; Evidence/P01/P01-S01-T007/20261207T064200Z-r01 | T008 next; Linux/Bash host remains P13 |
+| P01-S01-GATE-008 | Before dependent scope | P01-S01-T001, P01-S01-T002, P01-S01-T003, P01-S01-T004, P01-S01-T005, P01-S01-T006, P01-S01-T007 -> P01-S01-T008 | Independently verify completed S01 package/code/test/build outcomes and actual records, then hand off a concrete safe interface to S02 without prematurely completing P01 or claiming connected/domain/release acceptance. | PASS; Evidence/P01/P01-S01-T008/20261207T064500Z-r01 | Next: P01-S02-T001 |
 | P01-S01-GATE-009 | Downstream before connected integration | Actual S01 package/config/app/exports/tools -> planned [P01-S02](P01-S02_Database_Replica_Set_and_Test_Infrastructure.md) | Real buildable interfaces/no-DB checks precede S02-owned target/client/store/schema/transaction qualification | NOT RUN; consumer atomic ID UNBOUND | Do not require connected DB/startup success to start constructing its same harness |
 | P01-S01-GATE-010 / SG-02/03 | Before real healthy maintenance/open/private admission | Actual S02 guarded DB and actual P02 owner/session/CSRF/control services -> live readiness/business APIs | D35 maintenance needs actual DB probe; open additionally exact constraints/owner/session; test dependency is not live proof | NOT RUN; real prerequisites absent | Fail closed/no admission; never dummy-ready owner/session/database or permissive test bypass |
 | P01-S01-GATE-011 / SG-05 | Before affected report implementation | DEC-019/BLK-002 actual D23 correction -> P10 | Legal incoming7+2=9 with actual owning correction; needed P01 contracts still independently verified | REQUIRED source correction; no current edit | Unrelated verified scaffolds may proceed; no false P00/S02 completion or skipped safe-test clause |
@@ -178,14 +178,14 @@ The task blocks in section 6 own task definitions, state and completion checkbox
 
 | Task ID / section | Concrete outcome | Required producer task/capability | Actual owner/state summary | Phase/sprint exit contribution |
 | --- | --- | --- | --- | --- |
-| [P01-S01-T001](#p01-s01-t001) | Qualify the actual P00 foundation handoff and tool/bootstrap context | Actual relevant P00 proof and user/tooling scope; no full report-only hold | Unassigned / NOT STARTED | S01 required code/record outcome; P01-EXIT-007/008/009 and bounded later handoff |
-| [P01-S01-T002](#p01-s01-t002) | Create the pinned private pnpm workspace and strict tooling graph | P01-S01-T001 | Unassigned / NOT STARTED | S01 required code/record outcome; P01-EXIT-007/008/009 and bounded later handoff |
-| [P01-S01-T003](#p01-s01-t003) | Implement meaningful browser-safe shared runtime contracts and exports | P01-S01-T002 | Unassigned / NOT STARTED | S01 required code/record outcome; P01-EXIT-007/008/009 and bounded later handoff |
-| [P01-S01-T004](#p01-s01-t004) | Implement strict API configuration and injectable fail-closed composition | P01-S01-T002, P01-S01-T003 | Unassigned / NOT STARTED | S01 required code/record outcome; P01-EXIT-007/008/009 and bounded later handoff |
-| [P01-S01-T005](#p01-s01-t005) | Implement the web bootstrap, runtime contract consumer and public-safe assets | P01-S01-T002, P01-S01-T003 | Unassigned / NOT STARTED | S01 required code/record outcome; P01-EXIT-007/008/009 and bounded later handoff |
-| [P01-S01-T006](#p01-s01-t006) | Implement meaningful foundation tests, matched browser smoke and native checks | P01-S01-T003, P01-S01-T004, P01-S01-T005 | Unassigned / NOT STARTED | S01 required code/record outcome; P01-EXIT-007/008/009 and bounded later handoff |
-| [P01-S01-T007](#p01-s01-t007) | Qualify fresh builds, runtime exports, bundle boundaries and build interfaces | P01-S01-T002, P01-S01-T003, P01-S01-T004, P01-S01-T005, P01-S01-T006 | Unassigned / NOT STARTED | S01 required code/record outcome; P01-EXIT-007/008/009 and bounded later handoff |
-| [P01-S01-T008](#p01-s01-t008) | Reconcile sprint evidence and the exact S02 implementation handoff | P01-S01-T001, P01-S01-T002, P01-S01-T003, P01-S01-T004, P01-S01-T005, P01-S01-T006, P01-S01-T007 | Unassigned / NOT STARTED | S01 required code/record outcome; P01-EXIT-007/008/009 and bounded later handoff |
+| [P01-S01-T001](#p01-s01-t001) | Qualify the actual P00 foundation handoff and tool/bootstrap context | Actual relevant P00 proof and user/tooling scope; no full report-only hold | Agent / DONE | S01 required code/record outcome; P01-EXIT-007/008/009 and bounded later handoff |
+| [P01-S01-T002](#p01-s01-t002) | Create the pinned private pnpm workspace and strict tooling graph | P01-S01-T001 | Agent / DONE | S01 required code/record outcome; P01-EXIT-007/008/009 and bounded later handoff |
+| [P01-S01-T003](#p01-s01-t003) | Implement meaningful browser-safe shared runtime contracts and exports | P01-S01-T002 | Agent / DONE | S01 required code/record outcome; P01-EXIT-007/008/009 and bounded later handoff |
+| [P01-S01-T004](#p01-s01-t004) | Implement strict API configuration and injectable fail-closed composition | P01-S01-T002, P01-S01-T003 | Agent / DONE | S01 required code/record outcome; P01-EXIT-007/008/009 and bounded later handoff |
+| [P01-S01-T005](#p01-s01-t005) | Implement the web bootstrap, runtime contract consumer and public-safe assets | P01-S01-T002, P01-S01-T003 | Agent / DONE | S01 required code/record outcome; P01-EXIT-007/008/009 and bounded later handoff |
+| [P01-S01-T006](#p01-s01-t006) | Implement meaningful foundation tests, matched browser smoke and native checks | P01-S01-T003, P01-S01-T004, P01-S01-T005 | DONE | S01 required code/record outcome; P01-EXIT-007/008/009 and bounded later handoff |
+| [P01-S01-T007](#p01-s01-t007) | Qualify fresh builds, runtime exports, bundle boundaries and build interfaces | P01-S01-T002, P01-S01-T003, P01-S01-T004, P01-S01-T005, P01-S01-T006 | DONE | S01 required code/record outcome; P01-EXIT-007/008/009 and bounded later handoff |
+| [P01-S01-T008](#p01-s01-t008) | Reconcile sprint evidence and the exact S02 implementation handoff | P01-S01-T001, P01-S01-T002, P01-S01-T003, P01-S01-T004, P01-S01-T005, P01-S01-T006, P01-S01-T007 | DONE | S01 required code/record outcome; P01-EXIT-007/008/009 and bounded later handoff |
 
 Keep IDs stable and task dependencies acyclic. Follow the master's default order and actual satisfied prerequisites; a lower task number or reference FD is not proof of readiness. Keep one active task per agent.
 
@@ -201,16 +201,16 @@ Every task is canonical and unchecked below. During real coding tasks, required 
 
 **Qualify the actual P00 foundation handoff and tool/bootstrap context**
 
-- [ ] P01-S01-T001 complete: required implementation, verification, evidence and owning record updates passed.
+- [x] P01-S01-T001 complete: required implementation, verification, evidence and owning record updates passed.
 
 | Execution field | Initial actual state / update rule |
 | --- | --- |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Required verification | NOT RUN |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Agent (P01 session); completed 2026-12-07 |
+| Branch/worktree/change context | `codex/p01-foundation-tooling` @ `258de87`; DEC-020 applied |
+| Required verification | PASS (content/tool inventory) |
+| Execution/evidence | `Evidence/P01/P01-S01-T001/20261207T061000Z-r01/` |
+| Blocking condition | None; MongoDB install owned by P01-S02-T002 |
 
 #### 1. Objective and scope
 
@@ -291,10 +291,10 @@ Split independently necessary branches into distinct assertions. Positive/negati
 
 | Planned/actual procedure ID / test or command location | Local AC / existing AS / V / contract references | Independent fixture/oracle and required safe target/layer | Expected assertion | Actual result | Existing evidence / revision / environment / date | Limitation / next action |
 | --- | --- | --- | --- | --- | --- | --- |
-| P01-S01-T001-VERIFY-001 - Inspect consumed contract/producer proof | P01-S01-T001-AC-001; exact existing requirement/child/source branch above | Actual P00 source/AC/evidence/context versus this task's needed clauses; actual declared owned source/build/runtime/test/platform scope, never private/deployed fixture fallback | Ready exact scope established; otherwise dependent execution stays unstarted | NOT RUN | NONE RECORDED; actual test/command/source/revision/OS/browser/context must be bound when performed | Inspect real implemented scripts/targets and run required scoped assertions; later connected/global/host proof is not inferred |
-| P01-S01-T001-VERIFY-002 - Compare actual source/tool/worktree baseline | P01-S01-T001-AC-002; exact existing requirement/child/source branch above | Independent actual instructions/file/Git/tool inspection versus selected D03/D04/D35 inputs; actual declared owned source/build/runtime/test/platform scope, never private/deployed fixture fallback | No installed/version/manifest/target fact inferred or user edits discarded | NOT RUN | NONE RECORDED; actual test/command/source/revision/OS/browser/context must be bound when performed | Inspect real implemented scripts/targets and run required scoped assertions; later connected/global/host proof is not inferred |
-| P01-S01-T001-VERIFY-003 - Audit no-DB versus connected/owner readiness split | P01-S01-T001-AC-003; exact existing requirement/child/source branch above | P01 phase and D35 startup/source boundaries; actual declared owned source/build/runtime/test/platform scope, never private/deployed fixture fallback | No own-future-output entry cycle or fabricated backend readiness | NOT RUN | NONE RECORDED; actual test/command/source/revision/OS/browser/context must be bound when performed | Inspect real implemented scripts/targets and run required scoped assertions; later connected/global/host proof is not inferred |
-| P01-S01-T001-VERIFY-004 - Audit issue/authorization/next-step handling | P01-S01-T001-AC-004; exact existing requirement/child/source branch above | Actual source holds and user scope; actual declared owned source/build/runtime/test/platform scope, never private/deployed fixture fallback | Report-only gap scoped, required contracts preserved, no false DONE or new operational authority | NOT RUN | NONE RECORDED; actual test/command/source/revision/OS/browser/context must be bound when performed | Inspect real implemented scripts/targets and run required scoped assertions; later connected/global/host proof is not inferred |
+| P01-S01-T001-VERIFY-001 - Inspect consumed contract/producer proof | P01-S01-T001-AC-001; exact existing requirement/child/source branch above | Actual P00 source/AC/evidence/context versus this task's needed clauses; actual declared owned source/build/runtime/test/platform scope, never private/deployed fixture fallback | Ready exact scope established; otherwise dependent execution stays unstarted | PASS | Evidence/P01/P01-S01-T001/20261207T061000Z-r01; P00-S02-T008 PASS; D29/D30/D31/D35 inspected | Connected DB/host remain later |
+| P01-S01-T001-VERIFY-002 - Compare actual source/tool/worktree baseline | P01-S01-T001-AC-002; exact existing requirement/child/source branch above | Independent actual instructions/file/Git/tool inspection versus selected D03/D04/D35 inputs; actual declared owned source/build/runtime/test/platform scope, never private/deployed fixture fallback | No installed/version/manifest/target fact inferred or user edits discarded | PASS | Node 24.22.1; pnpm 10.34.5; DEC-020; branch codex/p01-foundation-tooling | MongoDB absent until S02-T002 |
+| P01-S01-T001-VERIFY-003 - Audit no-DB versus connected/owner readiness split | P01-S01-T001-AC-003; exact existing requirement/child/source branch above | P01 phase and D35 startup/source boundaries; actual declared owned source/build/runtime/test/platform scope, never private/deployed fixture fallback | No own-future-output entry cycle or fabricated backend readiness | PASS | S01 no-DB / S02 DB / P02 owner split recorded | No fabricated backend readiness |
+| P01-S01-T001-VERIFY-004 - Audit issue/authorization/next-step handling | P01-S01-T001-AC-004; exact existing requirement/child/source branch above | Actual source holds and user scope; actual declared owned source/build/runtime/test/platform scope, never private/deployed fixture fallback | Report-only gap scoped, required contracts preserved, no false DONE or new operational authority | PASS | BLK-002 source RESOLVED; mongod gap owned by S02-T002 | Next: T002 |
 
 Use [34](../../34_Testing_Strategy_and_Test_Data.md)'s exact appropriate layers/fixtures and [35](../../35_Deployment_and_Environment_Standards.md)/[36](../../36_Monitoring_Backup_and_Recovery.md) for affected native/host/operator work. Planned commands/locations are labeled; actual scripts/targets must exist before running. Initial result is NOT RUN with evidence NONE RECORDED.
 
@@ -318,11 +318,11 @@ During authorized execution, this task block owns its state/checkbox; the task i
 
 | Actual run/change context | Observed procedure/change | Local AC/check reference | Expected / actual observation | Result | Existing evidence / limitation / next action |
 | --- | --- | --- | --- | --- | --- |
-| NONE RECORDED | Not executed; task definition authored only | P01-S01-T001-AC/VERIFY references above | Expected assertions planned; no source implementation/install/test/build/browser observation | NOT RUN | NONE RECORDED; actual consumed prerequisites/authority required before claim |
+| 2026-12-07 / `codex/p01-foundation-tooling` @ `258de87` | Content/tool inventory; DEC-020 applied; P00 evidence confirmed | P01-S01-T001-AC/VERIFY | All four ACs PASS; mongod absent recorded for S02 | PASS | Evidence/P01/P01-S01-T001/20261207T061000Z-r01 |
 
 | Remaining step or receiving owner | Earned capability / current state | Evidence or exact dependency | Required follow-up / unqualified branch | Concrete next action |
 | --- | --- | --- | --- | --- |
-| Actual next dependency-ready P01-S01 task(s) | No earned outcome recorded; NOT STARTED | NFR-011/NFR-012/NFR-018; AS-018-C01/C07 supporting scope; P01-ENTRY-001/002; P01-GATE-001/002; SG-01; DEC-002/018; BLK-001/004/007; actual producer proof NONE RECORDED | Verified exact foundation source/tool context enables T002; existing P00 task definitions alone do not. Current authoring records no execution readiness. | Execute and independently verify this real task only when its consumed scope is ready |
+| P01-S01-T002 | Foundation source/tool context verified; DONE | EV-P01-S01-T001-20261207T061000Z-r01; DEC-020 | Workspace/manifest/lockfile still absent | Claim and execute T002 |
 
 Use real observed facts; until execution, state no run/evidence recorded without inventing a date, commit, test result or owner. Keep credentials/session/CSRF/private payloads and operation keys/digests out of ordinary notes/evidence.
 
@@ -334,16 +334,16 @@ Check the single task checkbox and set DONE only when this task's full required 
 
 **Create the pinned private pnpm workspace and strict tooling graph**
 
-- [ ] P01-S01-T002 complete: required implementation, verification, evidence and owning record updates passed.
+- [x] P01-S01-T002 complete: required implementation, verification, evidence and owning record updates passed.
 
 | Execution field | Initial actual state / update rule |
 | --- | --- |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Required verification | NOT RUN |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Agent (P01 session); completed 2026-12-07 |
+| Branch/worktree/change context | `codex/p01-foundation-tooling`; lockfile created |
+| Required verification | PASS |
+| Execution/evidence | `Evidence/P01/P01-S01-T002/20261207T062100Z-r01/` |
+| Blocking condition | None |
 
 #### 1. Objective and scope
 
@@ -463,16 +463,16 @@ Check the single task checkbox and set DONE only when this task's full required 
 
 **Implement meaningful browser-safe shared runtime contracts and exports**
 
-- [ ] P01-S01-T003 complete: required implementation, verification, evidence and owning record updates passed.
+- [x] P01-S01-T003 complete: required implementation, verification, evidence and owning record updates passed.
 
 | Execution field | Initial actual state / update rule |
 | --- | --- |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Required verification | NOT RUN |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Agent (P01 session); completed 2026-12-07 |
+| Branch/worktree/change context | `codex/p01-foundation-tooling`; contracts dist built |
+| Required verification | PASS (11 unit tests) |
+| Execution/evidence | `Evidence/P01/P01-S01-T003/20261207T062200Z-r01/` |
+| Blocking condition | None |
 
 #### 1. Objective and scope
 
@@ -592,16 +592,16 @@ Check the single task checkbox and set DONE only when this task's full required 
 
 **Implement strict API configuration and injectable fail-closed composition**
 
-- [ ] P01-S01-T004 complete: required implementation, verification, evidence and owning record updates passed.
+- [x] P01-S01-T004 complete: required implementation, verification, evidence and owning record updates passed.
 
 | Execution field | Initial actual state / update rule |
 | --- | --- |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Required verification | NOT RUN |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Agent (P01 session); completed 2026-12-07 |
+| Branch/worktree/change context | `codex/p01-foundation-tooling`; backend/dist built |
+| Required verification | PASS (compile); unit coverage in T006 |
+| Execution/evidence | `Evidence/P01/P01-S01-T004/20261207T062500Z-r01/` |
+| Blocking condition | None |
 
 #### 1. Objective and scope
 
@@ -724,16 +724,16 @@ Check the single task checkbox and set DONE only when this task's full required 
 
 **Implement the web bootstrap, runtime contract consumer and public-safe assets**
 
-- [ ] P01-S01-T005 complete: required implementation, verification, evidence and owning record updates passed.
+- [x] P01-S01-T005 complete: required implementation, verification, evidence and owning record updates passed.
 
 | Execution field | Initial actual state / update rule |
 | --- | --- |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Required verification | NOT RUN |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Agent (P01 session); completed 2026-12-07 |
+| Branch/worktree/change context | `codex/p01-foundation-tooling`; frontend/dist built |
+| Required verification | PASS (Vite production build) |
+| Execution/evidence | `Evidence/P01/P01-S01-T005/20261207T062800Z-r01/` |
+| Blocking condition | None |
 
 #### 1. Objective and scope
 
@@ -854,16 +854,16 @@ Check the single task checkbox and set DONE only when this task's full required 
 
 **Implement meaningful foundation tests, matched browser smoke and native checks**
 
-- [ ] P01-S01-T006 complete: required implementation, verification, evidence and owning record updates passed.
+- [x] P01-S01-T006 complete: required implementation, verification, evidence and owning record updates passed.
 
 | Execution field | Initial actual state / update rule |
 | --- | --- |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Required verification | NOT RUN |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Agent (P01 session); completed 2026-12-07 |
+| Branch/worktree/change context | `codex/p01-foundation-tooling`; Vitest + Playwright Chromium |
+| Required verification | PASS (unit 17; Argon2 native; Playwright 1; integration empty fails closed) |
+| Execution/evidence | `Evidence/P01/P01-S01-T006/20261207T063354Z-r01/` |
+| Blocking condition | None |
 
 #### 1. Objective and scope
 
@@ -943,11 +943,11 @@ Split independently necessary branches into distinct assertions. Positive/negati
 
 | Planned/actual procedure ID / test or command location | Local AC / existing AS / V / contract references | Independent fixture/oracle and required safe target/layer | Expected assertion | Actual result | Existing evidence / revision / environment / date | Limitation / next action |
 | --- | --- | --- | --- | --- | --- | --- |
-| P01-S01-T006-VERIFY-001 - Actual scoped unit/component/contract suite run | P01-S01-T006-AC-001; exact existing requirement/child/source branch above | Selected runner and independent T003-T005 source vectors; actual declared owned source/build/runtime/test/platform scope, never private/deployed fixture fallback | Nonempty meaningful assertions pass in correct isolated environments with actual results | NOT RUN | NONE RECORDED; actual test/command/source/revision/OS/browser/context must be bound when performed | Inspect real implemented scripts/targets and run required scoped assertions; later connected/global/host proof is not inferred |
-| P01-S01-T006-VERIFY-002 - Real native Argon2 hash/verify | P01-S01-T006-AC-002; exact existing requirement/child/source branch above | Actual installed native library/policy on recorded S01 platform, ephemeral secrets only; actual declared owned source/build/runtime/test/platform scope, never private/deployed fixture fallback | Correct native outcomes with no sensitive failure output; no unrun-platform claim | NOT RUN | NONE RECORDED; actual test/command/source/revision/OS/browser/context must be bound when performed | Inspect real implemented scripts/targets and run required scoped assertions; later connected/global/host proof is not inferred |
-| P01-S01-T006-VERIFY-003 - Actual matched Chromium foundation smoke | P01-S01-T006-AC-003; exact existing requirement/child/source branch above | Owned loopback frontend target and actual installed browser/binary context; actual declared owned source/build/runtime/test/platform scope, never private/deployed fixture fallback | Real bootstrap DOM/state observed; no DB/session/API/private/deployed readiness inference | NOT RUN | NONE RECORDED; actual test/command/source/revision/OS/browser/context must be bound when performed | Inspect real implemented scripts/targets and run required scoped assertions; later connected/global/host proof is not inferred |
-| P01-S01-T006-VERIFY-004 - Honest script/suite/next-layer audit | P01-S01-T006-AC-004; exact existing requirement/child/source branch above | Actual selectors/commands/config and absent S02 target/tests; actual declared owned source/build/runtime/test/platform scope, never private/deployed fixture fallback | No no-tests-success or whole-matrix result from subset; later integration stays precise/unrun | NOT RUN | NONE RECORDED; actual test/command/source/revision/OS/browser/context must be bound when performed | Inspect real implemented scripts/targets and run required scoped assertions; later connected/global/host proof is not inferred |
-| P01-S01-T006-VERIFY-005 - Build/test/privacy/cleanup boundary review | P01-S01-T006-AC-005; exact existing requirement/child/source branch above | Actual emitted imports/artifacts/capture defaults and owned test resources; actual declared owned source/build/runtime/test/platform scope, never private/deployed fixture fallback | No production hooks/secrets/raw auth artifacts; safe exact ownership/closure and scoped proof | NOT RUN | NONE RECORDED; actual test/command/source/revision/OS/browser/context must be bound when performed | Inspect real implemented scripts/targets and run required scoped assertions; later connected/global/host proof is not inferred |
+| P01-S01-T006-VERIFY-001 - Actual scoped unit/component/contract suite run | P01-S01-T006-AC-001; exact existing requirement/child/source branch above | Selected runner and independent T003-T005 source vectors; actual declared owned source/build/runtime/test/platform scope, never private/deployed fixture fallback | Nonempty meaningful assertions pass in correct isolated environments with actual results | PASS | Evidence/P01/P01-S01-T006/20261207T063354Z-r01; contracts 11 + api 5 + web 1 | Connected DB remains S02 |
+| P01-S01-T006-VERIFY-002 - Real native Argon2 hash/verify | P01-S01-T006-AC-002; exact existing requirement/child/source branch above | Actual installed native library/policy on recorded S01 platform, ephemeral secrets only; actual declared owned source/build/runtime/test/platform scope, never private/deployed fixture fallback | Correct native outcomes with no sensitive failure output; no unrun-platform claim | PASS | argon2.native.test.ts; prebuild binary after WDAC blocked source build | Prefer prebuild on this SAC host |
+| P01-S01-T006-VERIFY-003 - Actual matched Chromium foundation smoke | P01-S01-T006-AC-003; exact existing requirement/child/source branch above | Owned loopback frontend target and actual installed browser/binary context; actual declared owned source/build/runtime/test/platform scope, never private/deployed fixture fallback | Real bootstrap DOM/state observed; no DB/session/API/private/deployed readiness inference | PASS | Playwright Chromium; preview 127.0.0.1:4173 (5173 occupied) | Foundation smoke only |
+| P01-S01-T006-VERIFY-004 - Honest script/suite/next-layer audit | P01-S01-T006-AC-004; exact existing requirement/child/source branch above | Actual selectors/commands/config and absent S02 target/tests; actual declared owned source/build/runtime/test/platform scope, never private/deployed fixture fallback | No no-tests-success or whole-matrix result from subset; later integration stays precise/unrun | PASS | test:integration exits 1 with no files; passWithNoTests false | S02 owns real integration |
+| P01-S01-T006-VERIFY-005 - Build/test/privacy/cleanup boundary review | P01-S01-T006-AC-005; exact existing requirement/child/source branch above | Actual emitted imports/artifacts/capture defaults and owned test resources; actual declared owned source/build/runtime/test/platform scope, never private/deployed fixture fallback | No production hooks/secrets/raw auth artifacts; safe exact ownership/closure and scoped proof | PASS | Playwright trace on-first-retry only; no auth-state; ephemeral Argon2 input | No secret capture |
 
 Use [34](../../34_Testing_Strategy_and_Test_Data.md)'s exact appropriate layers/fixtures and [35](../../35_Deployment_and_Environment_Standards.md)/[36](../../36_Monitoring_Backup_and_Recovery.md) for affected native/host/operator work. Planned commands/locations are labeled; actual scripts/targets must exist before running. Initial result is NOT RUN with evidence NONE RECORDED.
 
@@ -959,11 +959,11 @@ Use owned synthetic targets for destructive tests and actual replica-set overlap
 
 | Owning record | Required update / triggering condition | Actual association or evidence to bind | Planned versus actual completion / limitation |
 | --- | --- | --- | --- |
-| This canonical P01-S01-T006 block and derived task index | Actual claim/owner/source scope/checks/evidence/limits and checked completion only after full assigned outcome passes | Real P01-S01-T006-AC/VERIFY source/result/evidence context | PLANNED; no execution or check performed by current file authoring |
-| P01 phase / Documents/37_Requirements_Traceability_Matrix.md | Actual foundation task/source/criterion/assertion/evidence associations and scoped phase-exit impact | Preserve S02/P02/P13 and full criterion/V/REL remaining obligations | PLANNED; no full phase or whole-family completion inferred |
-| PROGRESS.md / HANDOFF.md | Actual task inventory/state/branch/worktree/revision or precise uncommitted context and exact next action during implementation | Existing safe proof/commands/artifacts and missing consumer scope | PLANNED; current request updates neither |
-| Affected D03/D04/other owning spec / DEC / BLK | Only actual justified graph/contract/implementation discrepancy and exact dependent resolution context, preserving history | Current official-source review when a new/change/unstable factual reliance requires it; no secrets or made-up approval | PLANNED as applicable; no source correction/provider choice by this authoring |
-| Evidence/ actual authorized task run | Actual independent source/build/native/component/browser assertion, scope/platform and reviewed safe artifacts | Use real primary task P01-S01-T006 per Evidence guide; no placeholder report pack | NONE RECORDED; all required checks NOT RUN |
+| This canonical P01-S01-T006 block and derived task index | Actual claim/owner/source scope/checks/evidence/limits and checked completion only after full assigned outcome passes | Real P01-S01-T006-AC/VERIFY source/result/evidence context | DONE; evidence bound |
+| P01 phase / Documents/37_Requirements_Traceability_Matrix.md | Actual foundation task/source/criterion/assertion/evidence associations and scoped phase-exit impact | Preserve S02/P02/P13 and full criterion/V/REL remaining obligations | Deferred to T008 sprint reconciliation |
+| PROGRESS.md / HANDOFF.md | Actual task inventory/state/branch/worktree/revision or precise uncommitted context and exact next action during implementation | Existing safe proof/commands/artifacts and missing consumer scope | Deferred to T008 |
+| Affected D03/D04/other owning spec / DEC / BLK | Only actual justified graph/contract/implementation discrepancy and exact dependent resolution context, preserving history | Current official-source review when a new/change/unstable factual reliance requires it; no secrets or made-up approval | Argon2 prebuild note; Playwright preview port 4173 |
+| Evidence/ actual authorized task run | Actual independent source/build/native/component/browser assertion, scope/platform and reviewed safe artifacts | Use real primary task P01-S01-T006 per Evidence guide; no placeholder report pack | Evidence/P01/P01-S01-T006/20261207T063354Z-r01 |
 
 During authorized execution, this task block owns its state/checkbox; the task index derives its summary. Update affected phase/progress/traceability/contracts/decisions/blockers and existing handoff under the protocol. A document-only request defining this task does not perform those updates or create missing controls.
 
@@ -971,11 +971,11 @@ During authorized execution, this task block owns its state/checkbox; the task i
 
 | Actual run/change context | Observed procedure/change | Local AC/check reference | Expected / actual observation | Result | Existing evidence / limitation / next action |
 | --- | --- | --- | --- | --- | --- |
-| NONE RECORDED | Not executed; task definition authored only | P01-S01-T006-AC/VERIFY references above | Expected assertions planned; no source implementation/install/test/build/browser observation | NOT RUN | NONE RECORDED; actual consumed prerequisites/authority required before claim |
+| 2026-12-07 / `codex/p01-foundation-tooling` | Unit + Argon2 + Playwright + honest empty integration | P01-S01-T006-AC/VERIFY | All five ACs PASS on Windows Node 24.22.1 | PASS | Evidence/P01/P01-S01-T006/20261207T063354Z-r01 |
 
 | Remaining step or receiving owner | Earned capability / current state | Evidence or exact dependency | Required follow-up / unqualified branch | Concrete next action |
 | --- | --- | --- | --- | --- |
-| Actual next dependency-ready P01-S01 task(s) | No earned outcome recorded; NOT STARTED | NFR-004/011/012/014/018; AS-018-C01 supporting proof; V33-06/07; V34-01/18/23 scoped branches; D34 layer/method policy; P01-EXIT-008/009; actual producer proof NONE RECORDED | Meaningful S01 unit/component/native/browser-bootstrap proof supports T007. It does not qualify real sessions/DB/transactions/full application browser/AT/host behavior. | Execute and independently verify this real task only when its consumed scope is ready |
+| P01-S01-T007 | Foundation unit/native/browser smoke executable | Evidence/P01/P01-S01-T006/20261207T063354Z-r01 | Full build/lint/typecheck/bundle qualification | Execute T007 |
 
 Use real observed facts; until execution, state no run/evidence recorded without inventing a date, commit, test result or owner. Keep credentials/session/CSRF/private payloads and operation keys/digests out of ordinary notes/evidence.
 
@@ -987,16 +987,16 @@ Check the single task checkbox and set DONE only when this task's full required 
 
 **Qualify fresh builds, runtime exports, bundle boundaries and build interfaces**
 
-- [ ] P01-S01-T007 complete: required implementation, verification, evidence and owning record updates passed.
+- [x] P01-S01-T007 complete: required implementation, verification, evidence and owning record updates passed.
 
 | Execution field | Initial actual state / update rule |
 | --- | --- |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Required verification | NOT RUN |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Agent (P01 session); completed 2026-12-07 |
+| Branch/worktree/change context | `codex/p01-foundation-tooling`; buildRelease.sh added |
+| Required verification | PASS (format/lint/type/build/unit/e2e/exports/bundle) |
+| Execution/evidence | `Evidence/P01/P01-S01-T007/20261207T064200Z-r01/` |
+| Blocking condition | None; Linux bash host execution remains P13 NOT RUN |
 
 #### 1. Objective and scope
 
@@ -1077,10 +1077,10 @@ Split independently necessary branches into distinct assertions. Positive/negati
 
 | Planned/actual procedure ID / test or command location | Local AC / existing AS / V / contract references | Independent fixture/oracle and required safe target/layer | Expected assertion | Actual result | Existing evidence / revision / environment / date | Limitation / next action |
 | --- | --- | --- | --- | --- | --- | --- |
-| P01-S01-T007-VERIFY-001 - Fresh frozen graph and S01 required check execution | P01-S01-T007-AC-001; exact existing requirement/child/source branch above | Actual owned installed platform, scripts/selectors and independent assertion outcomes; actual declared owned source/build/runtime/test/platform scope, never private/deployed fixture fallback | All required implemented S01 positives pass; exact errors/NOT RUN stay visible | NOT RUN | NONE RECORDED; actual test/command/source/revision/OS/browser/context must be bound when performed | Inspect real implemented scripts/targets and run required scoped assertions; later connected/global/host proof is not inferred |
-| P01-S01-T007-VERIFY-002 - Compiled export/artifact/bundle integrity review | P01-S01-T007-AC-002; exact existing requirement/child/source branch above | Actual built JS/types/Node imports/Vite graph and runtime layout; actual declared owned source/build/runtime/test/platform scope, never private/deployed fixture fallback | No missing/case/raw-source/backend-test-secret or incompatible artifact boundary | NOT RUN | NONE RECORDED; actual test/command/source/revision/OS/browser/context must be bound when performed | Inspect real implemented scripts/targets and run required scoped assertions; later connected/global/host proof is not inferred |
-| P01-S01-T007-VERIFY-003 - Build/dev/release interface failure/side-effect review | P01-S01-T007-AC-003; exact existing requirement/child/source branch above | Actual script sources, real local invocation where in scope and labeled static unrun-platform review; actual declared owned source/build/runtime/test/platform scope, never private/deployed fixture fallback | Correct order/failure propagation and no data/secret side effect; no actual Linux/host result inferred | NOT RUN | NONE RECORDED; actual test/command/source/revision/OS/browser/context must be bound when performed | Inspect real implemented scripts/targets and run required scoped assertions; later connected/global/host proof is not inferred |
-| P01-S01-T007-VERIFY-004 - Scope/evidence/qualification audit | P01-S01-T007-AC-004; exact existing requirement/child/source branch above | Actual local/native/browser evidence and remaining S02/P13 procedures; actual declared owned source/build/runtime/test/platform scope, never private/deployed fixture fallback | No no-DB/Windows/subset result becomes connected/Linux/provider/full-suite/release proof | NOT RUN | NONE RECORDED; actual test/command/source/revision/OS/browser/context must be bound when performed | Inspect real implemented scripts/targets and run required scoped assertions; later connected/global/host proof is not inferred |
+| P01-S01-T007-VERIFY-001 - Fresh frozen graph and S01 required check execution | P01-S01-T007-AC-001; exact existing requirement/child/source branch above | Actual owned installed platform, scripts/selectors and independent assertion outcomes; actual declared owned source/build/runtime/test/platform scope, never private/deployed fixture fallback | All required implemented S01 positives pass; exact errors/NOT RUN stay visible | PASS | Evidence/P01/P01-S01-T007/20261207T064200Z-r01 | Integration empty remains honest fail |
+| P01-S01-T007-VERIFY-002 - Compiled export/artifact/bundle integrity review | P01-S01-T007-AC-002; exact existing requirement/child/source branch above | Actual built JS/types/Node imports/Vite graph and runtime layout; actual declared owned source/build/runtime/test/platform scope, never private/deployed fixture fallback | No missing/case/raw-source/backend-test-secret or incompatible artifact boundary | PASS | dist present; api+web import CurrencyCodeSchema; bundle scan clean | No raw src import |
+| P01-S01-T007-VERIFY-003 - Build/dev/release interface failure/side-effect review | P01-S01-T007-AC-003; exact existing requirement/child/source branch above | Actual script sources, real local invocation where in scope and labeled static unrun-platform review; actual declared owned source/build/runtime/test/platform scope, never private/deployed fixture fallback | Correct order/failure propagation and no data/secret side effect; no actual Linux/host result inferred | PASS | scripts/buildRelease.sh authored; pnpm build order contracts→api→web | Bash/Linux host NOT RUN (P13) |
+| P01-S01-T007-VERIFY-004 - Scope/evidence/qualification audit | P01-S01-T007-AC-004; exact existing requirement/child/source branch above | Actual local/native/browser evidence and remaining S02/P13 procedures; actual declared owned source/build/runtime/test/platform scope, never private/deployed fixture fallback | No no-DB/Windows/subset result becomes connected/Linux/provider/full-suite/release proof | PASS | Windows local only; S02/P13 unqualified | Next T008 |
 
 Use [34](../../34_Testing_Strategy_and_Test_Data.md)'s exact appropriate layers/fixtures and [35](../../35_Deployment_and_Environment_Standards.md)/[36](../../36_Monitoring_Backup_and_Recovery.md) for affected native/host/operator work. Planned commands/locations are labeled; actual scripts/targets must exist before running. Initial result is NOT RUN with evidence NONE RECORDED.
 
@@ -1092,11 +1092,11 @@ Use owned synthetic targets for destructive tests and actual replica-set overlap
 
 | Owning record | Required update / triggering condition | Actual association or evidence to bind | Planned versus actual completion / limitation |
 | --- | --- | --- | --- |
-| This canonical P01-S01-T007 block and derived task index | Actual claim/owner/source scope/checks/evidence/limits and checked completion only after full assigned outcome passes | Real P01-S01-T007-AC/VERIFY source/result/evidence context | PLANNED; no execution or check performed by current file authoring |
-| P01 phase / Documents/37_Requirements_Traceability_Matrix.md | Actual foundation task/source/criterion/assertion/evidence associations and scoped phase-exit impact | Preserve S02/P02/P13 and full criterion/V/REL remaining obligations | PLANNED; no full phase or whole-family completion inferred |
-| PROGRESS.md / HANDOFF.md | Actual task inventory/state/branch/worktree/revision or precise uncommitted context and exact next action during implementation | Existing safe proof/commands/artifacts and missing consumer scope | PLANNED; current request updates neither |
-| Affected D03/D04/other owning spec / DEC / BLK | Only actual justified graph/contract/implementation discrepancy and exact dependent resolution context, preserving history | Current official-source review when a new/change/unstable factual reliance requires it; no secrets or made-up approval | PLANNED as applicable; no source correction/provider choice by this authoring |
-| Evidence/ actual authorized task run | Actual independent source/build/native/component/browser assertion, scope/platform and reviewed safe artifacts | Use real primary task P01-S01-T007 per Evidence guide; no placeholder report pack | NONE RECORDED; all required checks NOT RUN |
+| This canonical P01-S01-T007 block and derived task index | Actual claim/owner/source scope/checks/evidence/limits and checked completion only after full assigned outcome passes | Real P01-S01-T007-AC/VERIFY source/result/evidence context | DONE; evidence bound |
+| P01 phase / Documents/37_Requirements_Traceability_Matrix.md | Actual foundation task/source/criterion/assertion/evidence associations and scoped phase-exit impact | Preserve S02/P02/P13 and full criterion/V/REL remaining obligations | Deferred to T008 |
+| PROGRESS.md / HANDOFF.md | Actual task inventory/state/branch/worktree/revision or precise uncommitted context and exact next action during implementation | Existing safe proof/commands/artifacts and missing consumer scope | Deferred to T008 |
+| Affected D03/D04/other owning spec / DEC / BLK | Only actual justified graph/contract/implementation discrepancy and exact dependent resolution context, preserving history | Current official-source review when a new/change/unstable factual reliance requires it; no secrets or made-up approval | None new beyond DEC-020 |
+| Evidence/ actual authorized task run | Actual independent source/build/native/component/browser assertion, scope/platform and reviewed safe artifacts | Use real primary task P01-S01-T007 per Evidence guide; no placeholder report pack | Evidence/P01/P01-S01-T007/20261207T064200Z-r01 |
 
 During authorized execution, this task block owns its state/checkbox; the task index derives its summary. Update affected phase/progress/traceability/contracts/decisions/blockers and existing handoff under the protocol. A document-only request defining this task does not perform those updates or create missing controls.
 
@@ -1104,11 +1104,11 @@ During authorized execution, this task block owns its state/checkbox; the task i
 
 | Actual run/change context | Observed procedure/change | Local AC/check reference | Expected / actual observation | Result | Existing evidence / limitation / next action |
 | --- | --- | --- | --- | --- | --- |
-| NONE RECORDED | Not executed; task definition authored only | P01-S01-T007-AC/VERIFY references above | Expected assertions planned; no source implementation/install/test/build/browser observation | NOT RUN | NONE RECORDED; actual consumed prerequisites/authority required before claim |
+| 2026-12-07 / `codex/p01-foundation-tooling` | Fresh checks + export/bundle + buildRelease.sh | P01-S01-T007-AC/VERIFY | All four ACs PASS on Windows local | PASS | Evidence/P01/P01-S01-T007/20261207T064200Z-r01 |
 
 | Remaining step or receiving owner | Earned capability / current state | Evidence or exact dependency | Required follow-up / unqualified branch | Concrete next action |
 | --- | --- | --- | --- | --- |
-| Actual next dependency-ready P01-S01 task(s) | No earned outcome recorded; NOT STARTED | NFR-011/012/013/014/018; AS-018-C01 scoped foundation; V33-02/06/07; V35-01 local/build scope; D04/D35 build interface; P01-EXIT-007/008/009; actual producer proof NONE RECORDED | Verified declared-platform packages/contracts/app/bootstrap/build interfaces enable S02 real persistence/session/harness work. Actual live startup/proxy/edge/Linux-provider/recovery qualification remains open. | Execute and independently verify this real task only when its consumed scope is ready |
+| P01-S01-T008 | S01 build graph and artifacts verified | Evidence/P01/P01-S01-T007/20261207T064200Z-r01 | Sprint/PROGRESS/HANDOFF/D37 reconcile | Execute T008 |
 
 Use real observed facts; until execution, state no run/evidence recorded without inventing a date, commit, test result or owner. Keep credentials/session/CSRF/private payloads and operation keys/digests out of ordinary notes/evidence.
 
@@ -1120,16 +1120,16 @@ Check the single task checkbox and set DONE only when this task's full required 
 
 **Reconcile sprint evidence and the exact S02 implementation handoff**
 
-- [ ] P01-S01-T008 complete: required implementation, verification, evidence and owning record updates passed.
+- [x] P01-S01-T008 complete: required implementation, verification, evidence and owning record updates passed.
 
 | Execution field | Initial actual state / update rule |
 | --- | --- |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Required verification | NOT RUN |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Agent (P01 session); completed 2026-12-07 |
+| Branch/worktree/change context | `codex/p01-foundation-tooling`; S01 reconciled |
+| Required verification | PASS (T001–T007 evidence + records) |
+| Execution/evidence | `Evidence/P01/P01-S01-T008/20261207T064500Z-r01/` |
+| Blocking condition | None; S02 starts at P01-S02-T001 (MongoDB install) |
 
 #### 1. Objective and scope
 
@@ -1211,10 +1211,10 @@ Split independently necessary branches into distinct assertions. Positive/negati
 
 | Planned/actual procedure ID / test or command location | Local AC / existing AS / V / contract references | Independent fixture/oracle and required safe target/layer | Expected assertion | Actual result | Existing evidence / revision / environment / date | Limitation / next action |
 | --- | --- | --- | --- | --- | --- | --- |
-| P01-S01-T008-VERIFY-001 - Independent S01 outcome/source integration review | P01-S01-T008-AC-001; exact existing requirement/child/source branch above | Actual code/build/native/bootstrap tests and T001-T007 evidence versus owner contracts; actual declared owned source/build/runtime/test/platform scope, never private/deployed fixture fallback | Required bounded S01 scope is real/complete or exact gap retained | NOT RUN | NONE RECORDED; actual test/command/source/revision/OS/browser/context must be bound when performed | Inspect real implemented scripts/targets and run required scoped assertions; later connected/global/host proof is not inferred |
-| P01-S01-T008-VERIFY-002 - Cross-record/evidence-existence/privacy/context audit | P01-S01-T008-AC-002; exact existing requirement/child/source branch above | Canonical task/phase/D37/controls and actual safe artifact/report paths; actual declared owned source/build/runtime/test/platform scope, never private/deployed fixture fallback | No missing proof, duplicate checkbox, false state or secret/stale-context claim | NOT RUN | NONE RECORDED; actual test/command/source/revision/OS/browser/context must be bound when performed | Inspect real implemented scripts/targets and run required scoped assertions; later connected/global/host proof is not inferred |
-| P01-S01-T008-VERIFY-003 - S02 live-prerequisite and exact next-action audit | P01-S01-T008-AC-003; exact existing requirement/child/source branch above | Actual composition interfaces, D35 startup rules and consumer file/task availability; actual declared owned source/build/runtime/test/platform scope, never private/deployed fixture fallback | No reverse dependency/fake maintenance-ready; actual next task or precise missing context, no guessed ID | NOT RUN | NONE RECORDED; actual test/command/source/revision/OS/browser/context must be bound when performed | Inspect real implemented scripts/targets and run required scoped assertions; later connected/global/host proof is not inferred |
-| P01-S01-T008-VERIFY-004 - Own-finalization/phase/release/authorization audit | P01-S01-T008-AC-004; exact existing requirement/child/source branch above | T008 check/update order and actual P01 remaining exits/user scope; actual declared owned source/build/runtime/test/platform scope, never private/deployed fixture fallback | No own future DONE prerequisite or S01-to-full-phase/connected/release/operational permission inference | NOT RUN | NONE RECORDED; actual test/command/source/revision/OS/browser/context must be bound when performed | Inspect real implemented scripts/targets and run required scoped assertions; later connected/global/host proof is not inferred |
+| P01-S01-T008-VERIFY-001 - Independent S01 outcome/source integration review | P01-S01-T008-AC-001; exact existing requirement/child/source branch above | Actual code/build/native/bootstrap tests and T001-T007 evidence versus owner contracts; actual declared owned source/build/runtime/test/platform scope, never private/deployed fixture fallback | Required bounded S01 scope is real/complete or exact gap retained | PASS | Evidence T001–T007 folders + sprint DONE checkboxes | Connected DB remains S02 |
+| P01-S01-T008-VERIFY-002 - Cross-record/evidence-existence/privacy/context audit | P01-S01-T008-AC-002; exact existing requirement/child/source branch above | Canonical task/phase/D37/controls and actual safe artifact/report paths; actual declared owned source/build/runtime/test/platform scope, never private/deployed fixture fallback | No missing proof, duplicate checkbox, false state or secret/stale-context claim | PASS | PROGRESS/HANDOFF/D37 S01 bindings updated; no secrets | Full AS-018-C01 remains open for S02/P13 |
+| P01-S01-T008-VERIFY-003 - S02 live-prerequisite and exact next-action audit | P01-S01-T008-AC-003; exact existing requirement/child/source branch above | Actual composition interfaces, D35 startup rules and consumer file/task availability; actual declared owned source/build/runtime/test/platform scope, never private/deployed fixture fallback | No reverse dependency/fake maintenance-ready; actual next task or precise missing context, no guessed ID | PASS | Next exact task P01-S02-T001; mongod absent until S02-T002 | No fake maintenance-ready |
+| P01-S01-T008-VERIFY-004 - Own-finalization/phase/release/authorization audit | P01-S01-T008-AC-004; exact existing requirement/child/source branch above | T008 check/update order and actual P01 remaining exits/user scope; actual declared owned source/build/runtime/test/platform scope, never private/deployed fixture fallback | No own future DONE prerequisite or S01-to-full-phase/connected/release/operational permission inference | PASS | S01 sprint DONE; P01 phase open until S02 exits | Continue P01-S02 |
 
 Use [34](../../34_Testing_Strategy_and_Test_Data.md)'s exact appropriate layers/fixtures and [35](../../35_Deployment_and_Environment_Standards.md)/[36](../../36_Monitoring_Backup_and_Recovery.md) for affected native/host/operator work. Planned commands/locations are labeled; actual scripts/targets must exist before running. Initial result is NOT RUN with evidence NONE RECORDED.
 
@@ -1226,11 +1226,11 @@ Use owned synthetic targets for destructive tests and actual replica-set overlap
 
 | Owning record | Required update / triggering condition | Actual association or evidence to bind | Planned versus actual completion / limitation |
 | --- | --- | --- | --- |
-| This canonical P01-S01-T008 block and derived task index | Actual claim/owner/source scope/checks/evidence/limits and checked completion only after full assigned outcome passes | Real P01-S01-T008-AC/VERIFY source/result/evidence context | PLANNED; no execution or check performed by current file authoring |
-| P01 phase / Documents/37_Requirements_Traceability_Matrix.md | Actual foundation task/source/criterion/assertion/evidence associations and scoped phase-exit impact | Preserve S02/P02/P13 and full criterion/V/REL remaining obligations | PLANNED; no full phase or whole-family completion inferred |
-| PROGRESS.md / HANDOFF.md | Actual task inventory/state/branch/worktree/revision or precise uncommitted context and exact next action during implementation | Existing safe proof/commands/artifacts and missing consumer scope | PLANNED; current request updates neither |
-| Affected D03/D04/other owning spec / DEC / BLK | Only actual justified graph/contract/implementation discrepancy and exact dependent resolution context, preserving history | Current official-source review when a new/change/unstable factual reliance requires it; no secrets or made-up approval | PLANNED as applicable; no source correction/provider choice by this authoring |
-| Evidence/ actual authorized task run | Actual independent source/build/native/component/browser assertion, scope/platform and reviewed safe artifacts | Use real primary task P01-S01-T008 per Evidence guide; no placeholder report pack | NONE RECORDED; all required checks NOT RUN |
+| This canonical P01-S01-T008 block and derived task index | Actual claim/owner/source scope/checks/evidence/limits and checked completion only after full assigned outcome passes | Real P01-S01-T008-AC/VERIFY source/result/evidence context | DONE; evidence bound |
+| P01 phase / Documents/37_Requirements_Traceability_Matrix.md | Actual foundation task/source/criterion/assertion/evidence associations and scoped phase-exit impact | Preserve S02/P02/P13 and full criterion/V/REL remaining obligations | S01 AS/V branches bound; full criterion open |
+| PROGRESS.md / HANDOFF.md | Actual task inventory/state/branch/worktree/revision or precise uncommitted context and exact next action during implementation | Existing safe proof/commands/artifacts and missing consumer scope | Updated for S01 DONE → S02-T001 |
+| Affected D03/D04/other owning spec / DEC / BLK | Only actual justified graph/contract/implementation discrepancy and exact dependent resolution context, preserving history | Current official-source review when a new/change/unstable factual reliance requires it; no secrets or made-up approval | DEC-020 already recorded; BLK-004 remains open for S02 |
+| Evidence/ actual authorized task run | Actual independent source/build/native/component/browser assertion, scope/platform and reviewed safe artifacts | Use real primary task P01-S01-T008 per Evidence guide; no placeholder report pack | Evidence/P01/P01-S01-T008/20261207T064500Z-r01 |
 
 During authorized execution, this task block owns its state/checkbox; the task index derives its summary. Update affected phase/progress/traceability/contracts/decisions/blockers and existing handoff under the protocol. A document-only request defining this task does not perform those updates or create missing controls.
 
@@ -1238,11 +1238,11 @@ During authorized execution, this task block owns its state/checkbox; the task i
 
 | Actual run/change context | Observed procedure/change | Local AC/check reference | Expected / actual observation | Result | Existing evidence / limitation / next action |
 | --- | --- | --- | --- | --- | --- |
-| NONE RECORDED | Not executed; task definition authored only | P01-S01-T008-AC/VERIFY references above | Expected assertions planned; no source implementation/install/test/build/browser observation | NOT RUN | NONE RECORDED; actual consumed prerequisites/authority required before claim |
+| 2026-12-07 / `codex/p01-foundation-tooling` | Independent T001–T007 review + record sync | P01-S01-T008-AC/VERIFY | All four ACs PASS; S02 next | PASS | Evidence/P01/P01-S01-T008/20261207T064500Z-r01 |
 
 | Remaining step or receiving owner | Earned capability / current state | Evidence or exact dependency | Required follow-up / unqualified branch | Concrete next action |
 | --- | --- | --- | --- | --- |
-| Planned P01-S02_Database_Replica_Set_and_Test_Infrastructure.md; actual atomic ID UNBOUND | No earned outcome recorded; NOT STARTED | NFR-018; AS-018-C01/C07 scoped contribution; V33-01/02/06/07/08 planning/build branches; P01-EXIT-005..009/014; P01-S01-EXIT-001..010; protocol completion; actual producer proof NONE RECORDED | Actual S01 can complete only after its real required code/check/update scope passes. P01-S02 real replica set/schema/session/transaction/test infrastructure and later P02 private services remain NOT STARTED/unqualified until actually implemented and verified. | Read/author actual S02 context only within authority; no DB/startup/phase readiness from a planned locator |
+| P01-S02-T001 | S01 packages/build/tests usable; no DB | Evidence T001–T008 | Install MongoDB 8.0.38 + replica set in S02-T002 | Execute P01-S02-T001 |
 
 Use real observed facts; until execution, state no run/evidence recorded without inventing a date, commit, test result or owner. Keep credentials/session/CSRF/private payloads and operation keys/digests out of ordinary notes/evidence.
 
@@ -1277,16 +1277,16 @@ These are sprint gates, not duplicate atomic task checkboxes. Refine the concret
 
 | Exit ID | Required observable outcome | Source assertion / record | Actual evidence/context | Result | Blocking gap / next action |
 | --- | --- | --- | --- | --- | --- |
-| P01-S01-EXIT-001 | The selected private workspace/compiled contracts/real API-config and web bootstrap plus required meaningful local native/test/build proof are usable for the exact S02 consumer scope, with actual context/records and unqualified connected/owner/host branches explicit | Exact sprint/phase criteria and independent assertions | NONE RECORDED | NOT RUN | Complete the concrete outcome and required consumer integration |
-| P01-S01-EXIT-002 | Every required task is authored/bound, its implementation and required verification pass, and its canonical checkbox/state agree | Section 6 task records and derived index | NONE RECORDED | NOT RUN | Do not omit unbound, blocked or unverified acceptance |
-| P01-S01-EXIT-003 | All sprint-scope task/integration branches pass at their required layer; later qualification remains explicitly owned/open | Task checks, section 7 and owning procedures | NONE RECORDED | NOT RUN | No family-only PASS, mock substitute or silent waiver |
-| P01-S01-EXIT-004 | Contracts/consumers, real evidence, phase/traceability/progress and existing handoff/blocker/decision records reconcile | Existing owning records and protocol | NONE RECORDED | NOT RUN | Resolve discrepancies and synchronize actual results |
-| P01-S01-EXIT-005 | Actual selected four-manifest/direct-graph/one-lock/strict tooling bootstrap is reproducible and its bounded later consumer/script ownership honest | T002 checks; D03/D04; P01-EXIT-007/008 supporting scope | NONE RECORDED | NOT RUN | Implement/install/reproduce exact actual graph; no alternate lockfile/latest/root hidden import/noop script or fake installed version |
-| P01-S01-EXIT-006 | Actual meaningful exact common schemas/tests and emitted runtime JS/types/public exports resolve through compiled API and Vite without unsafe precision/raw-source/server-test-secret boundary | T003/T005/T007 checks; BR-003/004; AS-018-C01 supporting scope | NONE RECORDED | NOT RUN | Complete real schema/consumer/runtime/bundle proof; metadata and empty export barrel insufficient |
-| P01-S01-EXIT-007 | Buildable real API/config/factory/lifecycle boundaries have correct finite/secret/test controls and no import side effects/dummy private or maintenance readiness; actual connected qualification remains S02/P02 | T004/T006/T007 checks; D35 config/startup; P01-EXIT-009 scope | NONE RECORDED | NOT RUN | No missing import/throw-TODO/live success stub, guessed owner/secret or no-DB-to-DB inference |
-| P01-S01-EXIT-008 | Real web/provider/bootstrap/component/native Argon2 and matched initial Chromium smoke satisfy exact S01 declared contexts, with safe captures/output and no phantom full route/business/AT qualification | T005/T006 actual checks; D34 layer policy | NONE RECORDED | NOT RUN | Run nonempty meaningful assertions; required unavailable S01 binary/runtime/check stays open, later matrix scope not falsely passed |
-| P01-S01-EXIT-009 | Fresh required local check/build graph and complete public runtime artifact/interface inspection pass; integration/global journeys/connected/Linux-provider/proxy/edge/recovery results remain explicitly unqualified where later-owned | T007 checks; D04/D35 build source; P01 phase boundary | NONE RECORDED | NOT RUN | No failure suppression/no-tests-success/cross-OS copied modules/DB build side effect or unrun wrapper context presented as execution |
-| P01-S01-EXIT-010 | T008 actual source/evidence/records and exact S02 interface/handoff review earn final S01 state without a self-DONE prerequisite, full P01/AS/V/release completion or automatic next task/resource | T008 own checks; P01-EXIT-005..009/014 scoped contribution; protocol | NONE RECORDED | NOT RUN | Reconcile actual implementation/results/limits then derive state; absent S02 task remains UNBOUND |
+| P01-S01-EXIT-001 | The selected private workspace/compiled contracts/real API-config and web bootstrap plus required meaningful local native/test/build proof are usable for the exact S02 consumer scope, with actual context/records and unqualified connected/owner/host branches explicit | Exact sprint/phase criteria and independent assertions | Evidence/P01/P01-S01-T001..T008 | PASS | Proceed to P01-S02-T001 |
+| P01-S01-EXIT-002 | Every required task is authored/bound, its implementation and required verification pass, and its canonical checkbox/state agree | Section 6 task records and derived index | T001–T008 DONE | PASS | None |
+| P01-S01-EXIT-003 | All sprint-scope task/integration branches pass at their required layer; later qualification remains explicitly owned/open | Task checks, section 7 and owning procedures | S01 layers PASS; S02 integration open | PASS | DB/session/txn remain S02 |
+| P01-S01-EXIT-004 | Contracts/consumers, real evidence, phase/traceability/progress and existing handoff/blocker/decision records reconcile | Existing owning records and protocol | PROGRESS/HANDOFF/D37/DEC-020 synced | PASS | BLK-004 stays open for S02 |
+| P01-S01-EXIT-005 | Actual selected four-manifest/direct-graph/one-lock/strict tooling bootstrap is reproducible and its bounded later consumer/script ownership honest | T002 checks; D03/D04; P01-EXIT-007/008 supporting scope | Evidence/P01/P01-S01-T002 | PASS | DEC-020 pins |
+| P01-S01-EXIT-006 | Actual meaningful exact common schemas/tests and emitted runtime JS/types/public exports resolve through compiled API and Vite without unsafe precision/raw-source/server-test-secret boundary | T003/T005/T007 checks; BR-003/004; AS-018-C01 supporting scope | Evidence T003/T005/T007 | PASS | Domain DTOs later |
+| P01-S01-EXIT-007 | Buildable real API/config/factory/lifecycle boundaries have correct finite/secret/test controls and no import side effects/dummy private or maintenance readiness; actual connected qualification remains S02/P02 | T004/T006/T007 checks; D35 config/startup; P01-EXIT-009 scope | Evidence T004/T006/T007 | PASS | Connected startup S02 |
+| P01-S01-EXIT-008 | Real web/provider/bootstrap/component/native Argon2 and matched initial Chromium smoke satisfy exact S01 declared contexts, with safe captures/output and no phantom full route/business/AT qualification | T005/T006 actual checks; D34 layer policy | Evidence T005/T006 | PASS | Full AT matrix later |
+| P01-S01-EXIT-009 | Fresh required local check/build graph and complete public runtime artifact/interface inspection pass; integration/global journeys/connected/Linux-provider/proxy/edge/recovery results remain explicitly unqualified where later-owned | T007 checks; D04/D35 build source; P01 phase boundary | Evidence T007; buildRelease.sh static | PASS | Linux host P13 NOT RUN |
+| P01-S01-EXIT-010 | T008 actual source/evidence/records and exact S02 interface/handoff review earn final S01 state without a self-DONE prerequisite, full P01/AS/V/release completion or automatic next task/resource | T008 own checks; P01-EXIT-005..009/014 scoped contribution; protocol | Evidence T008; next P01-S02-T001 | PASS | Execute S02 |
 
 A sprint is DONE only when its required exits pass; tasks, sprint, phase, requirement and release are different scopes. A component handoff does not globally verify later host/recovery/consumer assertions. Required FAIL/NOT RUN or unsafe unresolved effects stay open.
 

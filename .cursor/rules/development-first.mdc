@@ -1,0 +1,26 @@
+---
+description: Prefer pure development over testing for every agent in this repo
+alwaysApply: true
+---
+
+# Development first (every agent)
+
+Applies to every agent in this repository, including subagents. Prefer writing and finishing application code. Do not spend the session on test suites, evidence folders, sprint VERIFY grids, or progress/handoff reconciliation unless the user explicitly asks for testing or documentation updates. Mirror `AGENTS.md` §3.
+
+## Do
+
+- Implement the requested behavior in source (`backend/`, `frontend/`, `packages/`)
+- Fix compile/type errors needed to keep the change buildable
+- Move to the next development task when the code change is in place
+
+## Do not (unless the user asks)
+
+- Run unit, integration, or Playwright suites as a default next step
+- Expand test coverage, add qualification cases, or invent missing test matrices
+- Author or update `Documents/Implementation/Evidence/**`
+- Close sprint AC/VERIFY rows, phase exits, D37 bindings, or HANDOFF/PROGRESS as part of ordinary coding
+- Block development on unavailable browser/AT/host lanes
+
+## Conflict with other instructions
+
+If `AGENTS.md` or sprint protocol language requires verification after every task, defer that work. User direction for development-first overrides routine test-and-evidence cadence until the user re-enables it.

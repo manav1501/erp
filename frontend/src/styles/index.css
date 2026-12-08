@@ -1,0 +1,292 @@
+@import 'tailwindcss';
+@import './tokens.css';
+
+@theme {
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+  --breakpoint-2xl: 96rem;
+}
+
+@theme inline {
+  --color-background: var(--sr-color-canvas);
+  --color-foreground: var(--sr-color-foreground);
+  --color-card: var(--sr-color-surface);
+  --color-card-foreground: var(--sr-color-foreground);
+  --color-popover: var(--sr-color-surface-raised);
+  --color-popover-foreground: var(--sr-color-foreground);
+  --color-primary: var(--sr-color-primary);
+  --color-primary-foreground: var(--sr-color-on-primary);
+  --color-secondary: var(--sr-color-surface-muted);
+  --color-secondary-foreground: var(--sr-color-foreground);
+  --color-muted: var(--sr-color-surface-muted);
+  --color-muted-foreground: var(--sr-color-foreground-muted);
+  --color-accent: var(--sr-color-selection);
+  --color-accent-foreground: var(--sr-color-selection-foreground);
+  --color-destructive: var(--sr-color-destructive);
+  --color-border: var(--sr-color-border-subtle);
+  --color-input: var(--sr-color-border-control);
+  --color-ring: var(--sr-color-focus);
+  --color-sidebar: var(--sr-color-surface);
+  --color-sidebar-foreground: var(--sr-color-foreground);
+  --color-sidebar-primary: var(--sr-color-primary);
+  --color-sidebar-primary-foreground: var(--sr-color-on-primary);
+  --color-sidebar-accent: var(--sr-color-selection);
+  --color-sidebar-accent-foreground: var(--sr-color-selection-foreground);
+  --color-sidebar-border: var(--sr-color-border-subtle);
+  --color-sidebar-ring: var(--sr-color-focus);
+  --radius-sm: var(--sr-radius-sm);
+  --radius-md: var(--sr-radius-md);
+  --radius-lg: var(--sr-radius-lg);
+  --radius-xl: var(--sr-radius-xl);
+  --font-sans: var(--sr-font-sans);
+  --font-mono: var(--sr-font-mono);
+}
+
+:root {
+  color-scheme: light;
+  --stockroom-ink: var(--sr-color-foreground);
+}
+html,
+body,
+#root {
+  min-block-size: 100%;
+}
+body {
+  margin: 0;
+  font-family: var(--sr-font-sans);
+  color: var(--sr-color-foreground);
+  background: var(--sr-color-canvas);
+}
+h1 {
+  font-size: var(--sr-type-page-size);
+  line-height: var(--sr-type-page-leading);
+  font-weight: 600;
+}
+h2 {
+  font-size: var(--sr-type-section-size);
+  line-height: var(--sr-type-section-leading);
+  font-weight: 600;
+}
+h1,
+h2 {
+  letter-spacing: var(--sr-tracking-heading);
+  overflow-wrap: anywhere;
+}
+a {
+  color: var(--sr-color-primary);
+  text-decoration: underline;
+}
+a:hover {
+  color: var(--sr-color-primary-hover);
+}
+:where(a, button, input, select, main):focus-visible {
+  outline: var(--sr-focus-width) solid var(--sr-color-focus);
+  outline-offset: var(--sr-focus-offset);
+}
+:where(button, input, select) {
+  min-block-size: var(--sr-control-min-block);
+  max-inline-size: 100%;
+  padding: var(--sr-control-padding-block) var(--sr-control-padding-inline);
+  border: 1px solid var(--sr-color-border-control);
+  border-radius: var(--sr-radius-sm);
+  background: var(--sr-color-surface);
+}
+button:not(:disabled) {
+  cursor: pointer;
+}
+button:not(:disabled):hover {
+  background: var(--sr-color-surface-muted);
+}
+button.primary:not(:disabled) {
+  background: var(--sr-color-primary);
+  color: var(--sr-color-on-primary);
+}
+button.primary:not(:disabled):hover {
+  background: var(--sr-color-primary-hover);
+}
+button.primary:not(:disabled):active {
+  background: var(--sr-color-primary-active);
+}
+:where(button, input, select):disabled {
+  background: var(--sr-color-disabled-surface);
+  color: var(--sr-color-disabled-foreground);
+  border-color: var(--sr-color-disabled-border);
+}
+:where(input, select)[aria-invalid='true'] {
+  border-color: var(--sr-color-danger-border);
+}
+.field {
+  display: grid;
+  gap: var(--sr-field-stack-gap);
+  font-weight: 500;
+}
+.field :is(input, select) {
+  font-weight: 400;
+  min-inline-size: 0;
+  width: 100%;
+}
+.surface {
+  padding: var(--sr-space-4);
+  border: 1px solid var(--sr-color-border-subtle);
+  border-radius: var(--sr-radius-lg);
+  background: var(--sr-color-surface);
+}
+.notice {
+  padding: var(--sr-layout-notice-padding);
+  border: 1px solid;
+  border-radius: var(--sr-radius-sm);
+}
+.notice-error {
+  color: var(--sr-color-danger-foreground);
+  background: var(--sr-color-danger-surface);
+  border-color: var(--sr-color-danger-border);
+}
+.private-shell {
+  min-block-size: 100dvh;
+}
+.private-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sr-space-2);
+  padding: var(--sr-space-3) var(--sr-layout-gutter-narrow);
+  min-block-size: var(--sr-layout-header-min-block);
+  border-block-end: 1px solid var(--sr-color-border-subtle);
+  background: var(--sr-color-surface);
+  overflow-wrap: anywhere;
+}
+.private-header p {
+  color: var(--sr-color-foreground-muted);
+}
+.private-shell main {
+  min-inline-size: 0;
+  padding: var(--sr-layout-gutter-narrow);
+  max-inline-size: var(--sr-layout-operational-max);
+}
+.workspace-nav {
+  display: grid;
+  gap: var(--sr-space-2);
+  padding: var(--sr-space-4);
+}
+.workspace-nav section p {
+  color: var(--sr-color-foreground-muted);
+  font-weight: 600;
+}
+.workspace-nav a {
+  display: flex;
+  align-items: center;
+  min-block-size: var(--sr-control-min-block);
+  padding: 0 var(--sr-space-2);
+  border-inline-start: var(--sr-status-stripe-width) solid transparent;
+  text-decoration: none;
+}
+.workspace-nav a[aria-current='page'] {
+  background: var(--sr-color-selection);
+  color: var(--sr-color-selection-foreground);
+  border-inline-start-color: var(--sr-color-selection-indicator);
+}
+.skip-link {
+  position: absolute;
+  inset-inline-start: var(--sr-space-4);
+  inset-block-start: var(--sr-space-2);
+  padding: var(--sr-space-2);
+  background: var(--sr-color-surface);
+  transform: translateY(-150%);
+  z-index: var(--sr-z-navigation);
+}
+.skip-link:focus {
+  transform: none;
+}
+.settings-page,
+.settings-form {
+  display: grid;
+  gap: var(--sr-space-4);
+}
+.settings-page {
+  max-inline-size: var(--sr-layout-form-max);
+}
+.settings-form dl {
+  display: grid;
+  gap: var(--sr-space-2);
+  overflow-wrap: anywhere;
+}
+.settings-form dt {
+  color: var(--sr-color-foreground-muted);
+  font-size: var(--sr-type-small-size);
+}
+dialog {
+  margin: auto;
+  padding: var(--sr-space-4);
+  inline-size: min(100% - 2rem, var(--sr-layout-dialog-sm));
+  max-block-size: calc(100dvh - 2rem);
+  overflow: auto;
+  color: var(--sr-color-foreground);
+  border: 1px solid var(--sr-color-border-control);
+  border-radius: var(--sr-radius-lg);
+  background: var(--sr-color-surface-raised);
+  box-shadow: var(--sr-shadow-lg);
+}
+dialog > * + * {
+  margin-block-start: var(--sr-space-3);
+}
+dialog::backdrop {
+  background: var(--sr-color-overlay);
+}
+.review-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--sr-z-backdrop);
+  background: var(--sr-color-overlay);
+}
+.review-content {
+  position: fixed;
+  inset: 50% auto auto 50%;
+  z-index: var(--sr-z-dialog);
+  display: grid;
+  gap: var(--sr-space-4);
+  transform: translate(-50%, -50%);
+  inline-size: min(100% - 2rem, var(--sr-layout-dialog-sm));
+  max-block-size: calc(100dvh - 2rem);
+  overflow: auto;
+  padding: var(--sr-space-4);
+  border: 1px solid var(--sr-color-border-control);
+  border-radius: var(--sr-radius-lg);
+  background: var(--sr-color-surface-raised);
+  color: var(--sr-color-foreground);
+  box-shadow: var(--sr-shadow-lg);
+}
+@media (min-width: 48rem) {
+  .surface {
+    padding: var(--sr-space-6);
+  }
+  .private-shell main {
+    padding: var(--sr-layout-gutter-wide);
+  }
+}
+@media (min-width: 64rem) {
+  .private-shell {
+    display: grid;
+    grid-template: auto 1fr / var(--sr-layout-sidebar-inline) minmax(0, 1fr);
+  }
+  .private-header {
+    grid-column: 1 / -1;
+  }
+  .private-shell aside {
+    border-inline-end: 1px solid var(--sr-color-border-subtle);
+    background: var(--sr-color-surface);
+  }
+}
+@media (forced-colors: active) {
+  :where(a, button, input, select, main):focus-visible {
+    outline-color: Highlight;
+  }
+  :where(input, select)[aria-invalid='true'] {
+    border-style: dashed;
+  }
+  .workspace-nav a[aria-current='page'] {
+    border-inline-start-color: Highlight;
+  }
+}

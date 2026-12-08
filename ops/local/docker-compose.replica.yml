@@ -1,0 +1,25 @@
+# Pinned Stockroom local replica-set profile (D35 container equivalent).
+# Native Windows mongod 8.0.38 binaries are blocked by WDAC/Smart App Control on this host;
+# elevated MSI install was canceled at UAC. Official mongo:8.0.38-noble digest is used instead.
+services:
+  stockroom-local-mongo:
+    image: mongo:8.0.38-noble@sha256:872223afd9b2ea8688ed47dad8abbc1eef89d8f2ef4c4a1bebfb448f09420ae2
+    container_name: stockroom-local-mongo
+    restart: unless-stopped
+    command:
+      - mongod
+      - --replSet
+      - stockroom-local
+      - --bind_ip_all
+      - --port
+      - '27017'
+    ports:
+      - '127.0.0.1:27017:27017'
+    volumes:
+      - C:/stockroom-local/data:/data/db
+      - C:/stockroom-local/logs:/var/log/mongodb
+    healthcheck:
+      test: ['CMD', 'mongosh', '--quiet', '--eval', 'db.adminCommand({ ping: 1 }).ok']
+      interval: 5s
+      timeout: 5s
+      retries: 20

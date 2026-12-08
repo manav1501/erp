@@ -1,0 +1,40 @@
+{
+  "name": "@stockroom/workspace",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Stockroom inventory and warehouse ERP workspace",
+  "packageManager": "pnpm@10.34.5",
+  "engines": {
+    "node": "24.22.1"
+  },
+  "scripts": {
+    "dev:web": "pnpm --filter @stockroom/contracts build && pnpm --filter @stockroom/web dev",
+    "dev:api": "pnpm --filter @stockroom/contracts build && pnpm --filter @stockroom/api dev",
+    "lint": "eslint .",
+    "format:check": "prettier --check .",
+    "format": "prettier --write .",
+    "typecheck": "pnpm --filter @stockroom/contracts build && pnpm -r --filter @stockroom/contracts --filter @stockroom/api --filter @stockroom/web run typecheck",
+    "build": "pnpm --filter @stockroom/contracts build && pnpm --filter @stockroom/api build && pnpm --filter @stockroom/web build",
+    "test:unit": "pnpm --filter @stockroom/contracts test && pnpm --filter @stockroom/api test:unit && pnpm --filter @stockroom/web test",
+    "test:integration": "pnpm --filter @stockroom/api test:integration",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.65.2",
+    "@types/node": "24.19.4",
+    "eslint": "10.16.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "eslint-plugin-react-refresh": "0.5.8",
+    "globals": "16.5.0",
+    "prettier": "3.10.1",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "argon2",
+      "esbuild"
+    ]
+  }
+}

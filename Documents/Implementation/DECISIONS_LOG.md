@@ -77,6 +77,8 @@ Every disposition below is SPECIFIED from existing source requirements/contracts
 | [DEC-017](#dec-017) | Attended operations and qualified encrypted recovery | Q-011; G37-05; SG-08; D36 selected policies | SPECIFIED | No additional conflict identified by this summary; qualification remains open |
 | [DEC-018](#dec-018) | Nested execution plans, stable tasks and qualified schedule assumptions | Master; schedule; protocol; SG-01..SG-08 | SPECIFIED | No additional conflict identified by this summary; qualification remains open |
 | [DEC-019](#dec-019) | Legal incoming-stock oracle and D23 reconciliation | Q-002; C32-01; G37-03; SG-05; AS-013-C01 | SPECIFIED | RECONCILED 2026-12-07 (P00-S02-T006): D23 section 12 uses legal open7+open2=9 |
+| [DEC-020](#dec-020) | Local P01 Node/pnpm tooling variance | DEC-002; Q-011; D03 section 3.1; P01-S01 | SPECIFIED | RECONCILED 2026-12-07: D03 local pins updated to observed Node 24.22.1 / pnpm 10.34.5 |
+| [DEC-021](#dec-021) | Local P01 MongoDB 8.0.38 via pinned Docker | DEC-016; D35 section 6.1; P01-S02-T002 | SPECIFIED | Native Windows mongod blocked by WDAC; UAC MSI canceled |
 
 ## 4. Decision records
 
@@ -346,6 +348,34 @@ Every disposition below is SPECIFIED from existing source requirements/contracts
 
 **Affected work / remaining obligation:** RECONCILED 2026-12-07 under P00-S02-T006: `23_Dashboard_Reports_and_CSV_Export_Spec.md` section 12 Metric and stock oracle now uses eligible PO ordered10/received3/closed0 (open7) plus ordered2/received0/closed0 (open2) = incoming9, matching D29/D32/F34-09. Runtime P10 query/oracle assertions remain UNBOUND/NOT RUN until those tasks execute. Unrelated foundation work may continue.
 
+### DEC-020
+
+**Local P01 Node/pnpm tooling variance**
+
+**Basis:** Authorized P01 execution decision after inspecting the actual developer workstation. **Disposition:** SPECIFIED. **Recorded:** 2026-12-07 (Asia/Calcutta).
+
+**Decision:** For Phase 01 foundation work on this workstation, use the already-installed Node.js `24.22.1` and pnpm `10.34.5` rather than installing the originally selected D03 aspirational pins Node `24.23.0` and pnpm `12.25.1`. Record and pin those observed versions in D03 section 3.1, `.node-version`, and root `packageManager`. Keep all other D03 direct package pins unchanged. Reassess Node/pnpm pins before P13 host qualification or when a peer/engine conflict requires it.
+
+**Source authority:** [D03 section 3](../03_Tech_Stack.md), [DEC-002](#dec-002), user authorization during P01 plan approval on branch `codex/p01-foundation-tooling`.
+
+**Reason and consequence:** Exact patch/manager identity must match the actual installable toolchain on the executing machine. Node 24.22.1 remains within the Node 24 LTS line and above documented package engine floors (including jsdom's 24.15.0). pnpm 10.34.5 remains a supported workspace manager for the selected graph; the original pnpm 12 selection is deferred rather than forced via Corepack upgrade for this local foundation pass.
+
+**Affected work / remaining obligation:** P01-S01-T002 manifests/lockfile and all later install/build/test commands on this branch. Actual frozen-lockfile and native Argon2 qualification remain required. Linux/provider Node/pnpm identity stays separately owned by P13. No paid/container fallback is introduced.
+
+### DEC-021
+
+**Local P01 MongoDB 8.0.38 via pinned Docker**
+
+**Basis:** Authorized P01-S02-T002 execution after native Windows Community Server install failed on this workstation. **Disposition:** SPECIFIED. **Recorded:** 2026-12-07 (Asia/Calcutta).
+
+**Decision:** Keep MongoDB Community Server version identity `8.0.38`, replica set `stockroom-local`, loopback `127.0.0.1:27017`, and data/logs under `C:\stockroom-local\`. Because extracted/admin-extract `mongod.exe` is blocked by Windows Application Control (WDAC/Smart App Control) and elevated MSI install was canceled at UAC (Error 1925), run the D35-allowed container equivalent using official image `mongo:8.0.38-noble@sha256:872223afd9b2ea8688ed47dad8abbc1eef89d8f2ef4c4a1bebfb448f09420ae2` via `ops/local/docker-compose.replica.yml`. Prefer native Program Files binaries if a future elevated install succeeds.
+
+**Source authority:** [D35 section 6.1](../35_Deployment_and_Environment_Standards.md), user authorization to install MongoDB 8.0.38 during P01 plan approval, observed WDAC block and canceled UAC on `codex/p01-foundation-tooling`.
+
+**Reason and consequence:** Version/topology contracts remain exact; only the process packaging changes. Supervisor scripts own start/stop/init and refuse foreign port owners. Linux-native host qualification remains P13.
+
+**Affected work / remaining obligation:** P01-S02-T002..T010 integration against this replica set. Reassess native Windows install when admin elevation is available.
+
 ## 5. Original Q records and current disposition
 
 D02 owns Q-001..Q-012; D37 section 11 already records later authored resolutions. This table routes those existing questions to decisions rather than resetting them to unanswered or creating new Q identifiers. A contract answer does not qualify its runtime behavior.
@@ -373,7 +403,8 @@ These are visibility summaries, not invented tasks, assigned owners, provider ap
 
 | Existing reference | Outstanding fact or reconciliation | Required disposition before affected work |
 | --- | --- | --- |
-| DEC-019 / G37-03 / SG-05 | D23 report example remains inconsistent with valid D29 receivable state | Correct owning source within scope, preserve legal D32/F34-09 oracle and bind real P10 task/assertions; no RECONCILED claim now |
+| DEC-019 / G37-03 / SG-05 | D23 report example was inconsistent with valid D29 receivable state | Source RECONCILED 2026-12-07; bind real P10 task/assertions when executed |
+| DEC-020 / DEC-002 | Local Node/pnpm differed from original D03 aspirational pins | D03 section 3.1 updated to Node 24.22.1 / pnpm 10.34.5 for P01; reassess before P13 |
 | DEC-003 / DEC-004 / Q-004/Q-012 | Real private account/workspace/currency/timezone and protected configuration inputs | Use explicit validated deployment inputs and safe references; credentials/private values do not belong in the log |
 | DEC-002 / DEC-016 / G37-04 / SG-02/SG-07 | Actual pinned install/native/replica-set/host/DB/account/region/domain/proxy/edge/network/cost/capacity facts | Verify current official facts when binding/changing a choice and earn actual context-specific checks; no auto paid fallback |
 | DEC-017 / G37-05 / SG-08 | Supported backup tools, protected keys/two-copy custody, operator availability, empty restore target and actual recovery/security/tail results | Establish readiness before the scoped procedure; earn qualification before acceptance/promotion. An older restored prefix cannot authorize duplicate physical work |
@@ -417,7 +448,7 @@ Do not put secrets, password hashes, session/CSRF values, private operation keys
 
 ## 9. Authoring boundary and next action
 
-This log contains 19 source-derived SPECIFIED decisions and all 12 original Q dispositions, with the D23 reconciliation explicitly REQUIRED. No new product/provider alternative is selected; original approval events, implementation tasks, runtime results and source corrections are not fabricated.
+This log contains 20 SPECIFIED decisions (19 source-derived plus DEC-020 local tooling variance) and all 12 original Q dispositions. DEC-019 and DEC-020 are RECONCILED at the source level. Original approval events and unexecuted runtime results are not fabricated.
 
 Content/path/identifier/consistency review is appropriate for this documentation request. No build/test/database/browser/provider/backup procedure is executed. Earlier specifications, control snapshots and reference repositories remain unchanged.
 

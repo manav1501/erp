@@ -1,0 +1,30 @@
+export const privateHome = '/app';
+export const settingsSegment = 'settings';
+export const privateSettings = `${privateHome}/${settingsSegment}`;
+
+/** Only implemented reads can be resumed. Unavailable route placeholders are not reads. */
+export function privateReadDestination(value: string): string {
+  if (/[\\%#\p{Cc}]/u.test(value)) return privateHome;
+  const [path, query, extra] = value.split('?');
+  if (extra !== undefined) return privateHome;
+  if (path === privateSettings && query === undefined) return privateSettings;
+  if (path !== privateHome || !query) return privateHome;
+
+  // D28 dashboard scope: one warehouse or the explicit all-active scope, never both.
+  return /^(?:warehouseId=[a-f0-9]{24}|warehouseScope=active)$/.test(query)
+    ? `${privateHome}?${query}`
+    : privateHome;
+}
+
+export function loginDestination(search: string): string {
+  const entries = [...new URLSearchParams(search)];
+  const entry = entries[0];
+  return entries.length === 1 && entry?.[0] === 'returnTo'
+    ? privateReadDestination(entry[1])
+    : privateHome;
+}
+
+export function loginRedirect(destination: string): string {
+  const safe = privateReadDestination(destination);
+  return safe === privateHome ? '/login' : `/login?${new URLSearchParams({ returnTo: safe })}`;
+}

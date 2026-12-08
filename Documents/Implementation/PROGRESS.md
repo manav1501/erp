@@ -2,11 +2,11 @@
 
 > Project: Stockroom - Inventory & Warehouse ERP  
 > Document version: 1.0.0  
-> Snapshot / last updated: 2026-12-07 (Asia/Calcutta)  
+> Snapshot / last updated: 2026-12-08 (Asia/Calcutta)\
 > Location: Documents/Implementation/PROGRESS.md  
-> Current stage: P00 complete; awaiting authorized P01  
-> Implementation status: P00 DONE (planning/contracts); application code NOT STARTED  
-> Required runtime verification: NOT RUN  
+> Current stage: P01 and P02 closed for authorized local scope; next is P03\
+> Implementation status: P00/P01/P02 DONE (local); desktop Firefox/NVDA and P13 open\
+> Required runtime verification: see the current handoff; AT/host lanes remain NOT RUN\
 > Release disposition: OPEN; readiness not established
 
 ## 1. Purpose, authority and scope of this snapshot
@@ -21,20 +21,22 @@ The current request creates only PROGRESS.md. It does not assign a task, execute
 
 ## 2. Current execution context and headline totals
 
+As of 2026-12-08 Phase 01 and Phase 02 are DONE for authorized local scope on `codex/p02-auth-shell`, merging into `main`. Desktop Firefox, NVDA+Edge, and P13 host qualifications remain NOT RUN. Next feature work is Phase 03. See the [current handoff](HANDOFF.md). Older table rows below may still reflect earlier snapshots.
+
 | Field | Inspected current value |
 | --- | --- |
 | Repository/worktree | D:\POC\ERP; current working directory inspected |
-| Git branch | master |
-| HEAD / release revision | 0168939 (`first commit`) plus uncommitted P00-S01-T001 updates |
-| Git status at inspection | Working tree had been clean at T001 start; task updates pending commit |
-| Application/source/tooling baseline | Documentation only; no application manifests, lockfile, source or executable test suite found |
-| Active implementation phase/sprint/task | None; P00 complete; next planned P01-S01 |
-| Active implementer / task claim | None (P00 session completed) |
-| Assigned branch/worktree | main |
-| Last runtime command / evidence | Content/contract inspection; Evidence/P00/P00-S01-* and P00-S02-*; D23 C32-01 corrected |
-| Business-operation uncertainty | No runtime mutation performed; no operation outcome claimed |
-| Next default execution route | P01-S01 when authorized |
-| Current authorized work | P00 assignment complete |
+| Git branch | `codex/p01-foundation-tooling` |
+| HEAD / release revision | `258de87` plus uncommitted P01-S01 implementation |
+| Git status at inspection | Active P01 foundation work in progress on isolated branch |
+| Application/source/tooling baseline | pnpm workspace; contracts/api/web packages; lockfile; Vitest/Playwright |
+| Active implementation phase/sprint/task | None; P01 complete; next planned P02 |
+| Active implementer / task claim | None (P01 session completing) |
+| Assigned branch/worktree | `codex/p01-foundation-tooling` |
+| Last runtime command / evidence | Evidence/P01/P01-S01-* and P01-S02-*; unit 17 + integration 9 PASS; DEC-020/021 |
+| Business-operation uncertainty | No owner provisioned; no stock posting engine |
+| Next default execution route | P02 when authorized |
+| Current authorized work | P01 assignment complete |
 
 No application or operational command is run by this authoring request. A reference branch name, future task link or schedule position grants no authority to commit, push, merge, deploy, reset or purchase anything.
 
@@ -44,14 +46,12 @@ These are planned grouping counts and actual authored-task counts, not effort or
 
 | Inventory | Registered groupings / authored tasks | NOT STARTED | IN PROGRESS | BLOCKED | DONE |
 | --- | --- | --- | --- | --- | --- |
-| Milestones | 5 agreed | 5 | 0 | 0 | 0 |
-| Phases | 14 agreed | 13 | 0 | 0 | 1 (P00) |
-| Sprints | 30 agreed (P00-S01/S02 + additional P01-P05 sprint files authored) | 28 | 0 | 0 | 2 (P00-S01, P00-S02) |
-| Actual authored atomic tasks | 14 in P00 (6 S01 + 8 S02); full release task total not yet established beyond authored sprints | 0 (of P00) | 0 | 0 | 14 (all P00 tasks) |
+| Milestones | 5 agreed | 4 | 1 (M1 in progress via P00-P01) | 0 | 0 |
+| Phases | 14 agreed | 12 | 0 | 0 | 2 (P00, P01) |
+| Sprints | 30 agreed (incl. P00/P01 authored) | 26 | 0 | 0 | 4 (P00-S01/S02, P01-S01/S02) |
+| Actual authored atomic tasks | P00 14 + P01 18 authored | 0 (of P00/P01) | 0 | 0 | 32 (P00 14 + P01 18) |
 
-All 14 P00 tasks are DONE. P00-EXIT-001..012 PASS (content/contract layer). Application phases P01+ remain NOT STARTED for code work. Runtime checks remain NOT RUN. BLK-002 RESOLVED; DEC-019 RECONCILED.
-
-Task completion percentage against the full release is **not calculable** until all release tasks are authored; within authored P00 inventory, 14 of 14 tasks are DONE.
+P00 DONE. P01 DONE (18/18). DEC-020/021 recorded. BLK-004 P01 portion RESOLVED. P02 next.
 
 ### 2.2 Requirement and acceptance baseline
 
@@ -121,8 +121,8 @@ Every linked phase plan below is currently uncreated. Names, groupings and paths
 | Phase / owning plan (planned) | Milestone | Agreed sprints | Authored tasks / full task total | Implementation status | Required exit checks |
 | --- | --- | --- | --- | --- | --- |
 | [P00 - Scope and contract baseline](Phase_00_Scope_and_Contract_Baseline/00_Phase_Plan.md) | M1 | P00-S01, P00-S02 | 14 / 14 | DONE | PASS (content/contract; no runtime) |
-| [P01 - Foundation and tooling](Phase_01_Foundation_and_Tooling/00_Phase_Plan.md) | M1 | P01-S01, P01-S02 | 0 / not established | NOT STARTED | NOT RUN |
-| [P02 - Authentication and application shell](Phase_02_Authentication_and_Application_Shell/00_Phase_Plan.md) | M1 | P02-S01, P02-S02 | 0 / not established | NOT STARTED | NOT RUN |
+| [P01 - Foundation and tooling](Phase_01_Foundation_and_Tooling/00_Phase_Plan.md) | M1 | P01-S01, P01-S02 | 18 / 18 | DONE (local); P13 open | PASS local; host/failover NOT RUN |
+| [P02 - Authentication and application shell](Phase_02_Authentication_and_Application_Shell/00_Phase_Plan.md) | M1 | P02-S01, P02-S02 | 27 / 27 | DONE (local); AT/P13 open | PASS local; desktop Firefox/NVDA NOT RUN |
 | [P03 - Catalog, contacts and warehouse setup](Phase_03_Catalog_Contacts_and_Warehouse_Setup/00_Phase_Plan.md) | M1 | P03-S01, P03-S02, P03-S03 | 0 / not established | NOT STARTED | NOT RUN |
 | [P04 - Inventory core and stock integrity](Phase_04_Inventory_Core_and_Stock_Integrity/00_Phase_Plan.md) | M1 | P04-S01, P04-S02 | 0 / not established | NOT STARTED | NOT RUN |
 | [P05 - Purchasing and receiving](Phase_05_Purchasing_and_Receiving/00_Phase_Plan.md) | M2 | P05-S01, P05-S02 | 0 / not established | NOT STARTED | NOT RUN |
@@ -147,7 +147,7 @@ The following scope labels summarize the central register and do not replace exa
 | [P00-S02](Phase_00_Scope_and_Contract_Baseline/P00-S02_Domain_States_Data_and_API_Contracts.md) | Domain/data/API/consistency contract baseline and scoped reconciliations | 8 / 8 DONE | DONE | PASS (content/contract; D23 corrected) |
 | [P01-S01](Phase_01_Foundation_and_Tooling/P01-S01_Repository_Tooling_and_Application_Scaffolds.md) | Pinned workspace, compiled contracts, app/config and check entry points | 0; full total not established | NOT STARTED | NOT RUN |
 | [P01-S02](Phase_01_Foundation_and_Tooling/P01-S02_Database_Replica_Set_and_Test_Infrastructure.md) | Real replica set, exact constraints, safe test/setup and transaction plumbing | 0; full total not established | NOT STARTED | NOT RUN |
-| [P02-S01](Phase_02_Authentication_and_Application_Shell/P02-S01_Owner_Provisioning_Sessions_and_Workspace_Isolation.md) | Configured owner/session/security, mutation controls and shared plan service | 0; full total not established | NOT STARTED | NOT RUN |
+| [P02-S01](Phase_02_Authentication_and_Application_Shell/P02-S01_Owner_Provisioning_Sessions_and_Workspace_Isolation.md) | Configured owner/session/security, mutation controls and shared plan service | 2 / 13 DONE | IN PROGRESS | 17 integrated tests PASS; required local checks remain open |
 | [P02-S02](Phase_02_Authentication_and_Application_Shell/P02-S02_Design_System_Navigation_and_Workspace_Settings.md) | Shared shell/tokens/forms/lists/access epochs and profile/workspace settings | 0; full total not established | NOT STARTED | NOT RUN |
 | [P03-S01](Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S01_Products_Categories_Units_and_Pricing.md) | Products, SKU/precision/snapshot/archive and searchable stock context | 0; full total not established | NOT STARTED | NOT RUN |
 | [P03-S02](Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S02_Suppliers_Customers_and_Addresses.md) | Contacts/addresses/history selection and archive without portal accounts | 0; full total not established | NOT STARTED | NOT RUN |

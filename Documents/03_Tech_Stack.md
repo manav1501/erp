@@ -42,8 +42,8 @@ The application backend remains the authority for stock arithmetic, transitions,
 
 | Tool | Selected version | Basis |
 | --- | --- | --- |
-| Node.js | `24.23.0` | Published LTS release dated 2026-11-30 in the [official distribution index](https://nodejs.org/dist/index.json). |
-| pnpm | `12.25.1` | [Published package metadata](https://registry.npmjs.org/pnpm/12.25.1); installation and platform support in the [official pnpm guide](https://pnpm.io/installation). |
+| Node.js | `24.22.1` | Observed local P01 workstation install (Node 24 LTS). Original aspirational pin was `24.23.0` (2026-11-30 distribution index); DEC-020 records the authorized variance. |
+| pnpm | `10.34.5` | Observed local P01 workstation install via Corepack. Original aspirational pin was `12.25.1`; DEC-020 records the authorized variance. Keep workspace/frozen-lockfile discipline unchanged. |
 | TypeScript | `6.0.3` | [Published version metadata](https://registry.npmjs.org/typescript/6.0.3), within the selected lint toolchain's supported TypeScript range. |
 | ESLint | `10.16.0` | [Published version metadata](https://registry.npmjs.org/eslint/10.16.0). |
 | typescript-eslint | `8.74.0` | [Published peer metadata](https://registry.npmjs.org/typescript-eslint/8.74.0). |
@@ -56,7 +56,7 @@ TypeScript `6.0.3` is deliberately selected because typescript-eslint currently 
 
 ### 3.2 Reproducible package management
 
-- Use pnpm workspaces with one root `pnpm-lock.yaml`. Pin `packageManager` to `pnpm@12.25.1` and record the Node patch in the foundation's runtime configuration and deployment image/runtime selection.
+- Use pnpm workspaces with one root `pnpm-lock.yaml`. Pin `packageManager` to `pnpm@10.34.5` (DEC-020 local P01 variance) and record the Node patch in the foundation's runtime configuration and deployment image/runtime selection.
 - Use exact direct dependency versions, with compatible transitive resolution captured in the lockfile. A selected version is not permission to add every optional peer or template dependency.
 - Keep root tooling separate from application runtime dependencies. Each application declares its own direct imports; shared contracts declare their own runtime dependencies.
 - CI and repeatable setup use frozen-lockfile installation after the first authorized lockfile creation. Do not maintain npm/yarn lockfiles alongside pnpm's lockfile.

@@ -1,0 +1,47 @@
+---
+description: Commit per task/sprint; merge the phase branch into main when the phase is complete
+alwaysApply: true
+---
+
+# Task-wise commits and phase merge to main
+
+Every agent must create Git commits as work finishes, and merge a completed phase into `main`.
+
+## When to commit
+
+- After each completed atomic task (`PXX-SYY-TNNN`), commit that task’s source (and only its related files).
+- If several tiny tightly coupled tasks land in one sitting, one commit per sprint slice is acceptable (`PXX-SYY`), but prefer task-level commits.
+- Do not wait for phase exit, full test matrix, or user “please commit” for ordinary implementation commits.
+- Never commit secrets, `.env`, private credentials, session material, or unrelated docs the user did not ask to include.
+
+## How to commit
+
+- Follow the user’s Git safety protocol (status/diff/log, stage relevant files only, no amend/force/hooks skip unless explicitly requested).
+- Use Conventional Commits with the task or sprint ID:
+
+```text
+feat(P02-S01-T006): add native login and current-access API
+
+fix(P02-S02): polish settings currency conflict handling
+```
+
+- Keep the subject focused on why; one logical change set per commit.
+- Do not open a PR or push to a remote unless the user asks or a phase-merge step below requires it.
+
+## When a phase is completed
+
+When the phase’s required implementation is done and the owning phase/sprint records treat the phase as complete for the authorized local scope:
+
+1. Ensure the phase branch is clean of unrelated untracked work you should not merge (for example later-phase draft docs).
+2. Checkout `main`, update it if a remote tracking branch exists and the user has not forbidden network use for this step.
+3. Merge the phase branch into `main` with a merge commit that names the phase, for example `merge(P02): authentication and application shell`.
+4. Prefer a non-destructive merge (`git merge`). Do not force-push `main`. Do not delete the phase branch unless the user asks.
+5. Report the merge result and final `main` / phase-branch tips to the user.
+
+If `main` does not exist yet, create it from the completed phase branch (or rename/checkout as appropriate) and state that clearly.
+
+## Conflict with other rules
+
+- This rule authorizes task/sprint commits and phase-to-`main` merges without a separate “commit/merge now” request.
+- Development-first still applies: do not expand testing/evidence just to justify a commit or merge.
+- An explicit user “do not commit” / “do not merge” override still wins for that session.
