@@ -1,3 +1,5 @@
+import { applyModelDefinition } from '../../../infrastructure/database/definitions.js';
+import { binDefinition } from './databaseDefinition.js';
 import { Schema, type Connection, type Model } from 'mongoose';
 import {
   ArchiveSchema,
@@ -21,10 +23,6 @@ const BinSchema = new Schema(
 );
 
 BinSchema.index(
-  { workspaceId: 1, warehouseId: 1, code: 1 },
-  { unique: true, name: 'uq_bins_workspace_warehouse_code' },
-);
-BinSchema.index(
   { workspaceId: 1, 'seed.datasetKey': 1, 'seed.entityKey': 1 },
   {
     unique: true,
@@ -35,6 +33,8 @@ BinSchema.index(
     },
   },
 );
+
+applyModelDefinition(BinSchema, binDefinition);
 
 export type BinDocument = { _id: Schema.Types.ObjectId; code: string };
 

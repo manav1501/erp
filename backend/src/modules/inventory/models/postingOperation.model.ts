@@ -1,3 +1,5 @@
+import { applyModelDefinition } from '../../../infrastructure/database/definitions.js';
+import { operationDefinition } from './databaseDefinition.js';
 import { Schema, type Connection, type Model } from 'mongoose';
 import {
   baseImmutableFields,
@@ -68,7 +70,7 @@ const PostingOperationSchema = new Schema(
       required: true,
     },
     status: { type: String, enum: ['accepted'], required: true },
-    intentVersion: { type: Number, required: true, default: 1 },
+    intentVersion: { type: Schema.Types.Int32, required: true, default: 1 },
     intentDigest: { type: String, required: true, maxlength: 64 },
     source: { type: SourceRefSchema, required: true },
     acceptedAt: { type: Date, required: true },
@@ -78,10 +80,7 @@ const PostingOperationSchema = new Schema(
   { ...stockroomSchemaOptions, collection: 'posting_operations' },
 );
 
-PostingOperationSchema.index(
-  { workspaceId: 1, action: 1, operationKey: 1 },
-  { unique: true, name: 'uq_posting_operations_key' },
-);
+applyModelDefinition(OpeningLineSchema, operationDefinition);
 
 export type PostingOperationDocument = { _id: Schema.Types.ObjectId };
 

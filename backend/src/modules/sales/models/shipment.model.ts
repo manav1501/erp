@@ -1,3 +1,5 @@
+import { applyModelDefinition } from '../../../infrastructure/database/definitions.js';
+import { shipmentDefinition } from './databaseDefinition.js';
 import { Schema, type Connection, type Model } from 'mongoose';
 import {
   baseImmutableFields,
@@ -54,17 +56,11 @@ const ShipmentSchema = new Schema(
 );
 
 ShipmentSchema.index(
-  { workspaceId: 1, reference: 1 },
-  { unique: true, name: 'uq_shipments_reference' },
-);
-ShipmentSchema.index(
   { workspaceId: 1, salesOrderId: 1 },
   { unique: true, name: 'uq_shipments_order' },
 );
-ShipmentSchema.index(
-  { workspaceId: 1, operationId: 1 },
-  { unique: true, name: 'uq_shipments_operation' },
-);
+
+applyModelDefinition(ShippedAllocationSchema, shipmentDefinition);
 
 export type ShipmentDocument = { _id: Schema.Types.ObjectId };
 

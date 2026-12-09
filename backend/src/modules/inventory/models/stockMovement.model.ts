@@ -1,3 +1,5 @@
+import { applyModelDefinition } from '../../../infrastructure/database/definitions.js';
+import { movementDefinition } from './databaseDefinition.js';
 import { Schema, type Connection, type Model } from 'mongoose';
 import {
   baseImmutableFields,
@@ -46,10 +48,7 @@ const StockMovementSchema = new Schema(
   { ...stockroomSchemaOptions, collection: 'stock_movements' },
 );
 
-StockMovementSchema.index(
-  { workspaceId: 1, operationId: 1, contributionId: 1, leg: 1 },
-  { unique: true, name: 'uq_stock_movements_contribution' },
-);
+applyModelDefinition(StockMovementSchema, movementDefinition);
 
 export type StockMovementDocument = { _id: Schema.Types.ObjectId };
 

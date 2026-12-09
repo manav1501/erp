@@ -1,3 +1,5 @@
+import { applyModelDefinition } from '../../../infrastructure/database/definitions.js';
+import { salesOrderDefinition } from './databaseDefinition.js';
 import { Schema, type Connection, type Model } from 'mongoose';
 import {
   baseMutableFields,
@@ -79,10 +81,7 @@ const SalesOrderSchema = new Schema(
   { ...stockroomSchemaOptions, collection: 'sales_orders' },
 );
 
-SalesOrderSchema.index(
-  { workspaceId: 1, reference: 1 },
-  { unique: true, name: 'uq_sales_orders_reference' },
-);
+applyModelDefinition(SOLineSchema, salesOrderDefinition);
 
 export type SalesOrderDocument = { _id: Schema.Types.ObjectId };
 

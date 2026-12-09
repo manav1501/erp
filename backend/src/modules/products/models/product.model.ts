@@ -1,3 +1,5 @@
+import { applyModelDefinition } from '../../../infrastructure/database/definitions.js';
+import { productDefinition } from './databaseDefinition.js';
 import { Schema, type Connection, type Model } from 'mongoose';
 import {
   ArchiveSchema,
@@ -27,10 +29,6 @@ const ProductSchema = new Schema(
 );
 
 ProductSchema.index(
-  { workspaceId: 1, sku: 1 },
-  { unique: true, name: 'uq_products_workspace_sku' },
-);
-ProductSchema.index(
   { workspaceId: 1, 'seed.datasetKey': 1, 'seed.entityKey': 1 },
   {
     unique: true,
@@ -41,6 +39,8 @@ ProductSchema.index(
     },
   },
 );
+
+applyModelDefinition(ProductSchema, productDefinition);
 
 export type ProductDocument = { _id: Schema.Types.ObjectId; sku: string };
 

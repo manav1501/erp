@@ -10,11 +10,14 @@ import {
   writeProblem,
 } from './http/apiResponse.js';
 import type { AccessDependencies } from './modules/auth/accessRoutes.js';
+import { RuntimeReadiness } from './infrastructure/database/health.js';
+import { healthRoutes } from './http/healthRoutes.js';
 
 export type AppDependencies = {
   config: AppConfig;
   logger: AppLogger;
   access?: Omit<AccessDependencies, 'config'>;
+  readiness?: RuntimeReadiness;
 };
 
 const checkRequest: RequestHandler = (req, _res, next) => {
@@ -78,10 +81,26 @@ export function createApp(deps: AppDependencies): Express {
   app.enable('case sensitive routing');
   app.enable('strict routing');
   app.use(helmet());
+  const readiness = deps.readiness ?? new RuntimeReadiness(deps.access?.db);
+  app.use('/health', healthRoutes(deps.config.STOCKROOM_SERVE_MODE, readiness));
 
   app.use(
     '/api',
     apiResponseHeaders,
+    (req, res, next) => {
+      if (readiness.draining) {
+        writeProblem(
+          res,
+          new ApiProblem(503, 'SERVICE_UNAVAILABLE', 'The service is temporarily unavailable.'),
+          req.method,
+        );
+        return;
+      }
+      const release = readiness.trackRequest();
+      res.once('finish', release);
+      res.once('close', release);
+      next();
+    },
     (req, res, next) => {
       deps.logger.debug(
         { method: req.method, requestId: res.locals.requestId as string },

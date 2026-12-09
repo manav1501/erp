@@ -168,14 +168,14 @@ describe('Core transaction runner', () => {
       const col = db.collection('foundation_tx_rev');
       const id = new ObjectId();
       await col.insertOne({ _id: id, revision: 1n, onHand: 5n });
-      const result = await runCoreTransaction(client, async (session) => {
+      const result = await runCoreTransaction(client, async (session, remaining) => {
         assertQty(5n);
         const first = await conditionalUpdateOne(
           col,
           { _id: id },
           1n,
           { $set: { revision: 2n, onHand: 4n } },
-          session,
+          { session, remaining },
         );
         expect(first.matched).toBe(true);
         const stale = await conditionalUpdateOne(
@@ -183,7 +183,7 @@ describe('Core transaction runner', () => {
           { _id: id },
           1n,
           { $set: { revision: 3n } },
-          session,
+          { session, remaining },
         );
         expect(stale.matched).toBe(false);
         return true;

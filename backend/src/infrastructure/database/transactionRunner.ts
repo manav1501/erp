@@ -37,6 +37,12 @@ export type CoreTransactionWork<T> = (
 ) => Promise<T>;
 
 const pendingByClient = new WeakMap<MongoClient, Set<Promise<unknown>>>();
+const uncertainClients = new WeakSet<MongoClient>();
+
+/** Cleanup cannot erase evidence for an outcome the runner could not determine. */
+export function hasUncertainTransactions(client: MongoClient): boolean {
+  return uncertainClients.has(client);
+}
 
 export async function drainCoreTransactions(client: MongoClient): Promise<void> {
   const pending = pendingByClient.get(client);
@@ -179,7 +185,9 @@ export async function runCoreTransaction<T>(
     );
   });
   try {
-    return await Promise.race([running, deadline]);
+    const result = await Promise.race([running, deadline]);
+    if (result.status === 'unknown') uncertainClients.add(client);
+    return result;
   } finally {
     clearTimeout(timer);
   }

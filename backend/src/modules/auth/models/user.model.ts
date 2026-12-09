@@ -1,6 +1,8 @@
+import { applyModelDefinition } from '../../../infrastructure/database/definitions.js';
+import { userDefinition } from './databaseDefinition.js';
 import { Schema, type Connection, type Model } from 'mongoose';
 import {
-  ActorSchema,
+  SeedSchema,
   baseMutableFields,
   stockroomSchemaOptions,
 } from '../../../infrastructure/database/schemaPrimitives.js';
@@ -25,13 +27,14 @@ const UserSchema = new Schema(
     },
     authVersion: { type: Schema.Types.BigInt, required: true },
     eligibilityRevision: { type: Schema.Types.BigInt, required: true },
-    seed: { type: Schema.Types.Mixed, default: null },
+    seed: { type: SeedSchema, default: null, validate: (value: unknown) => value === null },
   },
   { ...stockroomSchemaOptions, collection: 'users' },
 );
 
-UserSchema.index({ emailKey: 1 }, { unique: true, name: 'uq_users_email' });
 UserSchema.index({ workspaceId: 1 }, { unique: true, name: 'uq_users_workspace_owner' });
+
+applyModelDefinition(UserSchema, userDefinition);
 
 export type UserDocument = {
   _id: Schema.Types.ObjectId;
@@ -41,6 +44,3 @@ export type UserDocument = {
 export function getUserModel(connection: Connection): Model<UserDocument> {
   return connection.models.User || connection.model<UserDocument>('User', UserSchema);
 }
-
-// Keep ActorSchema referenced so tree-shaking does not drop shared deps in some builds.
-void ActorSchema;

@@ -1,3 +1,5 @@
+import { applyModelDefinition } from '../../../infrastructure/database/definitions.js';
+import { purchaseOrderDefinition } from './databaseDefinition.js';
 import { Schema, type Connection, type Model } from 'mongoose';
 import {
   baseMutableFields,
@@ -56,10 +58,7 @@ const PurchaseOrderSchema = new Schema(
   { ...stockroomSchemaOptions, collection: 'purchase_orders' },
 );
 
-PurchaseOrderSchema.index(
-  { workspaceId: 1, reference: 1 },
-  { unique: true, name: 'uq_purchase_orders_reference' },
-);
+applyModelDefinition(POLineSchema, purchaseOrderDefinition);
 
 export type PurchaseOrderDocument = { _id: Schema.Types.ObjectId; reference: string };
 

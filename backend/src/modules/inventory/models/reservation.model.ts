@@ -1,3 +1,5 @@
+import { applyModelDefinition } from '../../../infrastructure/database/definitions.js';
+import { reservationDefinition } from './databaseDefinition.js';
 import { Schema, type Connection, type Model } from 'mongoose';
 import {
   ActorSchema,
@@ -33,13 +35,11 @@ const ReservationSchema = new Schema(
 );
 
 ReservationSchema.index(
-  { workspaceId: 1, salesOrderId: 1, allocationId: 1 },
-  { unique: true, name: 'uq_reservations_allocation' },
-);
-ReservationSchema.index(
   { workspaceId: 1, salesOrderId: 1, salesOrderLineId: 1, binId: 1 },
   { unique: true, name: 'uq_reservations_line_bin' },
 );
+
+applyModelDefinition(ActionStampSchema, reservationDefinition);
 
 export type ReservationDocument = { _id: Schema.Types.ObjectId };
 
