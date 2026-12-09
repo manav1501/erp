@@ -1,7 +1,11 @@
+import { useMasterMutation } from '../../../app/providers/useMasterMutation';
+import { useMasterDraft } from '../../../components/forms/useMasterDraft';
+import { MasterFormFeedback } from '../../../components/forms/MasterFormFeedback';
+import { formatMoneyInput, parseMoney } from '../../../lib/formatters';
 import { useState, type FormEvent } from 'react';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useQuery } from '@tanstack/react-query';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { ProductCreateSchema, type Product } from '@stockroom/contracts';
+import { ProductCreateSchema, ProductPatchSchema, type Product } from '@stockroom/contracts';
 import { useAccess } from '../../../app/providers/AccessContext';
 import { FormErrorSummary, type FormIssue } from '../../../components/forms/FormErrors';
 import { MoneyField, QuantityField, TextField } from '../../../components/forms/TextField';
@@ -35,8 +39,14 @@ function fieldsFrom(product: Product): Fields {
     category: product.category ?? '',
     unit: product.unit,
     lowStockThreshold: String(product.lowStockThreshold),
-    defaultPurchaseCostMinor: String(product.defaultPurchaseCostMinor),
-    defaultSalesPriceMinor: String(product.defaultSalesPriceMinor),
+    defaultPurchaseCostMinor: formatMoneyInput(
+      product.defaultPurchaseCostMinor,
+      product.currency.minorUnit,
+    ),
+    defaultSalesPriceMinor: formatMoneyInput(
+      product.defaultSalesPriceMinor,
+      product.currency.minorUnit,
+    ),
   };
 }
 
@@ -45,26 +55,49 @@ export function ProductFormPage({ mode }: { mode: 'create' | 'edit' }) {
   const access = useAccess();
   const api = useCatalogApi();
   const navigate = useNavigate();
-  const queryClient = useQueryClient();
   const existing = useQuery({
     queryKey: ['product', access.epoch, productId],
     enabled: mode === 'edit' && Boolean(productId) && access.phase === 'private',
     queryFn: ({ signal }) => api.getProduct(productId!, signal),
   });
-  const [fields, setFields] = useState<Fields>(empty);
-  const [baseline, setBaseline] = useState<Product | null>(null);
+  const draft = useMasterDraft(existing.data?.data, empty, fieldsFrom);
+  const { fields, baseline } = draft;
+  const setFields = draft.edit;
   const [issues, setIssues] = useState<FormIssue[]>([]);
   const [outcome, setOutcome] = useState<string | null>(null);
 
-  if (mode === 'edit' && existing.data?.data && baseline?.revision !== existing.data.data.revision) {
-    setBaseline(existing.data.data);
-    setFields(fieldsFrom(existing.data.data));
-  }
-
-  const save = useMutation({
-    mutationFn: async () => {
-      const token = await access.token();
-      const currency = access.me!.workspace.currency;
+  const save = useMasterMutation({
+    key: `product:${mode}:${productId ?? 'new'}`,
+    label: 'Product save',
+    path:
+      mode === 'edit'
+        ? `/app/products/${productId}`
+        : `/app/products?q=${encodeURIComponent(fields.sku || fields.name)}`,
+    mutationFn: async (token) => {
+      const currency = baseline?.currency ?? access.me!.workspace.currency;
+      const purchase = parseMoney(fields.defaultPurchaseCostMinor, currency);
+      const sales = parseMoney(fields.defaultSalesPriceMinor, currency);
+      if (purchase.kind !== 'value' || sales.kind !== 'value') {
+        setIssues([
+          ...(purchase.kind !== 'value'
+            ? [
+                {
+                  target: 'defaultPurchaseCostMinor',
+                  message: 'Enter a valid amount in the workspace currency.',
+                },
+              ]
+            : []),
+          ...(sales.kind !== 'value'
+            ? [
+                {
+                  target: 'defaultSalesPriceMinor',
+                  message: 'Enter a valid amount in the workspace currency.',
+                },
+              ]
+            : []),
+        ]);
+        throw new Error('Check the default prices.');
+      }
       if (mode === 'create') {
         const body = ProductCreateSchema.parse({
           sku: fields.sku,
@@ -72,15 +105,15 @@ export function ProductFormPage({ mode }: { mode: 'create' | 'edit' }) {
           category: fields.category.trim() ? fields.category : null,
           unit: fields.unit,
           lowStockThreshold: fields.lowStockThreshold,
-          defaultPurchaseCostMinor: fields.defaultPurchaseCostMinor,
-          defaultSalesPriceMinor: fields.defaultSalesPriceMinor,
+          defaultPurchaseCostMinor: purchase.value,
+          defaultSalesPriceMinor: sales.value,
           currency,
         });
         return api.createProduct(body, token);
       }
       const moneyChanged =
-        fields.defaultPurchaseCostMinor !== String(baseline!.defaultPurchaseCostMinor) ||
-        fields.defaultSalesPriceMinor !== String(baseline!.defaultSalesPriceMinor);
+        purchase.value !== String(baseline!.defaultPurchaseCostMinor) ||
+        sales.value !== String(baseline!.defaultSalesPriceMinor);
       const body = {
         expectedRevision: baseline!.revision,
         name: fields.name,
@@ -89,21 +122,29 @@ export function ProductFormPage({ mode }: { mode: 'create' | 'edit' }) {
         lowStockThreshold: fields.lowStockThreshold,
         ...(moneyChanged
           ? {
-              defaultPurchaseCostMinor: fields.defaultPurchaseCostMinor,
-              defaultSalesPriceMinor: fields.defaultSalesPriceMinor,
+              defaultPurchaseCostMinor: purchase.value,
+              defaultSalesPriceMinor: sales.value,
               currency,
             }
           : {}),
       };
-      return api.patchProduct(productId!, body, token);
+      return api.patchProduct(productId!, ProductPatchSchema.parse(body), token);
     },
     onSuccess: (result) => {
+      draft.accepted();
       setIssues([]);
       setOutcome(null);
-      void queryClient.invalidateQueries({ queryKey: ['products'] });
       navigate(`/app/products/${result.data.id}`);
     },
     onError: (error) => {
+      if (error && typeof error === 'object' && 'issues' in error && Array.isArray(error.issues)) {
+        setIssues(
+          error.issues.map((issue: { path: PropertyKey[]; message: string }) => ({
+            target: String(issue.path[0] ?? ''),
+            message: issue.message,
+          })),
+        );
+      }
       if (error instanceof RequestProblem) {
         setIssues(
           error.problem.errors.map((item) => ({
@@ -115,7 +156,9 @@ export function ProductFormPage({ mode }: { mode: 'create' | 'edit' }) {
         return;
       }
       if (error instanceof DeliveryUnknown) {
-        setOutcome('The save could not be confirmed. Inspect the product list by SKU before retrying.');
+        setOutcome(
+          'The save could not be confirmed. Inspect the product list by SKU before retrying.',
+        );
         return;
       }
       setOutcome(error instanceof Error ? error.message : 'Save failed.');
@@ -136,63 +179,112 @@ export function ProductFormPage({ mode }: { mode: 'create' | 'edit' }) {
         <h1>{mode === 'create' ? 'New product' : `Edit ${baseline?.sku ?? 'product'}`}</h1>
         <Link to={mode === 'edit' ? `/app/products/${productId}` : '/app/products'}>Cancel</Link>
       </header>
+      {draft.baseline?.status === 'archived' && (
+        <p role="status">Archived records are read-only.</p>
+      )}
       {outcome && <p role="alert">{outcome}</p>}
       <FormErrorSummary issues={issues} />
+      <MasterFormFeedback
+        newer={draft.newer}
+        reload={() => {
+          if (existing.data) draft.reset(existing.data.data);
+        }}
+        blocked={save.blocked}
+        path={mode === 'edit' ? `/app/products/${productId}` : '/app/products'}
+        inspect={() =>
+          save.inspect(() =>
+            mode === 'edit'
+              ? api.getProduct(productId!)
+              : api.listProducts(
+                  new URLSearchParams({ q: fields.sku || fields.name, state: 'all' }),
+                ),
+          )
+        }
+      />
       <form onSubmit={submit}>
-        <TextField
-          label="SKU"
-          value={fields.sku}
-          disabled={mode === 'edit'}
-          description={mode === 'create' ? 'Canonical uppercase code; permanent after create.' : 'SKU is immutable.'}
-          onChange={(event) => setFields((value) => ({ ...value, sku: event.target.value }))}
-          errors={issues.filter((issue) => issue.target === 'sku').map((issue) => issue.message)}
-        />
-        <TextField
-          label="Name"
-          value={fields.name}
-          onChange={(event) => setFields((value) => ({ ...value, name: event.target.value }))}
-          errors={issues.filter((issue) => issue.target === 'name').map((issue) => issue.message)}
-        />
-        <TextField
-          label="Category"
-          value={fields.category}
-          onChange={(event) => setFields((value) => ({ ...value, category: event.target.value }))}
-        />
-        <TextField
-          label="Unit"
-          value={fields.unit}
-          disabled={mode === 'edit' && baseline?.unitLocked === true}
-          {...(mode === 'edit' && baseline?.unitLocked
-            ? { description: 'Unit is locked after first operational use.' }
-            : {})}
-          onChange={(event) => setFields((value) => ({ ...value, unit: event.target.value }))}
-        />
-        <QuantityField
-          label="Low-stock threshold"
-          value={fields.lowStockThreshold}
-          onChange={(event) =>
-            setFields((value) => ({ ...value, lowStockThreshold: event.target.value }))
-          }
-        />
-        <MoneyField
-          label="Default purchase cost"
-          currency={access.me!.workspace.currency}
-          value={fields.defaultPurchaseCostMinor}
-          onChange={(event) =>
-            setFields((value) => ({ ...value, defaultPurchaseCostMinor: event.target.value }))
-          }
-        />
-        <MoneyField
-          label="Default sales price"
-          currency={access.me!.workspace.currency}
-          value={fields.defaultSalesPriceMinor}
-          onChange={(event) =>
-            setFields((value) => ({ ...value, defaultSalesPriceMinor: event.target.value }))
-          }
-        />
-        <button type="submit" disabled={save.isPending}>
-          {save.isPending ? 'Saving…' : 'Save product'}
-        </button>
+        <fieldset disabled={save.isPending || baseline?.status === 'archived'}>
+          <TextField
+            label="SKU"
+            id="sku"
+            value={fields.sku}
+            disabled={mode === 'edit'}
+            description={
+              mode === 'create'
+                ? 'Canonical uppercase code; permanent after create.'
+                : 'SKU is immutable.'
+            }
+            onChange={(event) => setFields((value) => ({ ...value, sku: event.target.value }))}
+            errors={issues.filter((issue) => issue.target === 'sku').map((issue) => issue.message)}
+          />
+          <TextField
+            label="Name"
+            id="name"
+            value={fields.name}
+            onChange={(event) => setFields((value) => ({ ...value, name: event.target.value }))}
+            errors={issues.filter((issue) => issue.target === 'name').map((issue) => issue.message)}
+          />
+          <TextField
+            label="Category"
+            id="category"
+            value={fields.category}
+            errors={issues
+              .filter((issue) => issue.target === 'category')
+              .map((issue) => issue.message)}
+            onChange={(event) => setFields((value) => ({ ...value, category: event.target.value }))}
+          />
+          <TextField
+            label="Unit"
+            id="unit"
+            value={fields.unit}
+            errors={issues.filter((issue) => issue.target === 'unit').map((issue) => issue.message)}
+            disabled={mode === 'edit' && baseline?.unitLocked === true}
+            {...(mode === 'edit' && baseline?.unitLocked
+              ? { description: 'Unit is locked after first operational use.' }
+              : {})}
+            onChange={(event) => setFields((value) => ({ ...value, unit: event.target.value }))}
+          />
+          <QuantityField
+            label="Low-stock threshold"
+            id="lowStockThreshold"
+            value={fields.lowStockThreshold}
+            errors={issues
+              .filter((issue) => issue.target === 'lowStockThreshold')
+              .map((issue) => issue.message)}
+            onChange={(event) =>
+              setFields((value) => ({ ...value, lowStockThreshold: event.target.value }))
+            }
+          />
+          <MoneyField
+            label="Default purchase cost"
+            currency={baseline?.currency ?? access.me!.workspace.currency}
+            id="defaultPurchaseCostMinor"
+            value={fields.defaultPurchaseCostMinor}
+            errors={issues
+              .filter((issue) => issue.target === 'defaultPurchaseCostMinor')
+              .map((issue) => issue.message)}
+            onChange={(event) =>
+              setFields((value) => ({ ...value, defaultPurchaseCostMinor: event.target.value }))
+            }
+          />
+          <MoneyField
+            label="Default sales price"
+            currency={baseline?.currency ?? access.me!.workspace.currency}
+            id="defaultSalesPriceMinor"
+            value={fields.defaultSalesPriceMinor}
+            errors={issues
+              .filter((issue) => issue.target === 'defaultSalesPriceMinor')
+              .map((issue) => issue.message)}
+            onChange={(event) =>
+              setFields((value) => ({ ...value, defaultSalesPriceMinor: event.target.value }))
+            }
+          />
+          <button
+            type="submit"
+            disabled={save.isPending || save.blocked || baseline?.status === 'archived'}
+          >
+            {save.isPending ? 'Saving…' : 'Save product'}
+          </button>
+        </fieldset>
       </form>
     </section>
   );

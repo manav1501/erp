@@ -1,5 +1,7 @@
+import { useMasterMutation } from '../../../app/providers/useMasterMutation';
+import { ArchiveBlockers } from '../../../components/feedback/ArchiveBlockers';
 import { useRef, useState } from 'react';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useQuery } from '@tanstack/react-query';
 import { Link, useParams } from 'react-router-dom';
 import { useAccess } from '../../../app/providers/AccessContext';
 import { ReviewDialog } from '../../../components/ui/ReviewDialog';
@@ -14,9 +16,9 @@ export function ContactDetailPage({ family }: { family: Family }) {
   const id = family === 'suppliers' ? params.supplierId : params.customerId;
   const access = useAccess();
   const api = useCatalogApi();
-  const queryClient = useQueryClient();
   const archiveButton = useRef<HTMLButtonElement>(null);
   const [archiveOpen, setArchiveOpen] = useState(false);
+  const [reviewedRevision, setReviewedRevision] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const [orderPage, setOrderPage] = useState(1);
   const [shipmentPage, setShipmentPage] = useState(1);
@@ -29,8 +31,8 @@ export function ContactDetailPage({ family }: { family: Family }) {
       family === 'suppliers' ? api.getSupplier(id!, signal) : api.getCustomer(id!, signal),
   });
   const preview = useQuery({
-    queryKey: [`${label}-archive-preview`, access.epoch, id],
-    enabled: archiveOpen && Boolean(id),
+    queryKey: [`${label}-archive-preview`, access.epoch, id, reviewedRevision],
+    enabled: access.phase === 'private' && archiveOpen && Boolean(id),
     queryFn: ({ signal }) =>
       family === 'suppliers'
         ? api.supplierArchivePreview(id!, signal)
@@ -68,18 +70,18 @@ export function ContactDetailPage({ family }: { family: Family }) {
     },
   });
 
-  const archive = useMutation({
-    mutationFn: async () => {
-      const token = await access.token();
-      const body = { expectedRevision: detail.data!.data.revision };
+  const archive = useMasterMutation({
+    key: `${family}:archive:${id}`,
+    label: 'Archive',
+    path: `/app/${family}/${id}`,
+    mutationFn: async (token) => {
+      const body = { expectedRevision: reviewedRevision! };
       return family === 'suppliers'
         ? api.archiveSupplier(id!, body, token)
         : api.archiveCustomer(id!, body, token);
     },
     onSuccess: () => {
       setArchiveOpen(false);
-      void queryClient.invalidateQueries({ queryKey: [label, access.epoch, id] });
-      void queryClient.invalidateQueries({ queryKey: [family] });
     },
     onError: (error) => {
       if (error instanceof RequestProblem) setMessage(error.problem.detail);
@@ -92,9 +94,7 @@ export function ContactDetailPage({ family }: { family: Family }) {
   if (detail.isPending) return <p role="status">Loading {label}…</p>;
   if (detail.isError || !detail.data) return <p role="alert">{label} could not be loaded.</p>;
   const row = detail.data.data;
-  const blocked = preview.data?.data.eligible === false;
-  const defaultShippingId =
-    'defaultShippingAddressId' in row ? row.defaultShippingAddressId : null;
+  const defaultShippingId = 'defaultShippingAddressId' in row ? row.defaultShippingAddressId : null;
 
   return (
     <section className="surface">
@@ -104,7 +104,14 @@ export function ContactDetailPage({ family }: { family: Family }) {
           <Link to={`/app/${family}`}>Back</Link>
           {row.status === 'active' && <Link to={`/app/${family}/${row.id}/edit`}>Edit</Link>}
           {row.status === 'active' && (
-            <button ref={archiveButton} type="button" onClick={() => setArchiveOpen(true)}>
+            <button
+              ref={archiveButton}
+              type="button"
+              onClick={() => {
+                setReviewedRevision(row.revision);
+                setArchiveOpen(true);
+              }}
+            >
               Archive
             </button>
           )}
@@ -175,27 +182,28 @@ export function ContactDetailPage({ family }: { family: Family }) {
                   ))}
                 </tbody>
               </table>
-              {purchaseOrders.data.meta.page && purchaseOrders.data.meta.page.totalPages > 1 && (
-                <div className="actions">
-                  <button
-                    type="button"
-                    disabled={orderPage <= 1}
-                    onClick={() => setOrderPage((p) => Math.max(1, p - 1))}
-                  >
-                    Previous
-                  </button>
-                  <span>
-                    Page {orderPage} of {purchaseOrders.data.meta.page.totalPages}
-                  </span>
-                  <button
-                    type="button"
-                    disabled={orderPage >= purchaseOrders.data.meta.page.totalPages}
-                    onClick={() => setOrderPage((p) => p + 1)}
-                  >
-                    Next
-                  </button>
-                </div>
-              )}
+              {purchaseOrders.data.meta.page &&
+                (purchaseOrders.data.meta.page.totalPages > 1 || orderPage > 1) && (
+                  <div className="actions">
+                    <button
+                      type="button"
+                      disabled={orderPage <= 1}
+                      onClick={() => setOrderPage((p) => Math.max(1, p - 1))}
+                    >
+                      Previous
+                    </button>
+                    <span>
+                      Page {orderPage} of {purchaseOrders.data.meta.page.totalPages}
+                    </span>
+                    <button
+                      type="button"
+                      disabled={orderPage >= purchaseOrders.data.meta.page.totalPages}
+                      onClick={() => setOrderPage((p) => p + 1)}
+                    >
+                      Next
+                    </button>
+                  </div>
+                )}
             </>
           )}
         </section>
@@ -234,27 +242,28 @@ export function ContactDetailPage({ family }: { family: Family }) {
                     ))}
                   </tbody>
                 </table>
-                {salesOrders.data.meta.page && salesOrders.data.meta.page.totalPages > 1 && (
-                  <div className="actions">
-                    <button
-                      type="button"
-                      disabled={orderPage <= 1}
-                      onClick={() => setOrderPage((p) => Math.max(1, p - 1))}
-                    >
-                      Previous
-                    </button>
-                    <span>
-                      Page {orderPage} of {salesOrders.data.meta.page.totalPages}
-                    </span>
-                    <button
-                      type="button"
-                      disabled={orderPage >= salesOrders.data.meta.page.totalPages}
-                      onClick={() => setOrderPage((p) => p + 1)}
-                    >
-                      Next
-                    </button>
-                  </div>
-                )}
+                {salesOrders.data.meta.page &&
+                  (salesOrders.data.meta.page.totalPages > 1 || orderPage > 1) && (
+                    <div className="actions">
+                      <button
+                        type="button"
+                        disabled={orderPage <= 1}
+                        onClick={() => setOrderPage((p) => Math.max(1, p - 1))}
+                      >
+                        Previous
+                      </button>
+                      <span>
+                        Page {orderPage} of {salesOrders.data.meta.page.totalPages}
+                      </span>
+                      <button
+                        type="button"
+                        disabled={orderPage >= salesOrders.data.meta.page.totalPages}
+                        onClick={() => setOrderPage((p) => p + 1)}
+                      >
+                        Next
+                      </button>
+                    </div>
+                  )}
               </>
             )}
           </section>
@@ -290,27 +299,28 @@ export function ContactDetailPage({ family }: { family: Family }) {
                     ))}
                   </tbody>
                 </table>
-                {shipments.data.meta.page && shipments.data.meta.page.totalPages > 1 && (
-                  <div className="actions">
-                    <button
-                      type="button"
-                      disabled={shipmentPage <= 1}
-                      onClick={() => setShipmentPage((p) => Math.max(1, p - 1))}
-                    >
-                      Previous
-                    </button>
-                    <span>
-                      Page {shipmentPage} of {shipments.data.meta.page.totalPages}
-                    </span>
-                    <button
-                      type="button"
-                      disabled={shipmentPage >= shipments.data.meta.page.totalPages}
-                      onClick={() => setShipmentPage((p) => p + 1)}
-                    >
-                      Next
-                    </button>
-                  </div>
-                )}
+                {shipments.data.meta.page &&
+                  (shipments.data.meta.page.totalPages > 1 || shipmentPage > 1) && (
+                    <div className="actions">
+                      <button
+                        type="button"
+                        disabled={shipmentPage <= 1}
+                        onClick={() => setShipmentPage((p) => Math.max(1, p - 1))}
+                      >
+                        Previous
+                      </button>
+                      <span>
+                        Page {shipmentPage} of {shipments.data.meta.page.totalPages}
+                      </span>
+                      <button
+                        type="button"
+                        disabled={shipmentPage >= shipments.data.meta.page.totalPages}
+                        onClick={() => setShipmentPage((p) => p + 1)}
+                      >
+                        Next
+                      </button>
+                    </div>
+                  )}
               </>
             )}
           </section>
@@ -324,25 +334,46 @@ export function ContactDetailPage({ family }: { family: Family }) {
         returnFocus={() => archiveButton.current}
         onOpenChange={setArchiveOpen}
       >
-        {preview.isPending && <p role="status">Checking archive eligibility…</p>}
-        {preview.data && blocked && (
-          <div role="alert">
-            <p>This {label} cannot be archived yet.</p>
-            <ul>
-              {preview.data.data.blockers.map((group) => (
-                <li key={group.category}>
-                  {group.category}: {group.count}
-                </li>
-              ))}
-            </ul>
-          </div>
+        {preview.isPending && <p role="status">Checking archive eligibility�</p>}
+        {preview.isError && (
+          <p role="alert">
+            Archive preview failed.{' '}
+            <button type="button" onClick={() => void preview.refetch()}>
+              Retry preview
+            </button>
+          </p>
+        )}
+        {preview.data && <ArchiveBlockers preview={preview.data.data} />}
+        {reviewedRevision !== row.revision && (
+          <p role="alert">
+            This record changed during review. Close and reopen to review its current version.
+          </p>
+        )}
+        {archive.blocked && (
+          <p role="alert">
+            The earlier archive is unconfirmed.{' '}
+            <button
+              type="button"
+              onClick={() => void archive.inspect(() => detail.refetch({ throwOnError: true }))}
+            >
+              Inspect current record
+            </button>
+          </p>
         )}
         <button type="button" onClick={() => setArchiveOpen(false)}>
           Cancel
         </button>
         <button
           type="button"
-          disabled={archive.isPending || blocked || preview.isPending}
+          disabled={
+            archive.isPending ||
+            archive.blocked ||
+            !preview.isSuccess ||
+            preview.isFetching ||
+            !preview.data.data.eligible ||
+            preview.data.data.alreadyArchived ||
+            reviewedRevision !== row.revision
+          }
           onClick={() => archive.mutate()}
         >
           {archive.isPending ? 'Archiving…' : `Archive ${label}`}

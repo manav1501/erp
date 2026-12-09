@@ -1,6 +1,19 @@
+import { useMasterMutation } from '../../../app/providers/useMasterMutation';
+import { useMasterDraft } from '../../../components/forms/useMasterDraft';
+import { MasterFormFeedback } from '../../../components/forms/MasterFormFeedback';
+import { useFormIssues } from '../../../components/forms/useFormIssues';
 import { useState, type FormEvent } from 'react';
-import { CountryCodeSchema, type CountryCode } from '@stockroom/contracts';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import {
+  CountryCodeSchema,
+  SupplierCreateSchema,
+  SupplierPatchSchema,
+  CustomerCreateSchema,
+  CustomerPatchSchema,
+  type Contact,
+  type CustomerContact,
+  type CountryCode,
+} from '@stockroom/contracts';
+import { useQuery } from '@tanstack/react-query';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useAccess } from '../../../app/providers/AccessContext';
 import { TextField } from '../../../components/forms/TextField';
@@ -68,9 +81,6 @@ export function ContactFormPage({ family, mode }: { family: Family; mode: 'creat
   const access = useAccess();
   const api = useCatalogApi();
   const navigate = useNavigate();
-  const queryClient = useQueryClient();
-  const [fields, setFields] = useState<Fields>(empty);
-  const [revision, setRevision] = useState<string | null>(null);
   const [outcome, setOutcome] = useState<string | null>(null);
   const label = family === 'suppliers' ? 'supplier' : 'customer';
 
@@ -81,35 +91,41 @@ export function ContactFormPage({ family, mode }: { family: Family; mode: 'creat
       family === 'suppliers' ? api.getSupplier(id!, signal) : api.getCustomer(id!, signal),
   });
 
-  if (mode === 'edit' && existing.data?.data && revision !== existing.data.data.revision) {
-    const row = existing.data.data;
-    setRevision(row.revision);
-    const addresses: AddressDraft[] = row.addresses.map((addr) => ({
-      localId: addr.addressId,
-      addressId: addr.addressId,
-      clientKey: null,
-      label: addr.label,
-      recipient: addr.recipient ?? '',
-      line1: addr.line1,
-      line2: addr.line2 ?? '',
-      city: addr.city ?? '',
-      region: addr.region ?? '',
-      postalCode: addr.postalCode ?? '',
-      country: addr.country,
-    }));
-    setFields({
-      businessName: row.businessName,
-      contactName: row.contactName ?? '',
-      email: row.email ?? '',
-      phone: row.phone ?? '',
-      addresses,
-      primaryKey: row.primaryAddressId ?? '',
-      shippingKey:
-        'defaultShippingAddressId' in row && typeof row.defaultShippingAddressId === 'string'
-          ? row.defaultShippingAddressId
-          : '',
-    });
-  }
+  const draft = useMasterDraft(
+    existing.data?.data,
+    empty,
+    (row: Contact | CustomerContact): Fields => {
+      const addresses: AddressDraft[] = row.addresses.map((addr) => ({
+        localId: addr.addressId,
+        addressId: addr.addressId,
+        clientKey: null,
+        label: addr.label,
+        recipient: addr.recipient ?? '',
+        line1: addr.line1,
+        line2: addr.line2 ?? '',
+        city: addr.city ?? '',
+        region: addr.region ?? '',
+        postalCode: addr.postalCode ?? '',
+        country: addr.country,
+      }));
+      return {
+        businessName: row.businessName,
+        contactName: row.contactName ?? '',
+        email: row.email ?? '',
+        phone: row.phone ?? '',
+        addresses,
+        primaryKey: row.primaryAddressId ?? '',
+        shippingKey:
+          'defaultShippingAddressId' in row && typeof row.defaultShippingAddressId === 'string'
+            ? row.defaultShippingAddressId
+            : '',
+      };
+    },
+  );
+  const { fields } = draft;
+  const setFields = draft.edit;
+  const revision = draft.baseline?.revision;
+  const issues = useFormIssues();
 
   const addAddress = () => {
     if (fields.addresses.length >= 10) return;
@@ -151,9 +167,14 @@ export function ContactFormPage({ family, mode }: { family: Family; mode: 'creat
     }));
   };
 
-  const save = useMutation({
-    mutationFn: async () => {
-      const token = await access.token();
+  const save = useMasterMutation({
+    key: `${family}:${mode}:${id ?? 'new'}`,
+    label: `${label} save`,
+    path:
+      mode === 'edit'
+        ? `/app/${family}/${id}`
+        : `/app/${family}?q=${encodeURIComponent(fields.businessName)}`,
+    mutationFn: async (token) => {
       const nullable = (value: string) => (value.trim() ? value : null);
       const addresses = fields.addresses.map((addr) => ({
         addressId: addr.addressId,
@@ -191,8 +212,8 @@ export function ContactFormPage({ family, mode }: { family: Family; mode: 'creat
                 defaultShippingAddressRef,
               };
         return family === 'suppliers'
-          ? api.createSupplier(body, token)
-          : api.createCustomer(body, token);
+          ? api.createSupplier(SupplierCreateSchema.parse(body), token)
+          : api.createCustomer(CustomerCreateSchema.parse(body), token);
       }
       const body =
         family === 'suppliers'
@@ -216,15 +237,16 @@ export function ContactFormPage({ family, mode }: { family: Family; mode: 'creat
               defaultShippingAddressRef,
             };
       return family === 'suppliers'
-        ? api.patchSupplier(id!, body, token)
-        : api.patchCustomer(id!, body, token);
+        ? api.patchSupplier(id!, SupplierPatchSchema.parse(body), token)
+        : api.patchCustomer(id!, CustomerPatchSchema.parse(body), token);
     },
     onSuccess: (result) => {
-      void queryClient.invalidateQueries({ queryKey: [family] });
-      void queryClient.invalidateQueries({ queryKey: [family.slice(0, -1), access.epoch, result.data.id] });
+      draft.accepted();
+      issues.clear();
       navigate(`/app/${family}/${result.data.id}`);
     },
     onError: (error) => {
+      issues.capture(error);
       if (error instanceof RequestProblem) setOutcome(error.problem.detail);
       else if (error instanceof DeliveryUnknown)
         setOutcome(
@@ -240,132 +262,164 @@ export function ContactFormPage({ family, mode }: { family: Family; mode: 'creat
   return (
     <section className="surface">
       <header className="page-header">
-        <h1>
-          {mode === 'create' ? `New ${label}` : `Edit ${fields.businessName || label}`}
-        </h1>
+        <h1>{mode === 'create' ? `New ${label}` : `Edit ${fields.businessName || label}`}</h1>
         <Link to={mode === 'edit' ? `/app/${family}/${id}` : `/app/${family}`}>Cancel</Link>
       </header>
+      {draft.baseline?.status === 'archived' && (
+        <p role="status">Archived records are read-only.</p>
+      )}
       {outcome && <p role="alert">{outcome}</p>}
+      <MasterFormFeedback
+        newer={draft.newer}
+        reload={() => {
+          if (existing.data) draft.reset(existing.data.data);
+        }}
+        blocked={save.blocked}
+        path={mode === 'edit' ? `/app/${family}/${id}` : `/app/${family}`}
+        inspect={() =>
+          save.inspect(() =>
+            mode === 'edit'
+              ? family === 'suppliers'
+                ? api.getSupplier(id!)
+                : api.getCustomer(id!)
+              : family === 'suppliers'
+                ? api.listSuppliers(new URLSearchParams({ q: fields.businessName, state: 'all' }))
+                : api.listCustomers(new URLSearchParams({ q: fields.businessName, state: 'all' })),
+          )
+        }
+      />
+      {issues.contextMessage && <p role="alert">{issues.contextMessage}</p>}
+      {issues.issues.length > 0 && (
+        <div role="alert">
+          <ul>
+            {issues.issues.map((issue, index) => (
+              <li key={index}>
+                {issue.path}: {issue.message}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
       <form
         onSubmit={(event: FormEvent) => {
           event.preventDefault();
           save.mutate();
         }}
       >
-        <TextField
-          label="Business name"
-          value={fields.businessName}
-          required
-          onChange={(event) => setFields((value) => ({ ...value, businessName: event.target.value }))}
-        />
-        <TextField
-          label="Contact name"
-          value={fields.contactName}
-          onChange={(event) => setFields((value) => ({ ...value, contactName: event.target.value }))}
-        />
-        <TextField
-          label="Email"
-          value={fields.email}
-          onChange={(event) => setFields((value) => ({ ...value, email: event.target.value }))}
-        />
-        <TextField
-          label="Phone"
-          value={fields.phone}
-          onChange={(event) => setFields((value) => ({ ...value, phone: event.target.value }))}
-        />
+        <fieldset disabled={save.isPending || draft.baseline?.status === 'archived'}>
+          <TextField
+            label="Business name"
+            value={fields.businessName}
+            errors={issues.errors('businessName')}
+            required
+            onChange={(event) =>
+              setFields((value) => ({ ...value, businessName: event.target.value }))
+            }
+          />
+          <TextField
+            label="Contact name"
+            value={fields.contactName}
+            errors={issues.errors('contactName')}
+            onChange={(event) =>
+              setFields((value) => ({ ...value, contactName: event.target.value }))
+            }
+          />
+          <TextField
+            label="Email"
+            value={fields.email}
+            errors={issues.errors('email')}
+            onChange={(event) => setFields((value) => ({ ...value, email: event.target.value }))}
+          />
+          <TextField
+            label="Phone"
+            value={fields.phone}
+            errors={issues.errors('phone')}
+            onChange={(event) => setFields((value) => ({ ...value, phone: event.target.value }))}
+          />
 
-        <fieldset>
-          <legend>Addresses ({fields.addresses.length} / 10)</legend>
-          {fields.addresses.map((addr, index) => (
-            <div key={addr.localId} className="surface" style={{ marginBottom: '1rem' }}>
-              <div className="page-header">
-                <strong>Address #{index + 1}</strong>
-                <button type="button" onClick={() => removeAddress(addr.localId)}>
-                  Remove address
-                </button>
-              </div>
-              <TextField
-                label="Address label"
-                value={addr.label}
-                required
-                onChange={(e) => updateAddress(addr.localId, { label: e.target.value })}
-              />
-              <TextField
-                label="Recipient"
-                value={addr.recipient}
-                onChange={(e) => updateAddress(addr.localId, { recipient: e.target.value })}
-              />
-              <TextField
-                label="Address line 1"
-                value={addr.line1}
-                required
-                onChange={(e) => updateAddress(addr.localId, { line1: e.target.value })}
-              />
-              <TextField
-                label="Address line 2"
-                value={addr.line2}
-                onChange={(e) => updateAddress(addr.localId, { line2: e.target.value })}
-              />
-              <TextField
-                label="City"
-                value={addr.city}
-                onChange={(e) => updateAddress(addr.localId, { city: e.target.value })}
-              />
-              <TextField
-                label="Region / State"
-                value={addr.region}
-                onChange={(e) => updateAddress(addr.localId, { region: e.target.value })}
-              />
-              <TextField
-                label="Postal code"
-                value={addr.postalCode}
-                onChange={(e) => updateAddress(addr.localId, { postalCode: e.target.value })}
-              />
-              <label>
-                Country
-                <select
-                  value={addr.country}
-                  onChange={(e) =>
-                    updateAddress(addr.localId, { country: e.target.value as Country })
-                  }
-                >
-                  {COUNTRY_CODES.map((code) => (
-                    <option key={code} value={code}>
-                      {code}
-                    </option>
-                  ))}
-                </select>
-              </label>
-            </div>
-          ))}
-          <button type="button" disabled={fields.addresses.length >= 10} onClick={addAddress}>
-            Add address
-          </button>
-
-          {fields.addresses.length > 0 && (
-            <div className="stack" style={{ marginTop: '0.75rem' }}>
-              <label>
-                Primary address
-                <select
-                  value={fields.primaryKey}
-                  onChange={(e) => setFields((prev) => ({ ...prev, primaryKey: e.target.value }))}
-                >
-                  <option value="">None</option>
-                  {fields.addresses.map((addr, i) => (
-                    <option key={addr.localId} value={addr.localId}>
-                      {addr.label || `Address #${i + 1}`}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              {family === 'customers' && (
+          <fieldset>
+            <legend>Addresses ({fields.addresses.length} / 10)</legend>
+            {fields.addresses.map((addr, index) => (
+              <div key={addr.localId} className="surface" style={{ marginBottom: '1rem' }}>
+                <div className="page-header">
+                  <strong>Address #{index + 1}</strong>
+                  <button type="button" onClick={() => removeAddress(addr.localId)}>
+                    Remove address
+                  </button>
+                </div>
+                <TextField
+                  label="Address label"
+                  value={addr.label}
+                  errors={issues.errors(`addresses.${index}.label`)}
+                  required
+                  onChange={(e) => updateAddress(addr.localId, { label: e.target.value })}
+                />
+                <TextField
+                  label="Recipient"
+                  value={addr.recipient}
+                  errors={issues.errors(`addresses.${index}.recipient`)}
+                  onChange={(e) => updateAddress(addr.localId, { recipient: e.target.value })}
+                />
+                <TextField
+                  label="Address line 1"
+                  value={addr.line1}
+                  errors={issues.errors(`addresses.${index}.line1`)}
+                  required
+                  onChange={(e) => updateAddress(addr.localId, { line1: e.target.value })}
+                />
+                <TextField
+                  label="Address line 2"
+                  value={addr.line2}
+                  errors={issues.errors(`addresses.${index}.line2`)}
+                  onChange={(e) => updateAddress(addr.localId, { line2: e.target.value })}
+                />
+                <TextField
+                  label="City"
+                  value={addr.city}
+                  errors={issues.errors(`addresses.${index}.city`)}
+                  onChange={(e) => updateAddress(addr.localId, { city: e.target.value })}
+                />
+                <TextField
+                  label="Region / State"
+                  value={addr.region}
+                  errors={issues.errors(`addresses.${index}.region`)}
+                  onChange={(e) => updateAddress(addr.localId, { region: e.target.value })}
+                />
+                <TextField
+                  label="Postal code"
+                  value={addr.postalCode}
+                  errors={issues.errors(`addresses.${index}.postalCode`)}
+                  onChange={(e) => updateAddress(addr.localId, { postalCode: e.target.value })}
+                />
                 <label>
-                  Default shipping address
+                  Country
                   <select
-                    value={fields.shippingKey}
+                    value={addr.country}
                     onChange={(e) =>
-                      setFields((prev) => ({ ...prev, shippingKey: e.target.value }))
+                      updateAddress(addr.localId, { country: e.target.value as Country })
                     }
+                  >
+                    {COUNTRY_CODES.map((code) => (
+                      <option key={code} value={code}>
+                        {code}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              </div>
+            ))}
+            <button type="button" disabled={fields.addresses.length >= 10} onClick={addAddress}>
+              Add address
+            </button>
+
+            {fields.addresses.length > 0 && (
+              <div className="stack" style={{ marginTop: '0.75rem' }}>
+                <label>
+                  Primary address
+                  <select
+                    value={fields.primaryKey}
+                    onChange={(e) => setFields((prev) => ({ ...prev, primaryKey: e.target.value }))}
                   >
                     <option value="">None</option>
                     {fields.addresses.map((addr, i) => (
@@ -375,14 +429,35 @@ export function ContactFormPage({ family, mode }: { family: Family; mode: 'creat
                     ))}
                   </select>
                 </label>
-              )}
-            </div>
-          )}
-        </fieldset>
+                {family === 'customers' && (
+                  <label>
+                    Default shipping address
+                    <select
+                      value={fields.shippingKey}
+                      onChange={(e) =>
+                        setFields((prev) => ({ ...prev, shippingKey: e.target.value }))
+                      }
+                    >
+                      <option value="">None</option>
+                      {fields.addresses.map((addr, i) => (
+                        <option key={addr.localId} value={addr.localId}>
+                          {addr.label || `Address #${i + 1}`}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                )}
+              </div>
+            )}
+          </fieldset>
 
-        <button type="submit" disabled={save.isPending}>
-          {save.isPending ? 'Saving…' : `Save ${label}`}
-        </button>
+          <button
+            type="submit"
+            disabled={save.isPending || save.blocked || draft.baseline?.status === 'archived'}
+          >
+            {save.isPending ? 'Saving…' : `Save ${label}`}
+          </button>
+        </fieldset>
       </form>
     </section>
   );
