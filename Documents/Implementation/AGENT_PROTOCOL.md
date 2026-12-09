@@ -1,11 +1,16 @@
 # Stockroom Agent Execution Protocol
 
-> Project: Stockroom - Inventory & Warehouse ERP  
-> Document version: 1.0.0  
-> Date: 2026-12-03 (Asia/Calcutta)  
-> Location: Documents/Implementation/AGENT_PROTOCOL.md  
-> Applies to: agents authoring Stockroom documents or carrying out authorized implementation, verification and operational tasks.  
+> Project: Stockroom - Inventory & Warehouse ERP\
+> Document version: 1.0.0\
+> Date: 2026-12-03 (Asia/Calcutta)\
+> Location: Documents/Implementation/AGENT_PROTOCOL.md\
+> Applies to: agents authoring Stockroom documents or carrying out authorized implementation, verification and operational tasks.\
 > Status: authored protocol; application work and runtime checks remain unestablished. This request creates only this file.
+
+
+**Current execution/status precedence (2026-12-09, DEC-022):** root AGENTS §3 development-first mode overrides routine suite/evidence/record cadence in this protocol, templates and sprint plans. Ordinary coding implements and fixes necessary compile/type errors, then continues dependency-ready development; unavailable browser/AT/host lanes do not stop it. Required unrun checks stay NOT RUN and a task/phase remains IN PROGRESS until its full assigned acceptance and records are earned. Existing source and historical scoped PASS observations are retained independently of that roll-up. The current user-requested documentation reconciliation runs no application tests and does not re-enable default full-test cadence.
+
+**Current startup:** the full planning tree and 403 tasks exist; D37 §§16-17 own planned associations. PROGRESS/HANDOFF point to the existing partial P03 branch. Earlier absence or DONE(local) statements are historical where contradicted by canonical checks. Execution prompts and Cursor plans are navigation aids; inspect the actual task/source before repeating work.
 
 ## 1. Authority, purpose and authorization
 
@@ -447,4 +452,3 @@ For implementation delivery, state the concrete change, what actually verified i
 For a document request, generate only the requested file and give a concise link. Do not paste its full contents or create duplicate output copies unless requested. No application test result is implied by document content review.
 
 At this authoring step only AGENT_PROTOCOL.md is created. The master, schedule, index, traceability, control/phase/sprint records, source/configuration, databases and external services remain unchanged. The protocol is complete after content/path/consistency review; application completion still requires requirements, contracts, implementation, applicable verification and progress/evidence records to agree.
-

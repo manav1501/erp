@@ -1,14 +1,17 @@
-﻿# P00-S01 - Requirements, scope and open decisions
+# P00-S01 - Requirements, scope and open decisions
 
-> Project: Stockroom - Inventory & Warehouse ERP  
-> Document version: 1.0.0  
-> Date: 2026-12-03 (Asia/Calcutta)  
-> Location: Documents/Implementation/Phase_00_Scope_and_Contract_Baseline/P00-S01_Requirements_Scope_and_Open_Decisions.md  
-> Phase: P00  
-> Milestone(s): M1 - Foundation  
-> Implementation status: DONE  
-> Sprint exit verification: PASS (content/planning checks; no runtime)  
+> Project: Stockroom - Inventory & Warehouse ERP\
+> Document version: 1.0.0\
+> Date: 2026-12-03 (Asia/Calcutta)\
+> Location: Documents/Implementation/Phase_00_Scope_and_Contract_Baseline/P00-S01_Requirements_Scope_and_Open_Decisions.md\
+> Phase: P00\
+> Milestone(s): M1 - Foundation\
+> Implementation status: DONE\
+> Sprint exit verification: PASS (content/planning checks; no runtime)\
 > Execution/evidence: P00-S01-T001..T006 DONE with Evidence/P00/P00-S01-T00x runs.
+
+
+**Forecast ownership (2026-12-09):** original relative-day/FD figures in this authored sprint describe the initial planning baseline. Use the [current remaining-work forecast](../01_Milestones_Sprint_Schedule_and_Dependencies.md#14-current-remaining-work-forecast) and [PROGRESS](../PROGRESS.md) for present planning/status. Canonical task acceptance, safety gates and dependencies are unchanged; no elapsed calendar date or new runtime result is inferred.
 
 ## 1. Sprint objective, outcomes and scope
 
@@ -1045,4 +1048,3 @@ During authorized implementation, update actual task/phase summaries, document 3
 A request to author this sprint file alone writes only this file. It creates no phase/control/test/evidence/source/configuration file, performs no operational action and does not check a task. Application execution and any external/destructive action follow actual authorization.
 
 The final [release checklist](../RELEASE_ACCEPTANCE_CHECKLIST.md) remains a separate evidence gate; authored task definitions and sprint completion do not establish release readiness.
-

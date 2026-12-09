@@ -1,11 +1,11 @@
 # Stockroom Decisions Log
 
-> Project: Stockroom - Inventory & Warehouse ERP  
-> Document version: 1.0.0  
-> Recorded / last reviewed: 2026-12-03 (Asia/Calcutta)  
-> Location: Documents/Implementation/DECISIONS_LOG.md  
-> Status: authored decision/rationale register; source choices recorded, no new product/provider choice or application execution  
-> Implementation: NOT STARTED; actual task/test/evidence associations UNBOUND  
+> Project: Stockroom - Inventory & Warehouse ERP\
+> Document version: 1.0.0\
+> Recorded / last reviewed: 2026-12-09 (Asia/Calcutta)\
+> Location: Documents/Implementation/DECISIONS_LOG.md\
+> Status: authored decision/rationale register; source choices recorded, no new product/provider choice or application execution\
+> Implementation: existing P01/P02 source and partial P03; planned routes BOUND, full runtime qualification OPEN\
 > Runtime qualification: NOT RUN
 
 ## 1. Purpose, authority and inspected baseline
@@ -16,7 +16,7 @@ Follow [AGENTS.md](../../AGENTS.md), the [proposal](../../Stockroom_ERP_Project_
 
 [02 requirements](../02_Features_and_Requirements.md) owns FR/BR/NFR/Q/DEF; [10 acceptance](../10_User_Journeys_and_Acceptance_Criteria.md) owns child criteria; [11 scope](../11_POC_Scope_and_Future_Roadmap.md) owns release boundaries. Domain owners retain behavior, [29 data](../29_Data_Model_Spec.md)/[30 API](../30_API_Contract_Spec.md)/[31 consistency](../31_Inventory_Transactions_Concurrency_and_Idempotency.md) retain exact contracts, and [37 traceability](../37_Requirements_Traceability_Matrix.md) owns actual task/assertion/evidence associations. A log entry cannot silently override them.
 
-Inspection found authored specifications 01-37, the documentation index and eight earlier implementation controls/templates, including [PROGRESS](PROGRESS.md) and [HANDOFF](HANDOFF.md). No phase/sprint task files, application manifests/source/tests or runtime evidence exist in the inspected repository. Git reports master, no resolvable HEAD and untracked rules/Documents/proposal files. Preserve that existing work.
+Current inspection finds all agreed specifications/controls/phase/sprint files, 403 task definitions, application manifests/source/tests and historical scoped P00/P01/P02 evidence. P03 has partial source on the existing branch. DEC-022 records this reconciliation; PROGRESS/HANDOFF supply current state. No protected external resource or current runtime result is inferred.
 
 This request adds only this decisions log. It creates no task, sibling update, source/configuration, evidence, branch/commit or operational action. Older availability snapshots remain historical; their planned DECISIONS_LOG reference does not require editing them now. No named approver, approval event, provider account, completed reconciliation or passing runtime result is invented.
 
@@ -42,9 +42,9 @@ The initial entries consolidate already required or selected source behavior. Th
 
 SPECIFIED means authored source policy, not a new approval, implementation, target qualification or release pass. A specified decision may still need source reconciliation and many unrun assertions. Missing accounts/keys/configuration are facts to establish, not automatically unresolved product choices.
 
-For every initial record, unless explicitly stated otherwise: actual task IDs and test/assertion locations are UNBOUND, implementation is NOT STARTED, required runtime verification NOT RUN and evidence NONE RECORDED. Planned phase/sprint routes are not assignments. No record is currently superseded or rejected; no new alternative policy is proposed by this request.
+The original decision records below preserve their creation-time disposition and source rationale. Current planned task IDs are BOUND in D37 §§16-17, implementation is partial as recorded in PROGRESS, and actual assertion/evidence coverage remains incomplete. Do not interpret original UNBOUND/NOT STARTED snapshots as current state. Planned phase/sprint routes are not assignments. No record is currently superseded or rejected; no new alternative policy is proposed by this request.
 
-DEC-019 and DEC-011's linked report example require reconciliation. “No additional conflict identified” is bounded to this source summary; it is not an exhaustive contract-audit pass or waiver of a later discovered contradiction.
+DEC-019 and DEC-011's linked report source correction was reconciled on 2026-12-07; the P10 runtime query/oracle checks remain NOT RUN. “No additional conflict identified” is bounded to this source summary; it is not an exhaustive contract-audit pass or waiver of a later discovered contradiction.
 
 ### 2.3 When a decision belongs here
 
@@ -68,7 +68,7 @@ Every disposition below is SPECIFIED from existing source requirements/contracts
 | [DEC-008](#dec-008) | Two-leg transfer and unavailable in-transit stock | Q-006/Q-009; AS-007 | SPECIFIED | No additional conflict identified by this summary; qualification remains open |
 | [DEC-009](#dec-009) | Count generations, reservation floors and zero-variance completion | Q-005; AS-008 | SPECIFIED | No additional conflict identified by this summary; qualification remains open |
 | [DEC-010](#dec-010) | Broad mutation controls, atomic acceptance and truthful uncertainty | Q-006; BR-023; AS-004/AS-005 | SPECIFIED | No additional conflict identified by this summary; qualification remains open |
-| [DEC-011](#dec-011) | Scoped metric observations and complete private Pro CSV | Q-002/Q-003/Q-007; AS-013 | SPECIFIED | Report example: DEC-019 remains REQUIRED |
+| [DEC-011](#dec-011) | Scoped metric observations and complete private Pro CSV | Q-002/Q-003/Q-007; AS-013 | SPECIFIED | Report source corrected under DEC-019; P10 runtime remains NOT RUN |
 | [DEC-012](#dec-012) | Server-owned simulated plans, warehouse caps and safe downgrade | Q-009; AS-011/AS-012 | SPECIFIED | No additional conflict identified by this summary; qualification remains open |
 | [DEC-013](#dec-013) | Exact synthetic sample, guarded seed and genuine landing captures | Q-012; AS-010/AS-016/AS-017 | SPECIFIED | No additional conflict identified by this summary; qualification remains open |
 | [DEC-014](#dec-014) | Authoritative query state and shared accessible UI | Q-010; AS-017 | SPECIFIED | No additional conflict identified by this summary; qualification remains open |
@@ -79,6 +79,7 @@ Every disposition below is SPECIFIED from existing source requirements/contracts
 | [DEC-019](#dec-019) | Legal incoming-stock oracle and D23 reconciliation | Q-002; C32-01; G37-03; SG-05; AS-013-C01 | SPECIFIED | RECONCILED 2026-12-07 (P00-S02-T006): D23 section 12 uses legal open7+open2=9 |
 | [DEC-020](#dec-020) | Local P01 Node/pnpm tooling variance | DEC-002; Q-011; D03 section 3.1; P01-S01 | SPECIFIED | RECONCILED 2026-12-07: D03 local pins updated to observed Node 24.22.1 / pnpm 10.34.5 |
 | [DEC-021](#dec-021) | Local P01 MongoDB 8.0.38 via pinned Docker | DEC-016; D35 section 6.1; P01-S02-T002 | SPECIFIED | Native Windows mongod blocked by WDAC; UAC MSI canceled |
+| [DEC-022](#dec-022) | Reconciled planning/status, common candidate toolchain and remaining-work forecast | User request 2026-12-09; current Git/source/evidence inventory; D03/D35/D37/control records | SPECIFIED | Documentation reconciled; no application or runtime result changed |
 
 ## 4. Decision records
 
@@ -164,7 +165,7 @@ Every disposition below is SPECIFIED from existing source requirements/contracts
 
 **Reason and consequence:** Independent supplier deliveries need cumulative bounds and immutable receipt history. Closing the entire remainder is distinct from receipt and cannot leave an eligible partially closed receivable source.
 
-**Affected work / remaining obligation:** P05-S01/P05-S02; concurrency/replay/rollback and legal report fixtures are required. DEC-019 records the outstanding D23 illustration reconciliation; this choice does not create a partial-close feature.
+**Affected work / remaining obligation:** P05-S01/P05-S02; concurrency/replay/rollback and legal report fixtures are required. DEC-019 records the completed D23 source reconciliation and outstanding P10 runtime verification; this choice does not create a partial-close feature.
 
 ### DEC-007
 
@@ -234,7 +235,7 @@ Every disposition below is SPECIFIED from existing source requirements/contracts
 
 **Reason and consequence:** Screen-page rows, all matching export rows and cross-widget observations have distinct contracts. Public read-only browsing does not confer private export eligibility. Operational reports add no valuation/accounting/forecast scope.
 
-**Affected work / remaining obligation:** P10-S01/P10-S02, P11 public denial and P12/P13 browser/edge qualification. DEC-019 reconciliation is REQUIRED before affected report implementation. Local CSV success leaves actual-host uncompressed byte/Content-Length obligations open.
+**Affected work / remaining obligation:** P10-S01/P10-S02, P11 public denial and P12/P13 browser/edge qualification. DEC-019 source reconciliation is complete; preserve the corrected fixture and qualify its actual report query/oracle when assigned. Local CSV success leaves actual-host uncompressed byte/Content-Length obligations open.
 
 ### DEC-012
 
@@ -376,6 +377,26 @@ Every disposition below is SPECIFIED from existing source requirements/contracts
 
 **Affected work / remaining obligation:** P01-S02-T002..T010 integration against this replica set. Reassess native Windows install when admin elevation is available.
 
+### DEC-022
+
+**Current repository, qualification and planning reconciliation**
+
+**Basis:** User-requested documentation correction after the completeness/consistency review. **Disposition:** SPECIFIED. **Recorded:** 2026-12-09 (Asia/Calcutta). **Inspected source context:** `codex/p03-catalog-contacts-locations` at `206a881`. A subsequent documentation commit does not change application behavior.
+
+**Decisions and consequences:**
+
+1. The full agreed tree is authored: 37 specs, 14 phase plans, 30 sprints and 403 canonical tasks. D37 sections 16-17 bind all 102 requirements, 114 children and 95 verification families to existing planned tasks. Runtime source/assertion/evidence qualification remains a separate, partially unbound obligation.
+2. Existing P01/P02 source and historical scoped passes are retained. A local DONE label cannot close a canonical task/phase whose required assertions or exact evidence associations remain unrun. Those completion states are IN PROGRESS, with PASS rows preserved and missing checks NOT RUN. This change asserts no regression and performs no runtime rerun.
+3. P03 product/contact/location API and UI source already exists in commits 99effc6/4f9e13a/68af443/bb3bd4f. Related tasks are partially implemented, not verified. Resume the existing branch and inspect actual unmet work; do not recreate P03 from the old main/P02 handoff.
+4. Node 24.22.1 / pnpm 10.34.5 are the current repository **and candidate-build** pins, matching DEC-020, `.node-version`, `engines.node`, `packageManager` and the existing release wrapper. D03/D35's original 24.23.0/12.25.1 deployment/bootstrap directions are superseded. Actual Linux/provider/native support remains P13 qualification. Failure requires a documented implementation/dependency change; this record makes no current provider-support or latest-version claim.
+5. The original 105-FD base reference is historical. Schedule section 14 supplies a provisional remaining-work forecast after decomposition/source inspection, including required unfinished qualification and explicit external waits. It is an engineering estimate, not measured velocity or a calendar commitment.
+6. Previously untracked P04-P07 Cursor plans and P12/P13 plans are included in this documentation changeset for reproducible checkouts. The unrelated untracked ops/local/close-phase-records.mjs is preserved and excluded. Application code, tests, manifests, lockfile, scripts and data are unchanged. No phase merge, push, deploy or external action occurs.
+
+**Execution mode:** root development-first remains active. Reconciliation is specifically requested now; it does not re-enable automatic suites/evidence cadence for ordinary future coding. Missing browser/AT/host lanes keep qualification open while independent authorized development proceeds.
+
+**Validation:** content/path/identifier/dependency/status/Git-scope review only. Existing evidence keeps its original revision/environment and limitations. Current desktop Firefox, NVDA+Edge, actual target/native/edge, custody/clean restore/security/tail and other unearned assertions remain NOT RUN.
+
+
 ## 5. Original Q records and current disposition
 
 D02 owns Q-001..Q-012; D37 section 11 already records later authored resolutions. This table routes those existing questions to decisions rather than resetting them to unanswered or creating new Q identifiers. A contract answer does not qualify its runtime behavior.
@@ -383,7 +404,7 @@ D02 owns Q-001..Q-012; D37 section 11 already records later authored resolutions
 | Original Q | Decision link(s) | Current source disposition / remaining work |
 | --- | --- | --- |
 | Q-001 Allocation/review | DEC-007 / DEC-010 | SPECIFIED in D19/D20/D29-D31; actual preview, deterministic allocation, shortages and pick linkage unverified |
-| Q-002 Metrics/low stock/incoming | DEC-005 / DEC-011 / DEC-019 | SPECIFIED WITH REQUIRED RECONCILIATION: C32-01/G37-03; correct D23 and verify legal query/oracle branches |
+| Q-002 Metrics/low stock/incoming | DEC-005 / DEC-011 / DEC-019 | SPECIFIED; C32-01/G37-03 source RECONCILED 2026-12-07; legal P10 query/oracle branches remain NOT RUN |
 | Q-003 Dates/pagination/export bounds | DEC-011 / DEC-014 / DEC-016 | SPECIFIED in D23/D28/D30/D34/D35; actual filters, DST/matching rows, browser delivery and edge bytes NOT RUN |
 | Q-004 Currency/timezone/lock | DEC-004 | Lock/data rules SPECIFIED; real private supported currency/timezone are configuration facts, not selected by city names or USD plan illustrations |
 | Q-005 Count scope/freshness | DEC-009 / DEC-010 | SPECIFIED in D22/D29-D31; actual capture/generation/recount/stale/floor/zero-count races NOT RUN |
@@ -408,7 +429,7 @@ These are visibility summaries, not invented tasks, assigned owners, provider ap
 | DEC-003 / DEC-004 / Q-004/Q-012 | Real private account/workspace/currency/timezone and protected configuration inputs | Use explicit validated deployment inputs and safe references; credentials/private values do not belong in the log |
 | DEC-002 / DEC-016 / G37-04 / SG-02/SG-07 | Actual pinned install/native/replica-set/host/DB/account/region/domain/proxy/edge/network/cost/capacity facts | Verify current official facts when binding/changing a choice and earn actual context-specific checks; no auto paid fallback |
 | DEC-017 / G37-05 / SG-08 | Supported backup tools, protected keys/two-copy custody, operator availability, empty restore target and actual recovery/security/tail results | Establish readiness before the scoped procedure; earn qualification before acceptance/promotion. An older restored prefix cannot authorize duplicate physical work |
-| DEC-018 / G37-01/G37-06 | Real phase/sprint/task definitions, independent branches and actual traceability/evidence associations | Author/bind within authorization before execution; source filenames and template IDs do not fill UNBOUND |
+| DEC-018 / G37-01/G37-06 | Authored task definitions and planned associations resolved; exact runtime assertion/evidence bindings incomplete | D37 sections 16-17 bind the existing 403 tasks; keep remaining qualification OPEN under BLK-007 |
 | D37 G37-07 | Historical availability and forward-Q wording | Use inspected current owners; revise earlier text only when authorized, preserving history |
 
 Revisit a specified decision when a material requirement changes, an owning contract conflict is found, actual compatibility/target behavior fails, measured limits are exceeded, new security/provider facts matter, or a necessary source/consumer migration is proposed. An exhausted FD allowance or unavailable free-tier feature does not authorize weaker invariants, extra scope or an unapproved paid substitution.
@@ -448,9 +469,4 @@ Do not put secrets, password hashes, session/CSRF values, private operation keys
 
 ## 9. Authoring boundary and next action
 
-This log contains 20 SPECIFIED decisions (19 source-derived plus DEC-020 local tooling variance) and all 12 original Q dispositions. DEC-019 and DEC-020 are RECONCILED at the source level. Original approval events and unexecuted runtime results are not fabricated.
-
-Content/path/identifier/consistency review is appropriate for this documentation request. No build/test/database/browser/provider/backup procedure is executed. Earlier specifications, control snapshots and reference repositories remain unchanged.
-
-Continue with the next individually requested document. Actual phase/sprint tasks, remaining controls and source reconciliations are created or updated only within their authorized scope. The initial application baseline remains NOT STARTED, actual bindings UNBOUND and required runtime qualification NOT RUN.
-
+This log now includes DEC-022 for the requested 2026-12-09 reconciliation. Earlier authoring-only snapshots are historical. PROGRESS/HANDOFF own current state and next action; the existing P03 branch contains partial source. No implementation, application test, credential/data change, installation, deployment, backup/restore or new runtime evidence is performed by updating these records.

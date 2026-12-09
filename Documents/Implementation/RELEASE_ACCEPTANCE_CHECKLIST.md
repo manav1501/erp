@@ -1,13 +1,16 @@
 # Stockroom Release Acceptance Checklist
 
-> Project: Stockroom - Inventory & Warehouse ERP  
-> Document version: 1.0.0  
-> Recorded / last reviewed: 2026-12-03 (Asia/Calcutta)  
-> Location: Documents/Implementation/RELEASE_ACCEPTANCE_CHECKLIST.md  
-> Release disposition: OPEN; no release candidate accepted  
-> Implementation: NOT STARTED; actual task/test/evidence bindings UNBOUND  
-> Release gates: 32 unchecked; 0 PASS, 0 FAIL, 32 NOT RUN  
-> Inherited verification obligations: 95 NOT RUN; no application execution credited
+> Project: Stockroom - Inventory & Warehouse ERP\
+> Document version: 1.0.0\
+> Recorded / last reviewed: 2026-12-03 (Asia/Calcutta)\
+> Location: Documents/Implementation/RELEASE_ACCEPTANCE_CHECKLIST.md\
+> Release disposition: OPEN; no release candidate accepted\
+> Implementation: P01/P02 source with open qualification; P03 partial; planned task routes BOUND, runtime evidence incomplete\
+> Release gates: 32 unchecked; 0 PASS, 0 FAIL, 32 NOT RUN\
+> Inherited verification obligations: full families remain unaccepted; existing scoped local evidence retained, missing checks NOT RUN
+
+
+**Current acceptance boundary (2026-12-09):** all 32 REL gates stay unchecked / NOT RUN as whole release gates. D37 planned routes are bound; local branch evidence remains partial and keeps its original context. Correcting status or tracking plans is not a release smoke, actual edge/native/host check, backup/restore, AT qualification or accepting review.
 
 ## 1. Purpose, authority and inspected baseline
 
@@ -17,9 +20,9 @@ Follow [AGENTS.md](../../AGENTS.md), the [proposal](../../Stockroom_ERP_Project_
 
 [02 requirements](../02_Features_and_Requirements.md), [10 journeys/acceptance](../10_User_Journeys_and_Acceptance_Criteria.md) and [11 scope/G11 gates](../11_POC_Scope_and_Future_Roadmap.md) retain their identifiers and release boundaries. Domain specifications own behavior; [29 data](../29_Data_Model_Spec.md), [30 API](../30_API_Contract_Spec.md) and [31 consistency](../31_Inventory_Transactions_Concurrency_and_Idempotency.md) own exact contracts. [32 seed](../32_Seed_Data_and_Demo_Dataset_Spec.md), [33 coding](../33_Development_and_Agent_Coding_Standards.md), [34 testing](../34_Testing_Strategy_and_Test_Data.md), [35 deployment](../35_Deployment_and_Environment_Standards.md), [36 operations/recovery](../36_Monitoring_Backup_and_Recovery.md) and [37 traceability](../37_Requirements_Traceability_Matrix.md) supply their full applicable obligations. Dnn below means that numbered document under Documents/; links/filenames resolve through the agreed documentation index. Shorthand does not replace exact source reading.
 
-Inspection found specifications 01-37 and ten earlier implementation control/template files, including [PROGRESS](PROGRESS.md), [HANDOFF](HANDOFF.md), [DECISIONS_LOG](DECISIONS_LOG.md) and [BLOCKERS_AND_OPEN_QUESTIONS](BLOCKERS_AND_OPEN_QUESTIONS.md). No phase/sprint task files, application manifests/source/tests or runtime evidence were found. Git reports master, no resolvable HEAD and untracked rules/Documents/proposal files. No target/account/browser/runtime resource is qualified by this inspection.
+Reconciliation on 2026-12-09 finds the full authored planning tree, 403 tasks, manifests/source/tests and historical scoped P00/P01/P02 evidence. Current source context is codex/p03-catalog-contacts-locations at 206a881 with partial P03 work. No complete release candidate, actual host or recovery point is accepted by this documentation review.
 
-This request creates this checklist only. It runs no application check, changes no sibling, creates no evidence/configuration/phase/sprint record and authorizes no deployment, publication, purchase, data reset or external communication. Earlier availability snapshots remain historical. The planned [Evidence guide](Evidence/README.md) is still absent and is not created to make the link resolve.
+The current request reconciles existing documentation. It runs no application check and changes no application, configuration, evidence artifact or data. The [Evidence guide](Evidence/README.md) exists. Original creation-time absence statements are historical; deployment, publication, purchases, resets and external communications are not performed here.
 
 ## 2. Candidate record and acceptance rules
 
@@ -27,17 +30,17 @@ This request creates this checklist only. It runs no application check, changes 
 
 | Field | Current actual value |
 | --- | --- |
-| Candidate artifact/revision/build digest | NONE RECORDED; no release revision or build exists |
-| Actual source/change context | Documentation-only uncommitted worktree at D:\POC\ERP on master |
-| Lockfile/runtime/native artifact context | NONE RECORDED |
+| Candidate artifact/revision/build digest | No accepted release artifact/hash recorded; historical local builds exist but are not a qualified current release candidate |
+| Actual source/change context | D:\POC\ERP; codex/p03-catalog-contacts-locations at inspected implementation HEAD206a881; subsequent changes are documentation only |
+| Lockfile/runtime/native artifact context | Repository lockfile and selected Node24.22.1/pnpm10.34.5 exist; actual current candidate/native/host qualification remains open |
 | Qualified service/DB/origin/configuration references | NONE RECORDED; no secrets or guessed provider values |
 | Verified sample manifest/version/capture sources | NONE RECORDED |
-| Browser/OS/AT/viewport support evidence | NONE RECORDED |
+| Browser/OS/AT/viewport support evidence | Historical scoped P02 automated evidence retained; full current matrix, desktop Firefox and manual NVDA+Edge remain open |
 | Workload/resource/edge evidence | NONE RECORDED |
 | Backup/restore/security/tail/custody evidence references | NONE RECORDED; restricted artifacts stay outside repository evidence |
 | Actual accepting reviewer/actor/date | NONE RECORDED; no human approval or sign-off invented |
-| Release disposition | OPEN; implementation and qualification are not established |
-| Next actual action | Continue only the next individually requested document; no release task is active |
+| Release disposition | OPEN; partial implementation and local evidence do not satisfy complete release qualification |
+| Next actual action | Follow HANDOFF for existing P03 development; no release task or operational action is claimed by this reconciliation |
 
 Populate real context when authorized release work exists. Actual environment/protected references must be safe and specific enough to distinguish targets without exposing credentials/private data. The log does not require an additional application seat, paid reviewer or artificial permission ceremony.
 
@@ -727,4 +730,3 @@ During authorized implementation/release work, update real owning tasks/checks/e
 For this one-file documentation request, only RELEASE_ACCEPTANCE_CHECKLIST.md is authored. Content/path/coverage/identifier/consistency review is appropriate; no application build, database/browser/provider probe, seed, capture, backup or restore is run. No release box is checked and no runtime PASS claimed.
 
 The Evidence/README.md guide remains the next uncreated agreed control/guide path, with phase plans and sprint files also uncreated; no automatic next write is scheduled. Continue only the next specifically requested document. Release disposition remains OPEN.
-

@@ -1,14 +1,17 @@
 # P04-S01 - Balances, movements and opening stock
 
-> Project: Stockroom - Inventory & Warehouse ERP  
-> Document version: 1.0.0  
-> Date: 2026-12-04 (Asia/Calcutta)  
-> Location: Documents/Implementation/Phase_04_Inventory_Core_and_Stock_Integrity/P04-S01_Balances_Movements_and_Opening_Stock.md  
-> Phase: P04 - Inventory core and stock integrity  
-> Milestone(s): M1 - Foundation  
-> Implementation status: NOT STARTED  
-> Sprint exit verification: NOT RUN  
+> Project: Stockroom - Inventory & Warehouse ERP\
+> Document version: 1.0.0\
+> Date: 2026-12-04 (Asia/Calcutta)\
+> Location: Documents/Implementation/Phase_04_Inventory_Core_and_Stock_Integrity/P04-S01_Balances_Movements_and_Opening_Stock.md\
+> Phase: P04 - Inventory core and stock integrity\
+> Milestone(s): M1 - Foundation\
+> Implementation status: NOT STARTED\
+> Sprint exit verification: NOT RUN\
 > Execution/evidence: NONE RECORDED until actual work is performed.
+
+
+**Forecast ownership (2026-12-09):** original relative-day/FD figures in this authored sprint describe the initial planning baseline. Use the [current remaining-work forecast](../01_Milestones_Sprint_Schedule_and_Dependencies.md#14-current-remaining-work-forecast) and [PROGRESS](../PROGRESS.md) for present planning/status. Canonical task acceptance, safety gates and dependencies are unchanged; no elapsed calendar date or new runtime result is inferred.
 
 ## 1. Sprint objective, outcomes and scope
 

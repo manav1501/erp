@@ -1,13 +1,16 @@
 # P05 - Purchasing and receiving
 
-> Project: Stockroom - Inventory & Warehouse ERP  
-> Document version: 1.0.0  
-> Date: 2026-12-07 (Asia/Calcutta)  
-> Location: Documents/Implementation/Phase_05_Purchasing_and_Receiving/00_Phase_Plan.md  
-> Milestone(s): M2 - Purchase to receipt  
-> Implementation status: NOT STARTED  
-> Phase exit verification: NOT RUN  
-> Atomic task/evidence bindings: UNBOUND until actual owning records exist.
+> Project: Stockroom - Inventory & Warehouse ERP\
+> Document version: 1.0.0\
+> Date: 2026-12-07 (Asia/Calcutta)\
+> Location: Documents/Implementation/Phase_05_Purchasing_and_Receiving/00_Phase_Plan.md\
+> Milestone(s): M2 - Purchase to receipt\
+> Implementation status: NOT STARTED
+> Phase exit verification: OPEN; retain scoped evidence, required unrun assertions NOT RUN
+> Atomic task definitions: 26 authored; planned routes in D37 sections 16-17; runtime evidence remains separate.
+
+
+**Current schedule/status boundary (2026-12-09):** the phase and its canonical sprint files exist. Earlier creation-time statements below are historical. Original D-day/FD figures are the initial baseline, not the remaining-work forecast; use [schedule section 14](../01_Milestones_Sprint_Schedule_and_Dependencies.md#14-current-remaining-work-forecast). [PROGRESS](../PROGRESS.md) owns current counts. This update changes no product contract or verification result.
 
 ## 1. Phase purpose, outcomes and scope
 

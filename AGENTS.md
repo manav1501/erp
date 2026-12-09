@@ -1,16 +1,16 @@
 # Stockroom Repository Guidelines
 
-> Project: Stockroom - Inventory & Warehouse ERP  
-> Version: 1.0.0  
-> Date: 2026-12-02 (Asia/Calcutta)  
-> Location: repository root, beside the proposal and planned `Documents/` directory  
+> Project: Stockroom - Inventory & Warehouse ERP\
+> Version: 1.0.1\
+> Date: 2026-12-09 (Asia/Calcutta)\
+> Location: repository root, beside the proposal and planned `Documents/` directory\
 > Applies to: all agents working on this repository's documentation, application, tests, or deployment.
 
 ## 1. Purpose and current stage
 
 Build a TypeScript MERN proof of concept for small distributors and wholesalers. Stockroom connects products, contacts, warehouses and bins, purchasing, receiving, reservations, picking, shipments, transfers, counts, and auditable inventory history. The portfolio deliverable includes a public landing page and a read-only sample workspace.
 
-The current stage is documentation authoring. The user has selected a documentation tree and is requesting files individually. A document request authorizes that file only unless the user expands the scope. Do not generate application scaffolds, sibling documents, placeholder control files, or implementation records as a side effect.
+The complete agreed specification and implementation-plan tree is authored. Foundation/authentication code and partial P03 catalog/contact/location code exist; current implementation and qualification state belong in `Documents/Implementation/PROGRESS.md` and `HANDOFF.md`. Do not assume that all implementation is unstarted or fully verified. The user may request individual documents or a broader reconciliation. A single-document request authorizes only that file unless the user expands the scope. A documentation-only request does not authorize application code, data operations or deployment.
 
 The proposal describes intended requirements. Its approval language does not require agents to seek approval again for work the user has already requested. Labels such as "Implemented" in a source proposal are not implementation evidence. Inspect the repository before reporting availability or completion.
 

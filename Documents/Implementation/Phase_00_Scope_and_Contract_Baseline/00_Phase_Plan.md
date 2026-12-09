@@ -1,13 +1,16 @@
 # P00 - Scope and contract baseline
 
-> Project: Stockroom - Inventory & Warehouse ERP  
-> Document version: 1.0.0  
-> Date: 2026-12-03 (Asia/Calcutta)  
-> Location: Documents/Implementation/Phase_00_Scope_and_Contract_Baseline/00_Phase_Plan.md  
-> Milestone(s): M1 - Foundation  
-> Implementation status: DONE  
-> Phase exit verification: PASS (P00-EXIT-001..012 content/contract; no application runtime)  
-> Atomic task/evidence bindings: P00-S01-T001..T006 and P00-S02-T001..T008 DONE with Evidence/P00 runs.
+> Project: Stockroom - Inventory & Warehouse ERP\
+> Document version: 1.0.0\
+> Date: 2026-12-03 (Asia/Calcutta)\
+> Location: Documents/Implementation/Phase_00_Scope_and_Contract_Baseline/00_Phase_Plan.md\
+> Milestone(s): M1 - Foundation\
+> Implementation status: DONE (historical content/contract scope only)
+> Phase exit verification: historical content PASS only; no runtime credit
+> Atomic task definitions: 14 authored; planned routes in D37 sections 16-17; runtime evidence remains separate.
+
+
+**Current schedule/status boundary (2026-12-09):** the phase and its canonical sprint files exist. Earlier creation-time statements below are historical. Original D-day/FD figures are the initial baseline, not the remaining-work forecast; use [schedule section 14](../01_Milestones_Sprint_Schedule_and_Dependencies.md#14-current-remaining-work-forecast). [PROGRESS](../PROGRESS.md) owns current counts. This update changes no product contract or verification result.
 
 ## 1. Phase purpose, outcomes and scope
 
@@ -267,4 +270,3 @@ Current phase acceptance must be distinguished from global requirement completio
 During authorized implementation, update the owning sprint/phase summaries, [PROGRESS.md](../PROGRESS.md), document 37 and affected specs/decisions/blockers as applicable. Before ending that session, update existing [HANDOFF.md](../HANDOFF.md) with task, branch/worktree/change context, completed/pending checks, blockers and precise next action.
 
 A user request for this phase plan alone creates only this phase plan. It does not create sprint/control/evidence/source/configuration files, run tasks or update absent trackers. Application execution and completion follow the actual authorization, protocol and evidence gates.
-

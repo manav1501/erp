@@ -1,10 +1,13 @@
 # 03 - Technology Stack
 
-> Project: Stockroom - Inventory & Warehouse ERP  
-> Document version: 1.0.0  
-> Date and source review: 2026-12-02 (Asia/Calcutta)  
-> Location: `Documents/03_Tech_Stack.md`  
+> Project: Stockroom - Inventory & Warehouse ERP\
+> Document version: 1.0.0\
+> Date and source review: 2026-12-02 (Asia/Calcutta)\
+> Location: `Documents/03_Tech_Stack.md`\
 > Status: selected initial technology baseline; package metadata and documentation reviewed, installation/build/runtime qualification not performed.
+
+
+**Toolchain reconciliation (2026-12-09, DEC-022):** `.node-version`, root `engines.node`, `packageManager`, D03 and D35 select Node 24.22.1 / pnpm 10.34.5 for the current repository and candidate build. These are retained project pins, not a fresh claim about latest versions or provider availability. Actual Linux/provider support and native installation remain P13 checks; a failed qualification requires an explicit dependency/contract change, not a silent switch to the original aspirational pins.
 
 ## 1. Purpose and authority
 
@@ -61,7 +64,7 @@ TypeScript `6.0.3` is deliberately selected because typescript-eslint currently 
 - Keep root tooling separate from application runtime dependencies. Each application declares its own direct imports; shared contracts declare their own runtime dependencies.
 - CI and repeatable setup use frozen-lockfile installation after the first authorized lockfile creation. Do not maintain npm/yarn lockfiles alongside pnpm's lockfile.
 - Record updates as explicit dependency changes with relevant peer, build and behavioral checks. Do not scaffold with floating `latest` tags and assume the output matches this baseline.
-- pnpm 12 has a native distribution; use its documented pinned installation path for the actual platform. The project must not depend on an assumed preinstalled Corepack setup. [pnpm installation guide](https://pnpm.io/installation).
+- The selected repository manager is pnpm `10.34.5` (DEC-020/022). Local setup used Corepack; other targets must supply that exact executable through a reviewed supported installation path and verify its version before frozen install. Do not follow the superseded pnpm 12 bootstrap or assume a provider-preinstalled manager is correct. [pnpm installation guide](https://pnpm.io/installation).
 - Review native/install-script requirements individually, including Argon2 and toolchain binary packages. Configure explicit build permissions under the pinned pnpm version rather than globally permitting every dependency script. [pnpm build settings](https://pnpm.io/settings).
 
 The package manager already used by the reference repositories does not establish Stockroom setup. The initial implementation must inspect any intervening user-created manifests/lockfile before applying these selections.
@@ -222,7 +225,7 @@ The metadata review supports these initial pairings. It is narrower than an inst
 
 | Pairing | Reviewed basis | Required implementation check |
 | --- | --- | --- |
-| Node `24.23.0` + tooling | Reviewed engine ranges include the selected Node patch. | Install and run on Windows development and the actual deployment platform. |
+| Node `24.22.1` + tooling | Reviewed engine ranges include the selected Node patch. | Install and run on Windows development and the actual deployment platform. |
 | TypeScript `6.0.3` + ESLint `10.16.0` + typescript-eslint `8.74.0` | Compiler/linter peers and documented supported range agree. | Run configured strict type checking and linting without unsupported-version suppression. |
 | React/DOM `19.3.1` + router/forms/query | Reviewed peer declarations permit React 19 and the chosen form/schema versions. | Render routes, protected flows, tables and representative forms. |
 | Vite `8.4.1` + React plugin `6.3.0` + Tailwind plugin `4.3.5` | Declared Vite peer ranges agree. | Build and serve representative web assets; review optional compiler peers before enabling them. |

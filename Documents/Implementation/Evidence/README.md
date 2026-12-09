@@ -1,12 +1,15 @@
 # Stockroom Implementation Evidence Guide
 
-> Project: Stockroom - Inventory & Warehouse ERP  
-> Document version: 1.0.0  
-> Date: 2026-12-03 (Asia/Calcutta)  
-> Location: Documents/Implementation/Evidence/README.md  
-> Status: authored conventions; no execution record or runtime artifact created  
-> Implementation: NOT STARTED; actual task/test/evidence bindings UNBOUND  
+> Project: Stockroom - Inventory & Warehouse ERP\
+> Document version: 1.0.0\
+> Date: 2026-12-03 (Asia/Calcutta)\
+> Location: Documents/Implementation/Evidence/README.md\
+> Status: authored conventions; no execution record or runtime artifact created\
+> Implementation: NOT STARTED; actual task/test/evidence bindings UNBOUND\
 > Required runtime qualification: NOT RUN
+
+
+**Evidence inventory reconciliation (2026-12-09):** historical P00/P01/P02 evidence directories exist. Their source/date/environment and scoped PASS/FAIL/NOT RUN observations are preserved. This documentation-only update creates no new runtime evidence and does not refresh validity against changed code. Current planned associations are in D37 §§16-17; actual missing assertions stay open in canonical task rows.
 
 ## 1. Purpose, authority and current stage
 
@@ -255,9 +258,9 @@ Result defaults below are NOT RUN until actual required observations justify cha
 
 **{{TITLE}}**
 
-> Primary actual task: {{PRIMARY_TASK_ID}}  
-> Timing: {{RUN_TIMES}}  
-> Declared-scope result: NOT RUN  
+> Primary actual task: {{PRIMARY_TASK_ID}}\
+> Timing: {{RUN_TIMES}}\
+> Declared-scope result: NOT RUN\
 > Actual evidence: NONE RECORDED until real reviewed observations/artifacts exist
 
 ## 1. Scope and source context
@@ -314,4 +317,3 @@ Review real task/path/IDs/link depth, source/target/layer/context, independent e
 Only this Evidence README is authored now. No report/artifact/run has been created; actual task/test/evidence associations remain UNBOUND and required runtime qualification NOT RUN. The guide is available while phase/sprint tasks remain uncreated; availability is not implementation completion.
 
 Continue only the next individually requested document or other explicitly authorized scope. Generate no sample pack, run directory, sibling index or application tooling automatically.
-

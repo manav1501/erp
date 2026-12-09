@@ -1,10 +1,13 @@
 # Phase 03 Cursor implementation plan
 
-> Project — Stockroom Inventory and Warehouse ERP  
-> Prepared — 2026-12-08, Asia/Calcutta  
-> Purpose — Instructions for Cursor to implement Phase 03  
-> Coverage — 41 existing tasks across three sprints  
+> Project — Stockroom Inventory and Warehouse ERP\
+> Prepared — 2026-12-08, Asia/Calcutta\
+> Purpose — Instructions for Cursor to implement Phase 03\
+> Coverage — 41 existing tasks across three sprints\
 > Operating mode — Development first under the current root AGENTS.md
+
+
+**Current resume authority (2026-12-09):** read [HANDOFF](../HANDOFF.md), [PROGRESS](../PROGRESS.md) and the canonical task state before acting. Historical branch/HEAD/task-start instructions in this prompt are superseded by those records. P01/P02 source exists with qualification open; P03 already has partial catalog/contact/location API/UI code on the existing P03 branch. Do not restart P02 or scaffold P03 from an old checkpoint. This prompt owns no task status, verification pass or automatic phase merge.
 
 ## 1. Assignment and execution rules
 
@@ -668,4 +671,3 @@ Keep qualification-only and records-only tasks visible as deferred under develop
 P04 receives product and location selection/eligibility ports. Purchasing receives supplier snapshots and locations. Sales/shipments receive customer/address snapshots. Transfers/counts receive the same location and product controls. Use their later owning phase assignments for implementation of those workflows.
 
 Authoring this file completes the requested Cursor handoff document.
-

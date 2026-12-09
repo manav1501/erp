@@ -1,10 +1,13 @@
 # 04 - Project Structure
 
-> Project: Stockroom - Inventory & Warehouse ERP  
-> Document version: 1.0.0  
-> Date: 2026-12-02 (Asia/Calcutta)  
-> Location: `Documents/04_Project_Structure.md`  
+> Project: Stockroom - Inventory & Warehouse ERP\
+> Document version: 1.0.0\
+> Date: 2026-12-02 (Asia/Calcutta)\
+> Location: `Documents/04_Project_Structure.md`\
 > Status: selected source-layout and package-boundary specification; no application scaffolding or build verification performed.
+
+
+**Observed source slice (2026-12-09):** the workspace/manifests/lockfile already exist. Current P03 code includes product services/routes under `backend/src/modules/products/`, shared contact services/routes under `backend/src/modules/contacts/` with supplier/customer canonical records, warehouse/bin services under `backend/src/modules/warehouses/`, `frontend/src/lib/api/catalogApi.ts`, and pages under `frontend/src/pages/private/products/`, `contacts/` and `warehouses/`. These paths are source observations, not proof of complete planned module/API/UI acceptance. Inspect and extend them before adding another implementation. The remaining target tree below is design intent; PROGRESS/HANDOFF own current state.
 
 ## 1. Purpose and scope
 

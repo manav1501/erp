@@ -1,13 +1,16 @@
 # P03 - Catalog, contacts and warehouse setup
 
-> Project: Stockroom - Inventory & Warehouse ERP  
-> Document version: 1.0.0  
-> Date: 2026-12-04 (Asia/Calcutta)  
-> Location: Documents/Implementation/Phase_03_Catalog_Contacts_and_Warehouse_Setup/00_Phase_Plan.md  
-> Milestone(s): M1 - Foundation  
-> Implementation status: NOT STARTED  
-> Phase exit verification: NOT RUN  
-> Atomic task/evidence bindings: UNBOUND until actual owning records exist.
+> Project: Stockroom - Inventory & Warehouse ERP\
+> Document version: 1.0.0\
+> Date: 2026-12-04 (Asia/Calcutta)\
+> Location: Documents/Implementation/Phase_03_Catalog_Contacts_and_Warehouse_Setup/00_Phase_Plan.md\
+> Milestone(s): M1 - Foundation\
+> Implementation status: IN PROGRESS; existing code, full required qualification open
+> Phase exit verification: OPEN; retain scoped evidence, required unrun assertions NOT RUN
+> Atomic task definitions: 41 authored; planned routes in D37 sections 16-17; runtime evidence remains separate.
+
+
+**Current schedule/status boundary (2026-12-09):** the phase and its canonical sprint files exist. Earlier creation-time statements below are historical. Original D-day/FD figures are the initial baseline, not the remaining-work forecast; use [schedule section 14](../01_Milestones_Sprint_Schedule_and_Dependencies.md#14-current-remaining-work-forecast). [PROGRESS](../PROGRESS.md) owns current counts. P03 already has partial API/UI source; inspect and extend it rather than scaffold again. Required qualification remains NOT RUN.
 
 ## 1. Phase purpose, outcomes and scope
 
@@ -15,9 +18,9 @@ Deliver the real scoped product, supplier/customer and warehouse/bin workflows a
 
 P03 consumes actual verified P02 access/security/controls/plan/shared UI and P01 schema/real persistence. It implements complete in-scope API/UI/read/guard behavior now; later order, reservation, transfer, count and posted-history consumers must reuse those same controls and extend their actual integration evidence.
 
-This request creates only this phase plan. Its three sprint files are planned, uncreated and have UNBOUND atomic task associations. No task is assigned or executed; implementation is NOT STARTED, required checks NOT RUN and evidence NONE RECORDED. No source/config/test/evidence, stock, owner credential, database/process, branch or sibling/control update is produced by authoring.
+All three P03 sprints and 41 task definitions exist. Partial product/contact/location API/UI source is committed on the existing P03 branch; related task states are IN PROGRESS. Runtime qualification remains NOT RUN. The current reconciliation changes documentation only.
 
-The inspected repository contains 59 planned upstream P00/P01/P02 tasks, all NOT STARTED without runtime evidence. Those authored records are not usable producer proof. Actual P03 work needs a real task, exact consumed capabilities and independently owned synthetic target/context; private credentials/settings and external tooling are not inferred.
+The 59 upstream P00/P01/P02 tasks are authored; P00 planning is recorded, P01/P02 source and scoped evidence exist, and full required qualification remains open. Those authored records are not usable producer proof. Actual P03 work needs a real task, exact consumed capabilities and independently owned synthetic target/context; private credentials/settings and external tooling are not inferred.
 
 The central P03 forecast is provisional 6/9/10 optimistic/expected/pessimistic effort days, reference D020-D028. S01 and S02 are 2/3/3 with D020-D022 and D023-D025; S03 is 2/3/4 with D026-D028. These are planning assumptions, not calendar dates or measured velocity. The schedule owns reforecast; security, archive, snapshot, UI and race acceptance cannot be removed to fit the window.
 
@@ -182,9 +185,9 @@ A prerequisite may be a verified capability rather than global completion of eve
 
 | Owning sprint file / ID | Required in-phase outcome | Required producer/entry capability | Sprint-scope acceptance / check references | Actual task binding | Summary state / remaining boundary |
 | --- | --- | --- | --- | --- | --- |
-| Planned [P03-S01 products/categories/units/pricing](P03-S01_Products_Categories_Units_and_Pricing.md) | Actual catalog CRUD/search/detail/archive, retained SKU/precise defaults/currency guard/unit-use controls and canonical selection/snapshot/read interfaces | Actual P02 access/security/UI/control/currency and P01 exact constraints; no need for future postings/history to begin masters | P03-EXIT-007/008/012..017; V34-05/V31-11/V31-12/V31-13/V31-15 scoped | UNBOUND; sprint uncreated | NOT STARTED; no category/unit masters/stock writer; complete actual dependent source evidence later |
-| Planned [P03-S02 suppliers/customers/addresses](P03-S02_Suppliers_Customers_and_Addresses.md) | Actual separate contacts/list/detail/address/default/atomic edit/archive and scoped history/selection collaborator behavior | Actual P02 access/security/shared forms/control; no hard product prerequisite in central schedule | P03-EXIT-009/012..017; V34-05/V31-11/V31-13 scoped | UNBOUND; sprint uncreated | NOT STARTED; no portal/unique email/merge/user; actual PO/SO/shipment snapshot/history integration later |
-| Planned [P03-S03 warehouses/bins/archive constraints](P03-S03_Warehouses_Bins_and_Archive_Constraints.md) | Actual scoped identities/parent metadata/cap/plan control/read composition and distinct bin/warehouse whole-scope archive with real races | Actual P02 current authority/plan/UI and P01 storage/controls; each exact consumed public read interface when needed | P03-EXIT-010..017; V34-06/V31-11/V31-12/V31-13 scoped | UNBOUND; sprint uncreated | NOT STARTED; create/archive only, no activation/implicit bin/stock; actual future domain admissions later |
+| [P03-S01 products/categories/units/pricing](P03-S01_Products_Categories_Units_and_Pricing.md) | Actual catalog CRUD/search/detail/archive, retained SKU/precise defaults/currency guard/unit-use controls and canonical selection/snapshot/read interfaces | Actual P02 access/security/UI/control/currency and P01 exact constraints; no need for future postings/history to begin masters | P03-EXIT-007/008/012..017; V34-05/V31-11/V31-12/V31-13/V31-15 scoped | Authored canonical tasks; D37 planned bindings | IN PROGRESS; related source exists, full qualification open; no category/unit masters/stock writer; complete actual dependent source evidence later |
+| [P03-S02 suppliers/customers/addresses](P03-S02_Suppliers_Customers_and_Addresses.md) | Actual separate contacts/list/detail/address/default/atomic edit/archive and scoped history/selection collaborator behavior | Actual P02 access/security/shared forms/control; no hard product prerequisite in central schedule | P03-EXIT-009/012..017; V34-05/V31-11/V31-13 scoped | Authored canonical tasks; D37 planned bindings | IN PROGRESS; related source exists, full qualification open; no portal/unique email/merge/user; actual PO/SO/shipment snapshot/history integration later |
+| [P03-S03 warehouses/bins/archive constraints](P03-S03_Warehouses_Bins_and_Archive_Constraints.md) | Actual scoped identities/parent metadata/cap/plan control/read composition and distinct bin/warehouse whole-scope archive with real races | Actual P02 current authority/plan/UI and P01 storage/controls; each exact consumed public read interface when needed | P03-EXIT-010..017; V34-06/V31-11/V31-12/V31-13 scoped | Authored canonical tasks; D37 planned bindings | IN PROGRESS; related source exists, full qualification open; create/archive only, no activation/implicit bin/stock; actual future domain admissions later |
 
 List every agreed sprint belonging to P03, in central register order. Preserve exact nested filenames and a single owner for each atomic task. Sprint files own task definitions, ordered task steps and task checkboxes under the [sprint/task format](../SPRINT_AND_TASK_TEMPLATE.md).
 
@@ -324,7 +327,7 @@ Deliverables may be implementation, contracts, tests, actual UI/operator capabil
 
 | Existing issue/decision reference or specific risk | Affected gate/sprint/criterion | Required resolution / owner | Current evidence/state and next action |
 | --- | --- | --- | --- |
-| BLK-001/004/007; missing actual upstream capability/assignment/association | ENTRY-003/004 and every implementation claim | Inspect actual P01/P02 source/runtime/security/control/UI/plan/harness proof and selected task; protocol/D37 | 59 authored prior tasks NOT STARTED; no actual P03 task assigned by this plan |
+| BLK-001/004/007; current plan/capability/evidence boundary | Actual consumed entry/action gates | Planning inventory and task bindings are resolved; retain actual local evidence and inspect needed interfaces | BLK-004/007 remaining qualification OPEN; independent development may continue |
 | BLK-003; wrong private input/target or foreign selector | Every scoped read/create/edit/archive/fixture/cleanup | Explicit current session/server workspace and independent owned test target/input profile, strict DTO/error privacy | No real credentials/settings/target established; no client authority/default workspace/private fallback |
 | DEC-004; currency/unit precision and stale monetary admission | EXIT-007/008; AS-015 product branches | D29/D30 exact representation and genuine current currency/product controls, monotonic unitLocked/current original reviewed context | NOT RUN; zero/archived data still monetary, no price rounding/old-currency relabel/unit conversion/own-lock stale rejection |
 | DEC-005/010; master edit cascades or no-op fence | EXIT-008/012/013/015; AS-009/BR-006 | Current-versus-recorded snapshot distinction, real ordered controls and retain/new-select contract; same-session future consumers | NOT RUN; no live address/default/name reprice or filter-page/in-memory mutex/unchanged write as conflict boundary |
@@ -363,4 +366,3 @@ Current phase acceptance must be distinguished from global requirement completio
 During authorized implementation, update the owning sprint/phase summaries, [PROGRESS.md](../PROGRESS.md), document 37 and affected specs/decisions/blockers as applicable. Before ending that session, update existing [HANDOFF.md](../HANDOFF.md) with task, branch/worktree/change context, completed/pending checks, blockers and precise next action.
 
 A user request for this phase plan alone creates only this phase plan. It does not create sprint/control/evidence/source/configuration files, run tasks or update absent trackers. Application execution and completion follow the actual authorization, protocol and evidence gates.
-

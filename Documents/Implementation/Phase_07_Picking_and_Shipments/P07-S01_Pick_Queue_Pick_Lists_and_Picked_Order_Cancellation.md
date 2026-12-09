@@ -1,14 +1,17 @@
 # P07-S01 - Pick queue, pick lists and Picked-order cancellation
 
-> Project: Stockroom - Inventory & Warehouse ERP  
-> Document version: 1.0.0  
-> Date: 2026-12-07 (Asia/Calcutta)  
-> Location: Documents/Implementation/Phase_07_Picking_and_Shipments/P07-S01_Pick_Queue_Pick_Lists_and_Picked_Order_Cancellation.md  
-> Phase: P07  
-> Milestone(s): M3 - Order to shipment  
-> Implementation status: NOT STARTED  
-> Sprint exit verification: NOT RUN  
+> Project: Stockroom - Inventory & Warehouse ERP\
+> Document version: 1.0.0\
+> Date: 2026-12-07 (Asia/Calcutta)\
+> Location: Documents/Implementation/Phase_07_Picking_and_Shipments/P07-S01_Pick_Queue_Pick_Lists_and_Picked_Order_Cancellation.md\
+> Phase: P07\
+> Milestone(s): M3 - Order to shipment\
+> Implementation status: NOT STARTED\
+> Sprint exit verification: NOT RUN\
 > Execution/evidence: NONE RECORDED until actual work is performed.
+
+
+**Forecast ownership (2026-12-09):** original relative-day/FD figures in this authored sprint describe the initial planning baseline. Use the [current remaining-work forecast](../01_Milestones_Sprint_Schedule_and_Dependencies.md#14-current-remaining-work-forecast) and [PROGRESS](../PROGRESS.md) for present planning/status. Canonical task acceptance, safety gates and dependencies are unchanged; no elapsed calendar date or new runtime result is inferred.
 
 ## 1. Sprint objective, outcomes and scope
 

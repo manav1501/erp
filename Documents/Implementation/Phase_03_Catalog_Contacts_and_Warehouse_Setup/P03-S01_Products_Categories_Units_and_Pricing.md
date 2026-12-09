@@ -1,14 +1,20 @@
 # P03-S01 - Products, categories, units and pricing
 
-> Project: Stockroom - Inventory & Warehouse ERP  
-> Document version: 1.0.0  
-> Date: 2026-12-04 (Asia/Calcutta)  
-> Location: Documents/Implementation/Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S01_Products_Categories_Units_and_Pricing.md  
-> Phase: P03 - Catalog, contacts and warehouse setup  
-> Milestone(s): M1 - Foundation  
-> Implementation status: NOT STARTED  
-> Sprint exit verification: NOT RUN  
-> Execution/evidence: NONE RECORDED until actual work is performed.
+> Project: Stockroom - Inventory & Warehouse ERP\
+> Document version: 1.0.0\
+> Date: 2026-12-04 (Asia/Calcutta)\
+> Location: Documents/Implementation/Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S01_Products_Categories_Units_and_Pricing.md\
+> Phase: P03 - Catalog, contacts and warehouse setup\
+> Milestone(s): M1 - Foundation\
+> Implementation status: IN PROGRESS; code exists; full required qualification remains open
+> Sprint exit verification: NOT RUN\
+> Execution/evidence: source commits recorded in canonical task notes; no runtime evidence earned by this reconciliation.
+
+
+**Current record reconciliation (2026-12-09):** canonical task states and their exact VERIFY rows govern completion. Earlier authoring-only availability statements are historical. P01/P02 local code and scoped passes are preserved; they do not close missing assertions. P03 has existing partial API/UI implementation. Current task totals and next work are in [PROGRESS](../PROGRESS.md) and [HANDOFF](../HANDOFF.md). No application checks ran during this update.
+
+
+**Forecast ownership (2026-12-09):** original relative-day/FD figures in this authored sprint describe the initial planning baseline. Use the [current remaining-work forecast](../01_Milestones_Sprint_Schedule_and_Dependencies.md#14-current-remaining-work-forecast) and [PROGRESS](../PROGRESS.md) for present planning/status. Canonical task acceptance, safety gates and dependencies are unchanged; no elapsed calendar date or new runtime result is inferred.
 
 ## 1. Sprint objective, outcomes and scope
 
@@ -172,19 +178,19 @@ The task blocks in section 6 own task definitions, state and completion checkbox
 
 | Task ID / section | Concrete outcome | Required producer task/capability | Actual owner/state summary | Phase/sprint exit contribution |
 | --- | --- | --- | --- | --- |
-| [P03-S01-T001](#p03-s01-t001) | Verify the actual P02/P01 product execution handoff | Actual P01/P02 consumed capability; inspect in T001 | Unassigned; NOT STARTED; no execution/evidence | Product portion of P03 exits 007/008/012..018 as applicable; local AC/procedures in canonical task block |
-| [P03-S01-T002](#p03-s01-t002) | Implement exact product contracts, normalization and canonical persistence mapping | [P03-S01-T001](#p03-s01-t001) | Unassigned; NOT STARTED; no execution/evidence | Product portion of P03 exits 007/008/012..018 as applicable; local AC/procedures in canonical task block |
-| [P03-S01-T003](#p03-s01-t003) | Implement scoped product lists, details and active selection reads | [P03-S01-T002](#p03-s01-t002) | Unassigned; NOT STARTED; no execution/evidence | Product portion of P03 exits 007/008/012..018 as applicable; local AC/procedures in canonical task block |
-| [P03-S01-T004](#p03-s01-t004) | Implement transactional product creation and current-currency admission | [P03-S01-T002](#p03-s01-t002), [P03-S01-T003](#p03-s01-t003) | Unassigned; NOT STARTED; no execution/evidence | Product portion of P03 exits 007/008/012..018 as applicable; local AC/procedures in canonical task block |
-| [P03-S01-T005](#p03-s01-t005) | Implement canonical product selection, unit-use and snapshot collaborators | [P03-S01-T002](#p03-s01-t002), [P03-S01-T003](#p03-s01-t003), [P03-S01-T004](#p03-s01-t004) | Unassigned; NOT STARTED; no execution/evidence | Product portion of P03 exits 007/008/012..018 as applicable; local AC/procedures in canonical task block |
-| [P03-S01-T006](#p03-s01-t006) | Implement atomic product edits with unit, currency and revision guards | [P03-S01-T002](#p03-s01-t002), [P03-S01-T004](#p03-s01-t004), [P03-S01-T005](#p03-s01-t005) | Unassigned; NOT STARTED; no execution/evidence | Product portion of P03 exits 007/008/012..018 as applicable; local AC/procedures in canonical task block |
-| [P03-S01-T007](#p03-s01-t007) | Implement full canonical archive predicates and read-only preview | [P03-S01-T003](#p03-s01-t003), [P03-S01-T005](#p03-s01-t005) | Unassigned; NOT STARTED; no execution/evidence | Product portion of P03 exits 007/008/012..018 as applicable; local AC/procedures in canonical task block |
-| [P03-S01-T008](#p03-s01-t008) | Implement transactional archive, repeated archive and retained identity | [P03-S01-T005](#p03-s01-t005), [P03-S01-T006](#p03-s01-t006), [P03-S01-T007](#p03-s01-t007) | Unassigned; NOT STARTED; no execution/evidence | Product portion of P03 exits 007/008/012..018 as applicable; local AC/procedures in canonical task block |
-| [P03-S01-T009](#p03-s01-t009) | Implement canonical product stock and movement read composition | [P03-S01-T002](#p03-s01-t002), [P03-S01-T003](#p03-s01-t003) | Unassigned; NOT STARTED; no execution/evidence | Product portion of P03 exits 007/008/012..018 as applicable; local AC/procedures in canonical task block |
-| [P03-S01-T010](#p03-s01-t010) | Implement real product list, detail and create/edit screens | [P03-S01-T003](#p03-s01-t003), [P03-S01-T004](#p03-s01-t004), [P03-S01-T005](#p03-s01-t005), [P03-S01-T006](#p03-s01-t006), [P03-S01-T009](#p03-s01-t009) | Unassigned; NOT STARTED; no execution/evidence | Product portion of P03 exits 007/008/012..018 as applicable; local AC/procedures in canonical task block |
-| [P03-S01-T011](#p03-s01-t011) | Implement archive confirmation, blocker resolution and honest CRUD outcomes | [P03-S01-T007](#p03-s01-t007), [P03-S01-T008](#p03-s01-t008), [P03-S01-T010](#p03-s01-t010) | Unassigned; NOT STARTED; no execution/evidence | Product portion of P03 exits 007/008/012..018 as applicable; local AC/procedures in canonical task block |
-| [P03-S01-T012](#p03-s01-t012) | Qualify real product currency, unit, archive, read and UI invariants | [P03-S01-T001](#p03-s01-t001), [P03-S01-T002](#p03-s01-t002), [P03-S01-T003](#p03-s01-t003), [P03-S01-T004](#p03-s01-t004), [P03-S01-T005](#p03-s01-t005), [P03-S01-T006](#p03-s01-t006), [P03-S01-T007](#p03-s01-t007), [P03-S01-T008](#p03-s01-t008), [P03-S01-T009](#p03-s01-t009), [P03-S01-T010](#p03-s01-t010), [P03-S01-T011](#p03-s01-t011) | Unassigned; NOT STARTED; no execution/evidence | Product portion of P03 exits 007/008/012..018 as applicable; local AC/procedures in canonical task block |
-| [P03-S01-T013](#p03-s01-t013) | Reconcile product sprint evidence and exact master/stock consumer handoff | [P03-S01-T001](#p03-s01-t001), [P03-S01-T002](#p03-s01-t002), [P03-S01-T003](#p03-s01-t003), [P03-S01-T004](#p03-s01-t004), [P03-S01-T005](#p03-s01-t005), [P03-S01-T006](#p03-s01-t006), [P03-S01-T007](#p03-s01-t007), [P03-S01-T008](#p03-s01-t008), [P03-S01-T009](#p03-s01-t009), [P03-S01-T010](#p03-s01-t010), [P03-S01-T011](#p03-s01-t011), [P03-S01-T012](#p03-s01-t012) | Unassigned; NOT STARTED; no execution/evidence | Product portion of P03 exits 007/008/012..018 as applicable; local AC/procedures in canonical task block |
+| [P03-S01-T001](#p03-s01-t001) | Verify the actual P02/P01 product execution handoff | Actual P01/P02 consumed capability; inspect in T001 | NOT STARTED; inspect canonical task state and scoped evidence | Product portion of P03 exits 007/008/012..018 as applicable; local AC/procedures in canonical task block |
+| [P03-S01-T002](#p03-s01-t002) | Implement exact product contracts, normalization and canonical persistence mapping | [P03-S01-T001](#p03-s01-t001) | IN PROGRESS; inspect canonical task state and scoped evidence | Product portion of P03 exits 007/008/012..018 as applicable; local AC/procedures in canonical task block |
+| [P03-S01-T003](#p03-s01-t003) | Implement scoped product lists, details and active selection reads | [P03-S01-T002](#p03-s01-t002) | IN PROGRESS; inspect canonical task state and scoped evidence | Product portion of P03 exits 007/008/012..018 as applicable; local AC/procedures in canonical task block |
+| [P03-S01-T004](#p03-s01-t004) | Implement transactional product creation and current-currency admission | [P03-S01-T002](#p03-s01-t002), [P03-S01-T003](#p03-s01-t003) | IN PROGRESS; inspect canonical task state and scoped evidence | Product portion of P03 exits 007/008/012..018 as applicable; local AC/procedures in canonical task block |
+| [P03-S01-T005](#p03-s01-t005) | Implement canonical product selection, unit-use and snapshot collaborators | [P03-S01-T002](#p03-s01-t002), [P03-S01-T003](#p03-s01-t003), [P03-S01-T004](#p03-s01-t004) | IN PROGRESS; inspect canonical task state and scoped evidence | Product portion of P03 exits 007/008/012..018 as applicable; local AC/procedures in canonical task block |
+| [P03-S01-T006](#p03-s01-t006) | Implement atomic product edits with unit, currency and revision guards | [P03-S01-T002](#p03-s01-t002), [P03-S01-T004](#p03-s01-t004), [P03-S01-T005](#p03-s01-t005) | IN PROGRESS; inspect canonical task state and scoped evidence | Product portion of P03 exits 007/008/012..018 as applicable; local AC/procedures in canonical task block |
+| [P03-S01-T007](#p03-s01-t007) | Implement full canonical archive predicates and read-only preview | [P03-S01-T003](#p03-s01-t003), [P03-S01-T005](#p03-s01-t005) | IN PROGRESS; inspect canonical task state and scoped evidence | Product portion of P03 exits 007/008/012..018 as applicable; local AC/procedures in canonical task block |
+| [P03-S01-T008](#p03-s01-t008) | Implement transactional archive, repeated archive and retained identity | [P03-S01-T005](#p03-s01-t005), [P03-S01-T006](#p03-s01-t006), [P03-S01-T007](#p03-s01-t007) | IN PROGRESS; inspect canonical task state and scoped evidence | Product portion of P03 exits 007/008/012..018 as applicable; local AC/procedures in canonical task block |
+| [P03-S01-T009](#p03-s01-t009) | Implement canonical product stock and movement read composition | [P03-S01-T002](#p03-s01-t002), [P03-S01-T003](#p03-s01-t003) | NOT STARTED; canonical read producer still required; inspect task state and scoped evidence | Product portion of P03 exits 007/008/012..018 as applicable; local AC/procedures in canonical task block |
+| [P03-S01-T010](#p03-s01-t010) | Implement real product list, detail and create/edit screens | [P03-S01-T003](#p03-s01-t003), [P03-S01-T004](#p03-s01-t004), [P03-S01-T005](#p03-s01-t005), [P03-S01-T006](#p03-s01-t006), [P03-S01-T009](#p03-s01-t009) | IN PROGRESS; inspect canonical task state and scoped evidence | Product portion of P03 exits 007/008/012..018 as applicable; local AC/procedures in canonical task block |
+| [P03-S01-T011](#p03-s01-t011) | Implement archive confirmation, blocker resolution and honest CRUD outcomes | [P03-S01-T007](#p03-s01-t007), [P03-S01-T008](#p03-s01-t008), [P03-S01-T010](#p03-s01-t010) | IN PROGRESS; inspect canonical task state and scoped evidence | Product portion of P03 exits 007/008/012..018 as applicable; local AC/procedures in canonical task block |
+| [P03-S01-T012](#p03-s01-t012) | Qualify real product currency, unit, archive, read and UI invariants | [P03-S01-T001](#p03-s01-t001), [P03-S01-T002](#p03-s01-t002), [P03-S01-T003](#p03-s01-t003), [P03-S01-T004](#p03-s01-t004), [P03-S01-T005](#p03-s01-t005), [P03-S01-T006](#p03-s01-t006), [P03-S01-T007](#p03-s01-t007), [P03-S01-T008](#p03-s01-t008), [P03-S01-T009](#p03-s01-t009), [P03-S01-T010](#p03-s01-t010), [P03-S01-T011](#p03-s01-t011) | NOT STARTED; inspect canonical task state and scoped evidence | Product portion of P03 exits 007/008/012..018 as applicable; local AC/procedures in canonical task block |
+| [P03-S01-T013](#p03-s01-t013) | Reconcile product sprint evidence and exact master/stock consumer handoff | [P03-S01-T001](#p03-s01-t001), [P03-S01-T002](#p03-s01-t002), [P03-S01-T003](#p03-s01-t003), [P03-S01-T004](#p03-s01-t004), [P03-S01-T005](#p03-s01-t005), [P03-S01-T006](#p03-s01-t006), [P03-S01-T007](#p03-s01-t007), [P03-S01-T008](#p03-s01-t008), [P03-S01-T009](#p03-s01-t009), [P03-S01-T010](#p03-s01-t010), [P03-S01-T011](#p03-s01-t011), [P03-S01-T012](#p03-s01-t012) | NOT STARTED; inspect canonical task state and scoped evidence | Product portion of P03 exits 007/008/012..018 as applicable; local AC/procedures in canonical task block |
 
 Keep IDs stable and task dependencies acyclic. Follow the master's default order and actual satisfied prerequisites; a lower task number or reference FD is not proof of readiness. Keep one active task per agent.
 
@@ -328,12 +334,14 @@ Check the single task checkbox and set DONE only when this task's full required 
 
 | Execution field | Initial actual state / update rule |
 | --- | --- |
-| Task status | NOT STARTED |
+| Task status | IN PROGRESS |
 | Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Required verification | NOT RUN |
+| Branch/worktree/change context | `codex/p03-catalog-contacts-locations` at `206a881`; existing P03 source commits; documentation reconciliation 2026-12-09 |
+| Required verification | NOT RUN; source presence is partial implementation evidence only |
 | Execution/evidence | NONE RECORDED |
 | Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+
+**Source reconciliation, 2026-12-09:** commits `99effc6`, `4f9e13a`, `68af443` and `bb3bd4f` contain related catalog/contact/location API and UI work. This task is partially implemented, not accepted. Inspect and extend its existing consumers; the complete domain/read/guard behavior and every unrun AC/VERIFY remain open. No new implementation or runtime verification occurred in this review.
 
 #### 1. Objective and scope
 
@@ -459,12 +467,14 @@ Check the single task checkbox and set DONE only when this task's full required 
 
 | Execution field | Initial actual state / update rule |
 | --- | --- |
-| Task status | NOT STARTED |
+| Task status | IN PROGRESS |
 | Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Required verification | NOT RUN |
+| Branch/worktree/change context | `codex/p03-catalog-contacts-locations` at `206a881`; existing P03 source commits; documentation reconciliation 2026-12-09 |
+| Required verification | NOT RUN; source presence is partial implementation evidence only |
 | Execution/evidence | NONE RECORDED |
 | Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+
+**Source reconciliation, 2026-12-09:** commits `99effc6`, `4f9e13a`, `68af443` and `bb3bd4f` contain related catalog/contact/location API and UI work. This task is partially implemented, not accepted. Inspect and extend its existing consumers; the complete domain/read/guard behavior and every unrun AC/VERIFY remain open. No new implementation or runtime verification occurred in this review.
 
 #### 1. Objective and scope
 
@@ -587,12 +597,14 @@ Check the single task checkbox and set DONE only when this task's full required 
 
 | Execution field | Initial actual state / update rule |
 | --- | --- |
-| Task status | NOT STARTED |
+| Task status | IN PROGRESS |
 | Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Required verification | NOT RUN |
+| Branch/worktree/change context | `codex/p03-catalog-contacts-locations` at `206a881`; existing P03 source commits; documentation reconciliation 2026-12-09 |
+| Required verification | NOT RUN; source presence is partial implementation evidence only |
 | Execution/evidence | NONE RECORDED |
 | Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+
+**Source reconciliation, 2026-12-09:** commits `99effc6`, `4f9e13a`, `68af443` and `bb3bd4f` contain related catalog/contact/location API and UI work. This task is partially implemented, not accepted. Inspect and extend its existing consumers; the complete domain/read/guard behavior and every unrun AC/VERIFY remain open. No new implementation or runtime verification occurred in this review.
 
 #### 1. Objective and scope
 
@@ -718,12 +730,14 @@ Check the single task checkbox and set DONE only when this task's full required 
 
 | Execution field | Initial actual state / update rule |
 | --- | --- |
-| Task status | NOT STARTED |
+| Task status | IN PROGRESS |
 | Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Required verification | NOT RUN |
+| Branch/worktree/change context | `codex/p03-catalog-contacts-locations` at `206a881`; existing P03 source commits; documentation reconciliation 2026-12-09 |
+| Required verification | NOT RUN; source presence is partial implementation evidence only |
 | Execution/evidence | NONE RECORDED |
 | Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+
+**Source reconciliation, 2026-12-09:** commits `99effc6`, `4f9e13a`, `68af443` and `bb3bd4f` contain related catalog/contact/location API and UI work. This task is partially implemented, not accepted. Inspect and extend its existing consumers; the complete domain/read/guard behavior and every unrun AC/VERIFY remain open. No new implementation or runtime verification occurred in this review.
 
 #### 1. Objective and scope
 
@@ -851,12 +865,14 @@ Check the single task checkbox and set DONE only when this task's full required 
 
 | Execution field | Initial actual state / update rule |
 | --- | --- |
-| Task status | NOT STARTED |
+| Task status | IN PROGRESS |
 | Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Required verification | NOT RUN |
+| Branch/worktree/change context | `codex/p03-catalog-contacts-locations` at `206a881`; existing P03 source commits; documentation reconciliation 2026-12-09 |
+| Required verification | NOT RUN; source presence is partial implementation evidence only |
 | Execution/evidence | NONE RECORDED |
 | Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+
+**Source reconciliation, 2026-12-09:** commits `99effc6`, `4f9e13a`, `68af443` and `bb3bd4f` contain related catalog/contact/location API and UI work. This task is partially implemented, not accepted. Inspect and extend its existing consumers; the complete domain/read/guard behavior and every unrun AC/VERIFY remain open. No new implementation or runtime verification occurred in this review.
 
 #### 1. Objective and scope
 
@@ -984,12 +1000,14 @@ Check the single task checkbox and set DONE only when this task's full required 
 
 | Execution field | Initial actual state / update rule |
 | --- | --- |
-| Task status | NOT STARTED |
+| Task status | IN PROGRESS |
 | Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Required verification | NOT RUN |
+| Branch/worktree/change context | `codex/p03-catalog-contacts-locations` at `206a881`; existing P03 source commits; documentation reconciliation 2026-12-09 |
+| Required verification | NOT RUN; source presence is partial implementation evidence only |
 | Execution/evidence | NONE RECORDED |
 | Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+
+**Source reconciliation, 2026-12-09:** commits `99effc6`, `4f9e13a`, `68af443` and `bb3bd4f` contain related catalog/contact/location API and UI work. This task is partially implemented, not accepted. Inspect and extend its existing consumers; the complete domain/read/guard behavior and every unrun AC/VERIFY remain open. No new implementation or runtime verification occurred in this review.
 
 #### 1. Objective and scope
 
@@ -1117,12 +1135,14 @@ Check the single task checkbox and set DONE only when this task's full required 
 
 | Execution field | Initial actual state / update rule |
 | --- | --- |
-| Task status | NOT STARTED |
+| Task status | IN PROGRESS |
 | Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Required verification | NOT RUN |
+| Branch/worktree/change context | `codex/p03-catalog-contacts-locations` at `206a881`; existing P03 source commits; documentation reconciliation 2026-12-09 |
+| Required verification | NOT RUN; source presence is partial implementation evidence only |
 | Execution/evidence | NONE RECORDED |
 | Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+
+**Source reconciliation, 2026-12-09:** commits `99effc6`, `4f9e13a`, `68af443` and `bb3bd4f` contain related catalog/contact/location API and UI work. This task is partially implemented, not accepted. Inspect and extend its existing consumers; the complete domain/read/guard behavior and every unrun AC/VERIFY remain open. No new implementation or runtime verification occurred in this review.
 
 #### 1. Objective and scope
 
@@ -1252,10 +1272,12 @@ Check the single task checkbox and set DONE only when this task's full required 
 | --- | --- |
 | Task status | NOT STARTED |
 | Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Required verification | NOT RUN |
+| Branch/worktree/change context | `codex/p03-catalog-contacts-locations` at `206a881`; existing P03 source commits; documentation reconciliation 2026-12-09 |
+| Required verification | NOT RUN; source presence is partial implementation evidence only |
 | Execution/evidence | NONE RECORDED |
 | Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+
+**Source reconciliation, 2026-12-09:** related master CRUD code exists, but the full canonical stock/movement or contact-related order/shipment read composition was not found in the inspected service/routes/pages. This task remains NOT STARTED. Implement its real scoped read producer; do not infer zero/empty/success from an absent endpoint or substitute unrelated archive predicates. Every AC/VERIFY remains open.
 
 #### 1. Objective and scope
 
@@ -1383,12 +1405,14 @@ Check the single task checkbox and set DONE only when this task's full required 
 
 | Execution field | Initial actual state / update rule |
 | --- | --- |
-| Task status | NOT STARTED |
+| Task status | IN PROGRESS |
 | Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Required verification | NOT RUN |
+| Branch/worktree/change context | `codex/p03-catalog-contacts-locations` at `206a881`; existing P03 source commits; documentation reconciliation 2026-12-09 |
+| Required verification | NOT RUN; source presence is partial implementation evidence only |
 | Execution/evidence | NONE RECORDED |
 | Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+
+**Source reconciliation, 2026-12-09:** commits `99effc6`, `4f9e13a`, `68af443` and `bb3bd4f` contain related catalog/contact/location API and UI work. This task is partially implemented, not accepted. Inspect and extend its existing consumers; the complete domain/read/guard behavior and every unrun AC/VERIFY remain open. No new implementation or runtime verification occurred in this review.
 
 #### 1. Objective and scope
 
@@ -1518,12 +1542,14 @@ Check the single task checkbox and set DONE only when this task's full required 
 
 | Execution field | Initial actual state / update rule |
 | --- | --- |
-| Task status | NOT STARTED |
+| Task status | IN PROGRESS |
 | Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Required verification | NOT RUN |
+| Branch/worktree/change context | `codex/p03-catalog-contacts-locations` at `206a881`; existing P03 source commits; documentation reconciliation 2026-12-09 |
+| Required verification | NOT RUN; source presence is partial implementation evidence only |
 | Execution/evidence | NONE RECORDED |
 | Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+
+**Source reconciliation, 2026-12-09:** commits `99effc6`, `4f9e13a`, `68af443` and `bb3bd4f` contain related catalog/contact/location API and UI work. This task is partially implemented, not accepted. Inspect and extend its existing consumers; the complete domain/read/guard behavior and every unrun AC/VERIFY remain open. No new implementation or runtime verification occurred in this review.
 
 #### 1. Objective and scope
 

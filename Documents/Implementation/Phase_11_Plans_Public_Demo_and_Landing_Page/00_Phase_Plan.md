@@ -1,13 +1,16 @@
 # P11 - Plans, public demo and landing page
 
-> Project: Stockroom - Inventory & Warehouse ERP  
-> Document version: 1.0.0  
-> Date: 2026-12-08 (Asia/Calcutta)  
-> Location: Documents/Implementation/Phase_11_Plans_Public_Demo_and_Landing_Page/00_Phase_Plan.md  
-> Milestone(s): M5 - Portfolio release  
-> Implementation status: NOT STARTED  
-> Phase exit verification: NOT RUN  
-> Atomic task/evidence bindings: UNBOUND until actual owning records exist.
+> Project: Stockroom - Inventory & Warehouse ERP\
+> Document version: 1.0.0\
+> Date: 2026-12-08 (Asia/Calcutta)\
+> Location: Documents/Implementation/Phase_11_Plans_Public_Demo_and_Landing_Page/00_Phase_Plan.md\
+> Milestone(s): M5 - Portfolio release\
+> Implementation status: NOT STARTED
+> Phase exit verification: OPEN; retain scoped evidence, required unrun assertions NOT RUN
+> Atomic task definitions: 44 authored; planned routes in D37 sections 16-17; runtime evidence remains separate.
+
+
+**Current schedule/status boundary (2026-12-09):** the phase and its canonical sprint files exist. Earlier creation-time statements below are historical. Original D-day/FD figures are the initial baseline, not the remaining-work forecast; use [schedule section 14](../01_Milestones_Sprint_Schedule_and_Dependencies.md#14-current-remaining-work-forecast). [PROGRESS](../PROGRESS.md) owns current counts. This update changes no product contract or verification result.
 
 ## 1. Phase purpose, outcomes and scope
 
@@ -15,7 +18,7 @@ Complete Stockroom's coherent portfolio experience: finish shared Starter/Pro pl
 
 The central allowance is **7 / 10 / 11 effort days (low/base/high), D081–D090**. S01 is **2 / 3 / 3, D081–D083**; S02 **3 / 4 / 5, D084–D087**; S03 **2 / 3 / 3, D088–D090**. M5 covers P11/P12/P13 at **18 / 25 / 29, D081–D105**. These are relative planning assumptions, not calendar commitments, task durations, measured velocity or staffing authority. Reforecast the central owners when justified; keep required acceptance.
 
-This request creates only this phase plan. Its three sprint files and atomic task bindings are planned/UNBOUND, implementation NOT STARTED, runtime checks NOT RUN and evidence NONE RECORDED. No application, account, plan change, seed command, publication/configuration, capture/image, test, database, control-record, source, commit or deployment action occurs through this authoring.
+Historical authoring boundary: the original request created only this phase plan. Its three sprint files and atomic task bindings are planned/UNBOUND, implementation NOT STARTED, runtime checks NOT RUN and evidence NONE RECORDED. No application, account, plan change, seed command, publication/configuration, capture/image, test, database, control-record, source, commit or deployment action occurs through this authoring.
 
 H = on hand, R = reserved, A = H − R. D24/D25/D29/D30/D31/D32 refer to the linked owning specifications. A public plan revision, internal workspace controls, stock freshness, seed creation version, schema version, operation intent version and manifest version are different identities. Plan changes are protected non-keyed settings commands; accepted transfer reconciliation remains its own keyed action contract.
 
@@ -388,4 +391,3 @@ Current phase acceptance must be distinguished from global requirement completio
 During authorized implementation, update the owning sprint/phase summaries, [PROGRESS.md](../PROGRESS.md), document 37 and affected specs/decisions/blockers as applicable. Before ending that session, update existing [HANDOFF.md](../HANDOFF.md) with task, branch/worktree/change context, completed/pending checks, blockers and precise next action.
 
 A user request for this phase plan alone creates only this phase plan. It does not create sprint/control/evidence/source/configuration files, run tasks or update absent trackers. Application execution and completion follow the actual authorization, protocol and evidence gates.
-
