@@ -7,7 +7,9 @@ export function useCatalogApi() {
   return useMemo(
     () =>
       catalogApi({
-        current: () => access.phase === 'private' && access.me !== null,
+        current: () =>
+          access.phase === 'private' && access.me !== null && access.current(access.epoch),
+        csrfRejected: () => access.clearToken(access.epoch),
         unauthorized: () => {
           void access.retry();
         },

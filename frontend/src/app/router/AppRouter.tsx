@@ -1,4 +1,4 @@
-﻿import { BrowserRouter, Link, Route, Routes } from 'react-router-dom';
+﻿import { createBrowserRouter, RouterProvider, Link, Route, Routes } from 'react-router-dom';
 import { PublicLayout } from '../layouts/PublicLayout';
 import { PrivateLayout } from '../layouts/PrivateLayout';
 import { AppProviders } from '../providers/AppProviders';
@@ -83,20 +83,35 @@ function AccessRoutes() {
           <Route path="products/:productId" element={<ProductDetailPage />} />
           <Route path="products/:productId/edit" element={<ProductFormPage mode="edit" />} />
           <Route path="suppliers" element={<ContactsListPage family="suppliers" />} />
-          <Route path="suppliers/new" element={<ContactFormPage family="suppliers" mode="create" />} />
+          <Route
+            path="suppliers/new"
+            element={<ContactFormPage family="suppliers" mode="create" />}
+          />
           <Route path="suppliers/:supplierId" element={<ContactDetailPage family="suppliers" />} />
-          <Route path="suppliers/:supplierId/edit" element={<ContactFormPage family="suppliers" mode="edit" />} />
+          <Route
+            path="suppliers/:supplierId/edit"
+            element={<ContactFormPage family="suppliers" mode="edit" />}
+          />
           <Route path="customers" element={<ContactsListPage family="customers" />} />
-          <Route path="customers/new" element={<ContactFormPage family="customers" mode="create" />} />
+          <Route
+            path="customers/new"
+            element={<ContactFormPage family="customers" mode="create" />}
+          />
           <Route path="customers/:customerId" element={<ContactDetailPage family="customers" />} />
-          <Route path="customers/:customerId/edit" element={<ContactFormPage family="customers" mode="edit" />} />
+          <Route
+            path="customers/:customerId/edit"
+            element={<ContactFormPage family="customers" mode="edit" />}
+          />
           <Route path="warehouses" element={<WarehousesListPage />} />
           <Route path="warehouses/new" element={<WarehouseFormPage mode="create" />} />
           <Route path="warehouses/:warehouseId" element={<WarehouseDetailPage />} />
           <Route path="warehouses/:warehouseId/edit" element={<WarehouseFormPage mode="edit" />} />
           <Route path="warehouses/:warehouseId/bins/new" element={<BinFormPage mode="create" />} />
           <Route path="warehouses/:warehouseId/bins/:binId" element={<BinDetailPage />} />
-          <Route path="warehouses/:warehouseId/bins/:binId/edit" element={<BinFormPage mode="edit" />} />
+          <Route
+            path="warehouses/:warehouseId/bins/:binId/edit"
+            element={<BinFormPage mode="edit" />}
+          />
           {plannedRoutes.map(([path, title]) => (
             <Route key={path} path={path} element={<Unavailable title={title} />} />
           ))}
@@ -115,10 +130,7 @@ function AccessRoutes() {
   );
 }
 
+const router = createBrowserRouter([{ path: '*', element: <AccessRoutes /> }]);
 export function AppRouter() {
-  return (
-    <BrowserRouter>
-      <AccessRoutes />
-    </BrowserRouter>
-  );
+  return <RouterProvider router={router} />;
 }

@@ -1,5 +1,4 @@
 import {
-  AccessProblemSchema,
   ArchivePreviewSchema,
   BinAppliedQuerySchema,
   BinSchema,
@@ -31,14 +30,10 @@ import {
   createSuccessMetaSchema,
 } from '@stockroom/contracts';
 import { z, type ZodType } from 'zod';
-import { DeliveryUnknown, RequestProblem } from './accessApi';
+import { requestJson, type RequestScope } from './transport';
+export { DeliveryUnknown, RequestProblem } from './transport';
 
-export { DeliveryUnknown, RequestProblem };
-
-type PrivateAccess = {
-  current: () => boolean;
-  unauthorized: () => void;
-};
+type PrivateAccess = RequestScope;
 
 type Write = { method: 'POST' | 'PATCH'; body: unknown; token: string };
 
@@ -56,51 +51,10 @@ async function fetchCatalog<T extends ZodType>(
     created?: boolean;
   },
 ) {
-  if (!options.scope.current()) throw new Error('Workspace access changed.');
-  if (options.write && navigator.onLine === false) throw new Error('Reconnect before submitting.');
-  const timeout = AbortSignal.timeout(options.write ? 20_000 : 8_000);
-  const signal = options.signal ? AbortSignal.any([options.signal, timeout]) : timeout;
-  try {
-    const response = await fetch('/api/v1' + path, {
-      method: options.write?.method ?? 'GET',
-      credentials: 'same-origin',
-      cache: 'no-store',
-      signal,
-      headers: options.write
-        ? { 'Content-Type': 'application/json', 'X-CSRF-Token': options.write.token }
-        : {},
-      ...(options.write ? { body: JSON.stringify(options.write.body) } : {}),
-    });
-    if (response.status === 401 && options.scope.current()) options.scope.unauthorized();
-    const media = response.headers.get('content-type')?.split(';')[0]?.toLowerCase();
-    const requestId = response.headers.get('x-request-id');
-    if (!response.ok && media === 'application/problem+json') {
-      const problem = AccessProblemSchema.parse(await response.json());
-      if (problem.status !== response.status || requestId !== problem.requestId)
-        throw new DeliveryUnknown();
-      throw new RequestProblem(problem);
-    }
-    const expected = options.created ? 201 : 200;
-    if (response.status !== expected || media !== 'application/json') throw new DeliveryUnknown();
-    const body = await response.json();
-    const result = options.created
-      ? z
-          .strictObject({
-            data: schema,
-            meta: createSuccessMetaSchema(z.strictObject({}), z.null()),
-          })
-          .parse(body)
-      : accessSuccessSchema(schema).parse(body);
-    if (requestId !== result.meta.requestId || !options.scope.current()) throw new DeliveryUnknown();
-    return result;
-  } catch (error) {
-    if (
-      error instanceof RequestProblem ||
-      (signal.aborted && !options.write && options.signal?.aborted)
-    )
-      throw error;
-    throw new DeliveryUnknown();
-  }
+  const envelope = options.created
+    ? z.strictObject({ data: schema, meta: createSuccessMetaSchema(z.strictObject({}), z.null()) })
+    : accessSuccessSchema(schema);
+  return requestJson(path, envelope, { ...options, expected: options.created ? 201 : 200 });
 }
 
 async function fetchList<T extends ZodType, Q extends ZodType, S extends ZodType>(
@@ -111,30 +65,14 @@ async function fetchList<T extends ZodType, Q extends ZodType, S extends ZodType
   scope: PrivateAccess,
   signal?: AbortSignal,
 ) {
-  if (!scope.current()) throw new Error('Workspace access changed.');
-  const timeout = AbortSignal.timeout(8_000);
-  const combined = signal ? AbortSignal.any([signal, timeout]) : timeout;
-  const response = await fetch('/api/v1' + path, {
-    method: 'GET',
-    credentials: 'same-origin',
-    cache: 'no-store',
-    signal: combined,
-  });
-  if (response.status === 401 && scope.current()) scope.unauthorized();
-  const media = response.headers.get('content-type')?.split(';')[0]?.toLowerCase();
-  const requestId = response.headers.get('x-request-id');
-  if (!response.ok && media === 'application/problem+json') {
-    throw new RequestProblem(AccessProblemSchema.parse(await response.json()));
-  }
-  if (response.status !== 200 || media !== 'application/json') throw new DeliveryUnknown();
-  const result = z
-    .strictObject({
+  return requestJson(
+    path,
+    z.strictObject({
       data: z.array(rowSchema).max(100),
       meta: createSuccessMetaSchema(appliedSchema, summarySchema),
-    })
-    .parse(await response.json());
-  if (requestId !== result.meta.requestId || !scope.current()) throw new DeliveryUnknown();
-  return result;
+    }),
+    { scope, signal },
+  );
 }
 
 function queryString(params: URLSearchParams) {
@@ -164,7 +102,11 @@ export function catalogApi(scope: PrivateAccess) {
     patchProduct: (id: string, body: unknown, token: string) =>
       fetchCatalog(`/products/${id}`, ProductSchema, write('PATCH', body, token)),
     productArchivePreview: (id: string, signal?: AbortSignal) =>
-      fetchCatalog(`/products/${id}/archive-preview`, ArchivePreviewSchema, readOptions(scope, signal)),
+      fetchCatalog(
+        `/products/${id}/archive-preview`,
+        ArchivePreviewSchema,
+        readOptions(scope, signal),
+      ),
     archiveProduct: (id: string, body: unknown, token: string) =>
       fetchCatalog(`/products/${id}/archive`, ProductSchema, write('POST', body, token)),
 
@@ -184,7 +126,11 @@ export function catalogApi(scope: PrivateAccess) {
     patchSupplier: (id: string, body: unknown, token: string) =>
       fetchCatalog(`/suppliers/${id}`, ContactSchema, write('PATCH', body, token)),
     supplierArchivePreview: (id: string, signal?: AbortSignal) =>
-      fetchCatalog(`/suppliers/${id}/archive-preview`, ArchivePreviewSchema, readOptions(scope, signal)),
+      fetchCatalog(
+        `/suppliers/${id}/archive-preview`,
+        ArchivePreviewSchema,
+        readOptions(scope, signal),
+      ),
     archiveSupplier: (id: string, body: unknown, token: string) =>
       fetchCatalog(`/suppliers/${id}/archive`, ContactSchema, write('POST', body, token)),
 
@@ -207,7 +153,11 @@ export function catalogApi(scope: PrivateAccess) {
     patchCustomer: (id: string, body: unknown, token: string) =>
       fetchCatalog(`/customers/${id}`, CustomerContactSchema, write('PATCH', body, token)),
     customerArchivePreview: (id: string, signal?: AbortSignal) =>
-      fetchCatalog(`/customers/${id}/archive-preview`, ArchivePreviewSchema, readOptions(scope, signal)),
+      fetchCatalog(
+        `/customers/${id}/archive-preview`,
+        ArchivePreviewSchema,
+        readOptions(scope, signal),
+      ),
     archiveCustomer: (id: string, body: unknown, token: string) =>
       fetchCatalog(`/customers/${id}/archive`, CustomerContactSchema, write('POST', body, token)),
 
@@ -223,11 +173,18 @@ export function catalogApi(scope: PrivateAccess) {
     getWarehouse: (id: string, signal?: AbortSignal) =>
       fetchCatalog(`/warehouses/${id}`, WarehouseSchema, readOptions(scope, signal)),
     createWarehouse: (body: unknown, token: string) =>
-      fetchCatalog('/warehouses', WarehouseSchema, { ...write('POST', body, token), created: true }),
+      fetchCatalog('/warehouses', WarehouseSchema, {
+        ...write('POST', body, token),
+        created: true,
+      }),
     patchWarehouse: (id: string, body: unknown, token: string) =>
       fetchCatalog(`/warehouses/${id}`, WarehouseSchema, write('PATCH', body, token)),
     warehouseArchivePreview: (id: string, signal?: AbortSignal) =>
-      fetchCatalog(`/warehouses/${id}/archive-preview`, ArchivePreviewSchema, readOptions(scope, signal)),
+      fetchCatalog(
+        `/warehouses/${id}/archive-preview`,
+        ArchivePreviewSchema,
+        readOptions(scope, signal),
+      ),
     archiveWarehouse: (id: string, body: unknown, token: string) =>
       fetchCatalog(`/warehouses/${id}/archive`, WarehouseSchema, write('POST', body, token)),
 
@@ -241,7 +198,11 @@ export function catalogApi(scope: PrivateAccess) {
         signal,
       ),
     getBin: (warehouseId: string, binId: string, signal?: AbortSignal) =>
-      fetchCatalog(`/warehouses/${warehouseId}/bins/${binId}`, BinSchema, readOptions(scope, signal)),
+      fetchCatalog(
+        `/warehouses/${warehouseId}/bins/${binId}`,
+        BinSchema,
+        readOptions(scope, signal),
+      ),
     createBin: (warehouseId: string, body: unknown, token: string) =>
       fetchCatalog(`/warehouses/${warehouseId}/bins`, BinSchema, {
         ...write('POST', body, token),
