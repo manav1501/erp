@@ -6,7 +6,7 @@
 
 ## 1. Resume here
 
-Branch: `main` (pushed to `origin/main`). `codex/p03-catalog-contacts-locations` at `8413388` is merged into `main` via `fca208d`. Local commits after `07f2330`, not pushed: `e62d1ef` (progress-sync lint fix) and the P01 binding and checklist-split commit (section 2).
+Branch: `main` (pushed to `origin/main`). `codex/p03-catalog-contacts-locations` at `8413388` is merged into `main` via `fca208d`. Local commits after `07f2330`, not pushed: `e62d1ef` (progress-sync lint fix) and `ff585d4` (P01 binding and checklist split).
 
 No task is claimed. Do not start P04 or close P02, P03 or P00 until the items in section 5 are done. P00 is reopened until its sprint exits are run.
 
@@ -16,7 +16,7 @@ A progress audit on 2026-12-09 found that earlier records marked P01 tasks, P01 
 
 | Field | Inspected state |
 | --- | --- |
-| Branch / HEAD | `main` / P01 binding and checklist-split commit on `e62d1ef` (not pushed) |
+| Branch / HEAD | `main` at `ff585d4` (P01 binding and checklist split; not pushed) |
 | Phase history | `3e9c827` merge(P01-P02); `fca208d` merge(P03) |
 | P03 source commits | `99effc6`, `4f9e13a`, `68af443`, `bb3bd4f`, `206a881`, `0ab1c69` (archive snapshot paths, address pointer preservation, `PLAN_LIMIT` context), `f5f95a2` (canonical stock/movement/order/shipment reads and address-book editor), `5a8ed6f` (contract, replica-set, component and E2E tests and lint fixes), `8413388` (evidence) |
 | Toolchain | Node 24.22.1 / pnpm 10.34.5 (DEC-020) |

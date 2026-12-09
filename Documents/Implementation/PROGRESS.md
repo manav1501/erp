@@ -15,7 +15,7 @@ A task is `DONE` only when its implementation, every VERIFY row with its own run
 | Field | Current inspected value |
 | --- | --- |
 | Repository / branch | `D:\POC\ERP` / `main` (pushed to `origin/main`) |
-| Integration base | `main`; latest local commits (not pushed): `e62d1ef` and the P01 binding and checklist-split commit |
+| Integration base | `main`; latest local commits (not pushed): `e62d1ef` and `ff585d4` (P01 binding and checklist split) |
 | Phase source commits | P01/P02: merged via `3e9c827` (`codex/p01-foundation-tooling` at `4700413`, `codex/p02-auth-shell` at `1e06bdb`); P03: `99effc6`, `4f9e13a`, `68af443`, `bb3bd4f`, `206a881`, `0ab1c69` (defect fixes), `f5f95a2` (canonical reads and address-book editor), `5a8ed6f` (P03 tests), `8413388` (evidence); P03 merged via `fca208d` |
 | Toolchain | Node 24.22.1 / pnpm 10.34.5 under DEC-020; Docker MongoDB 8.0.38 replica set `stockroom-local` under DEC-021; actual Linux/provider qualification remains P13 |
 | Active task claim | None. P01–P03 remain IN PROGRESS until their VERIFY rows are individually bound; P02/P03 also need manual NVDA+Edge sign-off |
