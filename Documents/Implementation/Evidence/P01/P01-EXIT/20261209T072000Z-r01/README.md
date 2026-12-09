@@ -1,5 +1,7 @@
 # EV-P01-EXIT-20261209T072000Z-r01
 
+> **Record correction (2026-12-09):** This folder is an aggregate P01 local/automated observation set, not a per-task or per-exit `PASS` binding under `Evidence/README.md` sections 3-4. Its phase-level folder label is not a primary atomic task ID, and its `20261209T072000Z` timestamp was approximated rather than measured at run time. The owning sprint VERIFY rows and phase exit rows therefore stay `NOT RUN` until each assertion is re-homed under its primary task with its own run record. Labels such as `PASS` in this file are supporting observations only.
+
 > Phase: P01 — Foundation and tooling (S01 + S02, T001–T018, P01-EXIT-001..014)  
 > Date: 2026-12-09 (Asia/Calcutta)  
 > Branch / Revision: `codex/p03-catalog-contacts-locations` @ `5a8ed6f`  

@@ -6,8 +6,8 @@
 > Location: Documents/Implementation/Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S02_Suppliers_Customers_and_Addresses.md\
 > Phase: P03 - Catalog, contacts and warehouse setup\
 > Milestone(s): M1 - Foundation\
-> Implementation status: IN PROGRESS (all 13 tasks implemented including T009 canonical order/shipment reads & T010 address-book editor; automated qualification PASS; awaiting manual NVDA+Edge sign-off)
-> Sprint exit verification: AUTOMATED PASS (`EV-P03-EXIT-20261209T072000Z-r01` @ `5a8ed6f`); manual NVDA+Edge NOT RUN\
+> Implementation status: IN PROGRESS (0 of 13 task records DONE; 10 IN PROGRESS and 3 NOT STARTED; per-row VERIFY binding and manual NVDA+Edge sign-off pending)
+> Sprint exit verification: NOT RUN (per-row VERIFY bindings unbound; aggregate automated observations in `EV-P03-EXIT-20261209T072000Z-r01` @ `5a8ed6f` are supporting only); manual NVDA+Edge NOT RUN\
 > Execution/evidence: [EV-P03-EXIT-20261209T072000Z-r01](../Evidence/P03/P03-EXIT/20261209T072000Z-r01/README.md) (`0ab1c69`, `f5f95a2`, `5a8ed6f`).
 
 
@@ -183,7 +183,7 @@ The task blocks in section 6 own task definitions, state and completion checkbox
 | [P03-S02-T006](#p03-s02-t006) | Implement canonical party selection, retain and snapshot collaborators | [P03-S02-T003](#p03-s02-t003), [P03-S02-T004](#p03-s02-t004), [P03-S02-T005](#p03-s02-t005) | IN PROGRESS; inspect canonical task state and scoped evidence | P03 contact contribution to exits 009/012..018; own local AC/VERIFY rows |
 | [P03-S02-T007](#p03-s02-t007) | Implement complete family-specific archive predicates and read-only previews | [P03-S02-T003](#p03-s02-t003), [P03-S02-T006](#p03-s02-t006) | IN PROGRESS; inspect canonical task state and scoped evidence | P03 contact contribution to exits 009/012..018; own local AC/VERIFY rows |
 | [P03-S02-T008](#p03-s02-t008) | Implement final contact archive, current-writer races and retained history | [P03-S02-T005](#p03-s02-t005), [P03-S02-T006](#p03-s02-t006), [P03-S02-T007](#p03-s02-t007) | IN PROGRESS; inspect canonical task state and scoped evidence | P03 contact contribution to exits 009/012..018; own local AC/VERIFY rows |
-| [P03-S02-T009](#p03-s02-t009) | Implement actual canonical contact-related order and shipment reads | [P03-S02-T002](#p03-s02-t002), [P03-S02-T003](#p03-s02-t003) | NOT STARTED; canonical read producer still required; inspect task state and scoped evidence | P03 contact contribution to exits 009/012..018; own local AC/VERIFY rows |
+| [P03-S02-T009](#p03-s02-t009) | Implement actual canonical contact-related order and shipment reads | [P03-S02-T002](#p03-s02-t002), [P03-S02-T003](#p03-s02-t003) | IN PROGRESS; canonical read producer implemented in `f5f95a2`; VERIFY rows NOT RUN | P03 contact contribution to exits 009/012..018; own local AC/VERIFY rows |
 | [P03-S02-T010](#p03-s02-t010) | Build real contact list/detail and identity-safe address forms | [P03-S02-T003](#p03-s02-t003), [P03-S02-T004](#p03-s02-t004), [P03-S02-T005](#p03-s02-t005), [P03-S02-T006](#p03-s02-t006), [P03-S02-T009](#p03-s02-t009) | IN PROGRESS; inspect canonical task state and scoped evidence | P03 contact contribution to exits 009/012..018; own local AC/VERIFY rows |
 | [P03-S02-T011](#p03-s02-t011) | Build contact archive dialogs and honest nonunique save recovery | [P03-S02-T007](#p03-s02-t007), [P03-S02-T008](#p03-s02-t008), [P03-S02-T010](#p03-s02-t010) | IN PROGRESS; inspect canonical task state and scoped evidence | P03 contact contribution to exits 009/012..018; own local AC/VERIFY rows |
 | [P03-S02-T012](#p03-s02-t012) | Qualify real contact, address, control, read and accessible UI invariants | [P03-S02-T001](#p03-s02-t001), [P03-S02-T002](#p03-s02-t002), [P03-S02-T003](#p03-s02-t003), [P03-S02-T004](#p03-s02-t004), [P03-S02-T005](#p03-s02-t005), [P03-S02-T006](#p03-s02-t006), [P03-S02-T007](#p03-s02-t007), [P03-S02-T008](#p03-s02-t008), [P03-S02-T009](#p03-s02-t009), [P03-S02-T010](#p03-s02-t010), [P03-S02-T011](#p03-s02-t011) | NOT STARTED; inspect canonical task state and scoped evidence | P03 contact contribution to exits 009/012..018; own local AC/VERIFY rows |
@@ -1269,11 +1269,11 @@ Check the single task checkbox and set DONE only when this task's full required 
 
 | Execution field | Initial actual state / update rule |
 | --- | --- |
-| Task status | NOT STARTED |
+| Task status | IN PROGRESS |
 | Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | `codex/p03-catalog-contacts-locations` at `206a881`; existing P03 source commits; documentation reconciliation 2026-12-09 |
-| Required verification | NOT RUN; source presence is partial implementation evidence only |
-| Execution/evidence | NONE RECORDED |
+| Branch/worktree/change context | `codex/p03-catalog-contacts-locations`; canonical read implementation `f5f95a2` (defect fixes `0ab1c69`, tests/UI `5a8ed6f`); merged to `main` at `fca208d` |
+| Required verification | NOT RUN for per-row VERIFY bindings; aggregate automated observations in `EV-P03-EXIT-20261209T072000Z-r01` are supporting only |
+| Execution/evidence | Implementation commit `f5f95a2`; aggregate automated run `Evidence/P03/P03-EXIT/20261209T072000Z-r01` (not bound to these VERIFY rows) |
 | Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
 
 **Source reconciliation, 2026-12-09:** related master CRUD code exists, but the full canonical stock/movement or contact-related order/shipment read composition was not found in the inspected service/routes/pages. This task remains NOT STARTED. Implement its real scoped read producer; do not infer zero/empty/success from an absent endpoint or substitute unrelated archive predicates. Every AC/VERIFY remains open.
@@ -1405,9 +1405,9 @@ Check the single task checkbox and set DONE only when this task's full required 
 | --- | --- |
 | Task status | IN PROGRESS |
 | Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | `codex/p03-catalog-contacts-locations` at `206a881`; existing P03 source commits; documentation reconciliation 2026-12-09 |
-| Required verification | NOT RUN; source presence is partial implementation evidence only |
-| Execution/evidence | NONE RECORDED |
+| Branch/worktree/change context | `codex/p03-catalog-contacts-locations`; canonical read implementation `f5f95a2` (defect fixes `0ab1c69`, tests/UI `5a8ed6f`); merged to `main` at `fca208d` |
+| Required verification | NOT RUN for per-row VERIFY bindings; aggregate automated observations in `EV-P03-EXIT-20261209T072000Z-r01` are supporting only |
+| Execution/evidence | Implementation commit `f5f95a2`; aggregate automated run `Evidence/P03/P03-EXIT/20261209T072000Z-r01` (not bound to these VERIFY rows) |
 | Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
 
 **Source reconciliation, 2026-12-09:** commits `99effc6`, `4f9e13a`, `68af443` and `bb3bd4f` contain related catalog/contact/location API and UI work. This task is partially implemented, not accepted. Inspect and extend its existing consumers; the complete domain/read/guard behavior and every unrun AC/VERIFY remain open. No new implementation or runtime verification occurred in this review.

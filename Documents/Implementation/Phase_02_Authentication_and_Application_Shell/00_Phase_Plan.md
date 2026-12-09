@@ -5,8 +5,8 @@
 > Date: 2026-12-04 (Asia/Calcutta)\
 > Location: Documents/Implementation/Phase_02_Authentication_and_Application_Shell/00_Phase_Plan.md\
 > Milestone(s): M1 - Foundation\
-> Implementation status: IN PROGRESS (automated qualification PASS; awaiting manual NVDA+Edge sign-off)
-> Phase exit verification: AUTOMATED PASS (`EV-P02-EXIT-20261209T072000Z-r01` @ `5a8ed6f`); manual NVDA+Edge AT lane NOT RUN
+> Implementation status: IN PROGRESS (2 of 27 task records DONE: P02-S01-T001, P02-S01-T002; 25 IN PROGRESS pending per-row VERIFY binding and manual NVDA+Edge sign-off)
+> Phase exit verification: NOT RUN (exit rows and per-row VERIFY bindings unbound); aggregate automated observations in `EV-P02-EXIT-20261209T072000Z-r01` @ `5a8ed6f` are supporting only; manual NVDA+Edge AT lane NOT RUN
 > Atomic task definitions: 27 authored; planned routes in D37 sections 16-17; runtime evidence remains separate.
 
 

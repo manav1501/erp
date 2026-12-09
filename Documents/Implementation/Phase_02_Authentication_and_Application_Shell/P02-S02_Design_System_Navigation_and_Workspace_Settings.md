@@ -6,8 +6,8 @@
 > Location: Documents/Implementation/Phase_02_Authentication_and_Application_Shell/P02-S02_Design_System_Navigation_and_Workspace_Settings.md\
 > Phase: P02\
 > Milestone(s): M1 - Foundation\
-> Implementation status: IN PROGRESS (automated qualification PASS; awaiting manual NVDA+Edge sign-off)
-> Sprint exit verification: AUTOMATED PASS (`EV-P02-EXIT-20261209T072000Z-r01` @ `5a8ed6f`); manual NVDA+Edge NOT RUN\
+> Implementation status: IN PROGRESS (0 of 14 task records DONE; 14 IN PROGRESS pending per-row VERIFY binding and manual NVDA+Edge sign-off)
+> Sprint exit verification: NOT RUN (per-row VERIFY bindings unbound; aggregate automated observations in `EV-P02-EXIT-20261209T072000Z-r01` @ `5a8ed6f` are supporting only); manual NVDA+Edge NOT RUN\
 > Execution/evidence: [EV-P02-EXIT-20261209T072000Z-r01](../Evidence/P02/P02-EXIT/20261209T072000Z-r01/README.md). All automated browser/keyboard/unit/integration checks PASS; manual NVDA+Edge awaits user sign-off.
 
 

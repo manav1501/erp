@@ -6,8 +6,8 @@
 > Location: Documents/Implementation/Phase_02_Authentication_and_Application_Shell/P02-S01_Owner_Provisioning_Sessions_and_Workspace_Isolation.md\
 > Phase: P02\
 > Milestone(s): M1 - Foundation\
-> Implementation status: IN PROGRESS (automated qualification PASS; awaiting P02 manual NVDA+Edge phase close-out)
-> Sprint exit verification: AUTOMATED PASS (`EV-P02-EXIT-20261209T072000Z-r01` @ `5a8ed6f`)\
+> Implementation status: IN PROGRESS (2 of 13 task records DONE: T001, T002; 11 IN PROGRESS pending per-row VERIFY binding)
+> Sprint exit verification: NOT RUN (per-row VERIFY bindings unbound; aggregate automated observations in `EV-P02-EXIT-20261209T072000Z-r01` @ `5a8ed6f` are supporting only)\
 > Execution/evidence: [EV-P02-EXIT-20261209T072000Z-r01](../Evidence/P02/P02-EXIT/20261209T072000Z-r01/README.md) (64/64 unit, 20/20 replica-set integration, 5-browser E2E PASS).
 
 
