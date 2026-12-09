@@ -1,0 +1,9 @@
+﻿## git revision context
+branch: main
+HEAD: 3f22888e2cec2dc974c9257ed2ff60efb2328e95
+## git status --short (working tree at capture time)
+ M ops/progress/progress-sync.mjs
+?? Documents/Implementation/Evidence/P01/P01-S01-T002/20261209T092805Z-r01/
+?? Documents/Implementation/Phase_08_Inter_Warehouse_Transfers/P08_CURSOR_IMPLEMENTATION_PLAN.md
+?? Documents/Implementation/Phase_09_Stock_Counts_and_Adjustments/P09_CURSOR_IMPLEMENTATION_PLAN.md
+?? ops/local/close-phase-records.mjs

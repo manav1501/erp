@@ -1,0 +1,20 @@
+
+ RUN  v5.1.2 D:/POC/ERP/backend
+
+ ✓ |unit| tests/unit/config.env.test.ts > loadConfig > accepts maintenance mode without database secrets 10ms
+ ✓ |unit| tests/unit/config.env.test.ts > loadConfig > rejects open mode without MongoDB and owner bindings 3ms
+ ✓ |unit| tests/unit/config.env.test.ts > loadConfig > rejects unknown STOCKROOM_ keys 1ms
+ ✓ |unit| tests/unit/billing.policy.test.ts > billing policy > exposes the authoritative starter and pro catalog 6ms
+ ✓ |unit| tests/unit/billing.policy.test.ts > billing policy > evaluates downgrade blockers from usage facts without fabricating history 1ms
+ ✓ |unit| tests/unit/argon2.native.test.ts > argon2 native smoke > hashes and verifies on this platform 1275ms
+ ✓ |unit| tests/unit/app.factory.test.ts > createApp > imports and serves health without opening a database connection 101ms
+ ✓ |unit| tests/unit/http.boundary.test.ts > HTTP boundary composition > returns finite Allow and no-store for unsupported health methods 105ms
+ ✓ |unit| tests/unit/http.boundary.test.ts > HTTP boundary composition > answers OPTIONS without allocating a business effect and logs the request id 34ms
+ ✓ |unit| tests/unit/http.boundary.test.ts > HTTP boundary composition > rejects privileged authority fields and does not echo secrets in problems 41ms
+ ✓ |unit| tests/unit/http.boundary.test.ts > HTTP boundary composition > keeps createApp import side-effect free and returns honest not-ready without access deps 28ms
+
+ Test Files  5 passed (5)
+      Tests  11 passed (11)
+   Start at  14:47:04
+   Duration  2.25s (import 59%, tests 32%, transform 8%, worker 1%)
+

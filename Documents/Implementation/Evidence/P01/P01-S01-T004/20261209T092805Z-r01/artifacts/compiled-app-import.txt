@@ -1,0 +1,5 @@
+﻿## compiled backend app import (backend/dist/app.js), no DATABASE/owner env, timed
+createApp=function exports=createApp
+exit=0 elapsed_ms=1850
+## raw TS or alias specifiers in backend/dist
+matches: 0

@@ -1,0 +1,15 @@
+
+> @stockroom/workspace@0.0.0 typecheck D:\POC\ERP
+> pnpm --filter @stockroom/contracts build && pnpm -r --filter @stockroom/contracts --filter @stockroom/api --filter @stockroom/web run typecheck
+
+
+> @stockroom/contracts@0.0.0 build D:\POC\ERP\packages\contracts
+> tsc -p tsconfig.json
+
+Scope: 3 of 4 workspace projects
+packages/contracts typecheck$ tsc -p tsconfig.json --noEmit
+packages/contracts typecheck: Done
+backend typecheck$ tsc -p tsconfig.json --noEmit
+frontend typecheck$ tsc -p tsconfig.app.json --noEmit && tsc -p tsconfig.node.json --noEmit
+frontend typecheck: Done
+backend typecheck: Done

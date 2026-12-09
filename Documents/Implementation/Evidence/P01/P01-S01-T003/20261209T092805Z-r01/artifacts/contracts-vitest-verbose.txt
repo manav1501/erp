@@ -1,0 +1,25 @@
+
+ RUN  v5.1.2 D:/POC/ERP/packages/contracts
+
+ ✓ tests/access.test.ts > access contracts > exports exact public schemas without accepting unknown fields or raw server secrets 22ms
+ ✓ tests/access.test.ts > access contracts > rejects oversized passwords and preserves login email normalization 1ms
+ ✓ tests/scalars.test.ts > IdSchema > accepts canonical ObjectId hex 4ms
+ ✓ tests/scalars.test.ts > IdSchema > rejects uppercase, short, and non-hex values 3ms
+ ✓ tests/scalars.test.ts > InQtySchema / QtySchema > accepts canonical zero and max 1ms
+ ✓ tests/scalars.test.ts > InQtySchema / QtySchema > rejects leading zeros, scientific notation, fractions, and overflow 2ms
+ ✓ tests/scalars.test.ts > InMinorSchema > accepts zero and max minor units 1ms
+ ✓ tests/scalars.test.ts > InMinorSchema > rejects overflow and noncanonical forms 1ms
+ ✓ tests/scalars.test.ts > RevSchema / KeySchema / InstantSchema / DaySchema > accepts valid revision, key, instant, and day 1ms
+ ✓ tests/scalars.test.ts > RevSchema / KeySchema / InstantSchema / DaySchema > rejects invalid shapes 1ms
+ ✓ tests/scalars.test.ts > CurrencySchema > accepts matching code/minorUnit pairs 4ms
+ ✓ tests/scalars.test.ts > CurrencySchema > rejects mismatched minorUnit, unknown code, and extra fields 2ms
+ ✓ tests/scalars.test.ts > ProblemDetailsSchema > accepts a minimal valid problem document 4ms
+ ✓ tests/catalog.test.ts > P03 catalog, contact, location, and read contracts > normalizes SKU/code to ASCII uppercase and validates ProductPatch currency rules 12ms
+ ✓ tests/catalog.test.ts > P03 catalog, contact, location, and read contracts > validates contact email normalization, address bounds, and family separation 10ms
+ ✓ tests/catalog.test.ts > P03 catalog, contact, location, and read contracts > validates warehouse, bin, inventory, movement, and order read queries 11ms
+
+ Test Files  3 passed (3)
+      Tests  16 passed (16)
+   Start at  14:47:20
+   Duration  883ms (import 76%, transform 12%, tests 9%, worker 3%)
+

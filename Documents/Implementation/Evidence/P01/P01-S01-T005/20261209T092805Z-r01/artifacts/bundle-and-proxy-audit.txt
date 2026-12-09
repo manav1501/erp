@@ -1,0 +1,75 @@
+﻿## frontend/dist files
+frontend\dist\index.html 406 bytes
+frontend\dist\assets\index-DOF7Z3_N.js 581574 bytes
+frontend\dist\assets\index-DVcMN0g6.css 18480 bytes
+## server-only token scan over frontend/dist (*.js, *.html, *.css)
+mongodb            hits=0
+argon2             hits=0
+express            hits=0
+STOCKROOM_         hits=0
+SESSION_SECRET     hits=0
+process.env        hits=0
+node:crypto        hits=0
+node:fs            hits=0
+connect-mongo      hits=0
+express-session    hits=0
+MONGODB_URI        hits=0
+passwordHash       hits=0
+@stockroom/api     hits=0
+backend/src        hits=0
+## frontend/src scans
+import.meta.env reads: 0
+backend/server/secret imports: 0
+## frontend/vite.config.ts
+import path from 'node:path';
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+import tailwindcss from '@tailwindcss/vite';
+
+export default defineConfig({
+  plugins: [react(), tailwindcss()],
+  resolve: {
+    alias: {
+      '@': path.resolve(import.meta.dirname, 'src'),
+    },
+  },
+  server: {
+    host: '127.0.0.1',
+    port: 5173,
+    strictPort: true,
+    proxy: {
+      '/api': {
+        target: 'http://127.0.0.1:3000',
+        changeOrigin: false,
+      },
+    },
+  },
+});
+## D35 documented local origins and API path
+D35 line 39: These decisions select defaults within POC scope. Actual service identity, account, region, domain and quota settings must be recorded before deployment. A different provider, split frontend/API origins, multiple writers, paid tier or additional service requires a reconciled design and the authorization applicable to that action; do not silently substitute it to obtain a green check.
+D35 line 60: The planned flow is browser -> Render HTTPS edge -> one Express HTTP process -> Atlas. Express serves public static files, the SPA document, operational health endpoints and /api/v1. React sends relative /api/v1 requests. There is no separately hosted frontend API URL, browser-facing Atlas connection, Redis, queue worker, object store, payment service or multi-process API cluster in this POC.
+D35 line 96: | API | @stockroom/api at backend/ | Compiled server and operator entry points in backend/dist |
+D35 line 118: | Local web/API | pnpm run dev:web and pnpm run dev:api | Separate developer processes; explicit local config |
+D35 line 215: Select Vite 127.0.0.1:5173 with strictPort=true and the API 127.0.0.1:3000. Browse the same selected host spelling consistently; localhost and 127.0.0.1 are different cookie/origin contexts. The browser origin is http://127.0.0.1:5173. Vite proxies /api to the loopback API while retaining /api/v1 paths and browser Origin. API validates that configured web origin, not its internal port. Do not enable credential CORS to bypass a broken proxy.
+D35 line 322: Register API and health routing before the static/SPA handler. /api and /api/v1 unknown paths return safe API errors, never index.html. Honor 30's method/HEAD/OPTIONS rules and problem types. Missing assets return 404 with the proper non-HTML response.
+D35 line 324: For initial browser navigation, GET/HEAD with HTML acceptance may serve the SPA at /, /login, /app and /demo plus their documented child paths from 28. React Router handles authorized/private/demo and not-found screens; serving the shell grants no data. Keep unknown prefixes and operational/API paths out of the SPA fallback. Do not install an Express 4-style wildcard route incompatible with selected Express 5; test actual matcher behavior and direct nested navigation.
+D35 line 376: The Node parser/header/request settings are selected transport protections. requestTimeout concerns receiving the request, not the lifetime or cancellation of a database mutation. Node exposes separate HTTP timeout controls; qualify them on the actual selected runtime. [Node 24 HTTP documentation](https://nodejs.org/download/release/latest-v24.x/docs/api/http.html).
+D35 line 403: pnpm --filter @stockroom/api exec node dist/scripts/database/setupDatabase.js --mode plan --expect-target <fingerprint>
+D35 line 404: pnpm --filter @stockroom/api exec node dist/scripts/database/setupDatabase.js --mode apply --expect-target <fingerprint>
+D35 line 405: pnpm --filter @stockroom/api exec node dist/scripts/database/setupDatabase.js --mode verify --expect-target <fingerprint>
+D35 line 407: pnpm --filter @stockroom/api exec node dist/scripts/provisionOwner.js --mode plan --expect-target <fingerprint>
+D35 line 408: pnpm --filter @stockroom/api exec node dist/scripts/provisionOwner.js --mode apply --expect-target <fingerprint>
+D35 line 409: pnpm --filter @stockroom/api exec node dist/scripts/provisionOwner.js --mode verify --expect-target <fingerprint>
+D35 line 411: pnpm --filter @stockroom/api exec node dist/scripts/seedDemo.js --mode plan --dataset stockroom-office-demo --version 1 --expect-target <fingerprint>
+D35 line 412: pnpm --filter @stockroom/api exec node dist/scripts/seedDemo.js --mode apply --dataset stockroom-office-demo --version 1 --expect-target <fingerprint>
+D35 line 413: pnpm --filter @stockroom/api exec node dist/scripts/seedDemo.js --mode verify --dataset stockroom-office-demo --version 1 --expect-target <fingerprint>
+D35 line 415: pnpm --filter @stockroom/api exec node dist/scripts/recoverOwner.js --mode plan --expect-target <fingerprint>
+D35 line 416: pnpm --filter @stockroom/api exec node dist/scripts/recoverOwner.js --mode apply --expect-target <fingerprint>
+D35 line 417: pnpm --filter @stockroom/api exec node dist/scripts/recoverOwner.js --mode verify --expect-target <fingerprint>
+D35 line 463: 6. Compose security/admission/API/static/health routing in the documented order, then listen on the selected address/PORT and mark configured-mode readiness.
+D35 line 472: These operational routes are outside /api/v1 and are deliberately smaller than business envelopes:
+D35 line 484: The host health path is /health/ready. An external business-availability check must interpret maintenance mode separately under 36; 200 maintenance is not a claim that sign-in/demo/API works. Provider health checks support deployment routing but do not prove inventory correctness. [Render health checks](https://render.com/docs/health-checks).
+D35 line 507: - Qualified proxy mode and actual range/hop configuration, spoofing evidence, TLS/cookie/CSP/static/API cache behavior and uncompressed CSV edge result.
+D35 line 542: Maintenance /api and /api/v1 requests, including auth/bootstrap/demo/lookup/export, return safe 503 SERVICE_UNAVAILABLE under 30, with no new business admission/session allocation. An attempt classified notAdmitted during maintenance says nothing about an earlier uncertain operation. Public static landing/shell and health may remain reachable; do not queue rejected mutations for later replay.
+D35 line 576: | V35-03 | Local loopback proxy preserves exact origin/path; deployed browser uses one HTTPS origin without credential CORS | Real local browser plus actual host nested-navigation/API checks |
+D35 line 579: | V35-06 | Recovery explicitly changes only allowed credential/auth controls; old sessions fail and new login works; provision rerun cannot reset password | Isolated real adapter/browser/API; restricted credential inputs |

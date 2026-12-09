@@ -20,7 +20,7 @@ Make these in the same working session as the task change, and commit them with 
 1. Owning sprint file `Documents/Implementation/Phase_XX_*/PXX-SYY_*.md`: the task block's `Task status`, `Required verification`, `Execution/evidence`, and the `- [ ]` / `- [x]` line; each changed VERIFY row's `Actual result` and evidence link; the sprint `> Implementation status:` header.
 2. Sprint exit rows (`PXX-SYY-EXIT-nnn`) when their basis changed.
 3. Phase plan `00_Phase_Plan.md`: the `> Implementation status:` header, the sprint table row, and phase exit rows (`PXX-EXIT-nnn`) when their basis changed.
-4. Run `node ops/progress/progress-sync.mjs --write` from the repository root. It regenerates the derived regions of `Documents/Implementation/PROGRESS.md` (sections 2, 5, 6 and 13, the granular checklist) from the records above.
+4. Run `node ops/progress/progress-sync.mjs --write` from the repository root. It regenerates the derived regions of `Documents/Implementation/PROGRESS.md` (sections 2, 5, 6 and 13; section 13 indexes the per-phase files in `Documents/Implementation/Checklists/`, which are regenerated too) from the records above.
 5. Update the hand-written `PROGRESS.md` sections: 7 (active work and next actions), 8 (known gaps), 9 (verification summary) and 12 (one dated snapshot entry per material change).
 6. `Documents/Implementation/HANDOFF.md`: active phase, sprint and task; completed and remaining work; blockers; exact next action; counts that match `PROGRESS.md`.
 7. `BLOCKERS_AND_OPEN_QUESTIONS.md` when a blocker opens, changes or closes; `DECISIONS_LOG.md` for a decision.
@@ -29,7 +29,7 @@ Make these in the same working session as the task change, and commit them with 
 
 ## Checklist rules
 
-- `PROGRESS.md` checkboxes are generated. Do not tick or untick them by hand. Change the owning record and run `--write`.
+- Checkboxes in `Documents/Implementation/Checklists/PXX_Checklist.md` (linked from `PROGRESS.md` section 13) are generated. Do not tick or untick them by hand. Change the owning record and run `--write`.
 - `--check` enforces these rules and exits with code 1 on any error:
   - A VERIFY row may be `PASS` only if its evidence cell links an existing per-task folder for that same task, with a run timestamp. Integrated runs of another task, placeholder paths (`TNNx`), spec anchors and prose are not evidence. Use `NOT RUN` with the reason instead.
   - A task is DONE only when its status is DONE, its checkbox is `[x]` and every VERIFY row is PASS. Otherwise it is IN PROGRESS or NOT STARTED.

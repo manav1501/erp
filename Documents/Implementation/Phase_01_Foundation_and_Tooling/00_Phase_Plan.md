@@ -118,7 +118,7 @@ Inspect the current repository, code/tests/constraints, applicable instructions 
 | Gate ID | Required entry capability/condition | Producer task/contract/target reference | Actual evidence / context | Result | Unmet condition / next action |
 | --- | --- | --- | --- | --- | --- |
 | P01-ENTRY-001 | Authorized execution scope, relevant real task/context and applicable instructions are established | Owning sprint/protocol context; actual task binding UNBOUND until authored | Evidence/P01; local replica-set | PASS (local) | Establish before application execution; phase-plan authoring alone is not task assignment |
-| P01-ENTRY-002 | Required owning contracts and consumed producer capabilities are usable and verified for this phase's entry | Sections 2-3 and the master/schedule prerequisite references | Evidence/P01; local replica-set | PASS (local) | Resolve only the missing dependency affecting the selected work; do not invent it |
+| P01-ENTRY-002 | Required owning contracts and consumed producer capabilities are usable and verified for this phase's entry | Sections 2-3 and the master/schedule prerequisite references | Evidence/P01; local replica-set | NOT RUN (reopened 2026-12-09: depends on P00 sprint and phase exits, which are reopened; re-verify after P00 exits) | Resolve only the missing dependency affecting the selected work; do not invent it |
 
 
 The two common entry families cover P01 after scope/source readiness review; no additional phase-wide entry row is needed. Installed dependencies, a writable DB, schema metadata, transaction harness and P02 owner services are outputs/internal action gates, not prerequisites to start building those same capabilities. Exact target authority is required before the respective process/setup/data action.

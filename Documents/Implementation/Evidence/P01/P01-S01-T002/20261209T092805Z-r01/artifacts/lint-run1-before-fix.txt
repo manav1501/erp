@@ -1,0 +1,12 @@
+
+> @stockroom/workspace@0.0.0 lint D:\POC\ERP
+> eslint .
+
+
+D:\POC\ERP\ops\progress\progress-sync.mjs
+  274:7  error  'phaseOfTask' is assigned a value but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+  432:3  error  The value assigned to 'progressText' is not used in subsequent statements               no-useless-assignment
+
+✖ 2 problems (2 errors, 0 warnings)
+
+ ELIFECYCLE  Command failed with exit code 1.

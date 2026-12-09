@@ -1,0 +1,29 @@
+
+ RUN  v5.1.2 D:/POC/ERP/backend
+
+ ✓ |integration| tests/integration/harness.faults.test.ts > integration harness fault seams > simulates abort label without committing 1692ms
+ ✓ |integration| tests/integration/transaction.runner.test.ts > Core transaction runner > cannot dispatch a commit after the shared body deadline 1704ms
+ ✓ |integration| tests/integration/harness.faults.test.ts > integration harness fault seams > teardown drops only the owned test database name 466ms
+ ✓ |integration| tests/integration/session.store.test.ts > session store and health boundary > creates sessions collection with TTL metadata via connect-mongo 1024ms
+ ✓ |integration| tests/integration/transaction.runner.test.ts > Core transaction runner > preserves ambiguity when commit was applied and the next acknowledgment fails 573ms
+ ✓ |integration| tests/integration/transaction.runner.test.ts > Core transaction runner > retries a definitely aborted body with a fresh session 746ms
+ ✓ |integration| tests/integration/transaction.runner.test.ts > Core transaction runner > retries an ambiguous commit on the same session without repeating the body 827ms
+ ✓ |integration| tests/integration/transaction.runner.test.ts > Core transaction runner > commits a same-session write 648ms
+ ✓ |integration| tests/integration/transaction.runner.test.ts > Core transaction runner > aborts and leaves no partial insert 686ms
+ ✓ |integration| tests/integration/transaction.runner.test.ts > Core transaction runner > surfaces unique conflict without duplicate row 1945ms
+ ✓ |integration| tests/integration/transaction.runner.test.ts > Core transaction runner > checked conditional update respects revision 662ms
+ ✓ |integration| tests/integration/schema.validators.test.ts > raw BSON / validator / unique corpus > refuses wrong targets and compares actual schema before writing 7835ms
+ ✓ |integration| tests/integration/schema.validators.test.ts > raw BSON / validator / unique corpus > rejects missing required fields and accepts coherent product 557ms
+ ✓ |integration| tests/integration/schema.validators.test.ts > raw BSON / validator / unique corpus > enforces Long quantity bounds on stock_balances 443ms
+ ✓ |integration| tests/integration/catalog.p03.test.ts > Phase 03 catalog, contacts, locations, and canonical reads on real replica set > P03-S01: enforces SKU uniqueness, currency admission vs settings race, archive blockers, and demo denial 9224ms
+ ✓ |integration| tests/integration/owner.access.test.ts > private owner, plan, and workspace routes > provisions safely, saves reviewed changes, and retires the signed-out session 10696ms
+ ✓ |integration| tests/integration/runtime.restart.test.ts > compiled owner runtime > keeps an eligible persisted session across a stopped and restarted process 13694ms
+ ✓ |integration| tests/integration/catalog.p03.test.ts > Phase 03 catalog, contacts, locations, and canonical reads on real replica set > P03-S02: handles separate contacts, address book pointer preservation, snapshot archive blockers, and related reads 4686ms
+ ✓ |integration| tests/integration/owner.access.test.ts > private owner, plan, and workspace routes > preserves peer sessions, retires ineligible access, and denies demo receipt writes 5105ms
+ ✓ |integration| tests/integration/catalog.p03.test.ts > Phase 03 catalog, contacts, locations, and canonical reads on real replica set > P03-S03: enforces Starter(1)/Pro(3) final-slot races, bin-parent race, archive blockers, and canonical inventory reads 4901ms
+
+ Test Files  7 passed (7)
+      Tests  20 passed (20)
+   Start at  14:46:36
+   Duration  24.56s (tests 75%, import 19%, transform 6%)
+

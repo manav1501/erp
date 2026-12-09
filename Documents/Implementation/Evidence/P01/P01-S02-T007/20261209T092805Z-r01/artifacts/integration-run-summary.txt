@@ -1,0 +1,17 @@
+
+> @stockroom/workspace@0.0.0 test:integration D:\POC\ERP
+> pnpm --filter @stockroom/api test:integration
+
+
+> @stockroom/api@0.0.0 test:integration D:\POC\ERP\backend
+> vitest run --config vitest.config.ts --project integration
+
+
+ RUN  v5.1.2 D:/POC/ERP/backend
+
+
+ Test Files  7 passed (7)
+      Tests  20 passed (20)
+   Start at  14:45:52
+   Duration  31.17s (tests 78%, import 19%, transform 4%)
+

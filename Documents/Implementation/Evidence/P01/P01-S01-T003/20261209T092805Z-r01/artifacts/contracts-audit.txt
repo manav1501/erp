@@ -1,0 +1,13 @@
+﻿## runtime import of compiled @stockroom/contracts from the backend workspace (Node ESM, package name)
+exports=143 hasCurrencyCodeSchema=true
+exit=0
+## dist inventory
+js files: 16
+d.ts files: 16
+raw TS or alias specifiers in dist: 0
+## contracts src boundary scan (node:, mongodb, express, process.env, backend/frontend/tests imports)
+matches: 0
+## contracts package.json dependencies
+{
+    "zod":  "4.6.7"
+}

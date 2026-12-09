@@ -1,0 +1,19 @@
+﻿## docker container
+stockroom-local-mongo | mongo:8.0.38-noble | Up 6 hours (healthy) | 127.0.0.1:27017->27017/tcp
+## docker port bindings
+27017/tcp -> 127.0.0.1:27017
+## docker mounts (data and log host paths)
+[{"Type":"volume","Name":"4619763f32e77f16bc14c9c2dc84b3c79fe3d55c4874d937e4a28502d21dd107","Source":"/var/lib/docker/volumes/4619763f32e77f16bc14c9c2dc84b3c79fe3d55c4874d937e4a28502d21dd107/_data","Destination":"/data/configdb","Driver":"local","Mode":"","RW":true,"Propagation":""},{"Type":"bind","Source":"C:/stockroom-local/data","Destination":"/data/db","Mode":"rw","RW":true,"Propagation":"rprivate"},{"Type":"bind","Source":"C:/stockroom-local/logs","Destination":"/var/log/mongodb","Mode":"rw","RW":true,"Propagation":"rprivate"}]
+## topology and FCV (mongosh, read-only commands)
+{
+  version: '8.0.38',
+  set: 'stockroom-local',
+  members: [
+    {
+      name: 'localhost:27017',
+      state: 'PRIMARY'
+    }
+  ],
+  fcv: '8.0',
+  isWritablePrimary: true
+}

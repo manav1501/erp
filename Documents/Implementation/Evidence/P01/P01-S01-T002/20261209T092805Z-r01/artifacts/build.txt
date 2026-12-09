@@ -1,0 +1,31 @@
+
+> @stockroom/workspace@0.0.0 build D:\POC\ERP
+> pnpm --filter @stockroom/contracts build && pnpm --filter @stockroom/api build && pnpm --filter @stockroom/web build
+
+
+> @stockroom/contracts@0.0.0 build D:\POC\ERP\packages\contracts
+> tsc -p tsconfig.json
+
+
+> @stockroom/api@0.0.0 build D:\POC\ERP\backend
+> tsc -p tsconfig.json
+
+
+> @stockroom/web@0.0.0 build D:\POC\ERP\frontend
+> tsc -p tsconfig.app.json --noEmit && vite build
+
+vite v8.4.1 building client environment for production...
+transforming...
+✓ 275 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.40 kB │ gzip:   0.27 kB
+dist/assets/index-DVcMN0g6.css   18.48 kB │ gzip:   4.92 kB
+dist/assets/index-DOF7Z3_N.js   581.57 kB │ gzip: 171.26 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 2.23s

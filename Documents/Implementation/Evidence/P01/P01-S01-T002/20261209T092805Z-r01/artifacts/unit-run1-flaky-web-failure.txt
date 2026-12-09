@@ -1,0 +1,1076 @@
+
+> @stockroom/workspace@0.0.0 test:unit D:\POC\ERP
+> pnpm --filter @stockroom/contracts test && pnpm --filter @stockroom/api test:unit && pnpm --filter @stockroom/web test
+
+
+> @stockroom/contracts@0.0.0 test D:\POC\ERP\packages\contracts
+> vitest run --config vitest.config.ts
+
+
+ RUN  v5.1.2 D:/POC/ERP/packages/contracts
+
+
+ Test Files  3 passed (3)
+      Tests  16 passed (16)
+   Start at  14:42:10
+   Duration  1.33s (import 57%, transform 34%, tests 7%, worker 2%)
+
+
+> @stockroom/api@0.0.0 test:unit D:\POC\ERP\backend
+> vitest run --config vitest.config.ts --project unit
+
+
+ RUN  v5.1.2 D:/POC/ERP/backend
+
+
+ Test Files  5 passed (5)
+      Tests  11 passed (11)
+   Start at  14:42:15
+   Duration  5.04s (import 48%, tests 32%, transform 19%, worker 1%)
+
+
+> @stockroom/web@0.0.0 test D:\POC\ERP\frontend
+> vitest run --config vitest.config.ts
+
+
+ RUN  v5.1.2 D:/POC/ERP/frontend
+
+ ❯ tests/access-and-settings.test.tsx (5 tests | 1 failed) 7171ms
+   ❯ private access boundaries (2)
+     × refetches ordinary private reads on focus and hides private data during 401 retirement 2401ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/access-and-settings.test.tsx > private access boundaries > refetches ordinary private reads on focus and hides private data during 401 retirement
+TestingLibraryElementError: Unable to find a label with the text of: Workspace name
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"private-shell"[39m
+    [36m>[39m
+      [36m<a[39m
+        [33mclass[39m=[32m"skip-link"[39m
+        [33mhref[39m=[32m"#main-content"[39m
+      [36m>[39m
+        [0mSkip to content[0m
+      [36m</a>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"private-header"[39m
+      [36m>[39m
+        [36m<div>[39m
+          [36m<strong>[39m
+            [0mInitial Workspace[0m
+          [36m</strong>[39m
+          [36m<p>[39m
+            [0mInitial Owner[0m
+            [0m · [0m
+            [0mStarter[0m
+          [36m</p>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex flex-wrap gap-2"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"lg:hidden"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mMenu[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mSign out[0m
+          [36m</button>[39m
+        [36m</div>[39m
+      [36m</header>[39m
+      [36m<aside[39m
+        [33mclass[39m=[32m"hidden lg:block"[39m
+      [36m>[39m
+        [36m<nav[39m
+          [33maria-label[39m=[32m"Workspace"[39m
+          [33mclass[39m=[32m"workspace-nav"[39m
+        [36m>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"Dashboard"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app"[39m
+            [36m>[39m
+              [0mDashboard[0m
+            [36m</a>[39m
+          [36m</section>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"Products"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app/products"[39m
+            [36m>[39m
+              [0mProducts[0m
+            [36m</a>[39m
+          [36m</section>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"Contacts"[39m
+          [36m>[39m
+            [36m<p>[39m
+              [0mContacts[0m
+            [36m</p>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app/suppliers"[39m
+            [36m>[39m
+              [0mSuppliers[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app/customers"[39m
+            [36m>[39m
+              [0mCustomers[0m
+            [36m</a>[39m
+          [36m</section>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"Inventory"[39m
+          [36m>[39m
+            [36m<p>[39m
+              [0mInventory[0m
+            [36m</p>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app/inventory"[39m
+            [36m>[39m
+              [0mInventory[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app/warehouses"[39m
+            [36m>[39m
+              [0mWarehouses[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app/transfers"[39m
+            [36m>[39m
+              [0mTransfers[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app/counts"[39m
+            [36m>[39m
+              [0mCounts[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app/movements"[39m
+            [36m>[39m
+              [0mMovements[0m
+            [36m</a>[39m
+          [36m</section>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"Purchasing"[39m
+          [36m>[39m
+            [36m<p>[39m
+              [0mPurchasing[0m
+            [36m</p>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app/purchase-orders"[39m
+            [36m>[39m
+              [0mPurchase orders[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app/receipts"[39m
+            [36m>[39m
+              [0mReceipts[0m
+            [36m</a>[39m
+          [36m</section>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"Sales"[39m
+          [36m>[39m
+            [36m<p>[39m
+              [0mSales[0m
+            [36m</p>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app/sales-orders"[39m
+            [36m>[39m
+              [0mSales orders[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app/shipments"[39m
+            [36m>[39m
+              [0mShipments[0m
+            [36m</a>[39m
+          [36m</section>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"Reports"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app/reports"[39m
+            [36m>[39m
+              [0mReports[0m
+            [36m</a>[39m
+          [36m</section>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"Settings"[39m
+          [36m>[39m
+            [36m<p>[39m
+              [0mSettings[0m
+            [36m</p>[39m
+            [36m<a[39m
+              [33maria-current[39m=[32m"page"[39m
+              [33mclass[39m=[32m"active"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app/settings"[39m
+            [36m>[39m
+              [0mSettings[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app/settings/billing"[39m
+            [36m>[39m
+              [0mPlan details[0m
+            [36m</a>[39m
+          [36m</section>[39m
+        [36m</nav>[39m
+      [36m</aside>[39m
+      [36m<dialog[39m
+        [33maria-labelledby[39m=[32m"nav-title"[39m
+      [36m>[39m
+        [36m<h2[39m
+          [33mid[39m=[32m"nav-title"[39m
+        [36m>[39m
+          [0mWorkspace menu[0m
+        [36m</h2>[39m
+        [36m<button[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0mClose menu[0m
+        [36m</button>[39m
+        [36m<nav[39m
+          [33maria-label[39m=[32m"Workspace"[39m
+          [33mclass[39m=[32m"workspace-nav"[39m
+        [36m>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"Dashboard"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app"[39m
+            [36m>[39m
+              [0mDashboard[0m
+            [36m</a>[39m
+          [36m</section>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"Products"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app/products"[39m
+            [36m>[39m
+              [0mProducts[0m
+            [36m</a>[39m
+          [36m</section>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"Contacts"[39m
+          [36m>[39m
+            [36m<p>[39m
+              [0mContacts[0m
+            [36m</p>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app/suppliers"[39m
+            [36m>[39m
+              [0mSuppliers[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app/customers"[39m
+            [36m>[39m
+              [0mCustomers[0m
+            [36m</a>[39m
+          [36m</section>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"Inventory"[39m
+          [36m>[39m
+            [36m<p>[39m
+              [0mInventory[0m
+            [36m</p>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app/inventory"[39m
+            [36m>[39m
+              [0mInventory[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app/warehouses"[39m
+            [36m>[39m
+              [0mWarehouses[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app/transfers"[39m
+            [36m>[39m
+              [0mTransfers[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app/counts"[39m
+            [36m>[39m
+              [0mCounts[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app/movements"[39m
+            [36m>[39m
+              [0mMovements[0m
+            [36m</a>[39m
+          [36m</section>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"Purchasing"[39m
+          [36m>[39m
+            [36m<p>[39m
+              [0mPurchasing[0m
+            [36m</p>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app/purchase-orders"[39m
+            [36m>[39m
+              [0mPurchase orders[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app/receipts"[39m
+            [36m>[39m
+              [0mReceipts[0m
+            [36m</a>[39m
+          [36m</section>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"Sales"[39m
+          [36m>[39m
+            [36m<p>[39m
+              [0mSales[0m
+            [36m</p>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app/sales-orders"[39m
+            [36m>[39m
+              [0mSales orders[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app/shipments"[39m
+            [36m>[39m
+              [0mShipments[0m
+            [36m</a>[39m
+          [36m</section>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"Reports"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app/reports"[39m
+            [36m>[39m
+              [0mReports[0m
+            [36m</a>[39m
+          [36m</section>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"Settings"[39m
+          [36m>[39m
+            [36m<p>[39m
+              [0mSettings[0m
+            [36m</p>[39m
+            [36m<a[39m
+              [33maria-current[39m=[32m"page"[39m
+              [33mclass[39m=[32m"active"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app/settings"[39m
+            [36m>[39m
+              [0mSettings[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app/settings/billing"[39m
+            [36m>[39m
+              [0mPlan details[0m
+            [36m</a>[39m
+          [36m</section>[39m
+        [36m</nav>[39m
+      [36m</dialog>[39m
+      [36m<main[39m
+        [33mid[39m=[32m"main-content"[39m
+        [33mtabindex[39m=[32m"-1"[39m
+      [36m>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"settings-page"[39m
+        [36m>[39m
+          [36m<h1>[39m
+            [0mSettings[0m
+          [36m</h1>[39m
+          [36m<form[39m
+            [33maria-busy[39m=[32m"false"[39m
+            [33maria-labelledby[39m=[32m"owner-settings"[39m
+            [33mclass[39m=[32m"surface settings-form"[39m
+            [33mnovalidate[39m=[32m""[39m
+          [36m>[39m
+            [36m<h2[39m
+              [33mid[39m=[32m"owner-settings"[39m
+            [36m>[39m
+              [0mOwner profile[0m
+            [36m</h2>[39m
+            [36m<dl>[39m
+              [36m<div>[39m
+                [36m<dt>[39m
+                  [0mEmail[0m
+                [36m</dt>[39m
+                [36m<dd>[39m
+                  [0mowner@example.test[0m
+                [36m</dd>[39m
+              [36m</div>[39m
+              [36m<div>[39m
+                [36m<dt>[39m
+                  [0mRole[0m
+                [36m</dt>[39m
+                [36m<dd>[39m
+                  [0mOwner[0m
+                [36m</dd>[39m
+              [36m</div>[39m
+              [36m<div>[39m
+                [36m<dt>[39m
+                  [0mStatus[0m
+                [36m</dt>[39m
+                [36m<dd>[39m
+                  [0mActive[0m
+                [36m</dd>[39m
+              [36m</div>[39m
+            [36m</dl>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"field"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mfor[39m=[32m"owner-name"[39m
+              [36m>[39m
+                [0mOwner name[0m
+              [36m</label>[39m
+              [36m<input[39m
+                [33mid[39m=[32m"owner-name"[39m
+                [33mrequired[39m=[32m""[39m
+                [33mtype[39m=[32m"text"[39m
+                [33mvalue[39m=[32m"Initial Owner"[39m
+              [36m/>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex flex-wrap gap-2"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"primary"[39m
+                [33mdisabled[39m=[32m""[39m
+                [33mtype[39m=[32m"submit"[39m
+              [36m>[39m
+                [0mSave profile[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</form>[39m
+          [36m<section[39m
+            [33maria-labelledby[39m=[32m"workspace-setup"[39m
+            [33mclass[39m=[32m"surface"[39m
+          [36m>[39m
+            [36m<h2[39m
+              [33mid[39m=[32m"workspace-setup"[39m
+            [36m>[39m
+              [0mWorkspace[0m
+            [36m</h2>[39m
+            [36m<p[39m
+              [33mrole[39m=[32m"status"[39m
+            [36m>[39m
+              [0mLoading workspace settings…[0m
+            [36m</p>[39m
+          [36m</section>[39m
+          [36m<section[39m
+            [33maria-labelledby[39m=[32m"current-plan"[39m
+            [33mclass[39m=[32m"surface"[39m
+          [36m>[39m
+            [36m<h2[39m
+              [33mid[39m=[32m"current-plan"[39m
+            [36m>[39m
+              [0mSubscription[0m
+            [36m</h2>[39m
+            [36m<p>[39m
+              [0mStarter[0m
+              [0m · Simulated[0m
+            [36m</p>[39m
+            [36m<a[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app/settings/billing"[39m
+            [36m>[39m
+              [0mPlan details[0m
+            [36m</a>[39m
+          [36m</section>[39m
+        [36m</section>[39m
+      [36m</main>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"private-shell"[39m
+    [36m>[39m
+      [36m<a[39m
+        [33mclass[39m=[32m"skip-link"[39m
+        [33mhref[39m=[32m"#main-content"[39m
+      [36m>[39m
+        [0mSkip to content[0m
+      [36m</a>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"private-header"[39m
+      [36m>[39m
+        [36m<div>[39m
+          [36m<strong>[39m
+            [0mInitial Workspace[0m
+          [36m</strong>[39m
+          [36m<p>[39m
+            [0mInitial Owner[0m
+            [0m · [0m
+            [0mStarter[0m
+          [36m</p>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex flex-wrap gap-2"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"lg:hidden"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mMenu[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mSign out[0m
+          [36m</button>[39m
+        [36m</div>[39m
+      [36m</header>[39m
+      [36m<aside[39m
+        [33mclass[39m=[32m"hidden lg:block"[39m
+      [36m>[39m
+        [36m<nav[39m
+          [33maria-label[39m=[32m"Workspace"[39m
+          [33mclass[39m=[32m"workspace-nav"[39m
+        [36m>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"Dashboard"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app"[39m
+            [36m>[39m
+              [0mDashboard[0m
+            [36m</a>[39m
+          [36m</section>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"Products"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app/products"[39m
+            [36m>[39m
+              [0mProducts[0m
+            [36m</a>[39m
+          [36m</section>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"Contacts"[39m
+          [36m>[39m
+            [36m<p>[39m
+              [0mContacts[0m
+            [36m</p>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app/suppliers"[39m
+            [36m>[39m
+              [0mSuppliers[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app/customers"[39m
+            [36m>[39m
+              [0mCustomers[0m
+            [36m</a>[39m
+          [36m</section>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"Inventory"[39m
+          [36m>[39m
+            [36m<p>[39m
+              [0mInventory[0m
+            [36m</p>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app/inventory"[39m
+            [36m>[39m
+              [0mInventory[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app/warehouses"[39m
+            [36m>[39m
+              [0mWarehouses[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app/transfers"[39m
+            [36m>[39m
+              [0mTransfers[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app/counts"[39m
+            [36m>[39m
+              [0mCounts[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app/movements"[39m
+            [36m>[39m
+              [0mMovements[0m
+            [36m</a>[39m
+          [36m</section>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"Purchasing"[39m
+          [36m>[39m
+            [36m<p>[39m
+              [0mPurchasing[0m
+            [36m</p>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app/purchase-orders"[39m
+            [36m>[39m
+              [0mPurchase orders[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app/receipts"[39m
+            [36m>[39m
+              [0mReceipts[0m
+            [36m</a>[39m
+          [36m</section>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"Sales"[39m
+          [36m>[39m
+            [36m<p>[39m
+              [0mSales[0m
+            [36m</p>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app/sales-orders"[39m
+            [36m>[39m
+              [0mSales orders[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app/shipments"[39m
+            [36m>[39m
+              [0mShipments[0m
+            [36m</a>[39m
+          [36m</section>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"Reports"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app/reports"[39m
+            [36m>[39m
+              [0mReports[0m
+            [36m</a>[39m
+          [36m</section>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"Settings"[39m
+          [36m>[39m
+            [36m<p>[39m
+              [0mSettings[0m
+            [36m</p>[39m
+            [36m<a[39m
+              [33maria-current[39m=[32m"page"[39m
+              [33mclass[39m=[32m"active"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app/settings"[39m
+            [36m>[39m
+              [0mSettings[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app/settings/billing"[39m
+            [36m>[39m
+              [0mPlan details[0m
+            [36m</a>[39m
+          [36m</section>[39m
+        [36m</nav>[39m
+      [36m</aside>[39m
+      [36m<dialog[39m
+        [33maria-labelledby[39m=[32m"nav-title"[39m
+      [36m>[39m
+        [36m<h2[39m
+          [33mid[39m=[32m"nav-title"[39m
+        [36m>[39m
+          [0mWorkspace menu[0m
+        [36m</h2>[39m
+        [36m<button[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0mClose menu[0m
+        [36m</button>[39m
+        [36m<nav[39m
+          [33maria-label[39m=[32m"Workspace"[39m
+          [33mclass[39m=[32m"workspace-nav"[39m
+        [36m>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"Dashboard"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app"[39m
+            [36m>[39m
+              [0mDashboard[0m
+            [36m</a>[39m
+          [36m</section>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"Products"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app/products"[39m
+            [36m>[39m
+              [0mProducts[0m
+            [36m</a>[39m
+          [36m</section>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"Contacts"[39m
+          [36m>[39m
+            [36m<p>[39m
+              [0mContacts[0m
+            [36m</p>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app/suppliers"[39m
+            [36m>[39m
+              [0mSuppliers[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app/customers"[39m
+            [36m>[39m
+              [0mCustomers[0m
+            [36m</a>[39m
+          [36m</section>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"Inventory"[39m
+          [36m>[39m
+            [36m<p>[39m
+              [0mInventory[0m
+            [36m</p>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app/inventory"[39m
+            [36m>[39m
+              [0mInventory[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app/warehouses"[39m
+            [36m>[39m
+              [0mWarehouses[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app/transfers"[39m
+            [36m>[39m
+              [0mTransfers[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app/counts"[39m
+            [36m>[39m
+              [0mCounts[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app/movements"[39m
+            [36m>[39m
+              [0mMovements[0m
+            [36m</a>[39m
+          [36m</section>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"Purchasing"[39m
+          [36m>[39m
+            [36m<p>[39m
+              [0mPurchasing[0m
+            [36m</p>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app/purchase-orders"[39m
+            [36m>[39m
+              [0mPurchase orders[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app/receipts"[39m
+            [36m>[39m
+              [0mReceipts[0m
+            [36m</a>[39m
+          [36m</section>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"Sales"[39m
+          [36m>[39m
+            [36m<p>[39m
+              [0mSales[0m
+            [36m</p>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app/sales-orders"[39m
+            [36m>[39m
+              [0mSales orders[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app/shipments"[39m
+            [36m>[39m
+              [0mShipments[0m
+            [36m</a>[39m
+          [36m</section>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"Reports"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app/reports"[39m
+            [36m>[39m
+              [0mReports[0m
+            [36m</a>[39m
+          [36m</section>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"Settings"[39m
+          [36m>[39m
+            [36m<p>[39m
+              [0mSettings[0m
+            [36m</p>[39m
+            [36m<a[39m
+              [33maria-current[39m=[32m"page"[39m
+              [33mclass[39m=[32m"active"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app/settings"[39m
+            [36m>[39m
+              [0mSettings[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m""[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app/settings/billing"[39m
+            [36m>[39m
+              [0mPlan details[0m
+            [36m</a>[39m
+          [36m</section>[39m
+        [36m</nav>[39m
+      [36m</dialog>[39m
+      [36m<main[39m
+        [33mid[39m=[32m"main-content"[39m
+        [33mtabindex[39m=[32m"-1"[39m
+      [36m>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"settings-page"[39m
+        [36m>[39m
+          [36m<h1>[39m
+            [0mSettings[0m
+          [36m</h1>[39m
+          [36m<form[39m
+            [33maria-busy[39m=[32m"false"[39m
+            [33maria-labelledby[39m=[32m"owner-settings"[39m
+            [33mclass[39m=[32m"surface settings-form"[39m
+            [33mnovalidate[39m=[32m""[39m
+          [36m>[39m
+            [36m<h2[39m
+              [33mid[39m=[32m"owner-settings"[39m
+            [36m>[39m
+              [0mOwner profile[0m
+            [36m</h2>[39m
+            [36m<dl>[39m
+              [36m<div>[39m
+                [36m<dt>[39m
+                  [0mEmail[0m
+                [36m</dt>[39m
+                [36m<dd>[39m
+                  [0mowner@example.test[0m
+                [36m</dd>[39m
+              [36m</div>[39m
+              [36m<div>[39m
+                [36m<dt>[39m
+                  [0mRole[0m
+                [36m</dt>[39m
+                [36m<dd>[39m
+                  [0mOwner[0m
+                [36m</dd>[39m
+              [36m</div>[39m
+              [36m<div>[39m
+                [36m<dt>[39m
+                  [0mStatus[0m
+                [36m</dt>[39m
+                [36m<dd>[39m
+                  [0mActive[0m
+                [36m</dd>[39m
+              [36m</div>[39m
+            [36m</dl>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"field"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mfor[39m=[32m"owner-name"[39m
+              [36m>[39m
+                [0mOwner name[0m
+              [36m</label>[39m
+              [36m<input[39m
+                [33mid[39m=[32m"owner-name"[39m
+                [33mrequired[39m=[32m""[39m
+                [33mtype[39m=[32m"text"[39m
+                [33mvalue[39m=[32m"Initial Owner"[39m
+              [36m/>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex flex-wrap gap-2"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"primary"[39m
+                [33mdisabled[39m=[32m""[39m
+                [33mtype[39m=[32m"submit"[39m
+              [36m>[39m
+                [0mSave profile[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</form>[39m
+          [36m<section[39m
+            [33maria-labelledby[39m=[32m"workspace-setup"[39m
+            [33mclass[39m=[32m"surface"[39m
+          [36m>[39m
+            [36m<h2[39m
+              [33mid[39m=[32m"workspace-setup"[39m
+            [36m>[39m
+              [0mWorkspace[0m
+            [36m</h2>[39m
+            [36m<p[39m
+              [33mrole[39m=[32m"status"[39m
+            [36m>[39m
+              [0mLoading workspace settings…[0m
+            [36m</p>[39m
+          [36m</section>[39m
+          [36m<section[39m
+            [33maria-labelledby[39m=[32m"current-plan"[39m
+            [33mclass[39m=[32m"surface"[39m
+          [36m>[39m
+            [36m<h2[39m
+              [33mid[39m=[32m"current-plan"[39m
+            [36m>[39m
+              [0mSubscription[0m
+            [36m</h2>[39m
+            [36m<p>[39m
+              [0mStarter[0m
+              [0m · Simulated[0m
+            [36m</p>[39m
+            [36m<a[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/app/settings/billing"[39m
+            [36m>[39m
+              [0mPlan details[0m
+            [36m</a>[39m
+          [36m</section>[39m
+        [36m</section>[39m
+      [36m</main>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper ../node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ showSettings tests/access-and-settings.test.tsx:116:16
+    114|   window.history.replaceState({}, '', '/app/settings');
+    115|   render(<AppRouter />);
+    116|   await screen.findByLabelText('Workspace name');
+       |                ^
+    117| }
+    118|
+ ❯ tests/access-and-settings.test.tsx:146:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 4 passed (5)
+      Tests  1 failed | 36 passed (37)
+   Start at  14:42:26
+   Duration  21.44s (environment 46%, import 29%, tests 19%, transform 6%)
+
+D:\POC\ERP\frontend:
+ ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL  @stockroom/web@0.0.0 test: `vitest run --config vitest.config.ts`
+Exit status 1
+ ELIFECYCLE  Command failed with exit code 1.

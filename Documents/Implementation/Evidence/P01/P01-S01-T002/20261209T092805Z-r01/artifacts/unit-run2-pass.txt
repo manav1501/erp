@@ -1,0 +1,43 @@
+
+> @stockroom/workspace@0.0.0 test:unit D:\POC\ERP
+> pnpm --filter @stockroom/contracts test && pnpm --filter @stockroom/api test:unit && pnpm --filter @stockroom/web test
+
+
+> @stockroom/contracts@0.0.0 test D:\POC\ERP\packages\contracts
+> vitest run --config vitest.config.ts
+
+
+ RUN  v5.1.2 D:/POC/ERP/packages/contracts
+
+
+ Test Files  3 passed (3)
+      Tests  16 passed (16)
+   Start at  14:45:12
+   Duration  1.46s (import 80%, tests 9%, transform 8%, worker 3%)
+
+
+> @stockroom/api@0.0.0 test:unit D:\POC\ERP\backend
+> vitest run --config vitest.config.ts --project unit
+
+
+ RUN  v5.1.2 D:/POC/ERP/backend
+
+
+ Test Files  5 passed (5)
+      Tests  11 passed (11)
+   Start at  14:45:17
+   Duration  2.64s (import 57%, tests 33%, transform 9%, worker 1%)
+
+
+> @stockroom/web@0.0.0 test D:\POC\ERP\frontend
+> vitest run --config vitest.config.ts
+
+
+ RUN  v5.1.2 D:/POC/ERP/frontend
+
+
+ Test Files  5 passed (5)
+      Tests  37 passed (37)
+   Start at  14:45:23
+   Duration  14.29s (environment 45%, tests 27%, import 26%, transform 2%)
+

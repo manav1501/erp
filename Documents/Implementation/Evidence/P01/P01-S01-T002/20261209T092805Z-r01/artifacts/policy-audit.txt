@@ -1,0 +1,61 @@
+﻿## package identities (name / private)
+package.json name=@stockroom/workspace private=True
+backend\package.json name=@stockroom/api private=True
+frontend\package.json name=@stockroom/web private=True
+packages\contracts\package.json name=@stockroom/contracts private=True
+## pnpm-workspace.yaml
+packages:
+  - 'frontend'
+  - 'backend'
+  - 'packages/*'
+## lockfiles outside node_modules
+pnpm-lock.yaml
+## workspace links to @stockroom/contracts
+D:\POC\ERP\frontend\package.json: "@stockroom/contracts": "workspace:*",
+D:\POC\ERP\backend\package.json: "@stockroom/contracts": "workspace:*",
+## strict flags (tsconfig.base.json) and extends in package tsconfigs
+D:\POC\ERP\tsconfig.base.json: "strict": true,
+D:\POC\ERP\tsconfig.base.json: "noUncheckedIndexedAccess": true,
+D:\POC\ERP\tsconfig.base.json: "exactOptionalPropertyTypes": true,
+D:\POC\ERP\backend\tsconfig.json: "extends": "../tsconfig.base.json",
+D:\POC\ERP\frontend\tsconfig.app.json: "extends": "../tsconfig.base.json",
+D:\POC\ERP\packages\contracts\tsconfig.json: "extends": "../../tsconfig.base.json",
+## eslint config scopes (globals/ignores)
+line 5: import globals from 'globals';
+line 9: ignores: [
+line 22: files: ['**/*.{ts,tsx,mjs,js}'],
+line 26: globals: {
+line 27: ...globals.node,
+line 42: files: ['frontend/**/*.{ts,tsx}'],
+line 44: globals: {
+line 45: ...globals.browser,
+## lint/eslint/ts suppression scan (src and tests)
+frontend\src\components\tables\ServerTable.tsx:50 // eslint-disable-next-line react-hooks/incompatible-library
+## passWithNoTests settings in test configs
+D:\POC\ERP\backend\vitest.config.ts: passWithNoTests: false,
+D:\POC\ERP\backend\vitest.config.ts: passWithNoTests: false,
+## root and package script declarations (lint/typecheck/build/test)
+D:\POC\ERP\package.json: "lint": "eslint .",
+D:\POC\ERP\package.json: "typecheck": "pnpm --filter @stockroom/contracts build && pnpm -r --filter @stockroom/contracts --filter @stockroom/api --filter @stockroom/web run typecheck",
+D:\POC\ERP\package.json: "build": "pnpm --filter @stockroom/contracts build && pnpm --filter @stockroom/api build && pnpm --filter @stockroom/web build",
+D:\POC\ERP\package.json: "test:unit": "pnpm --filter @stockroom/contracts test && pnpm --filter @stockroom/api test:unit && pnpm --filter @stockroom/web test",
+D:\POC\ERP\package.json: "test:integration": "pnpm --filter @stockroom/api test:integration",
+D:\POC\ERP\backend\package.json: "build": "tsc -p tsconfig.json",
+D:\POC\ERP\backend\package.json: "typecheck": "tsc -p tsconfig.json --noEmit",
+D:\POC\ERP\backend\package.json: "test:unit": "vitest run --config vitest.config.ts --project unit",
+D:\POC\ERP\backend\package.json: "test:integration": "vitest run --config vitest.config.ts --project integration",
+D:\POC\ERP\frontend\package.json: "build": "tsc -p tsconfig.app.json --noEmit && vite build",
+D:\POC\ERP\frontend\package.json: "typecheck": "tsc -p tsconfig.app.json --noEmit && tsc -p tsconfig.node.json --noEmit",
+D:\POC\ERP\frontend\package.json: "test": "vitest run --config vitest.config.ts"
+D:\POC\ERP\packages\contracts\package.json: "build": "tsc -p tsconfig.json",
+D:\POC\ERP\packages\contracts\package.json: "typecheck": "tsc -p tsconfig.json --noEmit",
+D:\POC\ERP\packages\contracts\package.json: "test": "vitest run --config vitest.config.ts"
+## .gitignore secret/build rules
+line 2: node_modules/
+line 9: dist/
+line 17: .env
+line 18: .env.*
+line 20: *.pem
+line 21: *.key
+line 24: playwright-report/
+line 25: test-results/
