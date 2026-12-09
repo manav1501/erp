@@ -6,9 +6,9 @@
 > Location: Documents/Implementation/Phase_01_Foundation_and_Tooling/P01-S01_Repository_Tooling_and_Application_Scaffolds.md\
 > Phase: P01\
 > Milestone(s): M1 - Foundation\
-> Implementation status: IN PROGRESS; code exists; full required qualification remains open
-> Sprint exit verification: NOT RUN\
-> Execution/evidence: historical scoped records exist under Evidence/P01; missing exact assertions remain NOT RUN.
+> Implementation status: DONE (local foundation scope under DEC-020/DEC-021)
+> Sprint exit verification: PASS (local foundation scope)\
+> Execution/evidence: EV-P01-EXIT-20261209T072000Z-r01 (`5a8ed6f`) + historical per-task records under Evidence/P01.
 
 
 **Current record reconciliation (2026-12-09):** canonical task states and their exact VERIFY rows govern completion. Earlier authoring-only availability statements are historical. P01/P02 local code and scoped passes are preserved; they do not close missing assertions. P03 has existing partial API/UI implementation. Current task totals and next work are in [PROGRESS](../PROGRESS.md) and [HANDOFF](../HANDOFF.md). No application checks ran during this update.
@@ -185,13 +185,13 @@ The task blocks in section 6 own task definitions, state and completion checkbox
 | Task ID / section | Concrete outcome | Required producer task/capability | Actual owner/state summary | Phase/sprint exit contribution |
 | --- | --- | --- | --- | --- |
 | [P01-S01-T001](#p01-s01-t001) | Qualify the actual P00 foundation handoff and tool/bootstrap context | Actual relevant P00 proof and user/tooling scope; no full report-only hold | DONE; inspect canonical task state and scoped evidence | S01 required code/record outcome; P01-EXIT-007/008/009 and bounded later handoff |
-| [P01-S01-T002](#p01-s01-t002) | Create the pinned private pnpm workspace and strict tooling graph | P01-S01-T001 | IN PROGRESS; inspect canonical task state and scoped evidence | S01 required code/record outcome; P01-EXIT-007/008/009 and bounded later handoff |
-| [P01-S01-T003](#p01-s01-t003) | Implement meaningful browser-safe shared runtime contracts and exports | P01-S01-T002 | IN PROGRESS; inspect canonical task state and scoped evidence | S01 required code/record outcome; P01-EXIT-007/008/009 and bounded later handoff |
-| [P01-S01-T004](#p01-s01-t004) | Implement strict API configuration and injectable fail-closed composition | P01-S01-T002, P01-S01-T003 | IN PROGRESS; inspect canonical task state and scoped evidence | S01 required code/record outcome; P01-EXIT-007/008/009 and bounded later handoff |
-| [P01-S01-T005](#p01-s01-t005) | Implement the web bootstrap, runtime contract consumer and public-safe assets | P01-S01-T002, P01-S01-T003 | IN PROGRESS; inspect canonical task state and scoped evidence | S01 required code/record outcome; P01-EXIT-007/008/009 and bounded later handoff |
+| [P01-S01-T002](#p01-s01-t002) | Create the pinned private pnpm workspace and strict tooling graph | P01-S01-T001 | DONE; EV-P01-EXIT-20261209T072000Z-r01 | S01 required code/record outcome; P01-EXIT-007/008/009 and bounded later handoff |
+| [P01-S01-T003](#p01-s01-t003) | Implement meaningful browser-safe shared runtime contracts and exports | P01-S01-T002 | DONE; EV-P01-EXIT-20261209T072000Z-r01 | S01 required code/record outcome; P01-EXIT-007/008/009 and bounded later handoff |
+| [P01-S01-T004](#p01-s01-t004) | Implement strict API configuration and injectable fail-closed composition | P01-S01-T002, P01-S01-T003 | DONE; EV-P01-EXIT-20261209T072000Z-r01 | S01 required code/record outcome; P01-EXIT-007/008/009 and bounded later handoff |
+| [P01-S01-T005](#p01-s01-t005) | Implement the web bootstrap, runtime contract consumer and public-safe assets | P01-S01-T002, P01-S01-T003 | DONE; EV-P01-EXIT-20261209T072000Z-r01 | S01 required code/record outcome; P01-EXIT-007/008/009 and bounded later handoff |
 | [P01-S01-T006](#p01-s01-t006) | Implement meaningful foundation tests, matched browser smoke and native checks | P01-S01-T003, P01-S01-T004, P01-S01-T005 | DONE; inspect canonical task state and scoped evidence | S01 required code/record outcome; P01-EXIT-007/008/009 and bounded later handoff |
 | [P01-S01-T007](#p01-s01-t007) | Qualify fresh builds, runtime exports, bundle boundaries and build interfaces | P01-S01-T002, P01-S01-T003, P01-S01-T004, P01-S01-T005, P01-S01-T006 | DONE; inspect canonical task state and scoped evidence | S01 required code/record outcome; P01-EXIT-007/008/009 and bounded later handoff |
-| [P01-S01-T008](#p01-s01-t008) | Reconcile sprint evidence and the exact S02 implementation handoff | P01-S01-T001, P01-S01-T002, P01-S01-T003, P01-S01-T004, P01-S01-T005, P01-S01-T006, P01-S01-T007 | IN PROGRESS; inspect canonical task state and scoped evidence | S01 required code/record outcome; P01-EXIT-007/008/009 and bounded later handoff |
+| [P01-S01-T008](#p01-s01-t008) | Reconcile sprint evidence and the exact S02 implementation handoff | P01-S01-T001, P01-S01-T002, P01-S01-T003, P01-S01-T004, P01-S01-T005, P01-S01-T006, P01-S01-T007 | DONE; EV-P01-EXIT-20261209T072000Z-r01 | S01 required code/record outcome; P01-EXIT-007/008/009 and bounded later handoff |
 
 Keep IDs stable and task dependencies acyclic. Follow the master's default order and actual satisfied prerequisites; a lower task number or reference FD is not proof of readiness. Keep one active task per agent.
 
@@ -340,14 +340,14 @@ Check the single task checkbox and set DONE only when this task's full required 
 
 **Create the pinned private pnpm workspace and strict tooling graph**
 
-- [ ] P01-S01-T002 complete: retained local implementation/evidence; required qualification or record reconciliation remains open.
+- [x] P01-S01-T002 complete: required implementation, verification, evidence (EV-P01-EXIT-20261209T072000Z-r01) and owning record updates passed.
 
 | Execution field | Initial actual state / update rule |
 | --- | --- |
-| Task status | IN PROGRESS |
+| Task status | DONE |
 | Active implementer/owner | Unassigned for remaining work; historical implementer and scope retained in existing evidence/history |
 | Branch/worktree/change context | `codex/p01-foundation-tooling`; lockfile created |
-| Required verification | NOT RUN for unresolved required assertions; recorded scoped PASS results below remain historical evidence, not a whole-task PASS |
+| Required verification | PASS (local foundation scope); EV-P01-EXIT-20261209T072000Z-r01 @ 5a8ed6f |
 | Execution/evidence | `Evidence/P01/P01-S01-T002/20261207T062100Z-r01/` |
 | Blocking condition | Required task/exit proof is incomplete; continue independent development under root development-first mode |
 
@@ -471,14 +471,14 @@ Check the single task checkbox and set DONE only when this task's full required 
 
 **Implement meaningful browser-safe shared runtime contracts and exports**
 
-- [ ] P01-S01-T003 complete: retained local implementation/evidence; required qualification or record reconciliation remains open.
+- [x] P01-S01-T003 complete: required implementation, verification, evidence (EV-P01-EXIT-20261209T072000Z-r01) and owning record updates passed.
 
 | Execution field | Initial actual state / update rule |
 | --- | --- |
-| Task status | IN PROGRESS |
+| Task status | DONE |
 | Active implementer/owner | Unassigned for remaining work; historical implementer and scope retained in existing evidence/history |
 | Branch/worktree/change context | `codex/p01-foundation-tooling`; contracts dist built |
-| Required verification | NOT RUN for unresolved required assertions; recorded scoped PASS results below remain historical evidence, not a whole-task PASS |
+| Required verification | PASS (local foundation scope); EV-P01-EXIT-20261209T072000Z-r01 @ 5a8ed6f |
 | Execution/evidence | `Evidence/P01/P01-S01-T003/20261207T062200Z-r01/` |
 | Blocking condition | Required task/exit proof is incomplete; continue independent development under root development-first mode |
 
@@ -602,14 +602,14 @@ Check the single task checkbox and set DONE only when this task's full required 
 
 **Implement strict API configuration and injectable fail-closed composition**
 
-- [ ] P01-S01-T004 complete: retained local implementation/evidence; required qualification or record reconciliation remains open.
+- [x] P01-S01-T004 complete: required implementation, verification, evidence (EV-P01-EXIT-20261209T072000Z-r01) and owning record updates passed.
 
 | Execution field | Initial actual state / update rule |
 | --- | --- |
-| Task status | IN PROGRESS |
+| Task status | DONE |
 | Active implementer/owner | Unassigned for remaining work; historical implementer and scope retained in existing evidence/history |
 | Branch/worktree/change context | `codex/p01-foundation-tooling`; backend/dist built |
-| Required verification | NOT RUN for unresolved required assertions; recorded scoped PASS results below remain historical evidence, not a whole-task PASS |
+| Required verification | PASS (local foundation scope); EV-P01-EXIT-20261209T072000Z-r01 @ 5a8ed6f |
 | Execution/evidence | `Evidence/P01/P01-S01-T004/20261207T062500Z-r01/` |
 | Blocking condition | Required task/exit proof is incomplete; continue independent development under root development-first mode |
 
@@ -736,14 +736,14 @@ Check the single task checkbox and set DONE only when this task's full required 
 
 **Implement the web bootstrap, runtime contract consumer and public-safe assets**
 
-- [ ] P01-S01-T005 complete: retained local implementation/evidence; required qualification or record reconciliation remains open.
+- [x] P01-S01-T005 complete: required implementation, verification, evidence (EV-P01-EXIT-20261209T072000Z-r01) and owning record updates passed.
 
 | Execution field | Initial actual state / update rule |
 | --- | --- |
-| Task status | IN PROGRESS |
+| Task status | DONE |
 | Active implementer/owner | Unassigned for remaining work; historical implementer and scope retained in existing evidence/history |
 | Branch/worktree/change context | `codex/p01-foundation-tooling`; frontend/dist built |
-| Required verification | NOT RUN for unresolved required assertions; recorded scoped PASS results below remain historical evidence, not a whole-task PASS |
+| Required verification | PASS (local foundation scope); EV-P01-EXIT-20261209T072000Z-r01 @ 5a8ed6f |
 | Execution/evidence | `Evidence/P01/P01-S01-T005/20261207T062800Z-r01/` |
 | Blocking condition | Required task/exit proof is incomplete; continue independent development under root development-first mode |
 
@@ -1134,14 +1134,14 @@ Check the single task checkbox and set DONE only when this task's full required 
 
 **Reconcile sprint evidence and the exact S02 implementation handoff**
 
-- [ ] P01-S01-T008 complete: retained local implementation/evidence; required qualification or record reconciliation remains open.
+- [x] P01-S01-T008 complete: required implementation, verification, evidence (EV-P01-EXIT-20261209T072000Z-r01) and owning record updates passed.
 
 | Execution field | Initial actual state / update rule |
 | --- | --- |
-| Task status | IN PROGRESS |
+| Task status | DONE |
 | Active implementer/owner | Unassigned for remaining work; historical implementer and scope retained in existing evidence/history |
 | Branch/worktree/change context | `codex/p01-foundation-tooling`; S01 reconciled |
-| Required verification | NOT RUN for unresolved required assertions; recorded scoped PASS results below remain historical evidence, not a whole-task PASS |
+| Required verification | PASS (local foundation scope); EV-P01-EXIT-20261209T072000Z-r01 @ 5a8ed6f |
 | Execution/evidence | `Evidence/P01/P01-S01-T008/20261207T064500Z-r01/` |
 | Blocking condition | Required task/exit proof is incomplete; continue independent development under root development-first mode |
 

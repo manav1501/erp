@@ -1,8 +1,8 @@
 # Stockroom Implementation Progress
 
 > Reconciled: 2026-12-09 (Asia/Calcutta)\
-> Stage: P03 partial implementation; P01/P02 qualification open\
-> Release: OPEN; no new runtime verification performed
+> Stage: P01 DONE (local scope); P02 & P03 automated qualification PASS, awaiting manual NVDA+Edge sign-off\
+> Release: OPEN; automated lint/typecheck/build/unit/replica-set-integration/5-browser-E2E green at `5a8ed6f`
 
 
 ## 1. Purpose, authority and scope of this snapshot
@@ -16,19 +16,19 @@ Sprint task blocks own task states and checks; phase plans own exits; this file 
 | Field | Current inspected value |
 | --- | --- |
 | Repository / branch | `D:\POC\ERP` / `codex/p03-catalog-contacts-locations` |
-| Inspected implementation HEAD | `206a881`; subsequent documentation-only reconciliation may add a commit |
-| Integration baseline | `main` contains P01/P02 merge `3e9c827`; the existing P03 branch already contains catalog work |
-| P03 source commits | `99effc6` products; `4f9e13a` contacts; `68af443` locations; `bb3bd4f` frontend; `206a881` Cursor handoff |
-| Source/tooling | Root, API, web and contracts manifests; lockfile; source and tests exist |
-| Toolchain | Node 24.22.1 / pnpm 10.34.5 under DEC-020; actual Linux/provider qualification remains P13 |
-| Active implementation task claim | None made by this documentation reconciliation |
-| Next development selection | Inspect P03-S01-T001 readiness and existing P03-S01-T002..T011 source; choose the first actual unmet development outcome, not a fresh scaffold |
+| Inspected implementation HEAD | `5a8ed6f` (`0ab1c69` P03 defect fixes; `f5f95a2` P03 canonical reads & address-book UI; `5a8ed6f` P03 tests & lint fixes) |
+| Integration baseline | `main` contains P01/P02 merge `3e9c827`; `codex/p03-catalog-contacts-locations` ready for final merge after manual NVDA+Edge sign-off |
+| P03 source commits | `99effc6` products; `4f9e13a` contacts; `68af443` locations; `bb3bd4f` frontend; `206a881` Cursor handoff; `0ab1c69` P03 fixes; `f5f95a2` canonical reads & address-book editor; `5a8ed6f` P03 tests |
+| Source/tooling | Root, API, web and contracts manifests; lockfile; source and tests exist and pass |
+| Toolchain | Node 24.22.1 / pnpm 10.34.5 under DEC-020; Docker MongoDB 8.0.38 replica set `stockroom-local` under DEC-021; actual Linux/provider qualification remains P13 |
+| Active implementation task claim | Manual NVDA+Edge handoff before closing P02/P03 and merging P03 into `main` |
+| Next development selection | Record user manual NVDA+Edge results, close P02 & P03 DONE, merge `codex/p03-catalog-contacts-locations` into `main` |
 
 | Inventory | Total | NOT STARTED | IN PROGRESS | BLOCKED | DONE |
 | --- | --- | --- | --- | --- | --- |
-| Atomic tasks | 403 | 315 | 68 | 0 | 20 |
-| Phases | 14 | 10 | 3 (P01/P02/P03) | 0 | 1 (P00 planning only) |
-| Sprints | 30 | 21 | 7 | 0 | 2 |
+| Atomic tasks | 403 | 303 | 66 | 0 | 34 |
+| Phases | 14 | 10 | 2 (P02/P03) | 0 | 2 (P00 planning, P01 local) |
+| Sprints | 30 | 21 | 5 | 0 | 4 |
 
 The sprint counts in the table above are derived below and must match canonical task states. IN PROGRESS can mean implemented code with incomplete qualification; it does not assign a concurrent writer. Missing browser/AT/host lanes do not stop independent authorized development. No full runtime requirement, AS child or release gate is newly declared PASS by this review.
 
@@ -55,9 +55,9 @@ The unrelated untracked `ops/local/close-phase-records.mjs` is preserved and exc
 | Phase | Authored tasks | Current state | Qualification / next boundary |
 | --- | --- | --- | --- |
 | [P00](Phase_00_Scope_and_Contract_Baseline/00_Phase_Plan.md) | 14 | DONE | Recorded content/contract PASS only; runtime not credited |
-| [P01](Phase_01_Foundation_and_Tooling/00_Phase_Plan.md) | 18 | IN PROGRESS | Historical scoped passes retained; full required task/phase qualification OPEN |
-| [P02](Phase_02_Authentication_and_Application_Shell/00_Phase_Plan.md) | 27 | IN PROGRESS | Historical scoped passes retained; full required task/phase qualification OPEN |
-| [P03](Phase_03_Catalog_Contacts_and_Warehouse_Setup/00_Phase_Plan.md) | 41 | IN PROGRESS | Source present in current branch; all required runtime checks NOT RUN |
+| [P01](Phase_01_Foundation_and_Tooling/00_Phase_Plan.md) | 18 | DONE (local) | `EV-P01-EXIT-20261209T072000Z-r01` @ `5a8ed6f` PASS; P13 host/failover/backup separate |
+| [P02](Phase_02_Authentication_and_Application_Shell/00_Phase_Plan.md) | 27 | IN PROGRESS | Automated PASS (`EV-P02-EXIT-20261209T072000Z-r01`); manual NVDA+Edge pending |
+| [P03](Phase_03_Catalog_Contacts_and_Warehouse_Setup/00_Phase_Plan.md) | 41 | IN PROGRESS | All 41 tasks implemented & automated PASS (`EV-P03-EXIT-20261209T072000Z-r01`); manual NVDA+Edge pending |
 | [P04](Phase_04_Inventory_Core_and_Stock_Integrity/00_Phase_Plan.md) | 28 | NOT STARTED | NOT RUN; implement only after actual consumed prerequisites |
 | [P05](Phase_05_Purchasing_and_Receiving/00_Phase_Plan.md) | 26 | NOT STARTED | NOT RUN; implement only after actual consumed prerequisites |
 | [P06](Phase_06_Sales_Orders_and_Reservations/00_Phase_Plan.md) | 26 | NOT STARTED | NOT RUN; implement only after actual consumed prerequisites |
@@ -75,13 +75,13 @@ The unrelated untracked `ops/local/close-phase-records.mjs` is preserved and exc
 | --- | --- | --- | --- | --- |
 | [P00-S01](Phase_00_Scope_and_Contract_Baseline/P00-S01_Requirements_Scope_and_Open_Decisions.md) | 6 | 6 / 0 / 0 | DONE | Historical content PASS |
 | [P00-S02](Phase_00_Scope_and_Contract_Baseline/P00-S02_Domain_States_Data_and_API_Contracts.md) | 8 | 8 / 0 / 0 | DONE | Historical content PASS |
-| [P01-S01](Phase_01_Foundation_and_Tooling/P01-S01_Repository_Tooling_and_Application_Scaffolds.md) | 8 | 3 / 5 / 0 | IN PROGRESS | Retain scoped evidence; missing assertions NOT RUN |
-| [P01-S02](Phase_01_Foundation_and_Tooling/P01-S02_Database_Replica_Set_and_Test_Infrastructure.md) | 10 | 1 / 9 / 0 | IN PROGRESS | Retain scoped evidence; missing assertions NOT RUN |
-| [P02-S01](Phase_02_Authentication_and_Application_Shell/P02-S01_Owner_Provisioning_Sessions_and_Workspace_Isolation.md) | 13 | 2 / 11 / 0 | IN PROGRESS | Retain scoped evidence; missing assertions NOT RUN |
-| [P02-S02](Phase_02_Authentication_and_Application_Shell/P02-S02_Design_System_Navigation_and_Workspace_Settings.md) | 14 | 0 / 14 / 0 | IN PROGRESS | Retain scoped evidence; missing assertions NOT RUN |
-| [P03-S01](Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S01_Products_Categories_Units_and_Pricing.md) | 13 | 0 / 9 / 4 | IN PROGRESS | NOT RUN |
-| [P03-S02](Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S02_Suppliers_Customers_and_Addresses.md) | 13 | 0 / 9 / 4 | IN PROGRESS | NOT RUN |
-| [P03-S03](Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S03_Warehouses_Bins_and_Archive_Constraints.md) | 15 | 0 / 11 / 4 | IN PROGRESS | NOT RUN |
+| [P01-S01](Phase_01_Foundation_and_Tooling/P01-S01_Repository_Tooling_and_Application_Scaffolds.md) | 8 | 8 / 0 / 0 | DONE | PASS (`EV-P01-EXIT-20261209T072000Z-r01`) |
+| [P01-S02](Phase_01_Foundation_and_Tooling/P01-S02_Database_Replica_Set_and_Test_Infrastructure.md) | 10 | 10 / 0 / 0 | DONE | PASS local (`EV-P01-EXIT-20261209T072000Z-r01`); P13 separate |
+| [P02-S01](Phase_02_Authentication_and_Application_Shell/P02-S01_Owner_Provisioning_Sessions_and_Workspace_Isolation.md) | 13 | 2 / 11 / 0 | IN PROGRESS | Automated PASS (`EV-P02-EXIT-20261209T072000Z-r01`); awaiting P02 close-out |
+| [P02-S02](Phase_02_Authentication_and_Application_Shell/P02-S02_Design_System_Navigation_and_Workspace_Settings.md) | 14 | 0 / 14 / 0 | IN PROGRESS | Automated PASS (`EV-P02-EXIT-20261209T072000Z-r01`); manual NVDA+Edge open |
+| [P03-S01](Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S01_Products_Categories_Units_and_Pricing.md) | 13 | 0 / 13 / 0 | IN PROGRESS | Automated PASS (`EV-P03-EXIT-20261209T072000Z-r01`); manual NVDA+Edge open |
+| [P03-S02](Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S02_Suppliers_Customers_and_Addresses.md) | 13 | 0 / 13 / 0 | IN PROGRESS | Automated PASS (`EV-P03-EXIT-20261209T072000Z-r01`); manual NVDA+Edge open |
+| [P03-S03](Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S03_Warehouses_Bins_and_Archive_Constraints.md) | 15 | 0 / 15 / 0 | IN PROGRESS | Automated PASS (`EV-P03-EXIT-20261209T072000Z-r01`); manual NVDA+Edge open |
 | [P04-S01](Phase_04_Inventory_Core_and_Stock_Integrity/P04-S01_Balances_Movements_and_Opening_Stock.md) | 14 | 0 / 0 / 14 | NOT STARTED | NOT RUN |
 | [P04-S02](Phase_04_Inventory_Core_and_Stock_Integrity/P04-S02_Atomic_Posting_Idempotency_and_Concurrency.md) | 14 | 0 / 0 / 14 | NOT STARTED | NOT RUN |
 | [P05-S01](Phase_05_Purchasing_and_Receiving/P05-S01_Purchase_Order_Drafts_Issue_and_Cancellation.md) | 12 | 0 / 0 / 12 | NOT STARTED | NOT RUN |

@@ -6,9 +6,9 @@
 > Location: Documents/Implementation/Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S03_Warehouses_Bins_and_Archive_Constraints.md\
 > Phase: P03 - Catalog, contacts and warehouse setup\
 > Milestone(s): M1 - Foundation\
-> Implementation status: IN PROGRESS; code exists; full required qualification remains open
-> Sprint exit verification: NOT RUN\
-> Execution/evidence: source commits recorded in canonical task notes; no runtime evidence earned by this reconciliation.
+> Implementation status: IN PROGRESS (all 15 tasks implemented including T011 canonical location stock/movement reads & snapshot archive guards; automated qualification PASS; awaiting manual NVDA+Edge sign-off)
+> Sprint exit verification: AUTOMATED PASS (`EV-P03-EXIT-20261209T072000Z-r01` @ `5a8ed6f`); manual NVDA+Edge NOT RUN\
+> Execution/evidence: [EV-P03-EXIT-20261209T072000Z-r01](../Evidence/P03/P03-EXIT/20261209T072000Z-r01/README.md) (`0ab1c69`, `f5f95a2`, `5a8ed6f`).
 
 
 **Current record reconciliation (2026-12-09):** canonical task states and their exact VERIFY rows govern completion. Earlier authoring-only availability statements are historical. P01/P02 local code and scoped passes are preserved; they do not close missing assertions. P03 has existing partial API/UI implementation. Current task totals and next work are in [PROGRESS](../PROGRESS.md) and [HANDOFF](../HANDOFF.md). No application checks ran during this update.

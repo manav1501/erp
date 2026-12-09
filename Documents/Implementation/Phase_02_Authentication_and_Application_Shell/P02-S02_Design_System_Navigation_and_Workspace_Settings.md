@@ -6,9 +6,9 @@
 > Location: Documents/Implementation/Phase_02_Authentication_and_Application_Shell/P02-S02_Design_System_Navigation_and_Workspace_Settings.md\
 > Phase: P02\
 > Milestone(s): M1 - Foundation\
-> Implementation status: IN PROGRESS; code exists; full required qualification remains open
-> Sprint exit verification: NOT RUN\
-> Execution/evidence: [Scoped same-origin browser and keyboard checks](../Evidence/P02/P02-S02-T013/20261208T063624Z-r01/README.md). Manual AT and the full sprint exit remain open.
+> Implementation status: IN PROGRESS (automated qualification PASS; awaiting manual NVDA+Edge sign-off)
+> Sprint exit verification: AUTOMATED PASS (`EV-P02-EXIT-20261209T072000Z-r01` @ `5a8ed6f`); manual NVDA+Edge NOT RUN\
+> Execution/evidence: [EV-P02-EXIT-20261209T072000Z-r01](../Evidence/P02/P02-EXIT/20261209T072000Z-r01/README.md). All automated browser/keyboard/unit/integration checks PASS; manual NVDA+Edge awaits user sign-off.
 
 
 **Current record reconciliation (2026-12-09):** canonical task states and their exact VERIFY rows govern completion. Earlier authoring-only availability statements are historical. P01/P02 local code and scoped passes are preserved; they do not close missing assertions. P03 has existing partial API/UI implementation. Current task totals and next work are in [PROGRESS](../PROGRESS.md) and [HANDOFF](../HANDOFF.md). No application checks ran during this update.

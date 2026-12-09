@@ -4,7 +4,7 @@
 > Document version: 1.0.0\
 > Date: 2026-12-03 (Asia/Calcutta)\
 > Location: Documents/37_Requirements_Traceability_Matrix.md\
-> Status: all planned task routes BOUND; actual source/assertion/evidence qualification remains partial and OPEN.
+> Status: all planned task routes BOUND; P01 local evidence PASS (`EV-P01-EXIT-20261209T072000Z-r01`); P02 & P03 automated evidence PASS (`EV-P02-EXIT-20261209T072000Z-r01`, `EV-P03-EXIT-20261209T072000Z-r01`), manual NVDA+Edge & P04–P13 OPEN.
 
 ## 1. Purpose, authority and inspected baseline
 

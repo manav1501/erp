@@ -86,8 +86,8 @@ There are seven stable records: BLK-001 and BLK-002 are RESOLVED in their stated
 
 | Field | Current record |
 | --- | --- |
-| Status / last reviewed | OPEN (remaining qualification); local readiness retained; 2026-12-09 (Asia/Calcutta) |
-| Exact remaining condition / resolved scope | Historical P01 records observe Node24.22.1/pnpm10.34.5, Argon2, workspace builds, MongoDB8.0.38 Docker replica set, constraints, adapter and selected Core transaction tests. Several exact canonical P01 VERIFY rows remain unrun/unbound; these cannot inherit whole-task PASS from an aggregate run. Actual Linux/provider/native/failover qualifications remain separate. |
+| Status / last reviewed | RESOLVED (local P01 scope @ `5a8ed6f`); P13 Linux/provider/failover remains separate; 2026-12-09 (Asia/Calcutta) |
+| Exact remaining condition / resolved scope | `EV-P01-EXIT-20261209T072000Z-r01` confirms Node 24.22.1/pnpm 10.34.5, Argon2, workspace lint/typecheck/build, 64/64 unit tests, 20/20 real replica-set integration tests on Docker MongoDB 8.0.38 `stockroom-local`, and 5-browser Playwright E2E green. P01 local scope is DONE. Actual Linux/provider/native/failover qualifications remain P13. |
 | Affected owner/task/gate | DEC-020/021/022; P01-S01/S02 canonical task rows; P13-S01 toolchain/host qualification; SG-02/SG-07. |
 | Observed proof and limits | Evidence/P01 retains local observations and original limitations; full required per-task coverage remains open. No DB, install, process or test action performed here. |
 | Resolution / next action | Use the existing locally evidenced harness for dependency-ready development. When qualification is assigned, bind exact assertions or run missing checks at their real layer. Do not repeat a blanket local-complete claim or treat Docker observations as host acceptance. |

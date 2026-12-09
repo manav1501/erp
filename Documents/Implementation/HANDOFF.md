@@ -1,49 +1,32 @@
 # Stockroom Session Handoff
 
 > Updated: 2026-12-09 (Asia/Calcutta)\
-> Stage: P03 partial implementation; P01/P02 required qualification remains open\
-> Release: OPEN; no application checks run by this documentation reconciliation
+> Stage: P01 DONE (local scope); P02 & P03 automated qualification PASS, awaiting manual NVDA+Edge sign-off\
+> Release: OPEN; P04–P13 not started
 
 ## 1. Resume here
 
-Continue in the existing `D:\POC\ERP` checkout on `codex/p03-catalog-contacts-locations`. Inspected implementation HEAD is `206a881`; a following documentation commit does not change application behavior. Do not switch to `main` and recreate P03 merely because an older handoff says to start it.
+Branch: `codex/p03-catalog-contacts-locations` @ `5a8ed6f` (plus this evidence/records commit).
+All P03 implementation defects, missing canonical read producers (`P03-S01-T009`, `P03-S02-T009`, `P03-S03-T011`), address-book editor (`P03-S02-T010`), and automated qualification suites across P01–P03 are complete and passing.
 
-Read [PROGRESS](PROGRESS.md), [D37 planned bindings](../37_Requirements_Traceability_Matrix.md#16-current-planned-task-bindings), [blockers](BLOCKERS_AND_OPEN_QUESTIONS.md), [DEC-022](DECISIONS_LOG.md#dec-022), the P03 phase and the assigned canonical sprint. Root development-first mode remains active. No implementation task is claimed by this update.
-
-## 2. Authority and essential reading
-
-The user requested documentation reconciliation only and prohibited application changes. [AGENTS](../../AGENTS.md) governs execution. [AGENT_PROTOCOL](AGENT_PROTOCOL.md) distinguishes implementation from qualification; sprint files own task checkboxes. Cursor plans and the reusable execution prompt are supplementary navigation, not current task/status authority. Existing covered authorization does not require repeat approval.
-
-## 3. Repository and change context
+## 2. Repository and change context
 
 | Field | Inspected state |
 | --- | --- |
-| Branch / source HEAD | `codex/p03-catalog-contacts-locations` / `206a881` |
-| Integration history | `3e9c827` merged P01/P02 into `main`; current P03 branch has subsequent work |
-| Existing P03 commits | `99effc6` product API/contracts; `4f9e13a` contacts; `68af443` warehouse/bin API; `bb3bd4f` frontend; `206a881` Cursor plan |
-| Toolchain | Selected Node 24.22.1 / pnpm 10.34.5; DEC-020/022; no installs performed here |
-| Local DB | Historical Docker-backed `stockroom-local` profile under DEC-021; no connection or health check performed here |
-| Unrelated work | Untracked `ops/local/close-phase-records.mjs` preserved, unexecuted and excluded from documentation changes |
-| Documentation distribution | Previously untracked P04-P07 Cursor plans and P12/P13 plans are included in the documentation changeset; no push or merge authorized/performed |
+| Branch / source HEAD | `codex/p03-catalog-contacts-locations` / `5a8ed6f` |
+| Recent P03 commits | `0ab1c69` (archive snapshot paths, address pointer preservation, `PLAN_LIMIT` context); `f5f95a2` (canonical stock/movement/order/shipment read APIs + UI + address-book editor); `5a8ed6f` (P03 contract/replica-set/component/E2E tests + lint fixes) |
+| Toolchain | Node 24.22.1 / pnpm 10.34.5 (DEC-020) |
+| Local DB | Docker MongoDB 8.0.38 replica set `stockroom-local` on `127.0.0.1:27017` (DEC-021), healthy primary |
+| Automated checks | `pnpm run lint` PASS; `pnpm run typecheck` PASS; `pnpm run build` PASS; `pnpm run test:unit` PASS (64/64); `pnpm run test:integration` PASS (20/20 on replica set); `pnpm run test:e2e` PASS (14/14 across Chromium, Firefox, WebKit, Chrome, Edge) |
+| Unrelated work | Untracked `ops/local/close-phase-records.mjs`, `P08_CURSOR_IMPLEMENTATION_PLAN.md`, `P09_CURSOR_IMPLEMENTATION_PLAN.md` preserved untouched |
 
-## 4. Completed phases (local scope)
+## 3. Completed and recorded evidence
 
-P00 planning retains its recorded content/contract PASS; it proves no application runtime behavior. P01/P02 local source and scoped evidence are retained, but full phase acceptance is IN PROGRESS wherever required assertions or evidence associations remain open. The old DONE(local) close-out does not waive those checks.
+- **Phase 01 (`DONE`, local scope)**: All 18 tasks (`P01-S01-T001..T008`, `P01-S02-T001..T010`) and exits (`P01-EXIT-001..014`) closed as `DONE` / `PASS` with [EV-P01-EXIT-20261209T072000Z-r01](Evidence/P01/P01-EXIT/20261209T072000Z-r01/README.md). `BLK-004` local P01 scope resolved (P13 Linux/host/failover remains separate).
+- **Phase 02 (Automated `PASS`)**: Bound to [EV-P02-EXIT-20261209T072000Z-r01](Evidence/P02/P02-EXIT/20261209T072000Z-r01/README.md). Only manual NVDA + Edge sign-off remains open before closing P02 `DONE`.
+- **Phase 03 (Automated `PASS`)**: All 41 tasks implemented and bound to [EV-P03-EXIT-20261209T072000Z-r01](Evidence/P03/P03-EXIT/20261209T072000Z-r01/README.md). Only manual NVDA + Edge sign-off remains open before closing P03 `DONE` and merging `codex/p03-catalog-contacts-locations` into `main`.
 
-Historical evidence remains under `Evidence/P01/` and `Evidence/P02/`, including [P02 API](Evidence/P02/P02-S01-T012/20261208T062707Z-r01/README.md) and [browser/keyboard](Evidence/P02/P02-S02-T013/20261208T063624Z-r01/README.md). Read their exact revision, layer and limitations before reuse; no test result is refreshed by this handoff.
+## 4. Exact next action
 
-## 5. Remaining open
-
-- Complete the actual remaining P03 domain/read/guard/UI behavior against its canonical tasks; source presence alone is partial implementation. Canonical product stock/movement reads P03-S01-T009, contact-related order/shipment reads P03-S02-T009 and location stock/movement reads P03-S03-T011 remain NOT STARTED; inspected master CRUD pages do not supply them.
-- Keep every unrun task/phase assertion open. Current desktop Firefox and manual NVDA+Edge remain NOT RUN; selected automated browser lanes do not replace them.
-- Bind actual tests/assertions/source context to the planned D37 routes when qualification is assigned.
-- Keep actual hosting/Atlas/proxy/TLS/CSV/native qualification, backup custody/clean restore/security/tail reconciliation and measured recovery objectives under P13, NOT RUN.
-- Use the current provisional remaining-work forecast, not the historical D001-D105 sequence as an elapsed/calendar promise.
-
-## 6. Exact next action
-
-Inspect P03-S01-T001 readiness and existing product service/routes/contracts/pages, then select the first genuinely unmet P03 development task within the user's next assignment. Related P03 task states are IN PROGRESS; qualification-only work remains unrun. Reuse existing modules and preserve current source. Do not scaffold P03 again, run posting/seed/reset operations, or close acceptance from this documentation review.
-
-## 7. Documentation reconciliation validation
-
-Content/identifier/dependency/link/status checks passed on 2026-12-09: all 403 task identities and 1,246 dependency edges preserved, all 311 planned obligation routes and 403 reverse task routes bound, no DONE task with required NOT RUN/FAIL rows, and existing task-level verification results unchanged. Current counts are 20 DONE / 68 IN PROGRESS / 315 NOT STARTED. Application code/tests/configuration/scripts are unchanged; no application suites or browser/AT/host/recovery checks ran. The documentation changeset includes the previously untracked planning files; the unrelated ops script remains untracked and untouched.
+1. User completes the brief manual NVDA + Edge screen-reader verification checklist (login, private shell/navigation, workspace settings, product/contact+address/warehouse+bin forms and archive dialogs).
+2. Upon user confirmation, record manual NVDA + Edge evidence under `Evidence/P02/` and `Evidence/P03/`, mark P02 and P03 `DONE` in all owning records, and run `git checkout main && git merge codex/p03-catalog-contacts-locations -m "merge(P03): catalog, contacts and warehouse setup"` (leaving `ops/local/close-phase-records.mjs` untouched and keeping the phase branch intact).

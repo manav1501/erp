@@ -6,9 +6,9 @@
 > Location: Documents/Implementation/Phase_02_Authentication_and_Application_Shell/P02-S01_Owner_Provisioning_Sessions_and_Workspace_Isolation.md\
 > Phase: P02\
 > Milestone(s): M1 - Foundation\
-> Implementation status: IN PROGRESS; code exists; full required qualification remains open
-> Sprint exit verification: NOT RUN in full; scoped local checks PASS\
-> Execution/evidence: [Integrated local run: 6 files, 17 tests PASS](../Evidence/P02/P02-S01-T012/20261208T070400Z-r01/README.md). See the task records for covered assertions and outstanding local acceptance.
+> Implementation status: IN PROGRESS (automated qualification PASS; awaiting P02 manual NVDA+Edge phase close-out)
+> Sprint exit verification: AUTOMATED PASS (`EV-P02-EXIT-20261209T072000Z-r01` @ `5a8ed6f`)\
+> Execution/evidence: [EV-P02-EXIT-20261209T072000Z-r01](../Evidence/P02/P02-EXIT/20261209T072000Z-r01/README.md) (64/64 unit, 20/20 replica-set integration, 5-browser E2E PASS).
 
 
 **Current record reconciliation (2026-12-09):** canonical task states and their exact VERIFY rows govern completion. Earlier authoring-only availability statements are historical. P01/P02 local code and scoped passes are preserved; they do not close missing assertions. P03 has existing partial API/UI implementation. Current task totals and next work are in [PROGRESS](../PROGRESS.md) and [HANDOFF](../HANDOFF.md). No application checks ran during this update.
