@@ -14,7 +14,7 @@ import {
   text,
   when,
 } from '../../../infrastructure/database/definitions.js';
-import { source } from '../../inventory/models/databaseSnapshots.js';
+import { source, sourceIdentity } from '../../inventory/models/databaseSnapshots.js';
 
 const { workspaceId: _scope, ...root } = mutable;
 void _scope;
@@ -45,6 +45,7 @@ export const workspaceDefinition = defineCollection(
     currencyControlRevision: revision,
   },
   [
+    when(ne('$currencyLock', null), sourceIdentity('$currencyLock.source')),
     when(ne('$lastPlanChange', null), {
       $and: [
         ne('$lastPlanChange.from', '$lastPlanChange.to'),

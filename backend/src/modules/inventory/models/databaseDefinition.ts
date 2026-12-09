@@ -26,7 +26,7 @@ import {
   text,
   when,
 } from '../../../infrastructure/database/definitions.js';
-import { bin, product, source, stamp, warehouse } from './databaseSnapshots.js';
+import { bin, product, source, sourceIdentity, stamp, warehouse } from './databaseSnapshots.js';
 
 export const balanceDefinition = defineCollection(
   'stock_balances',
@@ -118,6 +118,7 @@ export const movementDefinition = defineCollection(
     postedAt: date,
   },
   [
+    sourceIdentity('$source'),
     ne('$quantityDelta', 0),
     eq('$bin.warehouseId', '$warehouse.warehouseId'),
     eq('$postedAt', '$createdAt'),
@@ -236,6 +237,7 @@ export const operationDefinition = defineCollection(
     ),
   },
   [
+    sourceIdentity('$source'),
     eq('$acceptedAt', '$createdAt'),
     distinct('$result.movementIds'),
     distinct('$result.reservationIds'),

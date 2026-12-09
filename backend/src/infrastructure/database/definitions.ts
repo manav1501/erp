@@ -135,6 +135,12 @@ export const when = (condition: unknown, yes: unknown, no: unknown = true): Docu
 });
 export const isNull = (value: unknown) => eq(value, null);
 export const present = (value: unknown) => ne(value, null);
+export const idReference = (prefix: string, id: string) => ({
+  $concat: [
+    prefix + '-',
+    { $toUpper: { $convert: { input: id, to: 'string', onError: '', onNull: '' } } },
+  ],
+});
 export const withinMinor = (value: unknown) => ({ $lte: [value, decimal(9_000_000_000_000)] });
 export const lineIdentity = [
   distinct('$lines', '$$item.lineId'),
@@ -170,6 +176,16 @@ export function defineCollection(
   conditions: Document[] = [],
   indexes: IndexDefinition[] = [],
 ): CollectionDefinition {
+  const referencePrefixes: Record<string, string> = {
+    purchase_orders: 'PO',
+    receipts: 'RC',
+    sales_orders: 'SO',
+    shipments: 'SH',
+    transfers: 'TR',
+    stock_counts: 'CT',
+  };
+  if (referencePrefixes[name])
+    conditions = [...conditions, eq('$reference', idReference(referencePrefixes[name], '$_id'))];
   conditions = [...conditions, { $lte: [{ $bsonSize: '$$ROOT' }, 1_048_576] }];
   const validator = conditions.length
     ? { $and: [{ $jsonSchema: object(properties) }, { $expr: and(...conditions) }] }

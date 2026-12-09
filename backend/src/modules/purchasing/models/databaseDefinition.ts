@@ -12,6 +12,7 @@ import {
   every,
   flatten,
   isNull,
+  idReference,
   lineAmounts,
   lineIdentity,
   minor,
@@ -153,6 +154,7 @@ export const receiptDefinition = defineCollection(
     distinct(placements, '$$item.placementId'),
     { $lte: [size(placements), 200] },
     eq('$postedAt', '$createdAt'),
+    eq('$purchaseOrderReference', idReference('PO', '$purchaseOrderId')),
     every(
       '$lines',
       and(

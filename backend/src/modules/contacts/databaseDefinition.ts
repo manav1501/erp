@@ -25,7 +25,7 @@ const fields = {
   contactNameKey: nullable(text(512)),
   email: nullable(text(254)),
   emailKey: nullable(text(254)),
-  phone: nullable(text(40, '.*[0-9].*')),
+  phone: nullable({ ...text(40, '.*[0-9].*'), minLength: 3 }),
   addresses: array(object({ ...addressFields, labelKey: text(512) }), 0, 10),
   primaryAddressId: nullable(oid),
 };
