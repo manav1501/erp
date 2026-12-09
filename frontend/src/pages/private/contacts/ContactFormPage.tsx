@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useState, type FormEvent } from 'react';
 import { CountryCodeSchema, type CountryCode } from '@stockroom/contracts';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link, useNavigate, useParams } from 'react-router-dom';
@@ -81,37 +81,35 @@ export function ContactFormPage({ family, mode }: { family: Family; mode: 'creat
       family === 'suppliers' ? api.getSupplier(id!, signal) : api.getCustomer(id!, signal),
   });
 
-  useEffect(() => {
-    if (mode === 'edit' && existing.data?.data) {
-      const row = existing.data.data;
-      setRevision(row.revision);
-      const addresses: AddressDraft[] = row.addresses.map((addr) => ({
-        localId: addr.addressId,
-        addressId: addr.addressId,
-        clientKey: null,
-        label: addr.label,
-        recipient: addr.recipient ?? '',
-        line1: addr.line1,
-        line2: addr.line2 ?? '',
-        city: addr.city ?? '',
-        region: addr.region ?? '',
-        postalCode: addr.postalCode ?? '',
-        country: addr.country,
-      }));
-      setFields({
-        businessName: row.businessName,
-        contactName: row.contactName ?? '',
-        email: row.email ?? '',
-        phone: row.phone ?? '',
-        addresses,
-        primaryKey: row.primaryAddressId ?? '',
-        shippingKey:
-          'defaultShippingAddressId' in row && typeof row.defaultShippingAddressId === 'string'
-            ? row.defaultShippingAddressId
-            : '',
-      });
-    }
-  }, [mode, existing.data]);
+  if (mode === 'edit' && existing.data?.data && revision !== existing.data.data.revision) {
+    const row = existing.data.data;
+    setRevision(row.revision);
+    const addresses: AddressDraft[] = row.addresses.map((addr) => ({
+      localId: addr.addressId,
+      addressId: addr.addressId,
+      clientKey: null,
+      label: addr.label,
+      recipient: addr.recipient ?? '',
+      line1: addr.line1,
+      line2: addr.line2 ?? '',
+      city: addr.city ?? '',
+      region: addr.region ?? '',
+      postalCode: addr.postalCode ?? '',
+      country: addr.country,
+    }));
+    setFields({
+      businessName: row.businessName,
+      contactName: row.contactName ?? '',
+      email: row.email ?? '',
+      phone: row.phone ?? '',
+      addresses,
+      primaryKey: row.primaryAddressId ?? '',
+      shippingKey:
+        'defaultShippingAddressId' in row && typeof row.defaultShippingAddressId === 'string'
+          ? row.defaultShippingAddressId
+          : '',
+    });
+  }
 
   const addAddress = () => {
     if (fields.addresses.length >= 10) return;
@@ -158,7 +156,8 @@ export function ContactFormPage({ family, mode }: { family: Family; mode: 'creat
       const token = await access.token();
       const nullable = (value: string) => (value.trim() ? value : null);
       const addresses = fields.addresses.map((addr) => ({
-        ...(addr.addressId ? { addressId: addr.addressId } : { clientKey: addr.clientKey! }),
+        addressId: addr.addressId,
+        clientKey: addr.addressId ? null : addr.clientKey!,
         label: addr.label,
         recipient: nullable(addr.recipient),
         line1: addr.line1,

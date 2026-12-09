@@ -9,7 +9,7 @@ import type {
   MovementSummary,
   MovementType,
 } from '@stockroom/contracts';
-import { Long, ObjectId, type ClientSession, type Db } from 'mongodb';
+import { ObjectId, type ClientSession, type Db, type Long } from 'mongodb';
 import { ApiProblem } from '../../http/apiResponse.js';
 import type { AccessDependencies } from '../auth/accessRoutes.js';
 import type { StoredActor } from '../auth/ownerRepository.js';

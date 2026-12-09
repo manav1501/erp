@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useState, type FormEvent } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useAccess } from '../../../app/providers/AccessContext';
@@ -24,15 +24,13 @@ export function WarehouseFormPage({ mode }: { mode: 'create' | 'edit' }) {
     queryFn: ({ signal }) => api.getWarehouse(warehouseId!, signal),
   });
 
-  useEffect(() => {
-    if (mode === 'edit' && existing.data?.data) {
-      const row = existing.data.data;
-      setCode(row.code);
-      setName(row.name);
-      setDescription(row.description ?? '');
-      setRevision(row.revision);
-    }
-  }, [mode, existing.data]);
+  if (mode === 'edit' && existing.data?.data && revision !== existing.data.data.revision) {
+    const row = existing.data.data;
+    setCode(row.code);
+    setName(row.name);
+    setDescription(row.description ?? '');
+    setRevision(row.revision);
+  }
 
   const save = useMutation({
     mutationFn: async () => {

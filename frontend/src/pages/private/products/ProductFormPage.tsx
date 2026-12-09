@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useState, type FormEvent } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { ProductCreateSchema, type Product } from '@stockroom/contracts';
@@ -56,12 +56,10 @@ export function ProductFormPage({ mode }: { mode: 'create' | 'edit' }) {
   const [issues, setIssues] = useState<FormIssue[]>([]);
   const [outcome, setOutcome] = useState<string | null>(null);
 
-  useEffect(() => {
-    if (mode === 'edit' && existing.data?.data) {
-      setBaseline(existing.data.data);
-      setFields(fieldsFrom(existing.data.data));
-    }
-  }, [mode, existing.data]);
+  if (mode === 'edit' && existing.data?.data && baseline?.revision !== existing.data.data.revision) {
+    setBaseline(existing.data.data);
+    setFields(fieldsFrom(existing.data.data));
+  }
 
   const save = useMutation({
     mutationFn: async () => {

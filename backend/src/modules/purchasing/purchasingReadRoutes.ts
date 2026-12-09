@@ -11,7 +11,7 @@ import {
   type ReceiptHistoryAppliedQuery,
 } from '@stockroom/contracts';
 import type { RequestHandler, Router } from 'express';
-import { Long, ObjectId } from 'mongodb';
+import { ObjectId, type Long } from 'mongodb';
 import { listSuccess, methods, pageMeta, queryInput } from '../../http/apiResponse.js';
 import type { AccessDependencies, mountAccessRoutes } from '../auth/accessRoutes.js';
 import type { StoredActor } from '../auth/ownerRepository.js';
