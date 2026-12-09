@@ -198,6 +198,8 @@ For each implementation task:
 4. Update the owning sprint task, phase summary, `PROGRESS.md`, affected specifications and document 37's traceability bindings as applicable.
 5. Record evidence and the next action in the existing control files. Continue dependency-ready work within the user's authorized scope.
 
+**Progress sync (all agents):** Every task, VERIFY, exit or blocker change updates the owning records in the same session, and `PROGRESS.md`'s checkbox view is generated from them by `node ops/progress/progress-sync.mjs --write`; `--check` must report `Errors: 0` before completion is claimed. Companion Cursor rule: `.cursor/rules/progress-sync.mdc` (`alwaysApply: true`).
+
 Use `NOT STARTED`, `IN PROGRESS`, `BLOCKED` and `DONE` consistently. Check a task only when its implementation and required verification pass. Use `PASS`, `FAIL` and `NOT RUN` for check results. Documentation authoring alone does not complete application tasks.
 
 Phase completion requires its defined exit checks and reconciled task/requirement records. Passing a task does not prove release readiness. Record a precise blocker while continuing independent work; do not waive required acceptance to make progress percentages green.

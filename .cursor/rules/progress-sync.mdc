@@ -1,0 +1,44 @@
+---
+description: Update every progress record after each task, VERIFY, exit or blocker change under Documents/Implementation, and keep PROGRESS checkboxes generated from the owning records
+alwaysApply: true
+---
+
+# Progress sync after every task change (every agent)
+
+Applies to every agent in this repository, including subagents. Mirrors `AGENTS.md` §10 step 4 and `Documents/Implementation/AGENT_PROTOCOL.md` §10 and §10.1.
+
+The user asked that progress records always be updated when a task finishes. This rule is that explicit request. It overrides the exclusion of HANDOFF/PROGRESS updates in `development-first.mdc` for progress records only. It does not require running test suites that development-first defers.
+
+## When it applies
+
+Any change to a task's status, checkbox, acceptance or VERIFY result, evidence link, sprint or phase exit result, blocker, or traceability binding. This includes completing, reopening, partially verifying or blocking a task, including during ordinary development work.
+
+## Same-change updates
+
+Make these in the same working session as the task change, and commit them with that task (`task-wise-commits.mdc`):
+
+1. Owning sprint file `Documents/Implementation/Phase_XX_*/PXX-SYY_*.md`: the task block's `Task status`, `Required verification`, `Execution/evidence`, and the `- [ ]` / `- [x]` line; each changed VERIFY row's `Actual result` and evidence link; the sprint `> Implementation status:` header.
+2. Sprint exit rows (`PXX-SYY-EXIT-nnn`) when their basis changed.
+3. Phase plan `00_Phase_Plan.md`: the `> Implementation status:` header, the sprint table row, and phase exit rows (`PXX-EXIT-nnn`) when their basis changed.
+4. Run `node ops/progress/progress-sync.mjs --write` from the repository root. It regenerates the derived regions of `Documents/Implementation/PROGRESS.md` (sections 2, 5, 6 and 13, the granular checklist) from the records above.
+5. Update the hand-written `PROGRESS.md` sections: 7 (active work and next actions), 8 (known gaps), 9 (verification summary) and 12 (one dated snapshot entry per material change).
+6. `Documents/Implementation/HANDOFF.md`: active phase, sprint and task; completed and remaining work; blockers; exact next action; counts that match `PROGRESS.md`.
+7. `BLOCKERS_AND_OPEN_QUESTIONS.md` when a blocker opens, changes or closes; `DECISIONS_LOG.md` for a decision.
+8. `Documents/37_Requirements_Traceability_Matrix.md` bindings for the requirement rows the changed VERIFY rows cover.
+9. Evidence for any PASS: `Documents/Implementation/Evidence/PXX/PXX-SYY-TNNN/<UTC>-rNN/README.md`, following the Evidence README. Use the real UTC time of the run (for example `[DateTime]::UtcNow.ToString('yyyyMMddTHHmmssZ')`), not an estimate.
+
+## Checklist rules
+
+- `PROGRESS.md` checkboxes are generated. Do not tick or untick them by hand. Change the owning record and run `--write`.
+- `--check` enforces these rules and exits with code 1 on any error:
+  - A VERIFY row may be `PASS` only if its evidence cell links an existing per-task folder for that same task, with a run timestamp. Integrated runs of another task, placeholder paths (`TNNx`), spec anchors and prose are not evidence. Use `NOT RUN` with the reason instead.
+  - A task is DONE only when its status is DONE, its checkbox is `[x]` and every VERIFY row is PASS. Otherwise it is IN PROGRESS or NOT STARTED.
+  - A sprint is DONE only when all its tasks are DONE and all its exit rows are PASS. A phase is DONE only when all its sprints and tasks are DONE and all its phase exit rows are PASS.
+  - Sprint and phase header states must match the derived states.
+
+## Other rules
+
+- A PASS needs an actual run or inspection recorded in the evidence folder. Aggregate phase observations are supporting only (`AGENT_PROTOCOL.md` §10.1). Do not mark PASS from prose, a planned command or a screenshot slot.
+- When a task is reopened, change every VERIFY row whose claim no longer holds to `NOT RUN`, and say why in the result cell. Do not leave PASS rows that describe a superseded state.
+- Before reporting a task or phase as complete, run `node ops/progress/progress-sync.mjs --check` and report `Errors: 0`. If it reports an error, fix the owning record. Do not suppress or edit around the check.
+- If a required check cannot run, keep the row `NOT RUN`, state the reason, and keep the task IN PROGRESS.
