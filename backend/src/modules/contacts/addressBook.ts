@@ -40,6 +40,8 @@ export function resolveAddressBook(input: {
   addresses: AddressInput[];
   primaryAddressRef?: AddressRef | undefined;
   shippingAddressRef?: AddressRef | undefined;
+  currentPrimaryAddressId?: ObjectId | null | undefined;
+  currentDefaultShippingAddressId?: ObjectId | null | undefined;
   requirePrimaryRef: boolean;
   requireShippingRef: boolean;
 }): {
@@ -126,14 +128,38 @@ export function resolveAddressBook(input: {
     });
   }
 
-  const resolveRef = (ref: AddressRef | undefined, path: string, required: boolean): ObjectId | null => {
+  const resolveRef = (
+    ref: AddressRef | undefined,
+    currentId: ObjectId | null | undefined,
+    path: string,
+    required: boolean,
+  ): ObjectId | null => {
     if (ref === undefined) {
       if (required) {
         throw new ApiProblem(422, 'INPUT_INVALID', 'An address reference is required.', null, 'notAdmitted', [
           { path, code: 'REQUIRED', message: 'Provide or clear the address reference.', lineId: null },
         ]);
       }
-      return null;
+      if (!currentId) return null;
+      const retained = addresses.find((row) => row.addressId.equals(currentId));
+      if (!retained) {
+        throw new ApiProblem(
+          422,
+          'RELATIONSHIP_INVALID',
+          'The current selected address was removed from the book.',
+          null,
+          'notAdmitted',
+          [
+            {
+              path,
+              code: 'RELATIONSHIP',
+              message: 'Choose another address or explicitly clear this pointer.',
+              lineId: null,
+            },
+          ],
+        );
+      }
+      return retained.addressId;
     }
     if (ref === null) return null;
     if (ref.kind === 'existing') {
@@ -158,11 +184,13 @@ export function resolveAddressBook(input: {
     addresses,
     primaryAddressId: resolveRef(
       input.primaryAddressRef,
+      input.currentPrimaryAddressId,
       '/primaryAddressRef',
       input.requirePrimaryRef,
     ),
     defaultShippingAddressId: resolveRef(
       input.shippingAddressRef,
+      input.currentDefaultShippingAddressId,
       '/defaultShippingAddressRef',
       input.requireShippingRef,
     ),

@@ -185,15 +185,17 @@ function patchContactCore(
             const args: Parameters<typeof resolveAddressBook>[0] = {
               previous: contact.addresses,
               addresses: patch.addresses,
-              primaryAddressRef: patch.primaryAddressRef ?? null,
-              requirePrimaryRef: true,
-              requireShippingRef: family === 'customer',
+              currentPrimaryAddressId: contact.primaryAddressId,
+              currentDefaultShippingAddressId:
+                'defaultShippingAddressId' in contact ? contact.defaultShippingAddressId : null,
+              requirePrimaryRef: false,
+              requireShippingRef: false,
             };
-            if (family === 'customer') {
-              args.shippingAddressRef =
-                'defaultShippingAddressRef' in patch
-                  ? (patch.defaultShippingAddressRef ?? null)
-                  : null;
+            if (patch.primaryAddressRef !== undefined) {
+              args.primaryAddressRef = patch.primaryAddressRef;
+            }
+            if (family === 'customer' && 'defaultShippingAddressRef' in patch && patch.defaultShippingAddressRef !== undefined) {
+              args.shippingAddressRef = patch.defaultShippingAddressRef;
             }
             return args;
           })(),

@@ -17,7 +17,7 @@ export async function observeContactBlockers(
   if (family === 'supplier') {
     const filter = {
       workspaceId: contact.workspaceId,
-      supplierId: contact._id,
+      'supplier.partyId': contact._id,
       status: { $in: ['draft', 'issued', 'partiallyReceived'] },
     };
     const count = await db
@@ -40,7 +40,7 @@ export async function observeContactBlockers(
 
   const soFilter = {
     workspaceId: contact.workspaceId,
-    customerId: contact._id,
+    'customer.partyId': contact._id,
     status: { $in: ['draft', 'confirmed', 'picked'] },
   };
   const openSales = await db
@@ -59,29 +59,37 @@ export async function observeContactBlockers(
     blockers.push(group('openSalesOrders', openSales, rows));
     capacity -= rows.length;
   }
-  const reservationFilter = {
-    workspaceId: contact.workspaceId,
-    customerId: contact._id,
-    status: 'active',
-  };
-  const reservations = await db
-    .collection('reservations')
-    .countDocuments(reservationFilter, { session, timeoutMS: remaining() });
-  if (reservations) {
-    const rows = await examples(
-      db,
-      'sales_orders',
-      {
-        workspaceId: contact.workspaceId,
-        customerId: contact._id,
-        status: { $in: ['confirmed', 'picked'] },
-      },
-      'salesOrder' as Ref['kind'],
-      session,
-      remaining,
-      capacity,
+  const customerOrderIds = await db
+    .collection<{ _id: ObjectId }>('sales_orders')
+    .distinct(
+      '_id',
+      { workspaceId: contact.workspaceId, 'customer.partyId': contact._id },
+      { session, timeoutMS: remaining() },
     );
-    blockers.push(group('reservations', reservations, rows));
+  if (customerOrderIds.length > 0) {
+    const reservationFilter = {
+      workspaceId: contact.workspaceId,
+      salesOrderId: { $in: customerOrderIds },
+      status: 'active',
+    };
+    const reservedOrderIds = await db
+      .collection<{ salesOrderId: ObjectId }>('reservations')
+      .distinct('salesOrderId', reservationFilter, { session, timeoutMS: remaining() });
+    if (reservedOrderIds.length > 0) {
+      const rows = await examples(
+        db,
+        'sales_orders',
+        {
+          workspaceId: contact.workspaceId,
+          _id: { $in: reservedOrderIds },
+        },
+        'salesOrder' as Ref['kind'],
+        session,
+        remaining,
+        capacity,
+      );
+      blockers.push(group('reservations', reservedOrderIds.length, rows));
+    }
   }
   return blockers;
 }

@@ -186,6 +186,23 @@ export const AccessProblemSchema = ProblemDetailsSchema.extend({
         lock: CurrencyLockProjectionSchema.nullable(),
         blockers: blockerGroups,
       }),
+      z.strictObject({
+        kind: z.literal('plan'),
+        plan: PlanSchema,
+        activeWarehouses: CountSchema,
+        warehouseLimit: z.union([z.literal(1), z.literal(3)]),
+        requiredPlan: z.literal('pro').nullable(),
+      }),
+      z.strictObject({
+        kind: z.literal('duplicate'),
+        target: TargetRefSchema,
+      }),
+      z.strictObject({
+        kind: z.literal('state'),
+        target: TargetRefSchema,
+        currentStatus: z.string().min(1),
+        allowedActions: z.array(z.string()),
+      }),
     ])
     .nullable(),
 });

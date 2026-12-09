@@ -11,21 +11,21 @@ const OPEN_SOURCES = [
     collection: 'purchase_orders',
     kind: 'purchaseOrder',
     statuses: ['draft', 'issued', 'partiallyReceived'],
-    field: 'warehouseId',
+    field: 'warehouse.warehouseId',
   },
   {
     category: 'openSalesOrders',
     collection: 'sales_orders',
     kind: 'salesOrder',
     statuses: ['draft', 'confirmed', 'picked'],
-    field: 'warehouseId',
+    field: 'warehouse.warehouseId',
   },
   {
     category: 'openCounts',
     collection: 'stock_counts',
     kind: 'stockCount',
     statuses: ['draft', 'reviewed'],
-    field: 'warehouseId',
+    field: 'warehouse.warehouseId',
   },
 ] as const satisfies readonly {
   category: Blocker['category'];
@@ -123,7 +123,7 @@ export async function observeBinBlockers(
       {
         workspaceId: bin.workspaceId,
         status: { $in: ['confirmed', 'picked'] },
-        'allocations.binId': bin._id,
+        'allocations.bin.binId': bin._id,
       },
       'salesOrder',
       session,
@@ -133,9 +133,33 @@ export async function observeBinBlockers(
     blockers.push(group('reservations', reservationCount, rows));
     capacity -= rows.length;
   }
+  const transferFilter = {
+    workspaceId: bin.workspaceId,
+    status: { $in: ['draft', 'inTransit'] },
+    $or: [
+      { 'lines.sourceAllocations.bin.binId': bin._id },
+      { 'lines.destinationPlacements.bin.binId': bin._id },
+    ],
+  };
+  const openTransfers = await db
+    .collection('transfers')
+    .countDocuments(transferFilter, { session, timeoutMS: remaining() });
+  if (openTransfers) {
+    const rows = await examples(
+      db,
+      'transfers',
+      transferFilter,
+      'transfer',
+      session,
+      remaining,
+      capacity,
+    );
+    blockers.push(group('unfinishedTransfers', openTransfers, rows));
+    capacity -= rows.length;
+  }
   const countFilter = {
     workspaceId: bin.workspaceId,
-    binId: bin._id,
+    'bin.binId': bin._id,
     status: { $in: ['draft', 'reviewed'] },
   };
   const openCounts = await db
@@ -146,6 +170,55 @@ export async function observeBinBlockers(
     blockers.push(group('openCounts', openCounts, rows));
   }
   return blockers;
+}
+
+async function stockBlockersForWarehouse(
+  db: Db,
+  workspaceId: ObjectId,
+  warehouseId: ObjectId,
+  session: ClientSession,
+  remaining: () => number,
+  capacity: number,
+): Promise<Blocker[]> {
+  const filter = {
+    workspaceId,
+    warehouseId,
+    $or: [{ onHand: { $gt: Long.ZERO } }, { reserved: { $gt: Long.ZERO } }],
+  };
+  const balances = db.collection<BalanceRow>('stock_balances');
+  const count = await balances.countDocuments(filter, { session, timeoutMS: remaining() });
+  if (count === 0) return [];
+  const rows =
+    capacity === 0
+      ? []
+      : await balances
+          .find(filter, {
+            session,
+            timeoutMS: remaining(),
+            projection: { _id: 1, binId: 1 },
+          })
+          .sort({ binId: 1 })
+          .limit(capacity)
+          .toArray();
+  const bins = rows.length
+    ? await db
+        .collection<{ _id: ObjectId; code: string }>('bins')
+        .find(
+          { workspaceId, _id: { $in: rows.map((row) => row.binId) } },
+          { session, timeoutMS: remaining(), projection: { _id: 1, code: 1 } },
+        )
+        .toArray()
+    : [];
+  const codes = new Map(bins.map((bin) => [bin._id.toHexString(), bin.code]));
+  return [
+    group(
+      'stock',
+      count,
+      rows.map((row) =>
+        target('bin', row.binId, codes.get(row.binId.toHexString()) ?? row.binId.toHexString()),
+      ),
+    ),
+  ];
 }
 
 export async function observeWarehouseBlockers(
@@ -170,17 +243,10 @@ export async function observeWarehouseBlockers(
     blockers.push(group('activeBins', activeBins, rows));
     capacity -= rows.length;
   }
-  const childBins = await binCollection(db)
-    .find(
-      { workspaceId: warehouse.workspaceId, warehouseId: warehouse._id },
-      { session, timeoutMS: remaining(), projection: { _id: 1 } },
-    )
-    .toArray();
-  const binIds = childBins.map((bin) => bin._id);
-  const stock = await stockBlockersForBins(
+  const stock = await stockBlockersForWarehouse(
     db,
     warehouse.workspaceId,
-    binIds,
+    warehouse._id,
     session,
     remaining,
     capacity,
@@ -214,7 +280,10 @@ export async function observeWarehouseBlockers(
   const transferFilter = {
     workspaceId: warehouse.workspaceId,
     status: { $in: ['draft', 'inTransit'] },
-    $or: [{ sourceWarehouseId: warehouse._id }, { destinationWarehouseId: warehouse._id }],
+    $or: [
+      { 'sourceWarehouse.warehouseId': warehouse._id },
+      { 'destinationWarehouse.warehouseId': warehouse._id },
+    ],
   };
   const transfers = await db
     .collection('transfers')

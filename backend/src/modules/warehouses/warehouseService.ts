@@ -91,9 +91,11 @@ export async function createWarehouse(deps: AccessDependencies, req: Request, in
     });
     if (!canAdmitWarehouse(workspace.plan, active)) {
       throw new ApiProblem(403, 'PLAN_LIMIT', 'The active warehouse limit for this plan is reached.', {
-        kind: 'blockers',
-        target: null,
-        groups: [],
+        kind: 'plan',
+        plan: workspace.plan,
+        activeWarehouses: active,
+        warehouseLimit: planEntitlements(workspace.plan).warehouseLimit,
+        requiredPlan: workspace.plan === 'starter' ? 'pro' : null,
       });
     }
     const existing = await findWarehouseByCode(deps.db, workspace._id, input.code, {
