@@ -4,7 +4,10 @@ import { ApiProblem, methods } from './apiResponse.js';
 import { mountAccessRoutes, type AccessDependencies } from '../modules/auth/accessRoutes.js';
 import { mountWorkspaceRoutes } from '../modules/workspaces/settingsRoutes.js';
 import { mountContactRoutes } from '../modules/contacts/contactRoutes.js';
+import { mountInventoryRoutes } from '../modules/inventory/inventoryRoutes.js';
 import { mountProductRoutes } from '../modules/products/productRoutes.js';
+import { mountPurchasingReadRoutes } from '../modules/purchasing/purchasingReadRoutes.js';
+import { mountSalesReadRoutes } from '../modules/sales/salesReadRoutes.js';
 import { mountWarehouseRoutes } from '../modules/warehouses/warehouseRoutes.js';
 
 const demoWrites = [
@@ -72,6 +75,9 @@ export function createRouter(
     mountProductRoutes(router, deps, accessRoutes);
     mountContactRoutes(router, deps, accessRoutes);
     mountWarehouseRoutes(router, deps, accessRoutes);
+    mountInventoryRoutes(router, deps, accessRoutes);
+    mountPurchasingReadRoutes(router, deps, accessRoutes);
+    mountSalesReadRoutes(router, deps, accessRoutes);
   }
   return router;
 }

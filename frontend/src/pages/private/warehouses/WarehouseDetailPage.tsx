@@ -3,6 +3,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link, useParams } from 'react-router-dom';
 import { useAccess } from '../../../app/providers/AccessContext';
 import { ReviewDialog } from '../../../components/ui/ReviewDialog';
+import { StockContextSection } from '../../../features/inventory/StockContextSection';
 import { DeliveryUnknown, RequestProblem } from '../../../lib/api/catalogApi';
 import { useCatalogApi } from '../../../lib/api/useCatalogApi';
 
@@ -103,6 +104,10 @@ export function WarehouseDetailPage() {
           ))}
         </ul>
       )}
+      <StockContextSection
+        warehouseId={row.id}
+        emptySetupHint="No active products or stock balances in this warehouse yet."
+      />
       <ReviewDialog
         open={archiveOpen}
         title={`Archive ${row.code}?`}

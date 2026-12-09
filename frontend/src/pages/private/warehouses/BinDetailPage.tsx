@@ -3,6 +3,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link, useParams } from 'react-router-dom';
 import { useAccess } from '../../../app/providers/AccessContext';
 import { ReviewDialog } from '../../../components/ui/ReviewDialog';
+import { StockContextSection } from '../../../features/inventory/StockContextSection';
 import { DeliveryUnknown, RequestProblem } from '../../../lib/api/catalogApi';
 import { useCatalogApi } from '../../../lib/api/useCatalogApi';
 
@@ -79,6 +80,11 @@ export function BinDetailPage() {
         <dt>Status</dt>
         <dd>{row.status}</dd>
       </dl>
+      <StockContextSection
+        warehouseId={warehouseId!}
+        binId={row.id}
+        emptySetupHint="No active products or stock balances in this bin yet."
+      />
       <ReviewDialog
         open={archiveOpen}
         title={`Archive ${row.code}?`}

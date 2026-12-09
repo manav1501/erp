@@ -8,8 +8,22 @@ import {
   ContactSchema,
   CustomerContactRowSchema,
   CustomerContactSchema,
+  InventoryAppliedQuerySchema,
+  InventoryRowSchema,
+  InventorySummarySchema,
+  MovementAppliedQuerySchema,
+  MovementSchema,
+  MovementSummarySchema,
+  POAppliedQuerySchema,
+  POListRowSchema,
+  PostedReceiptRowSchema,
+  PostedShipmentRowSchema,
   ProductAppliedQuerySchema,
   ProductSchema,
+  ReceiptHistoryAppliedQuerySchema,
+  SOAppliedQuerySchema,
+  SOListRowSchema,
+  ShipmentHistoryAppliedQuerySchema,
   WarehouseAppliedQuerySchema,
   WarehouseSchema,
   WarehouseUsageSummarySchema,
@@ -250,6 +264,61 @@ export function catalogApi(scope: PrivateAccess) {
         `/warehouses/${warehouseId}/bins/${binId}/archive`,
         BinSchema,
         write('POST', body, token),
+      ),
+
+    listInventory: (params: URLSearchParams, signal?: AbortSignal) =>
+      fetchList(
+        '/inventory' + queryString(params),
+        InventoryRowSchema,
+        InventoryAppliedQuerySchema,
+        InventorySummarySchema,
+        scope,
+        signal,
+      ),
+    listMovements: (params: URLSearchParams, signal?: AbortSignal) =>
+      fetchList(
+        '/movements' + queryString(params),
+        MovementSchema,
+        MovementAppliedQuerySchema,
+        MovementSummarySchema,
+        scope,
+        signal,
+      ),
+    listPurchaseOrders: (params: URLSearchParams, signal?: AbortSignal) =>
+      fetchList(
+        '/purchase-orders' + queryString(params),
+        POListRowSchema,
+        POAppliedQuerySchema,
+        z.null(),
+        scope,
+        signal,
+      ),
+    listReceipts: (params: URLSearchParams, signal?: AbortSignal) =>
+      fetchList(
+        '/receipts' + queryString(params),
+        PostedReceiptRowSchema,
+        ReceiptHistoryAppliedQuerySchema,
+        z.null(),
+        scope,
+        signal,
+      ),
+    listSalesOrders: (params: URLSearchParams, signal?: AbortSignal) =>
+      fetchList(
+        '/sales-orders' + queryString(params),
+        SOListRowSchema,
+        SOAppliedQuerySchema,
+        z.null(),
+        scope,
+        signal,
+      ),
+    listShipments: (params: URLSearchParams, signal?: AbortSignal) =>
+      fetchList(
+        '/shipments' + queryString(params),
+        PostedShipmentRowSchema,
+        ShipmentHistoryAppliedQuerySchema,
+        z.null(),
+        scope,
+        signal,
       ),
   };
 }

@@ -23,6 +23,14 @@
     "./locations": {
       "types": "./dist/locations.d.ts",
       "import": "./dist/locations.js"
+    },
+    "./inventory": {
+      "types": "./dist/inventory.d.ts",
+      "import": "./dist/inventory.js"
+    },
+    "./orders": {
+      "types": "./dist/orders.d.ts",
+      "import": "./dist/orders.js"
     }
   },
   "files": [

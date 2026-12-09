@@ -5,6 +5,7 @@ import { useAccess } from '../../../app/providers/AccessContext';
 import { ReviewDialog } from '../../../components/ui/ReviewDialog';
 import { DeliveryUnknown, RequestProblem } from '../../../lib/api/catalogApi';
 import { useCatalogApi } from '../../../lib/api/useCatalogApi';
+import { formatMoney } from '../../../lib/formatters';
 
 type Family = 'suppliers' | 'customers';
 
@@ -17,6 +18,8 @@ export function ContactDetailPage({ family }: { family: Family }) {
   const archiveButton = useRef<HTMLButtonElement>(null);
   const [archiveOpen, setArchiveOpen] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
+  const [orderPage, setOrderPage] = useState(1);
+  const [shipmentPage, setShipmentPage] = useState(1);
   const label = family === 'suppliers' ? 'supplier' : 'customer';
 
   const detail = useQuery({
@@ -32,6 +35,37 @@ export function ContactDetailPage({ family }: { family: Family }) {
       family === 'suppliers'
         ? api.supplierArchivePreview(id!, signal)
         : api.customerArchivePreview(id!, signal),
+  });
+
+  const purchaseOrders = useQuery({
+    queryKey: ['supplier-purchase-orders', access.epoch, id, orderPage],
+    enabled: family === 'suppliers' && Boolean(id) && access.phase === 'private',
+    queryFn: ({ signal }) => {
+      const p = new URLSearchParams({ supplierId: id!, page: String(orderPage) });
+      return api.listPurchaseOrders(p, signal);
+    },
+  });
+
+  const salesOrders = useQuery({
+    queryKey: ['customer-sales-orders', access.epoch, id, orderPage],
+    enabled: family === 'customers' && Boolean(id) && access.phase === 'private',
+    queryFn: ({ signal }) => {
+      const p = new URLSearchParams({ customerId: id!, page: String(orderPage) });
+      return api.listSalesOrders(p, signal);
+    },
+  });
+
+  const shipments = useQuery({
+    queryKey: ['customer-shipments', access.epoch, id, shipmentPage],
+    enabled: family === 'customers' && Boolean(id) && access.phase === 'private',
+    queryFn: ({ signal }) => {
+      const p = new URLSearchParams({
+        view: 'history',
+        customerId: id!,
+        page: String(shipmentPage),
+      });
+      return api.listShipments(p, signal);
+    },
   });
 
   const archive = useMutation({
@@ -59,6 +93,8 @@ export function ContactDetailPage({ family }: { family: Family }) {
   if (detail.isError || !detail.data) return <p role="alert">{label} could not be loaded.</p>;
   const row = detail.data.data;
   const blocked = preview.data?.data.eligible === false;
+  const defaultShippingId =
+    'defaultShippingAddressId' in row ? row.defaultShippingAddressId : null;
 
   return (
     <section className="surface">
@@ -84,17 +120,203 @@ export function ContactDetailPage({ family }: { family: Family }) {
         <dd>{row.phone ?? '—'}</dd>
         <dt>Status</dt>
         <dd>{row.status}</dd>
-        <dt>Addresses</dt>
+        <dt>Current address book</dt>
         <dd>
           {row.addresses.length === 0
             ? 'None'
-            : row.addresses.map((address) => (
-                <div key={address.addressId}>
-                  {address.label}: {address.line1}, {address.country}
-                </div>
-              ))}
+            : row.addresses.map((address) => {
+                const tags: string[] = [];
+                if (row.primaryAddressId === address.addressId) tags.push('Primary');
+                if (defaultShippingId === address.addressId) tags.push('Default shipping');
+                return (
+                  <div key={address.addressId}>
+                    <strong>{address.label}</strong>
+                    {tags.length > 0 ? ` (${tags.join(', ')})` : ''}: {address.line1}
+                    {address.city ? `, ${address.city}` : ''}, {address.country}
+                  </div>
+                );
+              })}
         </dd>
       </dl>
+
+      {family === 'suppliers' && (
+        <section aria-label="Related purchase orders">
+          <h2>Purchase orders (recorded snapshots)</h2>
+          {purchaseOrders.isPending && <p role="status">Loading purchase orders…</p>}
+          {purchaseOrders.isError && <p role="alert">Purchase orders could not be loaded.</p>}
+          {purchaseOrders.data && purchaseOrders.data.data.length === 0 && (
+            <p>No purchase orders recorded for this supplier yet.</p>
+          )}
+          {purchaseOrders.data && purchaseOrders.data.data.length > 0 && (
+            <>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Reference</th>
+                    <th>Status</th>
+                    <th>Warehouse</th>
+                    <th>Expected date</th>
+                    <th>Ordered / Received</th>
+                    <th>Total</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {purchaseOrders.data.data.map((po) => (
+                    <tr key={po.id}>
+                      <td>{po.reference}</td>
+                      <td>{po.status}</td>
+                      <td>{po.warehouse.code}</td>
+                      <td>{po.expectedDate}</td>
+                      <td>
+                        {po.orderedTotal} / {po.receivedTotal}
+                      </td>
+                      <td>{formatMoney(po.totalAmountMinor, po.currency)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              {purchaseOrders.data.meta.page && purchaseOrders.data.meta.page.totalPages > 1 && (
+                <div className="actions">
+                  <button
+                    type="button"
+                    disabled={orderPage <= 1}
+                    onClick={() => setOrderPage((p) => Math.max(1, p - 1))}
+                  >
+                    Previous
+                  </button>
+                  <span>
+                    Page {orderPage} of {purchaseOrders.data.meta.page.totalPages}
+                  </span>
+                  <button
+                    type="button"
+                    disabled={orderPage >= purchaseOrders.data.meta.page.totalPages}
+                    onClick={() => setOrderPage((p) => p + 1)}
+                  >
+                    Next
+                  </button>
+                </div>
+              )}
+            </>
+          )}
+        </section>
+      )}
+
+      {family === 'customers' && (
+        <>
+          <section aria-label="Related sales orders">
+            <h2>Sales orders (recorded snapshots)</h2>
+            {salesOrders.isPending && <p role="status">Loading sales orders…</p>}
+            {salesOrders.isError && <p role="alert">Sales orders could not be loaded.</p>}
+            {salesOrders.data && salesOrders.data.data.length === 0 && (
+              <p>No sales orders recorded for this customer yet.</p>
+            )}
+            {salesOrders.data && salesOrders.data.data.length > 0 && (
+              <>
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Reference</th>
+                      <th>Status</th>
+                      <th>Warehouse</th>
+                      <th>Ship date</th>
+                      <th>Total</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {salesOrders.data.data.map((so) => (
+                      <tr key={so.id}>
+                        <td>{so.reference}</td>
+                        <td>{so.status}</td>
+                        <td>{so.warehouse.code}</td>
+                        <td>{so.shipDate}</td>
+                        <td>{formatMoney(so.totalAmountMinor, so.currency)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+                {salesOrders.data.meta.page && salesOrders.data.meta.page.totalPages > 1 && (
+                  <div className="actions">
+                    <button
+                      type="button"
+                      disabled={orderPage <= 1}
+                      onClick={() => setOrderPage((p) => Math.max(1, p - 1))}
+                    >
+                      Previous
+                    </button>
+                    <span>
+                      Page {orderPage} of {salesOrders.data.meta.page.totalPages}
+                    </span>
+                    <button
+                      type="button"
+                      disabled={orderPage >= salesOrders.data.meta.page.totalPages}
+                      onClick={() => setOrderPage((p) => p + 1)}
+                    >
+                      Next
+                    </button>
+                  </div>
+                )}
+              </>
+            )}
+          </section>
+
+          <section aria-label="Related shipments">
+            <h2>Shipment history (recorded destinations)</h2>
+            {shipments.isPending && <p role="status">Loading shipments…</p>}
+            {shipments.isError && <p role="alert">Shipment history could not be loaded.</p>}
+            {shipments.data && shipments.data.data.length === 0 && (
+              <p>No posted shipments recorded for this customer yet.</p>
+            )}
+            {shipments.data && shipments.data.data.length > 0 && (
+              <>
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Reference</th>
+                      <th>Order</th>
+                      <th>Warehouse</th>
+                      <th>Tracking</th>
+                      <th>Posted</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {shipments.data.data.map((sh) => (
+                      <tr key={sh.id}>
+                        <td>{sh.reference}</td>
+                        <td>{sh.salesOrderReference}</td>
+                        <td>{sh.warehouse.code}</td>
+                        <td>{sh.trackingReference ?? '—'}</td>
+                        <td>{sh.postedAt}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+                {shipments.data.meta.page && shipments.data.meta.page.totalPages > 1 && (
+                  <div className="actions">
+                    <button
+                      type="button"
+                      disabled={shipmentPage <= 1}
+                      onClick={() => setShipmentPage((p) => Math.max(1, p - 1))}
+                    >
+                      Previous
+                    </button>
+                    <span>
+                      Page {shipmentPage} of {shipments.data.meta.page.totalPages}
+                    </span>
+                    <button
+                      type="button"
+                      disabled={shipmentPage >= shipments.data.meta.page.totalPages}
+                      onClick={() => setShipmentPage((p) => p + 1)}
+                    >
+                      Next
+                    </button>
+                  </div>
+                )}
+              </>
+            )}
+          </section>
+        </>
+      )}
+
       <ReviewDialog
         open={archiveOpen}
         title={`Archive ${row.businessName}?`}

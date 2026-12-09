@@ -1,0 +1,181 @@
+import { z } from 'zod';
+import {
+  ActorSchema,
+  BinLabelSchema,
+  CountSchema,
+  IdSchema,
+  InstantSchema,
+  ProductLabelSchema,
+  QtySchema,
+  RevSchema,
+  WarehouseLabelSchema,
+  listQueryBase,
+} from './common/master.js';
+import { DaySchema, DeltaSchema } from './common/scalars.js';
+import { textSchema } from './common/text.js';
+
+export const INVENTORY_SORTS = [
+  'sku',
+  'name',
+  'warehouse',
+  'bin',
+  'on-hand',
+  'reserved',
+  'available',
+] as const;
+
+export const MOVEMENT_TYPES = [
+  'opening',
+  'purchaseReceipt',
+  'salesShipment',
+  'transferDispatch',
+  'transferReceipt',
+  'countAdjustment',
+] as const;
+
+export const MovementTypeSchema = z.enum(MOVEMENT_TYPES);
+
+export const SourceRefKindSchema = z.enum([
+  'opening',
+  'purchaseOrder',
+  'receipt',
+  'salesOrder',
+  'shipment',
+  'transfer',
+  'stockCount',
+]);
+
+export const SourceRefSchema = z.strictObject({
+  kind: SourceRefKindSchema,
+  id: IdSchema,
+  reference: textSchema(64),
+});
+
+export const GroupKeySchema = z.strictObject({
+  productId: IdSchema,
+  unit: textSchema(24),
+  warehouseId: IdSchema.nullable(),
+});
+
+export const InventoryRowSchema = z.strictObject({
+  kind: z.enum(['balance', 'warehouseZero', 'binZero']),
+  displayKey: textSchema(100),
+  product: ProductLabelSchema,
+  warehouse: WarehouseLabelSchema,
+  bin: BinLabelSchema.nullable(),
+  balanceId: IdSchema.nullable(),
+  balanceRevision: RevSchema.nullable(),
+  onHand: QtySchema,
+  reserved: QtySchema,
+  available: QtySchema,
+});
+
+export const InventoryGroupSchema = z.strictObject({
+  key: GroupKeySchema,
+  onHand: CountSchema,
+  reserved: CountSchema,
+  available: CountSchema,
+});
+
+export const WarehouseContextSchema = z.strictObject({
+  productId: IdSchema,
+  warehouseId: IdSchema,
+  incomingPurchases: CountSchema,
+  inboundTransit: CountSchema,
+  outboundTransit: CountSchema,
+});
+
+export const InventorySummarySchema = z.strictObject({
+  matchingRows: CountSchema,
+  distinctProducts: CountSchema,
+  totalsScope: z.literal('visibleGroupsFullMatch'),
+  groups: z.array(InventoryGroupSchema).max(100),
+  warehouseContext: z.array(WarehouseContextSchema).max(100),
+});
+
+export const InventoryQuerySchema = listQueryBase(INVENTORY_SORTS)
+  .extend({
+    warehouseId: IdSchema.optional(),
+    binId: IdSchema.optional(),
+    productId: IdSchema.optional(),
+    lowStock: z.enum(['true', 'false']).optional(),
+  })
+  .strict();
+
+export const InventoryAppliedQuerySchema = z.strictObject({
+  page: CountSchema.min(1),
+  pageSize: z.union([z.literal(25), z.literal(50), z.literal(100)]),
+  q: textSchema(100).nullable(),
+  warehouseId: IdSchema.nullable(),
+  binId: IdSchema.nullable(),
+  productId: IdSchema.nullable(),
+  lowStock: z.boolean().nullable(),
+  sort: z.enum(INVENTORY_SORTS),
+  order: z.enum(['asc', 'desc']),
+});
+
+export const MovementSchema = z.strictObject({
+  id: IdSchema,
+  operationId: IdSchema,
+  source: SourceRefSchema,
+  sourceLineId: IdSchema,
+  type: MovementTypeSchema,
+  product: ProductLabelSchema,
+  warehouse: WarehouseLabelSchema,
+  bin: BinLabelSchema,
+  balanceId: IdSchema,
+  quantityDelta: DeltaSchema,
+  reason: textSchema(500).nullable(),
+  counterpartWarehouse: WarehouseLabelSchema.nullable(),
+  postedAt: InstantSchema,
+  createdAt: InstantSchema,
+  createdBy: ActorSchema,
+});
+
+const SignedAggregateSchema = z.number().int().min(-9_007_199_254_740_991).max(9_007_199_254_740_991);
+
+export const MovementGroupSchema = z.strictObject({
+  key: GroupKeySchema,
+  netChange: SignedAggregateSchema,
+});
+
+export const MovementSummarySchema = z.strictObject({
+  matchingMovements: CountSchema,
+  totalsScope: z.literal('visibleGroupsFullMatch'),
+  groups: z.array(MovementGroupSchema).max(100),
+});
+
+export const MovementQuerySchema = listQueryBase(['posted-at'] as const)
+  .extend({
+    warehouseId: IdSchema.optional(),
+    binId: IdSchema.optional(),
+    productId: IdSchema.optional(),
+    movementType: MovementTypeSchema.optional(),
+    from: DaySchema.optional(),
+    to: DaySchema.optional(),
+  })
+  .strict();
+
+export const MovementAppliedQuerySchema = z.strictObject({
+  page: CountSchema.min(1),
+  pageSize: z.union([z.literal(25), z.literal(50), z.literal(100)]),
+  q: textSchema(100).nullable(),
+  warehouseId: IdSchema.nullable(),
+  binId: IdSchema.nullable(),
+  productId: IdSchema.nullable(),
+  movementType: MovementTypeSchema.nullable(),
+  from: DaySchema.nullable(),
+  to: DaySchema.nullable(),
+  sort: z.literal('posted-at'),
+  order: z.enum(['asc', 'desc']),
+});
+
+export type InventoryRow = z.infer<typeof InventoryRowSchema>;
+export type InventorySummary = z.infer<typeof InventorySummarySchema>;
+export type InventoryQuery = z.infer<typeof InventoryQuerySchema>;
+export type InventoryAppliedQuery = z.infer<typeof InventoryAppliedQuerySchema>;
+export type Movement = z.infer<typeof MovementSchema>;
+export type MovementType = z.infer<typeof MovementTypeSchema>;
+export type MovementSummary = z.infer<typeof MovementSummarySchema>;
+export type MovementQuery = z.infer<typeof MovementQuerySchema>;
+export type MovementAppliedQuery = z.infer<typeof MovementAppliedQuerySchema>;
