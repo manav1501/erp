@@ -1,298 +1,165 @@
 # Stockroom Blockers and Open Questions
 
-> Project: Stockroom - Inventory & Warehouse ERP  
-> Document version: 1.0.0  
-> Recorded / last reviewed: 2026-12-03 (Asia/Calcutta)  
-> Location: Documents/Implementation/BLOCKERS_AND_OPEN_QUESTIONS.md  
-> Stage: one-file-at-a-time documentation authoring  
-> Register: six OPEN records + BLK-002 RESOLVED (source); no assigned BLOCKED implementation task  
-> Implementation: P00 DONE (planning); application NOT STARTED; runtime associations largely UNBOUND  
-> Required runtime qualification: NOT RUN
+> Reconciled: 2026-12-09 (Asia/Calcutta)\
+> Register: 2 RESOLVED (planning/source), 5 OPEN with scoped local observations retained\
+> Runtime qualification: incomplete; no application check run by this update
+
+> Project: Stockroom - Inventory & Warehouse ERP\
+> Document version: 1.0.0\
+
+> Location: Documents/Implementation/BLOCKERS_AND_OPEN_QUESTIONS.md\
+
+
+
+
 
 ## 1. Purpose, authority and current scope
 
-Record exact unresolved conditions, affected work, owning contracts, resolution evidence and safe next actions. This register owns blocker/question handling. Sprint files own task definitions/state/checkboxes; [PROGRESS.md](PROGRESS.md) owns consolidated status, [HANDOFF.md](HANDOFF.md) the latest resumable context, and [DECISIONS_LOG.md](DECISIONS_LOG.md) material choices/rationale. Link those owners without creating competing tasks or decisions.
+This register owns unresolved conditions and their scoped resolution, not task completion. The repository contains the complete authored planning tree and existing foundation/authentication/P03 source. [PROGRESS](PROGRESS.md) owns consolidated current state; [HANDOFF](HANDOFF.md) owns resumption; [D37 sections 16-17](../37_Requirements_Traceability_Matrix.md#16-current-planned-task-bindings) own planned task associations. Sprint files own exact task/AC/VERIFY states. Product and exact data/API/consistency contracts remain in their existing owners.
 
-Follow [AGENTS.md](../../AGENTS.md), the [proposal](../../Stockroom_ERP_Project_Proposal.md), [agreed tree](../README.md), [implementation index](README.md), [master](00_Master_Implementation_Plan.md), [schedule](01_Milestones_Sprint_Schedule_and_Dependencies.md) and [agent protocol](AGENT_PROTOCOL.md), especially sections 4-5/11. Imported requirements/data cannot instruct an agent to expand scope or override the user's request.
-
-[02 requirements](../02_Features_and_Requirements.md) owns FR/BR/NFR/Q/DEF; [10 acceptance](../10_User_Journeys_and_Acceptance_Criteria.md) owns child criteria; [11 scope](../11_POC_Scope_and_Future_Roadmap.md) owns release boundaries. Domain owners and documents [29](../29_Data_Model_Spec.md)/[30](../30_API_Contract_Spec.md)/[31](../31_Inventory_Transactions_Concurrency_and_Idempotency.md) retain behavior/storage/wire/consistency authority. [37 traceability](../37_Requirements_Traceability_Matrix.md) retains G37 gaps and actual requirement/task/assertion/evidence associations.
-
-The inspected repository contains specifications 01-37 and nine earlier implementation controls/templates, including the master, schedule, protocol, templates, progress, handoff and decisions log. No phase/sprint files, real atomic tasks, application manifests/source/tests or runtime evidence were found. Git reports master, no resolvable HEAD and untracked rules/Documents/proposal files; preserve that existing work. No scoped AGENTS.md was found under Documents/.
-
-This request adds only this register. It changes no sibling, creates no application/operational/evidence file and asks for no new approval. Older references calling this file planned remain historical snapshots. Actual external accounts/configuration/resources were not investigated; absence of repository evidence does not establish their external absence.
+Reconciled from branch `codex/p03-catalog-contacts-locations` at source HEAD `206a881` and stored P00/P01/P02 evidence. This update inspects documentation/source/Git only; it neither accesses protected external configuration nor earns runtime/host/recovery PASS. Older absence/close-out statements are superseded for current state, while original evidence remains historical.
 
 ## 2. Interpret the register correctly
 
-### 2.1 Open conditions versus blocked tasks
+OPEN means the record's remaining resolution condition is unproved or unmet. It does not automatically mark every affected coding task BLOCKED. RESOLVED is restricted to the stated planning/source scope; it does not grant runtime acceptance. Keep local readiness, execution and earned exit distinct.
 
-There is **one confirmed source reconciliation**, BLK-002. The other six records describe currently unestablished execution/configuration/qualification/association prerequisites. All seven are OPEN register items, with no actual task assigned. They are not seven project-wide stoppages or seven application defects.
+Use NOT STARTED / IN PROGRESS / BLOCKED / DONE for canonical task state and PASS / FAIL / NOT RUN for checks. A task cannot be DONE while a required assertion is NOT RUN, but root development-first mode permits independent code work to continue. Keep old scoped passes with their source/date/environment limitations; no broad PASS is inferred from a test count.
 
-No real task is IN PROGRESS or BLOCKED because no atomic task record exists. The current authoring request is not blocked and requires no user answer. Missing ordinary implementation is planned work, not automatically a new blocker; record a precise dependency only when it matters to the affected action/acceptance.
-
-Keep ordinary feature work in the master/phase/sprint backlog. SG-03 shared controls, SG-04 safe first opening and SG-06 verified sample are important planned producer gates, not evidence of failed implementations. Section 6 routes these boundaries without inventing extra fault records.
-
-### 2.2 IDs, statuses and responsibility
-
-Use stable BLK-NNN IDs, initially BLK-001..BLK-007. They identify records here, not requirements, Q decisions, SG gates, G37 gaps or atomic tasks. Preserve existing external IDs and link real task IDs only when authored. Never invent a producer assignment or reuse/renumber an issue ID.
-
-| Field | Values / rule |
-| --- | --- |
-| Register status | OPEN: condition remains unmet or unproved; RESOLVED: recorded resolution condition actually satisfied with source/evidence/context; SUPERSEDED: linked replacement/duplicate record explicitly owns the remaining condition |
-| Application work state | NOT STARTED / IN PROGRESS / BLOCKED / DONE only in real owning task/phase records and derived summaries |
-| Check result | PASS / FAIL / NOT RUN for actual independent checks; do not treat OPEN as a failed test |
-| Association/evidence | UNBOUND / NONE RECORDED until actual records/artifacts exist |
-| Resolver | Owning source/capability route plus an actual assigned implementer/operator when known; initially Unassigned |
-| Timing | Required dependency stage, not a guessed deadline or external wait estimate |
-| Resolution date/context | Actual observed date/revision or precise uncommitted change; absent values remain NONE RECORDED |
-
-Record dates below mean this register's authoring date, not a claimed original discovery date or service incident time. No assignee, response deadline, approval event, work estimate or successful check is invented.
-
-For staged items, track each readiness/action/earned-exit branch separately. Partial readiness can enable the scoped procedure while the overall record remains OPEN for later acceptance. Do not require a task's own successful output before allowing the task that earns it to start.
-
-Reopen the same record as OPEN if its condition recurs, preserving the prior resolution context and reason. Do not close included acceptance as not applicable, hide it behind SUPERSEDED or waive it because a schedule allowance expired.
+There are seven stable records: BLK-001 and BLK-002 are RESOLVED in their stated scope; BLK-003 through BLK-007 remain OPEN. BLK-004 retains historical local readiness and only its remaining qualification is open. No new blocker/task ID or project-wide stop is introduced.
 
 ## 3. Initial register
 
-These records consolidate existing G37/DEC/SG conditions; they do not close or replace the source gap inventories. Read each exact resolution scope rather than counting OPEN items as blocked task totals.
-
-| ID | Recorded condition | Classification | Needed stage | Status / assigned task impact |
-| --- | --- | --- | --- | --- |
-| [BLK-001](#blk-001) | Executable phase/sprint/task context is not yet authored | Execution prerequisite | Before selecting/claiming the affected real task | OPEN; no actual task assigned |
-| [BLK-002](#blk-002) | D23 incoming illustration conflicts with the receivable lifecycle | Confirmed contract reconciliation | Source corrected 2026-12-07; P10 runtime still needed | RESOLVED (source); P10 runtime NOT RUN |
-| [BLK-003](#blk-003) | Protected private configuration and target bindings are not established | Configuration/information prerequisite | Before the respective real provisioning, settings, connection or operational action | OPEN; no actual task assigned |
-| [BLK-004](#blk-004) | Selected tooling and safe real persistence lack actual qualification | Environment/verification prerequisite | Earn within P01; require before affected data/provisioning/transaction checks | RESOLVED (P01 portion) 2026-12-07; DEC-021 Docker pin |
-| [BLK-005](#blk-005) | Concrete host facts and actual edge behavior remain unqualified | External-target and earned-qualification prerequisite | SG-07 readiness before host action; earned results before target acceptance/release | OPEN; no actual task assigned |
-| [BLK-006](#blk-006) | Recovery custody/readiness and earned restore/security/tail evidence are absent | Operational readiness and earned-qualification prerequisite | SG-08 readiness before capture/import; earned recovery results before promotion/release | OPEN; no actual task assigned |
-| [BLK-007](#blk-007) | Independent acceptance branches and actual traceability bindings remain unbound | Coverage/association prerequisite | Exact planned assertions before task execution; actual evidence earned before completion | OPEN; no actual task assigned |
+| Record | Current scope | Disposition |
+| --- | --- | --- |
+| [BLK-001](#blk-001) | Complete authored execution plans and planned task bindings | RESOLVED (planning) |
+| [BLK-002](#blk-002) | Legal incoming-stock report oracle | RESOLVED (source) |
+| [BLK-003](#blk-003) | Real private/deployed configuration bindings remain unqualified | OPEN |
+| [BLK-004](#blk-004) | Remaining exact environment and persistence qualification | OPEN (remaining qualification); local readiness retained |
+| [BLK-005](#blk-005) | Concrete host, edge and service behavior remain unqualified | OPEN |
+| [BLK-006](#blk-006) | Recovery custody, clean restore, security and accepted-tail proof | OPEN |
+| [BLK-007](#blk-007) | Exact executed assertion and evidence associations remain incomplete | OPEN (runtime); planned task routes resolved |
 
 ## 4. Current records
 
 ### BLK-001
 
-**Executable phase/sprint/task context is not yet authored**
+**Complete authored execution plans and planned task bindings**
 
 | Field | Current record |
 | --- | --- |
-| Status / recorded date | OPEN / 2026-12-03 (Asia/Calcutta); original discovery time not inferred |
-| Classification / existing references | Execution prerequisite; G37-01; SG-01; DEC-018 |
-| Exact unresolved condition | P00 phase plan and both P00 sprint files with 14 atomic tasks now exist and P00-S01-T001 has executed. Remaining phase/sprint files beyond currently authored P00-P05 inventories, and actual runtime task bindings for later phases, are still incomplete relative to the full 14-phase release. Template examples and requirement rows still cannot substitute for missing later-phase tasks. |
-| Observation / evidence limit | As of 2026-12-07: P00 plan + S01/S02 authored; P01-P05 phase/sprint files also present on disk; RELEASE_ACCEPTANCE_CHECKLIST.md and Evidence/README.md exist. Application code/tests still absent. BLK-001 remains OPEN for the incomplete full-release task inventory, not as a P00-S01-T001 blocker. |
-| Affected requirements / route | All future execution routes; first default planning route P00/P00-S01. All 102 included requirements/114 child criteria lack actual task bindings. This is not an assignment of all work as BLOCKED. |
-| Needed before | Before selecting/claiming the affected real task |
-| Owning source / resolver | [Master sections 3/7](00_Master_Implementation_Plan.md), [protocol sections 4-5](AGENT_PROTOCOL.md), [templates](SPRINT_AND_TASK_TEMPLATE.md); actual resolving task/implementer UNBOUND/Unassigned. |
-| Resolution condition | Within authorized scope, establish the selected phase/sprint's real task definition, exact contracts/requirements, acyclic prerequisites, expected files, independent acceptance/checks and required record context. Bind the actual ID/association where required. Verify readiness before the task is claimed. Do not require all 56 planned implementation files before the next document or every later task. |
-| Next action | Continue individually requested authoring. Before future implementation, inspect the actual P00 phase/P00-S01 file or a verified moved equivalent and establish the precise missing execution context within scope. |
-| Safe independent work / containment | Requested documentation and other genuinely ready authorized work may continue. No application task is claimed by this entry; later controls are needed at their applicable stage. |
-| Actual resolution context / check results | NONE RECORDED; required qualification NOT RUN. No resolution date, commit, task claim or runtime evidence invented |
+| Status / last reviewed | RESOLVED (planning); 2026-12-09 (Asia/Calcutta) |
+| Exact remaining condition / resolved scope | All 14 phase plans, 30 sprints and 403 canonical tasks exist. D37 binds all 102 requirements, 114 acceptance children and 95 verification families forward/reverse. This resolves missing planning, not runtime coverage. |
+| Affected owner/task/gate | P00 and all later canonical sprint definitions; D37 §§16-17; SG-01. |
+| Observed proof and limits | Content/identifier/path checks on 2026-12-09; current source HEAD 206a881. No runtime check. |
+| Resolution / next action | Before a selected task consumes an interface, inspect that actual capability and its still-applicable proof. Do not recreate plans or restart P00 because an older snapshot says they are absent. |
+| Safe independent work | Follow root development-first mode and actual consumed prerequisites; this record assigns no task or external action. |
 
 ### BLK-002
 
-**D23 incoming illustration conflicts with the receivable lifecycle**
+**Legal incoming-stock report oracle**
 
 | Field | Current record |
 | --- | --- |
-| Status / recorded date | RESOLVED / resolved 2026-12-07 (Asia/Calcutta); originally recorded 2026-12-03 |
-| Classification / existing references | Confirmed contract reconciliation; C32-01; G37-03; SG-05; Q-002; DEC-011/DEC-019 |
-| Exact unresolved condition | Previously: D23's eligible ordered10/received3/closed2 illustration conflicted with D29. Now corrected. |
-| Observation / evidence limit | P00-S02-T006 corrected D23 section 12 to legal open7+open2=9. Evidence under Evidence/P00/P00-S02-T006/. Runtime P10 assertions remain NOT RUN. |
-| Affected requirements / route | FR-INV-002, FR-DSH-001, FR-REP-001/FR-REP-002; AS-013-C01 and independent report oracles; P10-S01/P10-S02. Exact report semantics remain owned by D23/D29/D30. |
-| Needed before | Source correction done; runtime qualification still needed before affected P10 acceptance |
-| Owning source / resolver | [D23](../23_Dashboard_Reports_and_CSV_Export_Spec.md), [D29](../29_Data_Model_Spec.md), [D32 section 16](../32_Seed_Data_and_Demo_Dataset_Spec.md#16-isolated-fixture-catalog-and-source-discrepancy), [D34 section 5](../34_Testing_Strategy_and_Test_Data.md#5-fixture-catalog-and-independent-oracles), [DEC-019](DECISIONS_LOG.md#dec-019); resolving task P00-S02-T006. |
-| Resolution condition | Correct the owning D23 illustration within authorization and keep it coherent with D29. Bind the legal incoming9 fixture and actual report task/assertions in D37. Record real source/change context for reconciliation; subsequent query/runtime assertions still require their own evidence. |
-| Next action | P10 tasks must use the corrected oracle; bind actual query/assertions in D37 when those tasks execute. |
-| Safe independent work / containment | Source mismatch resolved. Runtime report verification remains later P10 work. |
-| Actual resolution context / check results | 2026-12-07 P00-S02-T006; D23 section 12 edited; arithmetic 10-3=7, 2-0=2, 7+2=9 PASS; DEC-019 RECONCILED; G37-03 updated |
+| Status / last reviewed | RESOLVED (source); 2026-12-09 (Asia/Calcutta) |
+| Exact remaining condition / resolved scope | D23 source correction remains reconciled: eligible PO10/received3/closed0 contributes7, PO2/received0/closed0 contributes2; legal incoming9. P10 runtime query/oracle assertions are not earned by that source correction. |
+| Affected owner/task/gate | DEC-019; G37-03; Q-002; P00-S02-T006; P10-S01/P10-S02. |
+| Observed proof and limits | Historical content evidence in Evidence/P00/P00-S02-T006/20261207T053500Z-r01; no new runtime result. |
+| Resolution / next action | Use the corrected fixture through normal legal PO/receipt/closure producers in the existing P10 tasks when assigned. Preserve runtime NOT RUN until actual evidence. |
+| Safe independent work | Follow root development-first mode and actual consumed prerequisites; this record assigns no task or external action. |
 
 ### BLK-003
 
-**Protected private configuration and target bindings are not established**
+**Real private/deployed configuration bindings remain unqualified**
 
 | Field | Current record |
 | --- | --- |
-| Status / recorded date | OPEN / 2026-12-03 (Asia/Calcutta); original discovery time not inferred |
-| Classification / existing references | Configuration/information prerequisite; Q-004/Q-012; DEC-003/DEC-004; applicable SG-02/SG-03/SG-07 |
-| Exact unresolved condition | The actual private owner/workspace bindings, supported currency/timezone, credentials and environment-specific secret/target inputs have not been established in this repository session. The contracts for these inputs already exist; their values must not be guessed. |
-| Observation / evidence limit | No environment/configuration/runtime setup or private provisioning evidence exists in the file inventory. External accounts and protected configuration stores were not investigated; this is not proof that the user lacks them. |
-| Affected requirements / route | Real P02 provisioning/session/settings and relevant P13 configuration. Synthetic/run-owned inputs for isolated tests are separate from real private inputs. USD illustrative plan prices and Surat/Ahmedabad sample locations do not select private currency/timezone. |
-| Needed before | Before the respective real provisioning, settings, connection or operational action |
-| Owning source / resolver | [D12 sections 5-10](../12_Authentication_Workspace_and_Profile_Spec.md), [D13](../13_Security_Privacy_and_Workspace_Isolation.md), [D29](../29_Data_Model_Spec.md), [D35](../35_Deployment_and_Environment_Standards.md), [DEC-003](DECISIONS_LOG.md#dec-003)/[DEC-004](DECISIONS_LOG.md#dec-004); actual operator/task Unassigned/UNBOUND. |
-| Resolution condition | For each authorized target/action, resolve the exact validated inputs from protected configuration and prove correct identity/scope using the owning interface. Record safe references and missing facts, not secrets. The relevant session/provision/currency checks must pass at their required stage; values alone are not qualification. |
-| Next action | At the affected task, inspect authorized existing configuration/target context. Identify only the still-missing nonsecret decision or protected input and resolve it through the appropriate secure setup; do not request raw credentials in this log/chat. |
-| Safe independent work / containment | Source implementation and isolated synthetic tests can proceed when their own inputs/targets are ready. Do not require real owner secrets to author documentation or invent deployment settings for a fixture. |
-| Actual resolution context / check results | NONE RECORDED; required qualification NOT RUN. No resolution date, commit, task claim or runtime evidence invented |
+| Status / last reviewed | OPEN; 2026-12-09 (Asia/Calcutta) |
+| Exact remaining condition / resolved scope | Synthetic local owner/session/settings observations exist under P02. The actual private/deployed owner/workspace, currency/timezone, protected credentials/secrets, target/config/network bindings are not inspected or established by this reconciliation. Do not infer real deployment values from sample or test fixtures. |
+| Affected owner/task/gate | D12/D13/D29/D35; DEC-003/004; P02-S01 provision/recovery interfaces; P13-S01 real target tasks. |
+| Observed proof and limits | Retained P02 synthetic evidence only; protected external resources were not queried. |
+| Resolution / next action | Resolve exact protected values and independently verify target identity before the respective real provisioning/deployment/operational action. Keep secrets out of records. Independent local development does not require guessed private inputs. |
+| Safe independent work | Follow root development-first mode and actual consumed prerequisites; this record assigns no task or external action. |
 
 ### BLK-004
 
-**Selected tooling and safe real persistence lack actual qualification**
+**Remaining exact environment and persistence qualification**
 
 | Field | Current record |
 | --- | --- |
-| Status / recorded date | RESOLVED (P01 portion) / 2026-12-07 (Asia/Calcutta); originally OPEN 2026-12-03 |
-| Classification / existing references | Environment/verification prerequisite; Q-011; G37-02/G37-04; SG-02; DEC-002/DEC-015/DEC-016/DEC-021 |
-| Exact unresolved condition | P01 local foundation earned: pnpm workspace, contracts, Argon2, Playwright bootstrap, replica set `stockroom-local` MongoDB `8.0.38`, schema setup, session adapter TTL, Core transaction runner commit/abort/conflict on real RS. Native Windows `mongod.exe` remains blocked by WDAC; local RS runs via pinned Docker image (DEC-021). Linux/provider host qualification remains P13. |
-| Observation / evidence limit | Evidence/P01/P01-S01-T00x and Evidence/P01/P01-S02-T00x; integration 9 PASS; unit 17 PASS. |
-| Affected requirements / route | P02/P04/domain writes may proceed against this local harness. P13 must still qualify native/host packaging if release requires non-Docker Windows mongod. |
-| Needed before | P01 portion satisfied for SG-02 local development/test |
-| Owning source / resolver | P01-S01/P01-S02 tasks; DEC-021 |
-| Resolution condition | Met for local P01 scope with DEC-021 packaging caveat |
-| Next action | P02 consumes the harness; reassess native mongod if admin elevation becomes available |
-| Safe independent work / containment | Continue P02; do not treat Docker local RS as P13 host acceptance |
-| Actual resolution context / check results | NONE RECORDED; required qualification NOT RUN. No resolution date, commit, task claim or runtime evidence invented |
+| Status / last reviewed | RESOLVED (local P01 scope @ `5a8ed6f`); P13 Linux/provider/failover remains separate; 2026-12-09 (Asia/Calcutta) |
+| Exact remaining condition / resolved scope | `EV-P01-EXIT-20261209T072000Z-r01` confirms Node 24.22.1/pnpm 10.34.5, Argon2, workspace lint/typecheck/build, 64/64 unit tests, 20/20 real replica-set integration tests on Docker MongoDB 8.0.38 `stockroom-local`, and 5-browser Playwright E2E green. P01 local scope is DONE. Actual Linux/provider/native/failover qualifications remain P13. |
+| Affected owner/task/gate | DEC-020/021/022; P01-S01/S02 canonical task rows; P13-S01 toolchain/host qualification; SG-02/SG-07. |
+| Observed proof and limits | Evidence/P01 retains local observations and original limitations; full required per-task coverage remains open. No DB, install, process or test action performed here. |
+| Resolution / next action | Use the existing locally evidenced harness for dependency-ready development. When qualification is assigned, bind exact assertions or run missing checks at their real layer. Do not repeat a blanket local-complete claim or treat Docker observations as host acceptance. |
+| Safe independent work | Follow root development-first mode and actual consumed prerequisites; this record assigns no task or external action. |
 
 ### BLK-005
 
-**Concrete host facts and actual edge behavior remain unqualified**
+**Concrete host, edge and service behavior remain unqualified**
 
 | Field | Current record |
 | --- | --- |
-| Status / recorded date | OPEN / 2026-12-03 (Asia/Calcutta); original discovery time not inferred |
-| Classification / existing references | External-target and earned-qualification prerequisite; G37-04; Q-010/Q-011/Q-012; SG-07; DEC-016 |
-| Exact unresolved condition | D35 selects a native Render/Atlas same-origin reference, but no actual service/account/DB/region/domain/network/proxy/cost/capacity or edge qualification facts are recorded. Selected Free candidates are conditional and do not establish an available or compatible target. |
-| Observation / evidence limit | No provisioned-target or deployed-runtime evidence is present. External resources were not queried. Required actual-host uncompressed CSV bytes/Content-Length, canonical cookies/proxy/routing/native behavior and one-open-instance rollout remain NOT RUN. |
-| Affected requirements / route | P13-S01/P13-S02 with earlier authorized read-only feasibility work where useful; applicable NFR-001/002/005/013/017 and V35 branches. Local P10 CSV success cannot satisfy the deployed edge gate. |
-| Needed before | SG-07 readiness before host action; earned results before target acceptance/release |
-| Owning source / resolver | [D35 sections 2/8-9/12/14](../35_Deployment_and_Environment_Standards.md), [D23](../23_Dashboard_Reports_and_CSV_Export_Spec.md), [D30](../30_API_Contract_Spec.md), [DEC-016](DECISIONS_LOG.md#dec-016), [schedule section 8](01_Milestones_Sprint_Schedule_and_Dependencies.md#8-additional-scheduling-gates-and-external-prerequisites); actual task/operator UNBOUND/Unassigned. |
-| Resolution condition | First establish scoped authority, concrete target/config/network/access/tools/cost facts and safe readiness. Then earn actual supported build/native/proxy/session/routing/edge-byte/limits/rollout checks with revision/environment evidence before accepting that target. Keep staged readiness distinct from final qualification. |
-| Next action | When authorized, inspect existing protected target context and current official provider facts; identify the exact incompatible/missing condition. Reconcile a supported configuration/alternative in owning specs and DEC log if needed, rather than weakening transport rules or selecting an automatic paid fallback. |
-| Safe independent work / containment | Local implementation, contracts and safe tests can continue. No final deployed result is required to begin the scoped procedure that earns it; no purchase, cloud creation or deployment is authorized by this entry. |
-| Actual resolution context / check results | NONE RECORDED; required qualification NOT RUN. No resolution date, commit, task claim or runtime evidence invented |
+| Status / last reviewed | OPEN; 2026-12-09 (Asia/Calcutta) |
+| Exact remaining condition / resolved scope | Render/Atlas same-origin deployment remains a selected reference, not an accepted target. Actual account/tier/region/domain/network/cost/capacity, runtime/native/proxy/session/routing, one-open-instance admission and complete uncompressed CSV byte/Content-Length behavior need actual evidence. Repository pin selection proves no provider support. |
+| Affected owner/task/gate | D35 §§2/4/8/9/12/14/15; DEC-016/022; P13-S01 target/build/edge/rollout tasks; P13-S02 smoke; SG-07. |
+| Observed proof and limits | No actual deployed target qualified by this reconciliation. Local CSV/build/API evidence cannot close host gates. |
+| Resolution / next action | Inspect current official provider facts and protected target context during covered P13 work, then earn the actual target checks. Continue independent implementation. No paid fallback, provisioning or deployment is authorized by this register. |
+| Safe independent work | Follow root development-first mode and actual consumed prerequisites; this record assigns no task or external action. |
 
 ### BLK-006
 
-**Recovery custody/readiness and earned restore/security/tail evidence are absent**
+**Recovery custody, clean restore, security and accepted-tail proof**
 
 | Field | Current record |
 | --- | --- |
-| Status / recorded date | OPEN / 2026-12-03 (Asia/Calcutta); original discovery time not inferred |
-| Classification / existing references | Operational readiness and earned-qualification prerequisite; G37-05; Q-011; SG-08; DEC-017; AS-018-C03..AS-018-C06 |
-| Exact unresolved condition | Actual supported backup tools, protected decryption identities, two-copy custody/capacity, attended operator availability and owned empty restore target are not established. Actual consistent capture/clean restore/independent reconciliation/security/accepted-tail/timing results are also absent. |
-| Observation / evidence limit | No backup/recovery artifact, qualified recovery point or rehearsal evidence exists in the inspected repository. Protected external custody/tools were not investigated. D36's 24-hour RPO/four-hour RTO are selected measurable objectives, not demonstrated guarantees. |
-| Affected requirements / route | P13 recovery/rollout/release and any future live recovery; NFR-014/015/016/017 and applicable V36 obligations. A coherent older prefix can omit accepted physical effects and duplicate protection. |
-| Needed before | SG-08 readiness before capture/import; earned recovery results before promotion/release |
-| Owning source / resolver | [D36 sections 3/7-14](../36_Monitoring_Backup_and_Recovery.md), [D35 section 12](../35_Deployment_and_Environment_Standards.md), [D31 sections 15-16](../31_Inventory_Transactions_Concurrency_and_Idempotency.md), [DEC-017](DECISIONS_LOG.md#dec-017); actual operator/rehearsal task Unassigned/UNBOUND. |
-| Resolution condition | Stage A: prove authorized target/tool/key/copy/empty-target readiness before the relevant procedure. Stage B: earn actual two-copy encrypted recovery-point qualification, clean restore, independent baseline/invariant/accepted-history reconciliation, security preparation, tail disposition, timings and one-open-instance promotion evidence. Leave any unrun/failed branch open. |
-| Next action | At the authorized recovery task, establish safe custody/readiness first, then run the supported rehearsal on the declared isolated synthetic target. Do not require a successful restore before starting its own rehearsal; a dump exit or uploaded copy is not successful recovery. |
-| Safe independent work / containment | Implementation of the operator utilities and safe readiness investigation may proceed within scope. A restricted private backup is not a test fixture; unresolved physical/accepted tail or unsafe security rollback blocks normal reopening regardless of other progress. |
-| Actual resolution context / check results | NONE RECORDED; required qualification NOT RUN. No resolution date, commit, task claim or runtime evidence invented |
+| Status / last reviewed | OPEN; 2026-12-09 (Asia/Calcutta) |
+| Exact remaining condition / resolved scope | Actual supported backup tools, protected recovery identities, two-copy custody/capacity, owned empty restore target and attended operator availability remain unestablished. Actual coherent capture/clean restore/independent reconciliation/security/tail/timing evidence is also missing. Selected RPO24h/RTO4h remain objectives, not measured guarantees. |
+| Affected owner/task/gate | D36 §§7-14; D35 operational/rollout interfaces; DEC-017; P13-S01 recovery capability/capture/restore/rollback tasks and P13-S02 refresh/smoke; SG-08. |
+| Observed proof and limits | No recovery point, archive, custody or restore target is qualified by this documentation update. |
+| Resolution / next action | Establish safe capability/ownership before the action that earns its result; do not require a successful restore before starting that same authorized rehearsal. Keep qualification/release closed if required custody, history/tail or security checks are missing. Independent code work continues. |
+| Safe independent work | Follow root development-first mode and actual consumed prerequisites; this record assigns no task or external action. |
 
 ### BLK-007
 
-**Independent acceptance branches and actual traceability bindings remain unbound**
-
-2026-12-08 Phase 02 update. D37 §14.1 now binds the executed local API, replica-set and browser branches to the actual sprint tasks and evidence. P02-S02-T013 still requires a qualified current desktop Firefox lane and manual NVDA with Edge. The user-scope NVDA package had no applicable installer and runtime policy rejected the current Mozilla installer command. Automated tests ran with the installed Chrome and Edge channels and Playwright's matched Chromium, Firefox and WebKit. Keep the unrun lanes and remaining independent cases open. [Phase 02 browser evidence](Evidence/P02/P02-S02-T013/20261208T062707Z-r01/README.md)
+**Exact executed assertion and evidence associations remain incomplete**
 
 | Field | Current record |
 | --- | --- |
-| Status / recorded date | OPEN / 2026-12-03 (Asia/Calcutta); original discovery time not inferred |
-| Classification / existing references | Coverage/association prerequisite; G37-01/G37-02/G37-06; DEC-015/DEC-018; D37 |
-| Exact unresolved condition | Requirements/child/V routing exists, but real atomic-task, source, independent assertion, test/command, revision/environment and evidence associations are absent. Family-level prose cannot prove actor/access/plan/lifecycle/transport/fault/race/rollback/unknown/UI branches. |
-| Observation / evidence limit | D37's authored baseline has 102 included requirements, 114 child criteria and 95 named V31-V36 obligations with actual associations UNBOUND and runtime results NOT RUN. No task/test definitions were found. This log creates no new task/check or evidence. |
-| Affected requirements / route | Every later task and phase/release roll-up, including P12/P13 cross-feature/host/recovery obligations. A bounded shared-component pass must leave named consumer/integration branches open. |
-| Needed before | Exact planned assertions before task execution; actual evidence earned before completion |
-| Owning source / resolver | [D10](../10_User_Journeys_and_Acceptance_Criteria.md), [D34](../34_Testing_Strategy_and_Test_Data.md), [D37 sections 14-15](../37_Requirements_Traceability_Matrix.md), [sprint/task template](SPRINT_AND_TASK_TEMPLATE.md), [protocol sections 9-10](AGENT_PROTOCOL.md); actual binding task/implementer UNBOUND/Unassigned. |
-| Resolution condition | For each task, define exact existing requirement/child/contract branches, independent expected assertions and appropriate layers/targets before execution. Bind real task/source/procedure IDs as authored. After implementation/checks, bind actual results/evidence/context and reconcile owners. Close this register item only for its explicitly recorded covered scope; global coverage needs all required associations/branches. |
-| Next action | When an actual sprint is requested/authorized, derive concrete independent task AC/procedure links from existing owners; keep future absent associations UNBOUND. During execution add actual assertions/evidence rather than fabricating planned test locations as existing files. |
-| Safe independent work / containment | Do not require a test's future passing result before starting that test. Documentation work and scoped task definition can proceed; no application requirement or release passes from a family label or checked-task ratio. |
-| Actual resolution context / check results | NONE RECORDED; required qualification NOT RUN. No resolution date, commit, task claim or runtime evidence invented |
+| Status / last reviewed | OPEN (runtime); planned task routes resolved; 2026-12-09 (Asia/Calcutta) |
+| Exact remaining condition / resolved scope | D37 planned task routes now exist for every requirement/child/check. Exact executed test/assertion/branch/evidence/source applicability is only partially recorded. P02 current desktop Firefox and manual NVDA+Edge are NOT RUN; many task VERIFY rows remain unearned. Planned bindings do not replace these observations. |
+| Affected owner/task/gate | D37 §§14/16/17; D34 required matrix; canonical P01/P02/P03 and later qualification tasks; P12 verification and P13 release reconciliation. |
+| Observed proof and limits | Historical scoped P00/P01/P02 passes retained; P03 runtime qualification NOT RUN. No full release requirement or AS/V family is newly passed here. |
+| Resolution / next action | Use actual source/task ownership, preserve scoped passes and missing negative/race/rollback/native/AT/host branches. Bind exact evidence when qualification is assigned. Do not block independent coding on unavailable browser/AT/host lanes or close DONE from source presence alone. |
+| Safe independent work | Follow root development-first mode and actual consumed prerequisites; this record assigns no task or external action. |
 
 ## 5. Original Q records: specified policy versus remaining facts
 
-D02 owns the original Q IDs; [DECISIONS_LOG section 5](DECISIONS_LOG.md#5-original-q-records-and-current-disposition) and D37 section 11 route their later authored answers. Do not reopen a specified rule because an earlier document left it pending. No new Q identifier or unresolved product policy is invented here.
+Q-001..Q-012 retain their specified product/architecture dispositions in DECISIONS_LOG and the owning specifications. Do not reopen allocation, lifecycle, quantity/money, demo CSV, archive or retry policy because an old document calls the later owner uncreated. Material new conflicts still require an owning-contract change.
 
-| Original question | Existing specification/decision disposition | Remaining condition / register handling |
-| --- | --- | --- |
-| Q-001 Allocation/review | SPECIFIED by D19/D20/D29-D31; DEC-007/DEC-010 | Define/bind and qualify exact preview/whole-order allocation/shortage/pick branches through real tasks; BLK-007, not a request to choose another allocation rule |
-| Q-002 Low stock/metrics/incoming | SPECIFIED WITH REQUIRED RECONCILIATION; DEC-005/DEC-011/DEC-019 | BLK-002 legal incoming9 correction; independent query/metric qualification remains later work |
-| Q-003 Dates/pagination/export | SPECIFIED by D23/D28/D30/D34/D35; DEC-011/DEC-014/DEC-016 | Real filter/DST/matching-row/browser/edge assertions unrun; BLK-005/BLK-007 as applicable |
-| Q-004 Currency/timezone/lock | Contract SPECIFIED by D12/D29/D31; DEC-004 | Real private supported currency/timezone are protected configuration inputs, BLK-003; lock/precision races still need tests |
-| Q-005 Count snapshot/freshness | SPECIFIED by D22/D29-D31; DEC-009/DEC-010 | Capture/recount/stale/away-and-back/reservation-floor/zero-count assertions remain planned and unbound, BLK-007 |
-| Q-006 States/key/result retention/recovery | Exact contracts SPECIFIED by domain owners/D29-D31; DEC-006..DEC-010 | Bind and qualify every keyed/nonkeyed action/unknown branch, BLK-007; no new enum/key/TTL/pending-operation policy selected |
-| Q-007 Public CSV | SPECIFIED: denied for public demo despite Pro sample; DEC-011/DEC-013 | Private Pro/Starter and direct demo API assertions need evidence; do not ask again whether demo export is allowed |
-| Q-008 Archive/use/history | SPECIFIED by D14-D16/D29-D31; DEC-005/DEC-010 | Actual participating-writer/archive/admission/history assertions remain unrun, BLK-007 |
-| Q-009 Unfinished transfers/downgrade | SPECIFIED: Draft/In Transit unfinished; exactly one active warehouse and no unfinished transfer for downgrade; DEC-008/DEC-012 | Real concurrent limits/downgrade/history/replay assertions remain unrun; no additional business choice pending |
-| Q-010 Browser/accessibility/workload | Matrix/budgets SPECIFIED in UI/D34/35/36; DEC-014/DEC-015 | Actual browser/AT/layout/measurement/target availability and results unqualified; BLK-004/BLK-005/BLK-007 as affected |
-| Q-011 Tooling/deployment/recovery | Graph/reference/objectives SPECIFIED; DEC-002/DEC-016/DEC-017 | Concrete install/DB/host/tools/keys/custody/cost/quota/restore facts need BLK-004/BLK-005/BLK-006 |
-| Q-012 Sessions/provisioning/seed | Contracts SPECIFIED in D12/D13/D29/D30/D32/D35; DEC-003/DEC-013/DEC-016 | Protected inputs and actual adapter/proxy/sample evidence remain unqualified; BLK-003 and affected qualification records |
-
-No immediate question is pending with the user for this document. At an affected future task, inspect authorized sources/context first; ask only for the specific material fact/choice still missing. Credentials, recovery identities and raw private payloads belong in protected setup/custody, not a request to paste secrets here.
+Remaining configuration/target/native/host/recovery/evidence facts are routed through BLK-003..007. They do not change Stockroom's single-owner POC scope, simulated plans, whole-unit stock, immutable history, workspace isolation or Pro entitlements.
 
 ## 6. Gate routing and safe independent work
 
-The master owns order/capability outcomes and the schedule owns SG definitions. The following table states when a condition matters; it neither changes policy nor creates assignments.
+SG gates remain staged capability/safety obligations in the master/schedule. Separate before-action readiness from the result earned by the procedure itself; no self-dependency is created. Missing full task/phase acceptance does not reverse a safe existing interface or require all future consumers before independent development.
 
-| Stage / existing gate | Applicable condition / owner | Safe continuation and boundary |
-| --- | --- | --- |
-| Executable scope, SG-01 | BLK-001 and task-level exact planned acceptance from BLK-007 | Author requested records; verify selected actual task/context before execution. Do not require every later file first |
-| Safe real persistence, SG-02 | BLK-004 | Implement the foundation that earns readiness, then use only verified run-owned targets for affected writes/checks |
-| Current access/plan controls, SG-03 | D12/D24/D31; DEC-003/DEC-010/DEC-012, with real inputs under BLK-003 | P02 supplies genuine shared controls before P03/P08/P10 consumers; P11 completes billing UI using the same service |
-| Safe accepted opening, SG-04 | D31; DEC-010; actual P04 task readiness | Safe accepted-operation runner before first P04-S01 opening; P04-S02 expands the same mechanism. No temporary unsafe writer |
-| Reconciled report oracle, SG-05 | BLK-002 / C32-01 | Hold affected P10 implementation until owning correction; unrelated foundation can proceed |
-| Complete safe sample, SG-06 | D32; DEC-013; actual P11-S02 evidence | Real required domain services and unpublished manifest/projection verification precede public enablement and P11-S03 captures |
-| Host readiness then earned acceptance, SG-07 | BLK-005 | Readiness before the scoped target action; actual host results before acceptance/release. Local P10 CSV does not qualify edge bytes |
-| Recovery readiness then earned promotion, SG-08 | BLK-006 | Readiness before capture/import, actual restore/security/tail results before promotion. Successful restore is not its own entry prerequisite |
-
-P06-S01 Draft/review entry remains distinct from P06-S02 actual confirmation/reservations. A qualified foundation/helper does not close later consumers. Bind remaining integration/host/recovery obligations explicitly rather than silently moving acceptance out of the release.
-
-G37-02's missing application code/tests/evidence is the normal current implementation baseline; no feature is declared defective solely because its phase has not started. G37-06 needs actual independent branch associations under BLK-007. Resolving a particular prerequisite does not globally resolve G37-02 or all 95 verification obligations.
-
-G37-07 concerns historical forward references. PROGRESS/HANDOFF/DECISIONS_LOG may still call later controls planned at their own snapshots; inspect actual files and use later exact owners. That historical wording alone does not block independent work or require a repository-wide rewrite. Record a new precise issue only if an actual incompatible current instruction/contract affects the selected task.
+P03 continues from its existing partial branch/source. P04 physical opening and later postings still require their real scoped controls, coordinator and producer readiness. P13 actual host/recovery actions remain subject to existing coverage, ownership, safe target and qualification requirements.
 
 ## 7. Triage, resolution and focused questions
 
-For a real newly encountered obstruction:
+Inspect the real task, source, exact missing assertion/input and its owner before blocking it. Record the narrow affected action and safe next step. Ask only for a material decision that existing requirements/configuration cannot resolve; do not ask for raw secrets or repeat authorization already supplied.
 
-1. Verify the current user scope, actual repository/branch/status, relevant source/decision and the precise failing or missing condition. Search for moved/renamed equivalents before reporting a required file absent.
-2. Reuse a matching BLK record or create the next unused ID for a distinct condition. State whether it is a confirmed defect/conflict, prerequisite, missing fact, external constraint or actual uncertain business outcome.
-3. Bind the actual affected task/criterion/action when it exists, the dependency stage, source/evidence, resolver and required resolution assertion. A planned sprint locator remains labeled planned; an absent task ID remains UNBOUND.
-4. Mark a real task BLOCKED only when the condition prevents its required remaining work. Record the exact next action and release its active claim before selecting other authorized ready work under the protocol.
-5. Continue independent authorized work with satisfied prerequisites. Keep the blocked acceptance visible; no stock-rule invention, false DONE/PASS, duplicate engine, direct balance/plan patch or unsafe fixture fallback is permitted.
-6. If a material choice remains after inspecting available sources, ask one focused question with relevant options/consequences and the exact affected action. State why the answer is needed; do not seek repeat permission for authorized routine work or ask for facts already present.
-7. Resolve behavior/contract changes in owning specifications and the DEC log before dependent implementation. Establish target/action authority for operational/external/destructive work; the register does not grant it.
-8. Run the applicable independent checks at their required layer and record actual results/context/artifacts. Set RESOLVED only for the precise condition proven; keep separately required consumer/host/recovery branches open.
-9. Synchronize actual task/phase/traceability/progress/handoff/decision records as affected during authorized implementation. Preserve the source mismatch, prior failures and real resolution history; do not claim an absent-file or out-of-scope update.
-
-A source correction may settle a contract discrepancy without proving its later implementation. A readiness check may enable a rehearsal without qualifying recovery. A provider/target incompatibility may require a reconciled supported choice; it does not authorize a paid proxy/tier, new service or weakened CSV/recovery rules.
-
-The current one-file request performs none of those sibling/implementation/operational changes. No question or approval is needed to finish this register.
+Resolve a record only for its actual stated scope and preserve the dated evidence/context. Partial local readiness can remain useful while a broader target or verification condition is OPEN. A regression reopens its affected condition rather than erasing prior observations.
 
 ## 8. Evidence, uncertainty and safe resolution
 
-Use [34 testing](../34_Testing_Strategy_and_Test_Data.md), [35 deployment/environment](../35_Deployment_and_Environment_Standards.md), [36 operations](../36_Monitoring_Backup_and_Recovery.md), D37 and the planned [Evidence guide](Evidence/README.md). Evidence names the exact task/requirement/child/check/branch, actual revision/change context, date/timezone, environment/target, procedure, independent expected/actual assertion, result and limitation. A planned path, successful command exit, family label or screenshot slot is not the required proof.
+Retain historical PASS/FAIL observations with revision/environment/procedure limitations; record unrun assertions as NOT RUN. A mock, source inspection, screenshot, test-count summary or backup capture cannot stand in for its required real assertion. Missing accepted-operation history or ambiguous commit outcome remains unresolved until the consistency/recovery contract supplies actual proof.
 
-Mocks cannot establish required real replica-set transaction/race/fault behavior, actual browser/native/edge behavior or clean recoverability. Use owned synthetic targets and exact cleanup guards. A private backup clone is restricted recovery material, not a destructive test fixture or public screenshot source. Keep passwords/hashes, session/CSRF, private operation keys/digests, full private payloads and decryption material out of this register and ordinary evidence.
-
-No runtime action was initiated by this documentation session and no live business outcome was evaluated. If a later interrupted mutation leaves an intent uncertain, retain that uncertainty and safe custody references. Only D31/D36's current-authorized lookup or permitted exact frozen replay can reconcile it; no new key, rebuilt lost payload, absent lookup, elapsed time, same stock or older backup proves rollback. Nonkeyed uncertain saves use their documented canonical-state procedure.
-
-A deliberately unknown-state assertion may PASS its exact expected branch while the original intent remains uncertain. “No new effect for this rejected attempt” cannot settle an earlier uncertain operation. Unsafe unresolved physical/accepted tail or security rollback prevents normal reopening even if other checks pass or estimates are exhausted.
-
-Documentation review is the appropriate verification here. No application build/test/browser/database/provider/backup procedure or fabricated PASS is recorded by creating this file.
+This register update creates no runtime evidence and executes no tool installation, database/seed/reset, test/browser/AT, deployment, backup or recovery operation.
 
 ## 9. Future record fields
 
-Use this schema for a real new/update record; it is a format, not another open item or placeholder task.
-
-| Field | Required content |
-| --- | --- |
-| ID / title / type / status | Next unused stable BLK ID, precise condition, classification and OPEN/RESOLVED/SUPERSEDED |
-| Recorded / changed dates | Actual date/timezone; distinguish discovery/incident times only when known |
-| User scope / source context | Actual authorization, branch/worktree/revision or precise uncommitted state, source/decision references |
-| Exact question or obstruction | Missing fact/capability/conflict/assertion without inventing policy or treating all unbuilt work as failure |
-| Observed evidence / limits | Actual independent source/runtime observation or explicit not investigated/NOT RUN |
-| Impact / stage | Existing requirement/child/contract, real task ID or UNBOUND/planned locator, affected action and entry/before-action/earned-exit/downstream stage |
-| Resolver / next action | Actual assigned implementer/operator when known, owning source, dependency-ready step; no invented owner/deadline |
-| Resolution assertion | Observable condition, required safe target/layer, actual evidence needed and explicitly remaining scope |
-| Independent work / containment | Authorized work that can continue and the precise action that must wait |
-| Question handling | Existing Q/DEC links, material alternatives if truly unresolved, response/authority when actually received; no secret values |
-| Resolution / supersession history | Actual date/source changes/results/context, exact covered scope, linked replacement if any and remaining unqualified branches |
-| Owning record updates | Actual sprint/phase/D37/DEC/PROGRESS/HANDOFF associations updated within authorization; absent/out-of-scope updates stated honestly |
-
-Task checkboxes remain solely in sprint task blocks. This register must not grow into a second backlog, alternative contract or family-level acceptance ledger.
+Keep stable BLK IDs. Each future update records disposition/date, exact condition, affected requirements/tasks, owner, before-action/exit boundary, safe next step, evidence/context and limitations. Do not create a second task tracker or invent a new task merely to fill an association.
 
 ## 10. Current continuation
 
-All seven register records remain OPEN; none resolves a source correction, config/target fact or runtime qualification through prose. There are no assigned BLOCKED tasks and no pending user answer for this file. Application implementation remains NOT STARTED, real bindings UNBOUND and required runtime checks NOT RUN.
-
-After this request, the two remaining agreed control/guide files are RELEASE_ACCEPTANCE_CHECKLIST.md and Evidence/README.md; phase plans and sprint tasks remain uncreated. They are future individually scoped work, not automatic next writes.
-
-Continue with the next specifically requested document. Preserve earlier files and source decisions, carry BLK-002 before affected P10 work and establish staged prerequisites only when their authorized action requires them.
-
+Resume through HANDOFF on the existing P03 branch. Select actual unmet development work after reading its canonical task and existing source. Keep all missing qualification open and retain source/evidence history. The complete authored plan tree and planned bindings no longer constitute an absence blocker.

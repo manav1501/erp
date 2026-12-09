@@ -1,13 +1,16 @@
 # P10 - Dashboard, inventory and reports
 
-> Project: Stockroom - Inventory & Warehouse ERP  
-> Document version: 1.0.0  
-> Date: 2026-12-08 (Asia/Calcutta)  
-> Location: Documents/Implementation/Phase_10_Dashboard_Inventory_and_Reports/00_Phase_Plan.md  
-> Milestone(s): M4 - Warehouse operations  
-> Implementation status: NOT STARTED  
-> Phase exit verification: NOT RUN  
-> Atomic task/evidence bindings: UNBOUND until actual owning records exist.
+> Project: Stockroom - Inventory & Warehouse ERP\
+> Document version: 1.0.0\
+> Date: 2026-12-08 (Asia/Calcutta)\
+> Location: Documents/Implementation/Phase_10_Dashboard_Inventory_and_Reports/00_Phase_Plan.md\
+> Milestone(s): M4 - Warehouse operations\
+> Implementation status: NOT STARTED
+> Phase exit verification: OPEN; retain scoped evidence, required unrun assertions NOT RUN
+> Atomic task definitions: 31 authored; planned routes in D37 sections 16-17; runtime evidence remains separate.
+
+
+**Current schedule/status boundary (2026-12-09):** the phase and its canonical sprint files exist. Earlier creation-time statements below are historical. Original D-day/FD figures are the initial baseline, not the remaining-work forecast; use [schedule section 14](../01_Milestones_Sprint_Schedule_and_Dependencies.md#14-current-remaining-work-forecast). [PROGRESS](../PROGRESS.md) owns current counts. This update changes no product contract or verification result.
 
 ## 1. Phase purpose, outcomes and scope
 

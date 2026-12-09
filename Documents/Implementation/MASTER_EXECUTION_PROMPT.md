@@ -4,6 +4,9 @@ Use this prompt in Cursor or Codex with the phase plan and sprint files attached
 
 It includes one deliberate review point: the agent first inspects the repository, prepares the plan, and raises critical questions. After you approve the plan, it executes the assigned scope without asking for permission for every routine step.
 
+
+**Current invocation boundary (2026-12-09):** this is a reusable prompt, not a live assignment or status record. Apply a plan-first approval step only when the user invokes that workflow or asks for it; do not add a new approval gate to already authorized work. Root development-first mode overrides routine test/evidence/closure cadence unless the user explicitly enables qualification. Read current HANDOFF/PROGRESS and actual source before selecting work; P03 already has partial implementation and P01/P02 required qualification is open.
+
 ## Reusable prompt
 
 ```text

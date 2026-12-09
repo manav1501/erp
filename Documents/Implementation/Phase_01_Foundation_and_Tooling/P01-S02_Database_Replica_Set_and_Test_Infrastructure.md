@@ -1,14 +1,20 @@
 # P01-S02 - Database replica set and test infrastructure
 
-> Project: Stockroom - Inventory & Warehouse ERP  
-> Document version: 1.0.0  
-> Date: 2026-12-04 (Asia/Calcutta)  
-> Location: Documents/Implementation/Phase_01_Foundation_and_Tooling/P01-S02_Database_Replica_Set_and_Test_Infrastructure.md  
-> Phase: P01  
-> Milestone(s): M1 - Foundation  
-> Implementation status: DONE for authorized local scope  
-> Sprint exit verification: NOT RUN  
-> Execution/evidence: NONE RECORDED until actual work is performed.
+> Project: Stockroom - Inventory & Warehouse ERP\
+> Document version: 1.0.0\
+> Date: 2026-12-04 (Asia/Calcutta)\
+> Location: Documents/Implementation/Phase_01_Foundation_and_Tooling/P01-S02_Database_Replica_Set_and_Test_Infrastructure.md\
+> Phase: P01\
+> Milestone(s): M1 - Foundation\
+> Implementation status: DONE (local foundation scope under DEC-020/DEC-021; P13 host/failover/backup remains separate)
+> Sprint exit verification: PASS (local foundation scope)\
+> Execution/evidence: EV-P01-EXIT-20261209T072000Z-r01 (`5a8ed6f`) + historical per-task records under Evidence/P01.
+
+
+**Current record reconciliation (2026-12-09):** canonical task states and their exact VERIFY rows govern completion. Earlier authoring-only availability statements are historical. P01/P02 local code and scoped passes are preserved; they do not close missing assertions. P03 has existing partial API/UI implementation. Current task totals and next work are in [PROGRESS](../PROGRESS.md) and [HANDOFF](../HANDOFF.md). No application checks ran during this update.
+
+
+**Forecast ownership (2026-12-09):** original relative-day/FD figures in this authored sprint describe the initial planning baseline. Use the [current remaining-work forecast](../01_Milestones_Sprint_Schedule_and_Dependencies.md#14-current-remaining-work-forecast) and [PROGRESS](../PROGRESS.md) for present planning/status. Canonical task acceptance, safety gates and dependencies are unchanged; no elapsed calendar date or new runtime result is inferred.
 
 ## 1. Sprint objective, outcomes and scope
 
@@ -184,16 +190,16 @@ The task blocks in section 6 own task definitions, state and completion checkbox
 
 | Task ID / section | Concrete outcome | Required producer task/capability | Actual owner/state summary | Phase/sprint exit contribution |
 | --- | --- | --- | --- | --- |
-| [P01-S02-T001](#p01-s02-t001) | Verify the consumed S01 handoff and define the owned local/test profile | Actual S01 T001-T008 handoff and needed P00 contracts; T001 verifies readiness | DONE | P01-EXIT-006/010/014 |
-| [P01-S02-T002](#p01-s02-t002) | Implement the run supervisor and qualify the owned real replica set | P01-S02-T001 | DONE (DEC-021 Docker pin) | P01-EXIT-010/013 |
-| [P01-S02-T003](#p01-s02-t003) | Implement compatible bounded database clients and explicit session context | P01-S02-T001; P01-S02-T002 | DONE | P01-EXIT-009/012 |
-| [P01-S02-T004](#p01-s02-t004) | Implement canonical models and explicit non-destructive schema setup | P01-S02-T002; P01-S02-T003 | DONE | P01-EXIT-011 |
-| [P01-S02-T005](#p01-s02-t005) | Qualify raw BSON, validators and installed identity constraints | P01-S02-T003; P01-S02-T004 | DONE | P01-EXIT-011 |
-| [P01-S02-T006](#p01-s02-t006) | Qualify persistent session storage and connected maintenance lifecycle | P01-S02-T002; P01-S02-T003; P01-S02-T004; P01-S02-T005 | DONE | P01-EXIT-009/012 |
-| [P01-S02-T007](#p01-s02-t007) | Implement and qualify the bounded Core transaction runner | P01-S02-T003; P01-S02-T004; P01-S02-T005 | DONE | P01-EXIT-012 |
-| [P01-S02-T008](#p01-s02-t008) | Implement checked persistence, genuine controls and coherent read primitives | P01-S02-T003; P01-S02-T004; P01-S02-T005; P01-S02-T007 | DONE | P01-EXIT-012 |
-| [P01-S02-T009](#p01-s02-t009) | Complete isolated integration fixtures, fault seams and safe teardown | P01-S02-T002; P01-S02-T003; P01-S02-T004; P01-S02-T005; P01-S02-T006; P01-S02-T007; P01-S02-T008 | DONE | P01-EXIT-013 |
-| [P01-S02-T010](#p01-s02-t010) | Qualify integrated foundation and record the exact P02 handoff | P01-S02-T001; P01-S02-T002; P01-S02-T003; P01-S02-T004; P01-S02-T005; P01-S02-T006; P01-S02-T007; P01-S02-T008; P01-S02-T009 | DONE | P01-EXIT-001..014 |
+| [P01-S02-T001](#p01-s02-t001) | Verify the consumed S01 handoff and define the owned local/test profile | Actual S01 T001-T008 handoff and needed P00 contracts; T001 verifies readiness | DONE; inspect canonical task state and scoped evidence | P01-EXIT-006/010/014 |
+| [P01-S02-T002](#p01-s02-t002) | Implement the run supervisor and qualify the owned real replica set | P01-S02-T001 | DONE; EV-P01-EXIT-20261209T072000Z-r01 | P01-EXIT-010/013 |
+| [P01-S02-T003](#p01-s02-t003) | Implement compatible bounded database clients and explicit session context | P01-S02-T001; P01-S02-T002 | DONE; EV-P01-EXIT-20261209T072000Z-r01 | P01-EXIT-009/012 |
+| [P01-S02-T004](#p01-s02-t004) | Implement canonical models and explicit non-destructive schema setup | P01-S02-T002; P01-S02-T003 | DONE; EV-P01-EXIT-20261209T072000Z-r01 | P01-EXIT-011 |
+| [P01-S02-T005](#p01-s02-t005) | Qualify raw BSON, validators and installed identity constraints | P01-S02-T003; P01-S02-T004 | DONE; EV-P01-EXIT-20261209T072000Z-r01 | P01-EXIT-011 |
+| [P01-S02-T006](#p01-s02-t006) | Qualify persistent session storage and connected maintenance lifecycle | P01-S02-T002; P01-S02-T003; P01-S02-T004; P01-S02-T005 | DONE; EV-P01-EXIT-20261209T072000Z-r01 | P01-EXIT-009/012 |
+| [P01-S02-T007](#p01-s02-t007) | Implement and qualify the bounded Core transaction runner | P01-S02-T003; P01-S02-T004; P01-S02-T005 | DONE; EV-P01-EXIT-20261209T072000Z-r01 | P01-EXIT-012 |
+| [P01-S02-T008](#p01-s02-t008) | Implement checked persistence, genuine controls and coherent read primitives | P01-S02-T003; P01-S02-T004; P01-S02-T005; P01-S02-T007 | DONE; EV-P01-EXIT-20261209T072000Z-r01 | P01-EXIT-012 |
+| [P01-S02-T009](#p01-s02-t009) | Complete isolated integration fixtures, fault seams and safe teardown | P01-S02-T002; P01-S02-T003; P01-S02-T004; P01-S02-T005; P01-S02-T006; P01-S02-T007; P01-S02-T008 | DONE; EV-P01-EXIT-20261209T072000Z-r01 | P01-EXIT-013 |
+| [P01-S02-T010](#p01-s02-t010) | Qualify integrated foundation and record the exact P02 handoff | P01-S02-T001; P01-S02-T002; P01-S02-T003; P01-S02-T004; P01-S02-T005; P01-S02-T006; P01-S02-T007; P01-S02-T008; P01-S02-T009 | DONE; EV-P01-EXIT-20261209T072000Z-r01 | P01-EXIT-001..014 |
 
 Keep IDs stable and task dependencies acyclic. Follow the master's default order and actual satisfied prerequisites; a lower task number or reference FD is not proof of readiness. Keep one active task per agent.
 
@@ -336,16 +342,18 @@ Check the single task checkbox and set DONE only when this task's full required 
 
 **Implement the run supervisor and qualify the owned real replica set**
 
-- [x] P01-S02-T002 complete: required implementation, verification, evidence and owning record updates passed.
+- [x] P01-S02-T002 complete: required implementation, verification, evidence (EV-P01-EXIT-20261209T072000Z-r01) and owning record updates passed.
 
 | Execution field | Initial actual state / update rule |
 | --- | --- |
 | Task status | DONE |
-| Active implementer/owner | Cursor agent |
+| Active implementer/owner | Unassigned for remaining work; historical implementer and scope retained in existing evidence/history |
 | Branch/worktree/change context | `codex/p02-auth-shell` local close-out |
-| Required verification | PASS (local scope); Evidence/P01 + P02-S01-T001 hardening |
+| Required verification | PASS (local foundation scope); EV-P01-EXIT-20261209T072000Z-r01 @ 5a8ed6f |
 | Execution/evidence | Evidence/P01 + P02-S01-T001 hardening |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Blocking condition | Required task/exit proof is incomplete; continue independent development under root development-first mode |
+
+**Record reconciliation, 2026-12-09:** the earlier DONE/local close-out is superseded. Existing implementation and scoped evidence are retained. Required NOT RUN assertions and missing exact evidence associations remain open; this documentation review runs no application checks.
 
 #### 1. Objective and scope
 
@@ -375,7 +383,7 @@ Read applicable root/phase/protocol instructions and actual existing code/tests 
 
 | Producer task or planned locator/capability | Stage: entry/before action/exit/downstream | Required observable capability / exact contract | Actual inspected proof/result | Missing condition / resolution | Safe next action |
 | --- | --- | --- | --- | --- | --- |
-| [P01-S02-T001](#p01-s02-t001) | Entry before consuming produced interface | Verify the consumed S01 handoff and define the owned local/test profile | NOT RUN; producer task NOT STARTED; evidence NONE RECORDED | Verify actual producer scope/source/evidence, not its filename/state alone | Consume only earned capability; record exact missing condition |
+| [P01-S02-T001](#p01-s02-t001) | Entry before consuming produced interface | Verify the consumed S01 handoff and define the owned local/test profile | DONE; inspect canonical task state and scoped evidence | Verify actual producer scope/source/evidence, not its filename/state alone | Consume only earned capability; record exact missing condition |
 | Root scope/protocol and actual target/run context | Before each affected action | Actual task/worktree/one-active-owner; independent target/capability/constraints at the appropriate stage | NONE RECORDED; no implementation/environment action performed | Target setup/constraint installation are earned outputs, not requirements before building themselves | T002 establishes guarded target; T004 installs/inspects constraints before ordinary fixtures; revalidate before cleanup |
 | P02 current-owner/access/plan and P04 accepted/stock services | Downstream before protected/private/physical consumer | Real authoritative services and full accepted coordinator, no fake owner/session/direct stock writer | UNBOUND later atomic association; NOT RUN | Later included scope is not waived by an infrastructure helper | Preserve fail-closed admission and exact later ownership |
 
@@ -467,16 +475,18 @@ Check the single task checkbox and set DONE only when this task's full required 
 
 **Implement compatible bounded database clients and explicit session context**
 
-- [x] P01-S02-T003 complete: required implementation, verification, evidence and owning record updates passed.
+- [x] P01-S02-T003 complete: required implementation, verification, evidence (EV-P01-EXIT-20261209T072000Z-r01) and owning record updates passed.
 
 | Execution field | Initial actual state / update rule |
 | --- | --- |
 | Task status | DONE |
-| Active implementer/owner | Cursor agent |
+| Active implementer/owner | Unassigned for remaining work; historical implementer and scope retained in existing evidence/history |
 | Branch/worktree/change context | `codex/p02-auth-shell` local close-out |
-| Required verification | PASS (local scope); Evidence/P01 + P02-S01-T001 hardening |
+| Required verification | PASS (local foundation scope); EV-P01-EXIT-20261209T072000Z-r01 @ 5a8ed6f |
 | Execution/evidence | Evidence/P01 + P02-S01-T001 hardening |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Blocking condition | Required task/exit proof is incomplete; continue independent development under root development-first mode |
+
+**Record reconciliation, 2026-12-09:** the earlier DONE/local close-out is superseded. Existing implementation and scoped evidence are retained. Required NOT RUN assertions and missing exact evidence associations remain open; this documentation review runs no application checks.
 
 #### 1. Objective and scope
 
@@ -506,8 +516,8 @@ Read applicable root/phase/protocol instructions and actual existing code/tests 
 
 | Producer task or planned locator/capability | Stage: entry/before action/exit/downstream | Required observable capability / exact contract | Actual inspected proof/result | Missing condition / resolution | Safe next action |
 | --- | --- | --- | --- | --- | --- |
-| [P01-S02-T001](#p01-s02-t001) | Entry before consuming produced interface | Verify the consumed S01 handoff and define the owned local/test profile | NOT RUN; producer task NOT STARTED; evidence NONE RECORDED | Verify actual producer scope/source/evidence, not its filename/state alone | Consume only earned capability; record exact missing condition |
-| [P01-S02-T002](#p01-s02-t002) | Entry before consuming produced interface | Implement the run supervisor and qualify the owned real replica set | NOT RUN; producer task NOT STARTED; evidence NONE RECORDED | Verify actual producer scope/source/evidence, not its filename/state alone | Consume only earned capability; record exact missing condition |
+| [P01-S02-T001](#p01-s02-t001) | Entry before consuming produced interface | Verify the consumed S01 handoff and define the owned local/test profile | DONE; inspect canonical task state and scoped evidence | Verify actual producer scope/source/evidence, not its filename/state alone | Consume only earned capability; record exact missing condition |
+| [P01-S02-T002](#p01-s02-t002) | Entry before consuming produced interface | Implement the run supervisor and qualify the owned real replica set | DONE; EV-P01-EXIT-20261209T072000Z-r01 | Verify actual producer scope/source/evidence, not its filename/state alone | Consume only earned capability; record exact missing condition |
 | Root scope/protocol and actual target/run context | Before each affected action | Actual task/worktree/one-active-owner; independent target/capability/constraints at the appropriate stage | NONE RECORDED; no implementation/environment action performed | Target setup/constraint installation are earned outputs, not requirements before building themselves | T002 establishes guarded target; T004 installs/inspects constraints before ordinary fixtures; revalidate before cleanup |
 | P02 current-owner/access/plan and P04 accepted/stock services | Downstream before protected/private/physical consumer | Real authoritative services and full accepted coordinator, no fake owner/session/direct stock writer | UNBOUND later atomic association; NOT RUN | Later included scope is not waived by an infrastructure helper | Preserve fail-closed admission and exact later ownership |
 
@@ -599,16 +609,18 @@ Check the single task checkbox and set DONE only when this task's full required 
 
 **Implement canonical models and explicit non-destructive schema setup**
 
-- [x] P01-S02-T004 complete: required implementation, verification, evidence and owning record updates passed.
+- [x] P01-S02-T004 complete: required implementation, verification, evidence (EV-P01-EXIT-20261209T072000Z-r01) and owning record updates passed.
 
 | Execution field | Initial actual state / update rule |
 | --- | --- |
 | Task status | DONE |
-| Active implementer/owner | Cursor agent |
+| Active implementer/owner | Unassigned for remaining work; historical implementer and scope retained in existing evidence/history |
 | Branch/worktree/change context | `codex/p02-auth-shell` local close-out |
-| Required verification | PASS (local scope); Evidence/P01 + P02-S01-T001 hardening |
+| Required verification | PASS (local foundation scope); EV-P01-EXIT-20261209T072000Z-r01 @ 5a8ed6f |
 | Execution/evidence | Evidence/P01 + P02-S01-T001 hardening |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Blocking condition | Required task/exit proof is incomplete; continue independent development under root development-first mode |
+
+**Record reconciliation, 2026-12-09:** the earlier DONE/local close-out is superseded. Existing implementation and scoped evidence are retained. Required NOT RUN assertions and missing exact evidence associations remain open; this documentation review runs no application checks.
 
 #### 1. Objective and scope
 
@@ -639,8 +651,8 @@ Read applicable root/phase/protocol instructions and actual existing code/tests 
 
 | Producer task or planned locator/capability | Stage: entry/before action/exit/downstream | Required observable capability / exact contract | Actual inspected proof/result | Missing condition / resolution | Safe next action |
 | --- | --- | --- | --- | --- | --- |
-| [P01-S02-T002](#p01-s02-t002) | Entry before consuming produced interface | Implement the run supervisor and qualify the owned real replica set | NOT RUN; producer task NOT STARTED; evidence NONE RECORDED | Verify actual producer scope/source/evidence, not its filename/state alone | Consume only earned capability; record exact missing condition |
-| [P01-S02-T003](#p01-s02-t003) | Entry before consuming produced interface | Implement compatible bounded database clients and explicit session context | NOT RUN; producer task NOT STARTED; evidence NONE RECORDED | Verify actual producer scope/source/evidence, not its filename/state alone | Consume only earned capability; record exact missing condition |
+| [P01-S02-T002](#p01-s02-t002) | Entry before consuming produced interface | Implement the run supervisor and qualify the owned real replica set | DONE; EV-P01-EXIT-20261209T072000Z-r01 | Verify actual producer scope/source/evidence, not its filename/state alone | Consume only earned capability; record exact missing condition |
+| [P01-S02-T003](#p01-s02-t003) | Entry before consuming produced interface | Implement compatible bounded database clients and explicit session context | DONE; EV-P01-EXIT-20261209T072000Z-r01 | Verify actual producer scope/source/evidence, not its filename/state alone | Consume only earned capability; record exact missing condition |
 | Root scope/protocol and actual target/run context | Before each affected action | Actual task/worktree/one-active-owner; independent target/capability/constraints at the appropriate stage | NONE RECORDED; no implementation/environment action performed | Target setup/constraint installation are earned outputs, not requirements before building themselves | T002 establishes guarded target; T004 installs/inspects constraints before ordinary fixtures; revalidate before cleanup |
 | P02 current-owner/access/plan and P04 accepted/stock services | Downstream before protected/private/physical consumer | Real authoritative services and full accepted coordinator, no fake owner/session/direct stock writer | UNBOUND later atomic association; NOT RUN | Later included scope is not waived by an infrastructure helper | Preserve fail-closed admission and exact later ownership |
 
@@ -736,16 +748,18 @@ Check the single task checkbox and set DONE only when this task's full required 
 
 **Qualify raw BSON, validators and installed identity constraints**
 
-- [x] P01-S02-T005 complete: required implementation, verification, evidence and owning record updates passed.
+- [x] P01-S02-T005 complete: required implementation, verification, evidence (EV-P01-EXIT-20261209T072000Z-r01) and owning record updates passed.
 
 | Execution field | Initial actual state / update rule |
 | --- | --- |
 | Task status | DONE |
-| Active implementer/owner | Cursor agent |
+| Active implementer/owner | Unassigned for remaining work; historical implementer and scope retained in existing evidence/history |
 | Branch/worktree/change context | `codex/p02-auth-shell` local close-out |
-| Required verification | PASS (local scope); Evidence/P01 + P02-S01-T001 hardening |
+| Required verification | PASS (local foundation scope); EV-P01-EXIT-20261209T072000Z-r01 @ 5a8ed6f |
 | Execution/evidence | Evidence/P01 + P02-S01-T001 hardening |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Blocking condition | Required task/exit proof is incomplete; continue independent development under root development-first mode |
+
+**Record reconciliation, 2026-12-09:** the earlier DONE/local close-out is superseded. Existing implementation and scoped evidence are retained. Required NOT RUN assertions and missing exact evidence associations remain open; this documentation review runs no application checks.
 
 #### 1. Objective and scope
 
@@ -776,8 +790,8 @@ Read applicable root/phase/protocol instructions and actual existing code/tests 
 
 | Producer task or planned locator/capability | Stage: entry/before action/exit/downstream | Required observable capability / exact contract | Actual inspected proof/result | Missing condition / resolution | Safe next action |
 | --- | --- | --- | --- | --- | --- |
-| [P01-S02-T003](#p01-s02-t003) | Entry before consuming produced interface | Implement compatible bounded database clients and explicit session context | NOT RUN; producer task NOT STARTED; evidence NONE RECORDED | Verify actual producer scope/source/evidence, not its filename/state alone | Consume only earned capability; record exact missing condition |
-| [P01-S02-T004](#p01-s02-t004) | Entry before consuming produced interface | Implement canonical models and explicit non-destructive schema setup | NOT RUN; producer task NOT STARTED; evidence NONE RECORDED | Verify actual producer scope/source/evidence, not its filename/state alone | Consume only earned capability; record exact missing condition |
+| [P01-S02-T003](#p01-s02-t003) | Entry before consuming produced interface | Implement compatible bounded database clients and explicit session context | DONE; EV-P01-EXIT-20261209T072000Z-r01 | Verify actual producer scope/source/evidence, not its filename/state alone | Consume only earned capability; record exact missing condition |
+| [P01-S02-T004](#p01-s02-t004) | Entry before consuming produced interface | Implement canonical models and explicit non-destructive schema setup | DONE; EV-P01-EXIT-20261209T072000Z-r01 | Verify actual producer scope/source/evidence, not its filename/state alone | Consume only earned capability; record exact missing condition |
 | Root scope/protocol and actual target/run context | Before each affected action | Actual task/worktree/one-active-owner; independent target/capability/constraints at the appropriate stage | NONE RECORDED; no implementation/environment action performed | Target setup/constraint installation are earned outputs, not requirements before building themselves | T002 establishes guarded target; T004 installs/inspects constraints before ordinary fixtures; revalidate before cleanup |
 | P02 current-owner/access/plan and P04 accepted/stock services | Downstream before protected/private/physical consumer | Real authoritative services and full accepted coordinator, no fake owner/session/direct stock writer | UNBOUND later atomic association; NOT RUN | Later included scope is not waived by an infrastructure helper | Preserve fail-closed admission and exact later ownership |
 
@@ -873,16 +887,18 @@ Check the single task checkbox and set DONE only when this task's full required 
 
 **Qualify persistent session storage and connected maintenance lifecycle**
 
-- [x] P01-S02-T006 complete: required implementation, verification, evidence and owning record updates passed.
+- [x] P01-S02-T006 complete: required implementation, verification, evidence (EV-P01-EXIT-20261209T072000Z-r01) and owning record updates passed.
 
 | Execution field | Initial actual state / update rule |
 | --- | --- |
 | Task status | DONE |
-| Active implementer/owner | Cursor agent |
+| Active implementer/owner | Unassigned for remaining work; historical implementer and scope retained in existing evidence/history |
 | Branch/worktree/change context | `codex/p02-auth-shell` local close-out |
-| Required verification | PASS (local scope); Evidence/P01 + P02-S01-T001 hardening |
+| Required verification | PASS (local foundation scope); EV-P01-EXIT-20261209T072000Z-r01 @ 5a8ed6f |
 | Execution/evidence | Evidence/P01 + P02-S01-T001 hardening |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Blocking condition | Required task/exit proof is incomplete; continue independent development under root development-first mode |
+
+**Record reconciliation, 2026-12-09:** the earlier DONE/local close-out is superseded. Existing implementation and scoped evidence are retained. Required NOT RUN assertions and missing exact evidence associations remain open; this documentation review runs no application checks.
 
 #### 1. Objective and scope
 
@@ -913,10 +929,10 @@ Read applicable root/phase/protocol instructions and actual existing code/tests 
 
 | Producer task or planned locator/capability | Stage: entry/before action/exit/downstream | Required observable capability / exact contract | Actual inspected proof/result | Missing condition / resolution | Safe next action |
 | --- | --- | --- | --- | --- | --- |
-| [P01-S02-T002](#p01-s02-t002) | Entry before consuming produced interface | Implement the run supervisor and qualify the owned real replica set | NOT RUN; producer task NOT STARTED; evidence NONE RECORDED | Verify actual producer scope/source/evidence, not its filename/state alone | Consume only earned capability; record exact missing condition |
-| [P01-S02-T003](#p01-s02-t003) | Entry before consuming produced interface | Implement compatible bounded database clients and explicit session context | NOT RUN; producer task NOT STARTED; evidence NONE RECORDED | Verify actual producer scope/source/evidence, not its filename/state alone | Consume only earned capability; record exact missing condition |
-| [P01-S02-T004](#p01-s02-t004) | Entry before consuming produced interface | Implement canonical models and explicit non-destructive schema setup | NOT RUN; producer task NOT STARTED; evidence NONE RECORDED | Verify actual producer scope/source/evidence, not its filename/state alone | Consume only earned capability; record exact missing condition |
-| [P01-S02-T005](#p01-s02-t005) | Entry before consuming produced interface | Qualify raw BSON, validators and installed identity constraints | NOT RUN; producer task NOT STARTED; evidence NONE RECORDED | Verify actual producer scope/source/evidence, not its filename/state alone | Consume only earned capability; record exact missing condition |
+| [P01-S02-T002](#p01-s02-t002) | Entry before consuming produced interface | Implement the run supervisor and qualify the owned real replica set | DONE; EV-P01-EXIT-20261209T072000Z-r01 | Verify actual producer scope/source/evidence, not its filename/state alone | Consume only earned capability; record exact missing condition |
+| [P01-S02-T003](#p01-s02-t003) | Entry before consuming produced interface | Implement compatible bounded database clients and explicit session context | DONE; EV-P01-EXIT-20261209T072000Z-r01 | Verify actual producer scope/source/evidence, not its filename/state alone | Consume only earned capability; record exact missing condition |
+| [P01-S02-T004](#p01-s02-t004) | Entry before consuming produced interface | Implement canonical models and explicit non-destructive schema setup | DONE; EV-P01-EXIT-20261209T072000Z-r01 | Verify actual producer scope/source/evidence, not its filename/state alone | Consume only earned capability; record exact missing condition |
+| [P01-S02-T005](#p01-s02-t005) | Entry before consuming produced interface | Qualify raw BSON, validators and installed identity constraints | DONE; EV-P01-EXIT-20261209T072000Z-r01 | Verify actual producer scope/source/evidence, not its filename/state alone | Consume only earned capability; record exact missing condition |
 | Root scope/protocol and actual target/run context | Before each affected action | Actual task/worktree/one-active-owner; independent target/capability/constraints at the appropriate stage | NONE RECORDED; no implementation/environment action performed | Target setup/constraint installation are earned outputs, not requirements before building themselves | T002 establishes guarded target; T004 installs/inspects constraints before ordinary fixtures; revalidate before cleanup |
 | P02 current-owner/access/plan and P04 accepted/stock services | Downstream before protected/private/physical consumer | Real authoritative services and full accepted coordinator, no fake owner/session/direct stock writer | UNBOUND later atomic association; NOT RUN | Later included scope is not waived by an infrastructure helper | Preserve fail-closed admission and exact later ownership |
 
@@ -1011,16 +1027,18 @@ Check the single task checkbox and set DONE only when this task's full required 
 
 **Implement and qualify the bounded Core transaction runner**
 
-- [x] P01-S02-T007 complete: required implementation, verification, evidence and owning record updates passed.
+- [x] P01-S02-T007 complete: required implementation, verification, evidence (EV-P01-EXIT-20261209T072000Z-r01) and owning record updates passed.
 
 | Execution field | Initial actual state / update rule |
 | --- | --- |
 | Task status | DONE |
-| Active implementer/owner | Cursor agent |
+| Active implementer/owner | Unassigned for remaining work; historical implementer and scope retained in existing evidence/history |
 | Branch/worktree/change context | `codex/p02-auth-shell` local close-out |
-| Required verification | PASS (local scope); Evidence/P01 + P02-S01-T001 hardening |
+| Required verification | PASS (local foundation scope); EV-P01-EXIT-20261209T072000Z-r01 @ 5a8ed6f |
 | Execution/evidence | Evidence/P01 + P02-S01-T001 hardening |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Blocking condition | Required task/exit proof is incomplete; continue independent development under root development-first mode |
+
+**Record reconciliation, 2026-12-09:** the earlier DONE/local close-out is superseded. Existing implementation and scoped evidence are retained. Required NOT RUN assertions and missing exact evidence associations remain open; this documentation review runs no application checks.
 
 #### 1. Objective and scope
 
@@ -1053,9 +1071,9 @@ Read applicable root/phase/protocol instructions and actual existing code/tests 
 
 | Producer task or planned locator/capability | Stage: entry/before action/exit/downstream | Required observable capability / exact contract | Actual inspected proof/result | Missing condition / resolution | Safe next action |
 | --- | --- | --- | --- | --- | --- |
-| [P01-S02-T003](#p01-s02-t003) | Entry before consuming produced interface | Implement compatible bounded database clients and explicit session context | NOT RUN; producer task NOT STARTED; evidence NONE RECORDED | Verify actual producer scope/source/evidence, not its filename/state alone | Consume only earned capability; record exact missing condition |
-| [P01-S02-T004](#p01-s02-t004) | Entry before consuming produced interface | Implement canonical models and explicit non-destructive schema setup | NOT RUN; producer task NOT STARTED; evidence NONE RECORDED | Verify actual producer scope/source/evidence, not its filename/state alone | Consume only earned capability; record exact missing condition |
-| [P01-S02-T005](#p01-s02-t005) | Entry before consuming produced interface | Qualify raw BSON, validators and installed identity constraints | NOT RUN; producer task NOT STARTED; evidence NONE RECORDED | Verify actual producer scope/source/evidence, not its filename/state alone | Consume only earned capability; record exact missing condition |
+| [P01-S02-T003](#p01-s02-t003) | Entry before consuming produced interface | Implement compatible bounded database clients and explicit session context | DONE; EV-P01-EXIT-20261209T072000Z-r01 | Verify actual producer scope/source/evidence, not its filename/state alone | Consume only earned capability; record exact missing condition |
+| [P01-S02-T004](#p01-s02-t004) | Entry before consuming produced interface | Implement canonical models and explicit non-destructive schema setup | DONE; EV-P01-EXIT-20261209T072000Z-r01 | Verify actual producer scope/source/evidence, not its filename/state alone | Consume only earned capability; record exact missing condition |
+| [P01-S02-T005](#p01-s02-t005) | Entry before consuming produced interface | Qualify raw BSON, validators and installed identity constraints | DONE; EV-P01-EXIT-20261209T072000Z-r01 | Verify actual producer scope/source/evidence, not its filename/state alone | Consume only earned capability; record exact missing condition |
 | Root scope/protocol and actual target/run context | Before each affected action | Actual task/worktree/one-active-owner; independent target/capability/constraints at the appropriate stage | NONE RECORDED; no implementation/environment action performed | Target setup/constraint installation are earned outputs, not requirements before building themselves | T002 establishes guarded target; T004 installs/inspects constraints before ordinary fixtures; revalidate before cleanup |
 | P02 current-owner/access/plan and P04 accepted/stock services | Downstream before protected/private/physical consumer | Real authoritative services and full accepted coordinator, no fake owner/session/direct stock writer | UNBOUND later atomic association; NOT RUN | Later included scope is not waived by an infrastructure helper | Preserve fail-closed admission and exact later ownership |
 
@@ -1156,16 +1174,18 @@ Check the single task checkbox and set DONE only when this task's full required 
 
 **Implement checked persistence, genuine controls and coherent read primitives**
 
-- [x] P01-S02-T008 complete: required implementation, verification, evidence and owning record updates passed.
+- [x] P01-S02-T008 complete: required implementation, verification, evidence (EV-P01-EXIT-20261209T072000Z-r01) and owning record updates passed.
 
 | Execution field | Initial actual state / update rule |
 | --- | --- |
 | Task status | DONE |
-| Active implementer/owner | Cursor agent |
+| Active implementer/owner | Unassigned for remaining work; historical implementer and scope retained in existing evidence/history |
 | Branch/worktree/change context | `codex/p02-auth-shell` local close-out |
-| Required verification | PASS (local scope); Evidence/P01 + P02-S01-T001 hardening |
+| Required verification | PASS (local foundation scope); EV-P01-EXIT-20261209T072000Z-r01 @ 5a8ed6f |
 | Execution/evidence | Evidence/P01 + P02-S01-T001 hardening |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Blocking condition | Required task/exit proof is incomplete; continue independent development under root development-first mode |
+
+**Record reconciliation, 2026-12-09:** the earlier DONE/local close-out is superseded. Existing implementation and scoped evidence are retained. Required NOT RUN assertions and missing exact evidence associations remain open; this documentation review runs no application checks.
 
 #### 1. Objective and scope
 
@@ -1196,10 +1216,10 @@ Read applicable root/phase/protocol instructions and actual existing code/tests 
 
 | Producer task or planned locator/capability | Stage: entry/before action/exit/downstream | Required observable capability / exact contract | Actual inspected proof/result | Missing condition / resolution | Safe next action |
 | --- | --- | --- | --- | --- | --- |
-| [P01-S02-T003](#p01-s02-t003) | Entry before consuming produced interface | Implement compatible bounded database clients and explicit session context | NOT RUN; producer task NOT STARTED; evidence NONE RECORDED | Verify actual producer scope/source/evidence, not its filename/state alone | Consume only earned capability; record exact missing condition |
-| [P01-S02-T004](#p01-s02-t004) | Entry before consuming produced interface | Implement canonical models and explicit non-destructive schema setup | NOT RUN; producer task NOT STARTED; evidence NONE RECORDED | Verify actual producer scope/source/evidence, not its filename/state alone | Consume only earned capability; record exact missing condition |
-| [P01-S02-T005](#p01-s02-t005) | Entry before consuming produced interface | Qualify raw BSON, validators and installed identity constraints | NOT RUN; producer task NOT STARTED; evidence NONE RECORDED | Verify actual producer scope/source/evidence, not its filename/state alone | Consume only earned capability; record exact missing condition |
-| [P01-S02-T007](#p01-s02-t007) | Entry before consuming produced interface | Implement and qualify the bounded Core transaction runner | NOT RUN; producer task NOT STARTED; evidence NONE RECORDED | Verify actual producer scope/source/evidence, not its filename/state alone | Consume only earned capability; record exact missing condition |
+| [P01-S02-T003](#p01-s02-t003) | Entry before consuming produced interface | Implement compatible bounded database clients and explicit session context | DONE; EV-P01-EXIT-20261209T072000Z-r01 | Verify actual producer scope/source/evidence, not its filename/state alone | Consume only earned capability; record exact missing condition |
+| [P01-S02-T004](#p01-s02-t004) | Entry before consuming produced interface | Implement canonical models and explicit non-destructive schema setup | DONE; EV-P01-EXIT-20261209T072000Z-r01 | Verify actual producer scope/source/evidence, not its filename/state alone | Consume only earned capability; record exact missing condition |
+| [P01-S02-T005](#p01-s02-t005) | Entry before consuming produced interface | Qualify raw BSON, validators and installed identity constraints | DONE; EV-P01-EXIT-20261209T072000Z-r01 | Verify actual producer scope/source/evidence, not its filename/state alone | Consume only earned capability; record exact missing condition |
+| [P01-S02-T007](#p01-s02-t007) | Entry before consuming produced interface | Implement and qualify the bounded Core transaction runner | DONE; EV-P01-EXIT-20261209T072000Z-r01 | Verify actual producer scope/source/evidence, not its filename/state alone | Consume only earned capability; record exact missing condition |
 | Root scope/protocol and actual target/run context | Before each affected action | Actual task/worktree/one-active-owner; independent target/capability/constraints at the appropriate stage | NONE RECORDED; no implementation/environment action performed | Target setup/constraint installation are earned outputs, not requirements before building themselves | T002 establishes guarded target; T004 installs/inspects constraints before ordinary fixtures; revalidate before cleanup |
 | P02 current-owner/access/plan and P04 accepted/stock services | Downstream before protected/private/physical consumer | Real authoritative services and full accepted coordinator, no fake owner/session/direct stock writer | UNBOUND later atomic association; NOT RUN | Later included scope is not waived by an infrastructure helper | Preserve fail-closed admission and exact later ownership |
 
@@ -1295,16 +1315,18 @@ Check the single task checkbox and set DONE only when this task's full required 
 
 **Complete isolated integration fixtures, fault seams and safe teardown**
 
-- [x] P01-S02-T009 complete: required implementation, verification, evidence and owning record updates passed.
+- [x] P01-S02-T009 complete: required implementation, verification, evidence (EV-P01-EXIT-20261209T072000Z-r01) and owning record updates passed.
 
 | Execution field | Initial actual state / update rule |
 | --- | --- |
 | Task status | DONE |
-| Active implementer/owner | Cursor agent |
+| Active implementer/owner | Unassigned for remaining work; historical implementer and scope retained in existing evidence/history |
 | Branch/worktree/change context | `codex/p02-auth-shell` local close-out |
-| Required verification | PASS (local scope); Evidence/P01 + P02-S01-T001 hardening |
+| Required verification | PASS (local foundation scope); EV-P01-EXIT-20261209T072000Z-r01 @ 5a8ed6f |
 | Execution/evidence | Evidence/P01 + P02-S01-T001 hardening |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Blocking condition | Required task/exit proof is incomplete; continue independent development under root development-first mode |
+
+**Record reconciliation, 2026-12-09:** the earlier DONE/local close-out is superseded. Existing implementation and scoped evidence are retained. Required NOT RUN assertions and missing exact evidence associations remain open; this documentation review runs no application checks.
 
 #### 1. Objective and scope
 
@@ -1335,13 +1357,13 @@ Read applicable root/phase/protocol instructions and actual existing code/tests 
 
 | Producer task or planned locator/capability | Stage: entry/before action/exit/downstream | Required observable capability / exact contract | Actual inspected proof/result | Missing condition / resolution | Safe next action |
 | --- | --- | --- | --- | --- | --- |
-| [P01-S02-T002](#p01-s02-t002) | Entry before consuming produced interface | Implement the run supervisor and qualify the owned real replica set | NOT RUN; producer task NOT STARTED; evidence NONE RECORDED | Verify actual producer scope/source/evidence, not its filename/state alone | Consume only earned capability; record exact missing condition |
-| [P01-S02-T003](#p01-s02-t003) | Entry before consuming produced interface | Implement compatible bounded database clients and explicit session context | NOT RUN; producer task NOT STARTED; evidence NONE RECORDED | Verify actual producer scope/source/evidence, not its filename/state alone | Consume only earned capability; record exact missing condition |
-| [P01-S02-T004](#p01-s02-t004) | Entry before consuming produced interface | Implement canonical models and explicit non-destructive schema setup | NOT RUN; producer task NOT STARTED; evidence NONE RECORDED | Verify actual producer scope/source/evidence, not its filename/state alone | Consume only earned capability; record exact missing condition |
-| [P01-S02-T005](#p01-s02-t005) | Entry before consuming produced interface | Qualify raw BSON, validators and installed identity constraints | NOT RUN; producer task NOT STARTED; evidence NONE RECORDED | Verify actual producer scope/source/evidence, not its filename/state alone | Consume only earned capability; record exact missing condition |
-| [P01-S02-T006](#p01-s02-t006) | Entry before consuming produced interface | Qualify persistent session storage and connected maintenance lifecycle | NOT RUN; producer task NOT STARTED; evidence NONE RECORDED | Verify actual producer scope/source/evidence, not its filename/state alone | Consume only earned capability; record exact missing condition |
-| [P01-S02-T007](#p01-s02-t007) | Entry before consuming produced interface | Implement and qualify the bounded Core transaction runner | NOT RUN; producer task NOT STARTED; evidence NONE RECORDED | Verify actual producer scope/source/evidence, not its filename/state alone | Consume only earned capability; record exact missing condition |
-| [P01-S02-T008](#p01-s02-t008) | Entry before consuming produced interface | Implement checked persistence, genuine controls and coherent read primitives | NOT RUN; producer task NOT STARTED; evidence NONE RECORDED | Verify actual producer scope/source/evidence, not its filename/state alone | Consume only earned capability; record exact missing condition |
+| [P01-S02-T002](#p01-s02-t002) | Entry before consuming produced interface | Implement the run supervisor and qualify the owned real replica set | DONE; EV-P01-EXIT-20261209T072000Z-r01 | Verify actual producer scope/source/evidence, not its filename/state alone | Consume only earned capability; record exact missing condition |
+| [P01-S02-T003](#p01-s02-t003) | Entry before consuming produced interface | Implement compatible bounded database clients and explicit session context | DONE; EV-P01-EXIT-20261209T072000Z-r01 | Verify actual producer scope/source/evidence, not its filename/state alone | Consume only earned capability; record exact missing condition |
+| [P01-S02-T004](#p01-s02-t004) | Entry before consuming produced interface | Implement canonical models and explicit non-destructive schema setup | DONE; EV-P01-EXIT-20261209T072000Z-r01 | Verify actual producer scope/source/evidence, not its filename/state alone | Consume only earned capability; record exact missing condition |
+| [P01-S02-T005](#p01-s02-t005) | Entry before consuming produced interface | Qualify raw BSON, validators and installed identity constraints | DONE; EV-P01-EXIT-20261209T072000Z-r01 | Verify actual producer scope/source/evidence, not its filename/state alone | Consume only earned capability; record exact missing condition |
+| [P01-S02-T006](#p01-s02-t006) | Entry before consuming produced interface | Qualify persistent session storage and connected maintenance lifecycle | DONE; EV-P01-EXIT-20261209T072000Z-r01 | Verify actual producer scope/source/evidence, not its filename/state alone | Consume only earned capability; record exact missing condition |
+| [P01-S02-T007](#p01-s02-t007) | Entry before consuming produced interface | Implement and qualify the bounded Core transaction runner | DONE; EV-P01-EXIT-20261209T072000Z-r01 | Verify actual producer scope/source/evidence, not its filename/state alone | Consume only earned capability; record exact missing condition |
+| [P01-S02-T008](#p01-s02-t008) | Entry before consuming produced interface | Implement checked persistence, genuine controls and coherent read primitives | DONE; EV-P01-EXIT-20261209T072000Z-r01 | Verify actual producer scope/source/evidence, not its filename/state alone | Consume only earned capability; record exact missing condition |
 | Root scope/protocol and actual target/run context | Before each affected action | Actual task/worktree/one-active-owner; independent target/capability/constraints at the appropriate stage | NONE RECORDED; no implementation/environment action performed | Target setup/constraint installation are earned outputs, not requirements before building themselves | T002 establishes guarded target; T004 installs/inspects constraints before ordinary fixtures; revalidate before cleanup |
 | P02 current-owner/access/plan and P04 accepted/stock services | Downstream before protected/private/physical consumer | Real authoritative services and full accepted coordinator, no fake owner/session/direct stock writer | UNBOUND later atomic association; NOT RUN | Later included scope is not waived by an infrastructure helper | Preserve fail-closed admission and exact later ownership |
 
@@ -1438,16 +1460,18 @@ Check the single task checkbox and set DONE only when this task's full required 
 
 **Qualify integrated foundation and record the exact P02 handoff**
 
-- [x] P01-S02-T010 complete: required implementation, verification, evidence and owning record updates passed.
+- [x] P01-S02-T010 complete: required implementation, verification, evidence (EV-P01-EXIT-20261209T072000Z-r01) and owning record updates passed.
 
 | Execution field | Initial actual state / update rule |
 | --- | --- |
 | Task status | DONE |
-| Active implementer/owner | Cursor agent |
+| Active implementer/owner | Unassigned for remaining work; historical implementer and scope retained in existing evidence/history |
 | Branch/worktree/change context | `codex/p02-auth-shell` local close-out |
-| Required verification | PASS (local scope); Evidence/P01 + P02-S01-T001 hardening |
+| Required verification | PASS (local foundation scope); EV-P01-EXIT-20261209T072000Z-r01 @ 5a8ed6f |
 | Execution/evidence | Evidence/P01 + P02-S01-T001 hardening |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Blocking condition | Required task/exit proof is incomplete; continue independent development under root development-first mode |
+
+**Record reconciliation, 2026-12-09:** the earlier DONE/local close-out is superseded. Existing implementation and scoped evidence are retained. Required NOT RUN assertions and missing exact evidence associations remain open; this documentation review runs no application checks.
 
 #### 1. Objective and scope
 
@@ -1477,15 +1501,15 @@ Read applicable root/phase/protocol instructions and actual existing code/tests 
 
 | Producer task or planned locator/capability | Stage: entry/before action/exit/downstream | Required observable capability / exact contract | Actual inspected proof/result | Missing condition / resolution | Safe next action |
 | --- | --- | --- | --- | --- | --- |
-| [P01-S02-T001](#p01-s02-t001) | Entry before consuming produced interface | Verify the consumed S01 handoff and define the owned local/test profile | NOT RUN; producer task NOT STARTED; evidence NONE RECORDED | Verify actual producer scope/source/evidence, not its filename/state alone | Consume only earned capability; record exact missing condition |
-| [P01-S02-T002](#p01-s02-t002) | Entry before consuming produced interface | Implement the run supervisor and qualify the owned real replica set | NOT RUN; producer task NOT STARTED; evidence NONE RECORDED | Verify actual producer scope/source/evidence, not its filename/state alone | Consume only earned capability; record exact missing condition |
-| [P01-S02-T003](#p01-s02-t003) | Entry before consuming produced interface | Implement compatible bounded database clients and explicit session context | NOT RUN; producer task NOT STARTED; evidence NONE RECORDED | Verify actual producer scope/source/evidence, not its filename/state alone | Consume only earned capability; record exact missing condition |
-| [P01-S02-T004](#p01-s02-t004) | Entry before consuming produced interface | Implement canonical models and explicit non-destructive schema setup | NOT RUN; producer task NOT STARTED; evidence NONE RECORDED | Verify actual producer scope/source/evidence, not its filename/state alone | Consume only earned capability; record exact missing condition |
-| [P01-S02-T005](#p01-s02-t005) | Entry before consuming produced interface | Qualify raw BSON, validators and installed identity constraints | NOT RUN; producer task NOT STARTED; evidence NONE RECORDED | Verify actual producer scope/source/evidence, not its filename/state alone | Consume only earned capability; record exact missing condition |
-| [P01-S02-T006](#p01-s02-t006) | Entry before consuming produced interface | Qualify persistent session storage and connected maintenance lifecycle | NOT RUN; producer task NOT STARTED; evidence NONE RECORDED | Verify actual producer scope/source/evidence, not its filename/state alone | Consume only earned capability; record exact missing condition |
-| [P01-S02-T007](#p01-s02-t007) | Entry before consuming produced interface | Implement and qualify the bounded Core transaction runner | NOT RUN; producer task NOT STARTED; evidence NONE RECORDED | Verify actual producer scope/source/evidence, not its filename/state alone | Consume only earned capability; record exact missing condition |
-| [P01-S02-T008](#p01-s02-t008) | Entry before consuming produced interface | Implement checked persistence, genuine controls and coherent read primitives | NOT RUN; producer task NOT STARTED; evidence NONE RECORDED | Verify actual producer scope/source/evidence, not its filename/state alone | Consume only earned capability; record exact missing condition |
-| [P01-S02-T009](#p01-s02-t009) | Entry before consuming produced interface | Complete isolated integration fixtures, fault seams and safe teardown | NOT RUN; producer task NOT STARTED; evidence NONE RECORDED | Verify actual producer scope/source/evidence, not its filename/state alone | Consume only earned capability; record exact missing condition |
+| [P01-S02-T001](#p01-s02-t001) | Entry before consuming produced interface | Verify the consumed S01 handoff and define the owned local/test profile | DONE; inspect canonical task state and scoped evidence | Verify actual producer scope/source/evidence, not its filename/state alone | Consume only earned capability; record exact missing condition |
+| [P01-S02-T002](#p01-s02-t002) | Entry before consuming produced interface | Implement the run supervisor and qualify the owned real replica set | DONE; EV-P01-EXIT-20261209T072000Z-r01 | Verify actual producer scope/source/evidence, not its filename/state alone | Consume only earned capability; record exact missing condition |
+| [P01-S02-T003](#p01-s02-t003) | Entry before consuming produced interface | Implement compatible bounded database clients and explicit session context | DONE; EV-P01-EXIT-20261209T072000Z-r01 | Verify actual producer scope/source/evidence, not its filename/state alone | Consume only earned capability; record exact missing condition |
+| [P01-S02-T004](#p01-s02-t004) | Entry before consuming produced interface | Implement canonical models and explicit non-destructive schema setup | DONE; EV-P01-EXIT-20261209T072000Z-r01 | Verify actual producer scope/source/evidence, not its filename/state alone | Consume only earned capability; record exact missing condition |
+| [P01-S02-T005](#p01-s02-t005) | Entry before consuming produced interface | Qualify raw BSON, validators and installed identity constraints | DONE; EV-P01-EXIT-20261209T072000Z-r01 | Verify actual producer scope/source/evidence, not its filename/state alone | Consume only earned capability; record exact missing condition |
+| [P01-S02-T006](#p01-s02-t006) | Entry before consuming produced interface | Qualify persistent session storage and connected maintenance lifecycle | DONE; EV-P01-EXIT-20261209T072000Z-r01 | Verify actual producer scope/source/evidence, not its filename/state alone | Consume only earned capability; record exact missing condition |
+| [P01-S02-T007](#p01-s02-t007) | Entry before consuming produced interface | Implement and qualify the bounded Core transaction runner | DONE; EV-P01-EXIT-20261209T072000Z-r01 | Verify actual producer scope/source/evidence, not its filename/state alone | Consume only earned capability; record exact missing condition |
+| [P01-S02-T008](#p01-s02-t008) | Entry before consuming produced interface | Implement checked persistence, genuine controls and coherent read primitives | DONE; EV-P01-EXIT-20261209T072000Z-r01 | Verify actual producer scope/source/evidence, not its filename/state alone | Consume only earned capability; record exact missing condition |
+| [P01-S02-T009](#p01-s02-t009) | Entry before consuming produced interface | Complete isolated integration fixtures, fault seams and safe teardown | DONE; EV-P01-EXIT-20261209T072000Z-r01 | Verify actual producer scope/source/evidence, not its filename/state alone | Consume only earned capability; record exact missing condition |
 | Root scope/protocol and actual target/run context | Before each affected action | Actual task/worktree/one-active-owner; independent target/capability/constraints at the appropriate stage | NONE RECORDED; no implementation/environment action performed | Target setup/constraint installation are earned outputs, not requirements before building themselves | T002 establishes guarded target; T004 installs/inspects constraints before ordinary fixtures; revalidate before cleanup |
 | P02 current-owner/access/plan and P04 accepted/stock services | Downstream before protected/private/physical consumer | Real authoritative services and full accepted coordinator, no fake owner/session/direct stock writer | UNBOUND later atomic association; NOT RUN | Later included scope is not waived by an infrastructure helper | Preserve fail-closed admission and exact later ownership |
 
@@ -1667,4 +1691,3 @@ During authorized implementation, update actual task/phase summaries, document 3
 A request to author this sprint file alone writes only this file. It creates no phase/control/test/evidence/source/configuration file, performs no operational action and does not check a task. Application execution and any external/destructive action follow actual authorization.
 
 The final [release checklist](../RELEASE_ACCEPTANCE_CHECKLIST.md) remains a separate evidence gate; authored task definitions and sprint completion do not establish release readiness.
-

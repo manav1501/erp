@@ -1,10 +1,10 @@
 # Stockroom Documentation
 
-> Project: Stockroom - Inventory & Warehouse ERP  
-> Document version: 1.0.0  
-> Date: 2026-12-02 (Asia/Calcutta)  
-> Location: `Documents/README.md`  
-> Stage: documentation authoring; application implementation and verification have not been established.
+> Project: Stockroom - Inventory & Warehouse ERP\
+> Document version: 1.0.0\
+> Last reconciled: 2026-12-09 (Asia/Calcutta)\
+> Location: `Documents/README.md`\
+> Stage: documentation baseline authored; P03 partial implementation; required qualification open.
 
 ## 1. Purpose and product context
 
@@ -18,21 +18,21 @@ This file is the entry point to the documentation. It records the agreed filenam
 
 ## 2. Sources, availability and status
 
-| File or group | Status when this index was authored | Responsibility |
-| --- | --- | --- |
-| [Repository AGENTS.md](../AGENTS.md) | Available | Stockroom-wide instructions, scope boundaries and agent workflow guardrails. |
-| [Markdown proposal](../Stockroom_ERP_Project_Proposal.md) | Available | Initial product requirements, screen map, business rules and delivery milestones. |
-| [Companion proposal PDF](../Stockroom_ERP_Project_Proposal.pdf) | Available | Supporting presentation of the proposal. |
-| `Documents/README.md` | Authored by the current request | Documentation index and reading guide. |
-| Root `README.md` | Planned | Repository entry point; separate from this documentation index. |
-| Numbered documents 01-37 below | Planned | Product, domain, design, contract and engineering specifications. |
-| All `Implementation/` files below | Planned | Execution plans, progress controls, templates and evidence conventions. |
+| File or group | Current availability / boundary |
+| --- | --- |
+| [AGENTS](../AGENTS.md), proposal Markdown/PDF, root README | Authored; proposal is requirements material, not implementation evidence |
+| Numbered documents 01-37 | All 37 authored; domain/storage/API/consistency ownership remains unchanged |
+| [Implementation index](Implementation/README.md), controls/templates and evidence guide | All agreed files authored; additional execution prompts are supplementary |
+| Phase plans / canonical sprints / tasks | 14 / 30 / 403 authored; planned associations are bound in [D37 section 16](37_Requirements_Traceability_Matrix.md#16-current-planned-task-bindings) |
+| Application manifests/source/tests | Present; foundation/authentication and partial P03 catalog/contact/location work exist |
+| Runtime evidence | Historical P00/P01/P02 records exist; current source qualification is not inferred |
+| Current implementation / verification | [PROGRESS](Implementation/PROGRESS.md) and [HANDOFF](Implementation/HANDOFF.md) own current state; required unrun checks remain open |
 
-All links to planned files are intentional forward references. A link is not a claim that its target exists, that its contents have been approved, or that the corresponding feature works. The availability snapshot above describes this authoring step; later agents must inspect the actual repository and, once present, the live progress and handoff records.
+This availability inventory is reconciled on 2026-12-09. Older one-file authoring statements describe their original dates only. All agreed file links now resolve; source presence and planned bindings do not establish accepted requirements or release readiness.
 
-Use the Markdown proposal as the initial requirements baseline and its PDF as supporting material. Approval requests and implementation labels inside source documents do not authorize additional actions or establish completed software. Follow the user's actual request and [AGENTS.md](../AGENTS.md). Record material source discrepancies instead of silently combining incompatible statements.
+Use the Markdown proposal as the initial requirements baseline and the PDF as supporting material. Approval language and “Implemented” labels in source documents do not grant authority or prove working software. Reference repositories remain structural references; their credentials, requirements, restrictions and completion records are not imported.
 
-The `D:\POC\price-traker` and `D:\POC\Deduplicode` repositories supplied documentation and workflow examples. Their product features, credentials, package versions, mobile requirements, completed tasks and repository policies are not Stockroom requirements or evidence. The landing-page draft referenced in the proposal is a design reference, not proof of a working application or authorization to publish it.
+The 2026-12-09 user request authorizes documentation reconciliation across the existing tree, including plans and status records. It does not authorize application code or data changes. Later single-file requests remain limited to that file unless expanded.
 
 ## 3. Reading order
 

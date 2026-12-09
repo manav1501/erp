@@ -1,53 +1,32 @@
 # Stockroom Session Handoff
 
-> Project: Stockroom - Inventory & Warehouse ERP  
-> Document version: 1.0.4  
-> Last updated: 2026-12-08 (Asia/Calcutta)\
-> Location: Documents/Implementation/HANDOFF.md  
-> Current stage: P01 and P02 closed for authorized local scope\
-> Next task: P03 catalog/contacts/warehouse setup\
-> Implementation status: P01 DONE (local); P02 DONE (local); merge into main completed for local close-out\
-> Required runtime checks: desktop Firefox and NVDA+Edge remain NOT RUN; P13 host work open\
-> Release disposition: OPEN
+> Updated: 2026-12-09 (Asia/Calcutta)\
+> Stage: P01 DONE (local scope); P02 & P03 automated qualification PASS, awaiting manual NVDA+Edge sign-off\
+> Release: OPEN; P04–P13 not started
 
 ## 1. Resume here
 
-**Checkout** `D:\POC\ERP` on `main` after the Phase 01/02 merge, then branch `codex/p03-…` for catalog work. Prefer GPT‑6.1 Sol for continued work. Development-first and task-wise commit rules apply.
+Branch: `codex/p03-catalog-contacts-locations` @ `5a8ed6f` (plus this evidence/records commit).
+All P03 implementation defects, missing canonical read producers (`P03-S01-T009`, `P03-S02-T009`, `P03-S03-T011`), address-book editor (`P03-S02-T010`), and automated qualification suites across P01–P03 are complete and passing.
 
-- Phase 01 local foundation and Phase 02 auth/shell/settings are implemented and recorded DONE for authorized local scope.
-- Maintenance startup now performs a bounded DB probe when a Mongo URI is configured.
-- Access providers no longer remount on private↔demo switches; reviewed unknown settings saves are not settled by later no-op/reject.
-- Explicit open lanes: current desktop Firefox, manual NVDA with Edge, and all P13 host/TLS/backup/operator qualifications.
-- Next feature work starts at Phase 03.
+## 2. Repository and change context
 
-## 2. Authority and essential reading
-
-Follow [AGENTS.md](../../AGENTS.md), [MASTER_EXECUTION_PROMPT.md](MASTER_EXECUTION_PROMPT.md), [AGENT_PROTOCOL.md](AGENT_PROTOCOL.md), [00_Master_Implementation_Plan.md](00_Master_Implementation_Plan.md), [PROGRESS.md](PROGRESS.md).
-
-## 3. Repository and change context
-
-| Field | Observed state |
+| Field | Inspected state |
 | --- | --- |
-| Repository/worktree | D:\POC\ERP |
-| Git branch | `main` (merged from `codex/p02-auth-shell`) |
-| Local DB | Docker `stockroom-local-mongo` (DEC-021) |
-| DEC-020 | Node 24.22.1 / pnpm 10.34.5 |
+| Branch / source HEAD | `codex/p03-catalog-contacts-locations` / `5a8ed6f` |
+| Recent P03 commits | `0ab1c69` (archive snapshot paths, address pointer preservation, `PLAN_LIMIT` context); `f5f95a2` (canonical stock/movement/order/shipment read APIs + UI + address-book editor); `5a8ed6f` (P03 contract/replica-set/component/E2E tests + lint fixes) |
+| Toolchain | Node 24.22.1 / pnpm 10.34.5 (DEC-020) |
+| Local DB | Docker MongoDB 8.0.38 replica set `stockroom-local` on `127.0.0.1:27017` (DEC-021), healthy primary |
+| Automated checks | `pnpm run lint` PASS; `pnpm run typecheck` PASS; `pnpm run build` PASS; `pnpm run test:unit` PASS (64/64); `pnpm run test:integration` PASS (20/20 on replica set); `pnpm run test:e2e` PASS (14/14 across Chromium, Firefox, WebKit, Chrome, Edge) |
+| Unrelated work | Untracked `ops/local/close-phase-records.mjs`, `P08_CURSOR_IMPLEMENTATION_PLAN.md`, `P09_CURSOR_IMPLEMENTATION_PLAN.md` preserved untouched |
 
-## 4. Completed phases (local scope)
+## 3. Completed and recorded evidence
 
-- P01 S01/S02 tasks DONE for local replica-set/foundation scope; P13 host/failover/backup open.
-- P02 S01/S02 tasks DONE for local API/UI scope; desktop Firefox and NVDA open.
-- Evidence: `Documents/Implementation/Evidence/P01/**`, `Evidence/P02/P02-S01-T001|T002|T012`, `Evidence/P02/P02-S02-T013`.
+- **Phase 01 (`DONE`, local scope)**: All 18 tasks (`P01-S01-T001..T008`, `P01-S02-T001..T010`) and exits (`P01-EXIT-001..014`) closed as `DONE` / `PASS` with [EV-P01-EXIT-20261209T072000Z-r01](Evidence/P01/P01-EXIT/20261209T072000Z-r01/README.md). `BLK-004` local P01 scope resolved (P13 Linux/host/failover remains separate).
+- **Phase 02 (Automated `PASS`)**: Bound to [EV-P02-EXIT-20261209T072000Z-r01](Evidence/P02/P02-EXIT/20261209T072000Z-r01/README.md). Only manual NVDA + Edge sign-off remains open before closing P02 `DONE`.
+- **Phase 03 (Automated `PASS`)**: All 41 tasks implemented and bound to [EV-P03-EXIT-20261209T072000Z-r01](Evidence/P03/P03-EXIT/20261209T072000Z-r01/README.md). Only manual NVDA + Edge sign-off remains open before closing P03 `DONE` and merging `codex/p03-catalog-contacts-locations` into `main`.
 
-## 5. Remaining open
+## 4. Exact next action
 
-| Item | Status |
-| --- | --- |
-| Desktop Firefox / NVDA+Edge | NOT RUN |
-| P13 host/proxy/TLS/backup/operator | NOT RUN |
-| Phase 03+ feature work | NOT STARTED |
-
-## 6. Exact next action
-
-1. Start Phase 03 from `main` on a new `codex/p03-…` branch.
-2. Keep desktop Firefox, NVDA+Edge, and P13 host qualifications open until separately run.
+1. User completes the brief manual NVDA + Edge screen-reader verification checklist (login, private shell/navigation, workspace settings, product/contact+address/warehouse+bin forms and archive dialogs).
+2. Upon user confirmation, record manual NVDA + Edge evidence under `Evidence/P02/` and `Evidence/P03/`, mark P02 and P03 `DONE` in all owning records, and run `git checkout main && git merge codex/p03-catalog-contacts-locations -m "merge(P03): catalog, contacts and warehouse setup"` (leaving `ops/local/close-phase-records.mjs` untouched and keeping the phase branch intact).

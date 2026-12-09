@@ -42,6 +42,7 @@ test('keeps keyboard navigation, focus restoration, and reflow usable at 320px',
     const timezone = page.getByRole('combobox', { name: 'Timezone' });
     await timezone.focus();
     await timezone.fill('tokyo');
+    await expect(page.getByRole('option', { name: 'Asia/Tokyo' })).toBeVisible();
     await page.keyboard.press('ArrowDown');
     await page.keyboard.press('Enter');
     await expect(page.getByText('Selected Asia/Tokyo')).toBeVisible();

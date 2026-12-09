@@ -1,20 +1,16 @@
 # 01 - Milestones, Sprint Schedule and Dependencies
 
-> Project: Stockroom - Inventory & Warehouse ERP  
-> Document version: 1.0.0  
-> Date: 2026-12-03 (Asia/Calcutta)  
-> Location: Documents/Implementation/01_Milestones_Sprint_Schedule_and_Dependencies.md  
-> Status: provisional relative scheduling/dependency baseline; no calendar start or delivery commitment, atomic task assignment, implementation progress or executed verification is established.
+> Project: Stockroom - Inventory & Warehouse ERP\
+> Document version: 1.0.0\
+> Reconciled: 2026-12-09; original reference baseline retained as history; current forecast in section 14.
+> Location: Documents/Implementation/01_Milestones_Sprint_Schedule_and_Dependencies.md\
+> Reconciled: 2026-12-09; original reference baseline retained as history; current forecast in section 14.
 
 ## 1. Purpose, authority and current state
 
-Translate the [master implementation plan](00_Master_Implementation_Plan.md) into the five proposal milestones, a complete 30-sprint register, explicit prerequisite handoffs and a reproducible provisional forecast. The master owns execution order/capability outcomes; this file owns sprint/milestone scheduling assumptions and dependency summaries. Detailed tasks remain in sprint files and formal phase exits in their phase plans.
+This schedule owns milestone/sprint dependencies, effort assumptions and forecasts. The complete 14-phase/30-sprint/403-task tree is authored. P00 has content-only completion evidence; P01/P02 existing source has open qualification; P03 has partial source. PROGRESS owns current execution counts and HANDOFF the actual next action.
 
-Follow [AGENTS.md](../../AGENTS.md), the [proposal](../../Stockroom_ERP_Project_Proposal.md), [documentation tree](../README.md), [implementation index](README.md), [requirements](../02_Features_and_Requirements.md), [scope](../11_POC_Scope_and_Future_Roadmap.md) and [acceptance criteria](../10_User_Journeys_and_Acceptance_Criteria.md). Documents [29](../29_Data_Model_Spec.md), [30](../30_API_Contract_Spec.md) and [31](../31_Inventory_Transactions_Concurrency_and_Idempotency.md) retain exact storage, API and consistency authority. A target date cannot change their contracts.
-
-The inspected repository has authored specifications 01-37 and the implementation index/master. This request creates only this schedule. Other implementation controls, phase/sprint files and application code/test/runtime evidence remain uncreated or unestablished. This file does not generate them, install tooling, allocate agents, provision accounts, change databases or deploy.
-
-The [traceability matrix](../37_Requirements_Traceability_Matrix.md) identifies 102 included release requirements, 114 child acceptance criteria and 95 verification families. Actual task/test/evidence associations remain UNBOUND; implementation NOT STARTED and runtime checks NOT RUN. These are different inventories, not sprint/task counts or completed coverage. Authored planning is not a completed P00 task.
+Sections 2-13 preserve the original provisional 75/105/120-FD base and relative D001-D105 reference sequence. Those numbers were authored before full task decomposition; they are historical reference allocations, not the current remaining-work forecast or elapsed dates. Section 14 supplies the reconciled remaining-work forecast. Hard capability dependencies and SG gates remain applicable; estimates cannot waive them. No additional staffing, parallel agents, paid services or calendar start is assumed.
 
 ## 2. Scheduling assumptions and units
 
@@ -44,7 +40,7 @@ The base bands already include routine implementation/testing fixes. The separat
 
 ## 3. Five milestones and release gates
 
-All milestone outcomes inherit the master's exact phase charters and applicable requirement/criterion checks. Every milestone is NOT STARTED in this execution baseline; no milestone is accepted merely because its dates or documents are written.
+All milestone outcomes inherit the master's exact phase charters and applicable requirement/criterion checks. In the historical original execution baseline, every milestone was NOT STARTED; current M1 is IN PROGRESS and current states are in PROGRESS; no milestone is accepted merely because its dates or documents are written.
 
 | Milestone | Primary phases | Sprints | Low / reference / high FD | Reference window | Observable handoff |
 | --- | --- | --- | --- | --- | --- |
@@ -60,7 +56,7 @@ Milestone order follows the master: Foundation -> Purchase to receipt -> Order t
 
 ## 4. Phase budget and relative timeline
 
-Phase plans remain planned forward references. The table is an estimate/dependency summary, not their exit/status ledger. Reference windows cover base work only; the project contingency is separate.
+All phase plans now exist. The following budget/window rows retain the original reference allocation; section 14 supersedes them for remaining-work planning. The table is an estimate/dependency summary, not their exit/status ledger. Reference windows cover base work only; the project contingency is separate.
 
 | Phase / owning plan | Low / reference / high FD | Reference window | Milestone |
 | --- | --- | --- | --- |
@@ -354,3 +350,31 @@ Final milestone/release acceptance reconciles the [release checklist](RELEASE_AC
 
 This schedule is complete as an authored planning baseline once all 14 phases, 30 sprint paths, milestone totals, dependency references and arithmetic reconcile. Application implementation, actual dates and runtime evidence remain unestablished. Only this file is created; the master, index, numbered specifications and control records are unchanged.
 
+## 14. Current remaining-work forecast
+
+Reconciled 2026-12-09 after inspecting the 403 authored tasks, current source commits and incomplete qualification. These are **provisional engineering estimates**, not measured velocity, guaranteed completion dates or credit for every checked historical task. Code presence reduces construction effort in P01-P03; unrun required assertions remain budgeted. Cross-cutting tasks are grouped by actual outcome, not converted at a uniform minutes-per-task rate.
+
+Use the same six-hour focus-day unit. Bands include implementation/integration, relevant qualification, ordinary fixes and record reconciliation; external operator/provider/equipment/authorization waits remain additional. Development-first mode defers qualification cadence while coding, but does not remove that work from the release forecast.
+
+| Phase | Authored tasks | Remaining low / reference / high FD | Basis / remaining outcome |
+| --- | --- | --- | --- |
+| P00 | 14 | 0 / 0 / 0 | Recorded P00 planning complete; new product-contract changes are separate scope |
+| P01 | 18 | 1 / 2 / 4 | Existing foundation code; exact missing local assertions/bindings and reconciliation remain |
+| P02 | 27 | 2 / 4 / 7 | Existing access/shell/settings; incomplete required security/UI/AT branches |
+| P03 | 41 | 3 / 5 / 8 | Existing API/UI slice; finish actual domain/read/guard gaps and qualification |
+| P04 | 28 | 5 / 7 / 10 | 28 tasks; shared stock/accepted coordinator and real race/recovery proof |
+| P05 | 26 | 4 / 6 / 9 | 26 tasks; purchase issue/receipt/closure vertical slices |
+| P06 | 26 | 4 / 6 / 9 | 26 tasks; reviewed full allocation, shortages and cancellation |
+| P07 | 28 | 4 / 6 / 9 | 28 tasks; preparation, return cancellation and full own-reservation shipment |
+| P08 | 28 | 4 / 6 / 9 | 28 tasks; two-leg transfer, transit and concurrency |
+| P09 | 30 | 4 / 6 / 9 | 30 tasks; count generations, reservation floors and posting |
+| P10 | 31 | 5 / 7 / 10 | 31 tasks; coherent dashboard/read/report queries and bounded CSV |
+| P11 | 44 | 6 / 9 / 13 | 44 tasks; complete plan consumers, seed/demo projection and actual landing captures |
+| P12 | 31 | 7 / 10 / 15 | 31 tasks; integrated hardening plus required responsive/browser/AT/performance verification |
+| P13 | 31 | 5 / 8 / 12 | 31 tasks; actual host/edge/native and attended backup/restore/security/release qualification |
+
+Current remaining base: **54 / 82 / 124 FD**. Separate 20% allowances rounded up: **11 / 17 / 25 FD**; remaining planning envelopes **65 / 99 / 149 FD**. These are remaining effort estimates from this snapshot, not new sprint/phase scope or elapsed calendar days.
+
+The original sprint FD/day windows remain traceable historical weights. Current remaining estimates are phase-level until a selected sprint slice is inspected; do not treat both sets as additive or promise the original D105 finish. Preserve the agreed 30 sprints and their exact task dependencies. No calendar start/end is established.
+
+Recalibrate after the next actual P03 vertical slice: record focused implementation effort, separate required qualification/rework, and external blocked time; compare remaining outcomes rather than token counts or task checkboxes. Update this section and PROGRESS together. Do not fabricate past hours. Missing host/AT/operator resources may dominate calendar delivery and remain visible in BLK-005/006/007. The current forecast is recorded in DEC-022 and does not relax any acceptance condition.

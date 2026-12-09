@@ -1,10 +1,13 @@
 # Sprint and Atomic Task Template
 
-> Project: Stockroom - Inventory & Warehouse ERP  
-> Document version: 1.0.0  
-> Date: 2026-12-03 (Asia/Calcutta)  
-> Location: Documents/Implementation/SPRINT_AND_TASK_TEMPLATE.md  
+> Project: Stockroom - Inventory & Warehouse ERP\
+> Document version: 1.0.0\
+> Date: 2026-12-03 (Asia/Calcutta)\
+> Location: Documents/Implementation/SPRINT_AND_TASK_TEMPLATE.md\
 > Status: reusable authoring format; not an instantiated sprint, assigned task, implementation result or execution record. Only this file is created by the current request.
+
+
+**Current template-use rule (2026-12-09):** root development-first mode controls ordinary coding cadence. Record implementation progress separately from required qualification; keep unrun assertions NOT RUN and completion boxes unchecked until the full assigned scope passes. Do not copy a local aggregate PASS into every VERIFY row. Use D37 planned task bindings and the current PROGRESS/HANDOFF, not historical authoring inventories. The current forecast lives in schedule section 14; no old relative-day number is a present deadline.
 
 ## 1. Purpose, authority and record ownership
 
@@ -203,14 +206,14 @@ Copy only the following fence content to the selected sprint destination. Indepe
 ~~~~markdown
 # {{SPRINT_ID}} - {{SPRINT_NAME}}
 
-> Project: Stockroom - Inventory & Warehouse ERP  
-> Document version: 1.0.0  
-> Date: {{AUTHORING_DATE}} (Asia/Calcutta)  
-> Location: Documents/Implementation/{{PHASE_DIRECTORY}}/{{SPRINT_FILENAME}}  
-> Phase: {{PHASE_ID}}  
-> Milestone(s): {{MILESTONE_IDS}}  
-> Implementation status: NOT STARTED  
-> Sprint exit verification: NOT RUN  
+> Project: Stockroom - Inventory & Warehouse ERP\
+> Document version: 1.0.0\
+> Date: {{AUTHORING_DATE}} (Asia/Calcutta)\
+> Location: Documents/Implementation/{{PHASE_DIRECTORY}}/{{SPRINT_FILENAME}}\
+> Phase: {{PHASE_ID}}\
+> Milestone(s): {{MILESTONE_IDS}}\
+> Implementation status: NOT STARTED\
+> Sprint exit verification: NOT RUN\
 > Execution/evidence: NONE RECORDED until actual work is performed.
 
 ## 1. Sprint objective, outcomes and scope
@@ -460,4 +463,3 @@ Check the single task checkbox and set DONE only when this task's full required 
 Before delivering an instantiated sprint, confirm the exact agreed path, all tokens expanded, table shapes, destination-relative links, stable unique task IDs, sole task checkboxes, acyclic staged dependencies and independently observable acceptance. Every required parent outcome has an owner; every claimed result has actual evidence/context; missing prerequisites and later qualification remain explicit.
 
 Compare the final change with the user's authorized scope and preserve existing unrelated files. Report a concise link. Authored plans, actual implementation and verified release readiness remain distinct.
-

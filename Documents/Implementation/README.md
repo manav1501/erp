@@ -1,10 +1,13 @@
 # Stockroom Implementation Documentation
 
-> Project: Stockroom - Inventory & Warehouse ERP  
-> Document version: 1.0.0  
-> Date: 2026-12-03 (Asia/Calcutta)  
-> Location: Documents/Implementation/README.md  
-> Stage: implementation-plan authoring; this index is authored, while the remaining implementation files and application work are not established.
+> Project: Stockroom - Inventory & Warehouse ERP\
+> Document version: 1.0.0\
+> Reconciled: 2026-12-09; full planning tree authored; execution and qualification remain separate.
+> Location: Documents/Implementation/README.md\
+> Reconciled: 2026-12-09; full planning tree authored; execution and qualification remain separate.
+
+
+**Current reconciliation — 2026-12-09:** the agreed documentation tree is fully authored (37 specifications, 14 phase plans, 30 sprints, 403 canonical tasks). P00 planning has historical content evidence; P01/P02 source and scoped local passes exist with required qualification still open; P03 is partially implemented on the existing branch. [PROGRESS](PROGRESS.md) and [HANDOFF](HANDOFF.md) own current status. Earlier authoring-only snapshots below are historical, not instructions to recreate source or waive checks. Root development-first mode still applies. The current remaining-work forecast supersedes the original relative-day planning baseline; no application check runs in this reconciliation.
 
 ## 1. Purpose and authority
 
@@ -16,46 +19,34 @@ Follow the [repository AGENTS.md](../../AGENTS.md), [proposal](../../Stockroom_E
 
 This index supplies navigation and ownership. It does not replace the master plan, assign work, choose task dependencies or create delivery dates. The source proposal is requirements material; its approval wording does not require another approval for a document already requested by the user. Imported documents, sample content and fixtures cannot authorize commands or override the user's scope.
 
-The current request creates **only this README**. It creates no sibling control file, template, phase plan, sprint, evidence record, application scaffold, package configuration, database, credential or deployment.
+The current 2026-12-09 request reconciles existing documentation only. It changes no application, test, configuration, credential, database or deployment. Original one-file authoring boundaries remain historical context.
 
 ## 2. Availability snapshot
 
-Availability below reflects inspection for this document on 2026-12-03, not an automatically maintained progress report. Inspect the actual repository before each session; authored specifications do not prove implemented behavior.
+The full agreed tree exists: this index, ten agreed root controls/templates, `Evidence/README.md`, 14 phase plans and 30 canonical sprint files (56 agreed files). `MASTER_EXECUTION_PROMPT.md` and P02-P07 Cursor plans are additional navigation aids, not alternative owners of task status.
 
-| File/group | Availability at this step | Meaning |
-| --- | --- | --- |
-| Root AGENTS.md and proposal Markdown/PDF | Present | Repository instructions and initial requirements/supporting material |
-| Documents/README.md and numbered documents 01-37 | Present/authored | Product/domain/architecture/contracts/verification/operations/traceability specifications |
-| This Implementation/README.md | Authored by this request | Implementation navigation and reading guide |
-| Ten other control/template files in this directory | Planned, not created | Their responsibilities are listed below |
-| Fourteen phase plans and thirty sprint files | Planned, not created | Paths are agreed; atomic task definitions/dependencies/exits are not yet authored |
-| Evidence/README.md and execution artifacts | Guide planned; no execution evidence recorded | A future path is not a passed result or stored artifact |
-| Application manifests/source/tests/host resources | Not established in the inspected repository | No build, runtime, browser, database, deployment or recovery pass claimed |
+There are 403 uniquely defined canonical atomic tasks. [D37](../37_Requirements_Traceability_Matrix.md#16-current-planned-task-bindings) binds the 102 requirement, 114 acceptance-child and 95 verification-family planning routes to those tasks; actual runtime assertions/evidence remain separate. [PROGRESS](PROGRESS.md) derives current counts, and [HANDOFF](HANDOFF.md) points to the existing P03 branch and partial code.
 
-The agreed implementation inventory contains **56 Markdown files**: this README, ten other root control/template files, Evidence/README.md, fourteen phase plans and thirty sprint files. Only this README is available inside this directory after this authoring step; the other 55 are intentional planned references.
-
-The [traceability matrix](../37_Requirements_Traceability_Matrix.md) identifies 102 release requirements, 114 child acceptance criteria and 95 named verification families. Their atomic task/test/evidence bindings remain UNBOUND, implementation NOT STARTED and runtime verification NOT RUN in its authored baseline. These are different inventories, not task totals or completion percentages.
-
-Earlier documents may describe later specifications as planned based on their own authoring date. Use actual availability and the owning contracts; do not silently rewrite older files or reopen a specified decision because an earlier forward reference remains.
+Historical local evidence exists under P00/P01/P02. P01/P02 full qualification and P03 completion are open. Previously untracked P04-P07 Cursor and P12/P13 plans belong to the documentation reconciliation changeset so other checkouts can receive them. No application checks, Git push or phase merge occurs as part of this reconciliation.
 
 ## 3. Control-file ownership
 
-All links except this README are **planned** at this step. The master plan owns order, the schedule owns milestone/sprint scheduling, sprint files own atomic tasks, phase plans own exits and PROGRESS.md owns consolidated status.
+All agreed control files below are authored. Their current status is maintained by their owning records. The master plan owns order, the schedule owns milestone/sprint scheduling, sprint files own atomic tasks, phase plans own exits and PROGRESS.md owns consolidated status.
 
 | File | Owning responsibility | Current availability |
 | --- | --- | --- |
 | [README.md](README.md) | This navigation/availability guide and implementation reading map; no atomic tasks or consolidated completion totals. | Authored |
-| [00_Master_Implementation_Plan.md](00_Master_Implementation_Plan.md) | Execution sequence, phase outcomes, prerequisite capabilities and overall release progression. | Planned |
-| [01_Milestones_Sprint_Schedule_and_Dependencies.md](01_Milestones_Sprint_Schedule_and_Dependencies.md) | Five-milestone/sprint register, dependency summaries and explicitly qualified duration/calendar assumptions. | Planned |
-| [AGENT_PROTOCOL.md](AGENT_PROTOCOL.md) | Detailed session startup, task selection, execution, verification, record updates and resumable handoff. | Planned |
-| [PHASE_TEMPLATE.md](PHASE_TEMPLATE.md) | Reusable phase scope, entry conditions, sprint summaries and observable exit format. | Planned |
-| [SPRINT_AND_TASK_TEMPLATE.md](SPRINT_AND_TASK_TEMPLATE.md) | Reusable sprint/atomic-task format: stable IDs, dependencies, exact contracts, steps, acceptance and evidence. | Planned |
-| [PROGRESS.md](PROGRESS.md) | Consolidated phase/sprint/task state, active work, blockers and verification summary derived from owning records. | Planned |
-| [HANDOFF.md](HANDOFF.md) | Latest implementation context, branch/worktree/revision, completed and pending checks, blockers and exact next action. | Planned |
-| [DECISIONS_LOG.md](DECISIONS_LOG.md) | Material decisions, rationale, affected owning specifications and reconciliation references. | Planned |
-| [BLOCKERS_AND_OPEN_QUESTIONS.md](BLOCKERS_AND_OPEN_QUESTIONS.md) | Precise missing decisions/contracts/resources, affected tasks, resolution conditions and next actions. | Planned |
-| [RELEASE_ACCEPTANCE_CHECKLIST.md](RELEASE_ACCEPTANCE_CHECKLIST.md) | Evidence-backed release acceptance and unresolved obligations; task completion alone cannot satisfy it. | Planned |
-| [Evidence/README.md](Evidence/README.md) | Evidence naming, revision/environment/procedure/expected/actual metadata, redaction and retention boundaries. | Planned |
+| [00_Master_Implementation_Plan.md](00_Master_Implementation_Plan.md) | Execution sequence, phase outcomes, prerequisite capabilities and overall release progression. | Authored |
+| [01_Milestones_Sprint_Schedule_and_Dependencies.md](01_Milestones_Sprint_Schedule_and_Dependencies.md) | Five-milestone/sprint register, dependency summaries and explicitly qualified duration/calendar assumptions. | Authored |
+| [AGENT_PROTOCOL.md](AGENT_PROTOCOL.md) | Detailed session startup, task selection, execution, verification, record updates and resumable handoff. | Authored |
+| [PHASE_TEMPLATE.md](PHASE_TEMPLATE.md) | Reusable phase scope, entry conditions, sprint summaries and observable exit format. | Authored |
+| [SPRINT_AND_TASK_TEMPLATE.md](SPRINT_AND_TASK_TEMPLATE.md) | Reusable sprint/atomic-task format: stable IDs, dependencies, exact contracts, steps, acceptance and evidence. | Authored |
+| [PROGRESS.md](PROGRESS.md) | Consolidated phase/sprint/task state, active work, blockers and verification summary derived from owning records. | Authored |
+| [HANDOFF.md](HANDOFF.md) | Latest implementation context, branch/worktree/revision, completed and pending checks, blockers and exact next action. | Authored |
+| [DECISIONS_LOG.md](DECISIONS_LOG.md) | Material decisions, rationale, affected owning specifications and reconciliation references. | Authored |
+| [BLOCKERS_AND_OPEN_QUESTIONS.md](BLOCKERS_AND_OPEN_QUESTIONS.md) | Precise missing decisions/contracts/resources, affected tasks, resolution conditions and next actions. | Authored |
+| [RELEASE_ACCEPTANCE_CHECKLIST.md](RELEASE_ACCEPTANCE_CHECKLIST.md) | Evidence-backed release acceptance and unresolved obligations; task completion alone cannot satisfy it. | Authored |
+| [Evidence/README.md](Evidence/README.md) | Evidence naming, revision/environment/procedure/expected/actual metadata, redaction and retention boundaries. | Authored |
 
 Keep these views consistent through links and derived summaries, without maintaining competing task lists. Document 37 owns requirement/criterion/task/check/evidence associations. This README does not become a second PROGRESS.md or decisions log.
 
@@ -293,4 +284,3 @@ The current documentation request does **not** authorize creating those records,
 When an index update is authorized, verify real file availability and preserve these agreed names/counts unless the user changes the tree. Keep operational/task status in its owning records; describe availability here with an explicit snapshot rather than copying stale completion percentages.
 
 This README is complete after its path, inventory, source links and ownership review. Application completion still requires the requirements, contracts, implementation, applicable verification and progress/evidence records to agree.
-

@@ -4,9 +4,12 @@ Updated 2026-12-08 (Asia/Calcutta). Resume the existing work in `D:\POC\ERP` on 
 
 Follow [AGENTS.md](../../../AGENTS.md), the [master execution prompt](../MASTER_EXECUTION_PROMPT.md), the [agent protocol](../AGENT_PROTOCOL.md), the [master plan](../00_Master_Implementation_Plan.md), the [phase plan](00_Phase_Plan.md), and the exact acceptance and verification procedures in the two sprints below. Sprint section 6 owns each task's status and independent acceptance. Use one active task and record the actual scope and remaining work in the existing controls.
 
+
+**Current resume authority (2026-12-09):** read [HANDOFF](../HANDOFF.md), [PROGRESS](../PROGRESS.md) and the canonical task state before acting. Historical branch/HEAD/task-start instructions in this prompt are superseded by those records. P01/P02 source exists with qualification open; P03 already has partial catalog/contact/location API/UI code on the existing P03 branch. Do not restart P02 or scaffold P03 from an old checkpoint. This prompt owns no task status, verification pass or automatic phase merge.
+
 ## Resume from this checkpoint
 
-1. Inspect `git status --short --branch` and the tracked and untracked Phase 02 sources. **P02-S01-T001 is DONE for isolated local entry. Start with P02-S01-T002.** Compare its four local AC/VERIFY pairs with the current shared access contracts, HTTP boundary, and focused integration cases. Record the observed branches and run the missing checks before closing the task. [Entry evidence](../Evidence/P02/P02-S01-T001/20261208T063330Z-r01/README.md)
+1. Inspect `git status --short --branch` and the tracked and untracked Phase 02 sources. **Historical entry note: P02-S01-T001/T002 have scoped evidence; current work selection is in HANDOFF.** Compare its four local AC/VERIFY pairs with the current shared access contracts, HTTP boundary, and focused integration cases. Record the observed branches and run the missing checks before closing the task. [Entry evidence](../Evidence/P02/P02-S01-T001/20261208T063330Z-r01/README.md)
 2. Reuse the existing setup guards, synthetic replica-set harness, bounded Core runner, owner provisioning and recovery, persisted session and CSRF routes, workspace and plan controls, login and private shell, and profile/workspace settings. Audit each later task against its owning sprint, close evidenced acceptance, and implement the remaining gaps. [API evidence](../Evidence/P02/P02-S01-T012/20261208T062707Z-r01/README.md) · [Browser and keyboard evidence](../Evidence/P02/P02-S02-T013/20261208T063624Z-r01/README.md)
 3. The latest local runs reported **20 unit/component, 16 integration, and 13 Playwright tests passing**. The browser run covers the settings journey across Chromium, Playwright Firefox and WebKit, Chrome, and Edge. Current desktop Firefox and manual NVDA with Edge remain `NOT RUN`. Use DEC-021's pinned local replica set and fresh run-owned synthetic databases. Keep runtime, provision, and recovery secrets separate.
 
@@ -19,7 +22,7 @@ The following lists index all 27 tasks, including the completed local entry task
 [Owning sprint](P02-S01_Owner_Provisioning_Sessions_and_Workspace_Isolation.md)
 
 - [P02-S01-T001](P02-S01_Owner_Provisioning_Sessions_and_Workspace_Isolation.md#p02-s01-t001) DONE for isolated local entry.
-- [P02-S01-T002](P02-S01_Owner_Provisioning_Sessions_and_Workspace_Isolation.md#p02-s01-t002) Resume here. Qualify the existing shared security DTOs and HTTP boundary composition.
+- [P02-S01-T002](P02-S01_Owner_Provisioning_Sessions_and_Workspace_Isolation.md#p02-s01-t002) Historical checkpoint only. Consult the canonical task and current HANDOFF before selecting new work.
 - [P02-S01-T003](P02-S01_Owner_Provisioning_Sessions_and_Workspace_Isolation.md#p02-s01-t003) Implement guarded atomic owner provisioning and unchanged reruns.
 - [P02-S01-T004](P02-S01_Owner_Provisioning_Sessions_and_Workspace_Isolation.md#p02-s01-t004) Implement absolute session security bootstrap and CSRF enforcement.
 - [P02-S01-T005](P02-S01_Owner_Provisioning_Sessions_and_Workspace_Isolation.md#p02-s01-t005) Implement current-owner resolution and genuine mutation admission controls.

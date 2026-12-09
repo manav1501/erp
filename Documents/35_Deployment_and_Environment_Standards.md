@@ -1,10 +1,13 @@
 # 35 - Deployment and Environment Standards
 
-> Project: Stockroom - Inventory & Warehouse ERP  
-> Document version: 1.0.0  
-> Date and provider-source review: 2026-12-03 (Asia/Calcutta)  
-> Location: `Documents/35_Deployment_and_Environment_Standards.md`  
+> Project: Stockroom - Inventory & Warehouse ERP\
+> Document version: 1.0.0\
+> Date and provider-source review: 2026-12-03 (Asia/Calcutta)\
+> Location: `Documents/35_Deployment_and_Environment_Standards.md`\
 > Status: authored deployment specification; application manifests, environment templates, operator scripts, hosting resources, database setup, deployment and runtime verification are not implemented by this document.
+
+
+**Current target boundary (2026-12-09):** the local foundation and release-wrapper source exist; actual deployment/Atlas/origin/proxy/native/edge-byte/capacity facts remain unqualified. Current pins are unified in section 4.1. P13-S01-T002/T003 and later earned qualification tasks own these facts; no cloud creation, purchase, deployment or application check occurred during this reconciliation.
 
 ## 1. Purpose, authority and delivery boundary
 
@@ -76,13 +79,13 @@ Choose compatible available service/database regions using measured latency and 
 
 ### 4.1 Versions and tool bootstrap
 
-Preserve Node **24.23.0** and pnpm **12.25.1** from document 03, with its exact direct dependency pins. Record the resolved versions, operating system/architecture and lockfile hash in build evidence. Set Render NODE_VERSION=24.23.0, align the future root .node-version and package engines, and verify node --version. Do not accept the provider's current default as the repository pin. [Render Node version selection](https://render.com/docs/node-version).
+The current repository and candidate release-build pins are **Node 24.22.1** and **pnpm 10.34.5**, consistent with D03, DEC-020/022, `.node-version`, root `engines.node` and `packageManager`. Set provider `NODE_VERSION=24.22.1` and verify the actual executable. The original Node 24.23.0 / pnpm 12.25.1 values are superseded baseline history, not alternative active deployment instructions. Record actual OS/architecture, versions and lockfile hash when qualifying the build. [Render version selection](https://render.com/docs/node-version).
 
-Pin root packageManager to pnpm@12.25.1. Native pnpm 12 supports the selected platform families; its installer supports PNPM_VERSION. Do not assume Corepack or a provider-preinstalled pnpm is the correct version. [pnpm installation](https://pnpm.io/installation).
+Before invoking the wrapper, the actual build environment must supply the exact pnpm 10.34.5 executable through a reviewed supported installation path. Local P01 used Corepack; that observation does not prove it is installed or usable on the host. P13-S01-T002 owns inspection of the actual installer/tool provenance, any necessary pinned bootstrap, executable PATH and permissions. Do not use the obsolete pnpm 12 native-installer command or assume a floating/global provider pnpm matches the project. No tool is installed or selected anew by this documentation reconciliation. [pnpm installation](https://pnpm.io/installation).
 
-The selected Linux build bootstrap is a reviewed download of the official pnpm installer, invoked with PNPM_VERSION=12.25.1, PNPM_NO_MODIFY_PATH=1 and an explicit task-owned PNPM_HOME. Add that directory to the build process PATH and verify pnpm --version before install. Record the installer/binary provenance and checksum in build evidence; do not execute an unreviewed network script from application startup. On the Windows workstation, use the official supported pinned installation route and verify the executable selected by PATH. No Defender exclusions, global tool replacement or machine configuration changes are authorized by this document request.
+`scripts/buildRelease.sh` already exists. Source inspection shows version/lockfile checks, frozen install, format/lint/type checks and contract-first build; it **verifies** preinstalled tools and does not bootstrap them. Linux/Bash/provider execution and native Argon2 behavior remain NOT RUN until actual P13 qualification. The wrapper does not connect to databases, provision, migrate, seed or reset. Do not change application/build code as a side effect of reconciling this specification.
 
-Implement a small root build wrapper under 04's orchestration convention when the deployment task exists. Its planned path is scripts/buildRelease.sh for the native Linux target. It performs pinned tool bootstrap/verification, frozen install, format/lint/type checks and the dependency-ordered build. It fails on version mismatch or missing lockfile and prints only non-secret version/build metadata. This file is not created now. Do not rely on global pnpm self-update, floating latest or npm install to regenerate the workspace graph.
+If actual host support or resolved engine/peer behavior rejects these pins, record the concrete incompatibility in DECISIONS_LOG and update D03/D35/manifests/lockfile in a separately authorized implementation change. This document does not claim that a provider supports a version merely because the repository pins it.
 
 ### 4.2 Workspaces and output
 
@@ -141,7 +144,7 @@ Do not log the entire parsed config or Zod input on failure. Emit the key name a
 | Key | Type / initial rule | Required context and handling |
 | --- | --- | --- |
 | NODE_ENV | development, test or production | All Node entry points; validate pair with environment |
-| NODE_VERSION | Exact 24.22.1 (DEC-020 local P01 pin; originally 24.23.0) | Provider build selection; compare actual executable |
+| NODE_VERSION | Exact 24.22.1 (DEC-020/022 current repository/candidate pin) | Provider build selection; compare actual executable |
 | STOCKROOM_ENVIRONMENT | local, test, staging or production | Every server/operator entry point; no default |
 | PORT | Canonical integer 1..65535 | Deployed provider value; local API selects 3000 explicitly |
 | STOCKROOM_ORIGIN | One canonical origin with no user info, path, query, fragment or trailing slash | Runtime; HTTPS for staging/production; local HTTP only loopback at the selected web port |
@@ -616,4 +619,3 @@ The following are deliberately unresolved **target facts**, to establish during 
 A source document's use of “implemented,” a provider tutorial's defaults or a phase checkbox is not runtime evidence. Resolve incompatible changes in the owning contracts and decision records before dependent implementation, while preserving this request's one-file scope.
 
 This document is complete when its paths, source-backed provider facts and internal contracts have been reviewed. The deployment is complete only when the actual configuration, implementation, applicable verification, backup/recovery and progress/traceability records agree. At this authoring stage, no resource was created, no credential was provisioned, no database was changed and no deployment/runtime check is claimed to have passed.
-

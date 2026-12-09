@@ -1,14 +1,17 @@
 # P08-S01 - Transfer Drafts, source allocation and dispatch
 
-> Project: Stockroom - Inventory & Warehouse ERP  
-> Document version: 1.0.0  
-> Date: 2026-12-07 (Asia/Calcutta)  
-> Location: Documents/Implementation/Phase_08_Inter_Warehouse_Transfers/P08-S01_Transfer_Drafts_Source_Allocation_and_Dispatch.md  
-> Phase: P08  
-> Milestone(s): M4 - Warehouse operations  
-> Implementation status: NOT STARTED  
-> Sprint exit verification: NOT RUN  
+> Project: Stockroom - Inventory & Warehouse ERP\
+> Document version: 1.0.0\
+> Date: 2026-12-07 (Asia/Calcutta)\
+> Location: Documents/Implementation/Phase_08_Inter_Warehouse_Transfers/P08-S01_Transfer_Drafts_Source_Allocation_and_Dispatch.md\
+> Phase: P08\
+> Milestone(s): M4 - Warehouse operations\
+> Implementation status: NOT STARTED\
+> Sprint exit verification: NOT RUN\
 > Execution/evidence: NONE RECORDED until actual work is performed.
+
+
+**Forecast ownership (2026-12-09):** original relative-day/FD figures in this authored sprint describe the initial planning baseline. Use the [current remaining-work forecast](../01_Milestones_Sprint_Schedule_and_Dependencies.md#14-current-remaining-work-forecast) and [PROGRESS](../PROGRESS.md) for present planning/status. Canonical task acceptance, safety gates and dependencies are unchanged; no elapsed calendar date or new runtime result is inferred.
 
 ## 1. Sprint objective, outcomes and scope
 

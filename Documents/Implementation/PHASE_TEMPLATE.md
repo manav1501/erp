@@ -1,10 +1,13 @@
 # Phase Plan Template
 
-> Project: Stockroom - Inventory & Warehouse ERP  
-> Document version: 1.0.0  
-> Date: 2026-12-03 (Asia/Calcutta)  
-> Location: Documents/Implementation/PHASE_TEMPLATE.md  
+> Project: Stockroom - Inventory & Warehouse ERP\
+> Document version: 1.0.0\
+> Date: 2026-12-03 (Asia/Calcutta)\
+> Location: Documents/Implementation/PHASE_TEMPLATE.md\
 > Status: complete reusable authoring format; not an instantiated phase plan, assigned task or execution record. Only this file is created by the current request.
+
+
+**Current template-use rule (2026-12-09):** root development-first mode controls ordinary coding cadence. Record implementation progress separately from required qualification; keep unrun assertions NOT RUN and completion boxes unchecked until the full assigned scope passes. Do not copy a local aggregate PASS into every VERIFY row. Use D37 planned task bindings and the current PROGRESS/HANDOFF, not historical authoring inventories. The current forecast lives in schedule section 14; no old relative-day number is a present deadline.
 
 ## 1. Purpose, authority and ownership
 
@@ -137,13 +140,13 @@ Copy the content inside this fence to the requested destination and substitute a
 ~~~~markdown
 # {{PHASE_ID}} - {{PHASE_NAME}}
 
-> Project: Stockroom - Inventory & Warehouse ERP  
-> Document version: 1.0.0  
-> Date: {{AUTHORING_DATE}} (Asia/Calcutta)  
-> Location: Documents/Implementation/{{PHASE_DIRECTORY}}/00_Phase_Plan.md  
-> Milestone(s): {{MILESTONE_IDS}}  
-> Implementation status: NOT STARTED  
-> Phase exit verification: NOT RUN  
+> Project: Stockroom - Inventory & Warehouse ERP\
+> Document version: 1.0.0\
+> Date: {{AUTHORING_DATE}} (Asia/Calcutta)\
+> Location: Documents/Implementation/{{PHASE_DIRECTORY}}/00_Phase_Plan.md\
+> Milestone(s): {{MILESTONE_IDS}}\
+> Implementation status: NOT STARTED\
+> Phase exit verification: NOT RUN\
 > Atomic task/evidence bindings: UNBOUND until actual owning records exist.
 
 ## 1. Phase purpose, outcomes and scope
@@ -328,4 +331,3 @@ Check that the instantiated document:
 9. Is the only file generated for a one-file authoring request; existing files/data/services and implementation records remain unchanged.
 
 For this template itself, verify token/row contracts and both link contexts; do not replace its intentional placeholders or instantiate another phase. Content/path/consistency review completes this authoring artifact. It establishes no application, phase, verification or release completion.
-

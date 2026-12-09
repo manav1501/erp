@@ -1,14 +1,17 @@
 # P11-S02 - Seeded Pro demo, read-only access and data redaction
 
-> Project: Stockroom - Inventory & Warehouse ERP  
-> Document version: 1.0.0  
-> Date: 2026-12-08 (Asia/Calcutta)  
-> Location: Documents/Implementation/Phase_11_Plans_Public_Demo_and_Landing_Page/P11-S02_Seeded_Pro_Demo_Read_Only_Access_and_Data_Redaction.md  
-> Phase: P11  
-> Milestone(s): M5 - Portfolio release  
-> Implementation status: NOT STARTED  
-> Sprint exit verification: NOT RUN  
+> Project: Stockroom - Inventory & Warehouse ERP\
+> Document version: 1.0.0\
+> Date: 2026-12-08 (Asia/Calcutta)\
+> Location: Documents/Implementation/Phase_11_Plans_Public_Demo_and_Landing_Page/P11-S02_Seeded_Pro_Demo_Read_Only_Access_and_Data_Redaction.md\
+> Phase: P11\
+> Milestone(s): M5 - Portfolio release\
+> Implementation status: NOT STARTED\
+> Sprint exit verification: NOT RUN\
 > Execution/evidence: NONE RECORDED until actual work is performed.
+
+
+**Forecast ownership (2026-12-09):** original relative-day/FD figures in this authored sprint describe the initial planning baseline. Use the [current remaining-work forecast](../01_Milestones_Sprint_Schedule_and_Dependencies.md#14-current-remaining-work-forecast) and [PROGRESS](../PROGRESS.md) for present planning/status. Canonical task acceptance, safety gates and dependencies are unchanged; no elapsed calendar date or new runtime result is inferred.
 
 ## 1. Sprint objective, outcomes and scope
 
@@ -2698,4 +2701,3 @@ During authorized implementation, update actual task/phase summaries, document 3
 A request to author this sprint file alone writes only this file. It creates no phase/control/test/evidence/source/configuration file, performs no operational action and does not check a task. Application execution and any external/destructive action follow actual authorization.
 
 The final [release checklist](../RELEASE_ACCEPTANCE_CHECKLIST.md) remains a separate evidence gate; authored task definitions and sprint completion do not establish release readiness.
-

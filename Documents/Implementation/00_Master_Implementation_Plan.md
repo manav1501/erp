@@ -1,22 +1,18 @@
 # 00 - Master Implementation Plan
 
-> Project: Stockroom - Inventory & Warehouse ERP  
-> Document version: 1.0.0  
-> Date: 2026-12-03 (Asia/Calcutta)  
-> Location: Documents/Implementation/00_Master_Implementation_Plan.md  
-> Status: authored execution/dependency baseline; all phase/sprint application work is NOT STARTED and runtime verification is NOT RUN. Atomic task IDs are not created by this document.
+> Project: Stockroom - Inventory & Warehouse ERP\
+> Document version: 1.0.0\
+> Date: 2026-12-03 (Asia/Calcutta)\
+> Location: Documents/Implementation/00_Master_Implementation_Plan.md\
+> Status: full authored execution/dependency baseline; current P03 partial implementation and open qualification in PROGRESS/HANDOFF.
 
 ## 1. Purpose, authority and current stage
 
-Deliver the complete Stockroom portfolio POC through the agreed 14 phases and 30 sprints, preserving its requirements, exact contracts and evidence obligations. This plan owns the default execution order, capability prerequisites, phase outcomes and release progression. Detailed tasks/checkboxes belong to sprint files; phase plans own detailed entry/exit records.
+This plan owns Stockroom execution order and capability handoffs. The complete agreed documentation/phase/sprint tree is authored: 37 specs, 14 phase plans, 30 sprints and 403 canonical tasks. D37 sections 16-17 bind all planned requirement/acceptance/verification routes. A task definition or planned binding does not prove implemented or verified behavior.
 
-Use the [proposal](../../Stockroom_ERP_Project_Proposal.md), [root AGENTS.md](../../AGENTS.md), [documentation index](../README.md), [implementation guide](README.md), [overview](../01_Project_Overview.md), [requirements](../02_Features_and_Requirements.md), [acceptance criteria](../10_User_Journeys_and_Acceptance_Criteria.md) and [release scope](../11_POC_Scope_and_Future_Roadmap.md). Documents [29](../29_Data_Model_Spec.md), [30](../30_API_Contract_Spec.md) and [31](../31_Inventory_Transactions_Concurrency_and_Idempotency.md) retain exact storage, HTTP and consistency authority. Plans reference those contracts rather than redefine quantities, statuses, schemas, endpoints or retry semantics.
+The 2026-12-09 checkout on `codex/p03-catalog-contacts-locations` at source HEAD `206a881` contains foundation/authentication source, historical scoped local evidence, and partial P03 catalog/contact/location API/UI code. P00 content planning remains recorded; P01/P02 full qualification is open; P03 is IN PROGRESS. PROGRESS owns actual totals and HANDOFF the next action. Current remaining-work estimates are in schedule section 14, superseding original relative-day baseline numbers.
 
-The inspected baseline contains AGENTS.md, the proposal Markdown/PDF, Documents/README.md, authored specifications 01-37 and Implementation/README.md. This request adds only this master plan. Other control/template/phase/sprint files remain planned; application code, manifests, tests, actual hosting/database resources and execution evidence are not established.
-
-Document 37 maps 57 functional, 27 business-rule and 18 non-functional requirements: **102 included release obligations**, with **114 independent child acceptance criteria** and **95 named verification families**. Actual task/test/evidence bindings remain UNBOUND in its authored baseline. These counts are not task totals, test runs or completion percentages.
-
-The current stage remains one-file-at-a-time documentation authoring. This plan creates no sibling document, task record, application scaffold, environment, credential, database, seed data, evidence artifact, branch, commit or deployment. Its future execution instructions apply when that work is actually authorized; a phase title alone does not authorize external or destructive actions.
+The current user request reconciles documentation only. It does not authorize application changes, tests, data operations or deployment. Root development-first mode remains in force; unrun browser/AT/host assertions stay open without stopping independent authorized coding.
 
 ## 2. Required release outcomes and boundaries
 
@@ -51,7 +47,7 @@ DEF-001..DEF-010 remain excluded through document 11: real payments; accounting/
 | [37 traceability](../37_Requirements_Traceability_Matrix.md) | Requirements/criteria to actual tasks/code/assertions/evidence |
 | [RELEASE_ACCEPTANCE_CHECKLIST.md](RELEASE_ACCEPTANCE_CHECKLIST.md) | Final evidence-backed release readiness; phase/task completion alone is insufficient |
 
-All linked implementation controls other than the existing README and this new plan are intentional planned references at this step. Do not create placeholders to make them resolve. Before executing a phase, its relevant plan/sprint tasks and required protocol/control context must actually exist or have an explicitly found equivalent.
+All agreed controls, phase plans and canonical sprint files now exist. Earlier creation-time availability statements in the charters are historical; use current PROGRESS/HANDOFF/D37 associations. Before executing a phase, its relevant plan/sprint tasks and required protocol/control context must actually exist or have an explicitly found equivalent.
 
 An atomic task must state its objective, actual prerequisites, exact requirement/child/owning-spec references, expected files, ordered steps, observable acceptance, applicable checks/evidence and documentation updates. Use the stable phase/sprint/task convention in AGENTS.md; this document assigns no hypothetical atomic ID.
 
@@ -144,7 +140,7 @@ Every phase and sprint below is planned. Its code work is NOT STARTED and runtim
 **Required capability/verification handoff:**
 
 1. Each required capability has an owning specification and planned task destination. Actual assigned sprint tasks identify their exact prerequisites/acceptance before execution; document links alone are not assignments.
-2. Material contradictions are resolved in their owning specifications before affected implementation. C32-01/G37-03 is carried as an explicit report-oracle correction dependency; unaffected foundation work need not wait for report-only authoring.
+2. Material contradictions are resolved in their owning specifications before affected implementation. C32-01/G37-03 source correction is reconciled; its actual P10 query/oracle verification remains open; unaffected foundation work need not wait for report-only authoring.
 3. Root/control/master/schedule/phase/sprint responsibilities are distinct. The next executable work has a real task and dependencies, while later unrequested files are not fabricated.
 
 **Verification bindings:** Content/contract/path/identifier review; V33-01/V33-08 and AS-018-C07 define later execution/traceability obligations. No application run can pass here.
@@ -554,8 +550,8 @@ Use existing future control records, not this table as another status tracker. T
 
 | Dependency / risk | Required resolution and containment |
 | --- | --- |
-| Protocol/control/assigned sprint files absent | Author required files when requested; bind real tasks before execution. Do not fabricate IDs, scaffold placeholder trackers or claim documentation completed implementation |
-| C32-01 / G37-03 | Correct the owning D23 report illustration before affected report implementation; use D32's legal incoming7+2=9 fixture, never a partially closed receivable PO |
+| Protocol/control/assigned sprint files | Full authored inventory and planned bindings exist; inspect the selected actual task and consumed capability, not obsolete absence snapshots. Runtime qualification remains separate |
+| C32-01 / G37-03 | Source correction RECONCILED; preserve D23/D32 legal incoming7+2=9 and qualify actual P10 queries/oracles, never a partially closed receivable PO |
 | Shared plan/mutation controls delivered too late | P02 supporting foundation and real task associations precede consumers; no permissive temporary middleware, direct plan patch or duplicate P11 service |
 | Archive/snapshot predicates without participating writers | Implement canonical full-scope guards and then test actual consumer races; a precheck or partial page cannot establish safety |
 | Transaction/commit uncertainty hidden by retry | Follow D31 exact key/payload/read-result ordering and bounded cleanup; no replacement posting, fake rollback or operation TTL |
@@ -587,15 +583,8 @@ During authorized implementation, update the owning sprint, phase summary, conso
 
 ## 12. Completion gate and current next work
 
-The eventual release completion gate requires:
+The next development route is the existing partially implemented P03 branch, not a new P00/P01/P02 scaffold. Inspect P03-S01-T001 readiness and the existing product contracts/services/routes/pages; choose the first actual unmet development outcome. Supplier/customer and location work already has related source and must be inspected before extension. Canonical task status and exact checks govern completion.
 
-1. All included requirements and child criteria have real task/code/assertion/evidence associations, with no hidden unmet branch or contract reconciliation.
-2. All thirteen accepted actions and the non-keyed mutation/access protocols meet their applicable atomicity/concurrency/replay/unknown-outcome rules.
-3. Required private/public/plan/route/UI/browser/workload behaviors pass on their recorded contexts, including real sample captures and direct API denials.
-4. Actual target/session/proxy/CSV/native/one-writer/backup/restore/security/tail requirements pass, with measured operational limits and honest POC restrictions.
-5. Phase exits, sprint checkboxes, PROGRESS.md, decisions/blockers, release checklist, handoff and document 37 agree. Any required unrun/failed/unsafe/unknown condition remains explicit and open.
+Full P01/P02 qualification remains open where exact assertions are NOT RUN or evidence is unbound. Historical scoped passes remain valid only for their recorded context. P04 physical opening and later source workflows still require their real consumed product/bin/control/runner/coordinator prerequisites before execution. P11 public sample and P13 actual target/recovery acceptance remain unearned.
 
-The next documentation work is to author the agreed protocol/schedule/templates/control/phase/sprint files as individually requested and establish their real atomic dependencies/bindings. This plan supplies their execution baseline; it does not generate them, start application work or choose an unbound task for an agent.
-
-At this step, only this master plan is authored. Content/path/identifier/dependency consistency review is appropriate verification; no application check is claimed PASS. Its creation does not change phase status, satisfy release readiness or alter earlier documents' historical availability snapshots.
-
+Release completion still requires every included requirement, owning contract, implementation, applicable independent verification, operational qualification and progress record to agree. Do not mark a phase DONE or merge it merely because local code is present. Root development-first mode permits independent development while qualification is deferred; it does not waive acceptance or authorize external actions.

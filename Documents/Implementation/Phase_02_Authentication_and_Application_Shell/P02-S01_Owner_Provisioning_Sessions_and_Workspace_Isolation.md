@@ -1,14 +1,20 @@
 # P02-S01 - Owner provisioning, sessions and workspace isolation
 
-> Project: Stockroom - Inventory & Warehouse ERP  
-> Document version: 1.0.0  
-> Date: 2026-12-04 (Asia/Calcutta)  
-> Location: Documents/Implementation/Phase_02_Authentication_and_Application_Shell/P02-S01_Owner_Provisioning_Sessions_and_Workspace_Isolation.md  
-> Phase: P02  
-> Milestone(s): M1 - Foundation  
-> Implementation status: DONE for local replica-set scope\
-> Sprint exit verification: NOT RUN in full; scoped local checks PASS\
-> Execution/evidence: [Integrated local run: 6 files, 17 tests PASS](../Evidence/P02/P02-S01-T012/20261208T070400Z-r01/README.md). See the task records for covered assertions and outstanding local acceptance.
+> Project: Stockroom - Inventory & Warehouse ERP\
+> Document version: 1.0.0\
+> Date: 2026-12-04 (Asia/Calcutta)\
+> Location: Documents/Implementation/Phase_02_Authentication_and_Application_Shell/P02-S01_Owner_Provisioning_Sessions_and_Workspace_Isolation.md\
+> Phase: P02\
+> Milestone(s): M1 - Foundation\
+> Implementation status: IN PROGRESS (automated qualification PASS; awaiting P02 manual NVDA+Edge phase close-out)
+> Sprint exit verification: AUTOMATED PASS (`EV-P02-EXIT-20261209T072000Z-r01` @ `5a8ed6f`)\
+> Execution/evidence: [EV-P02-EXIT-20261209T072000Z-r01](../Evidence/P02/P02-EXIT/20261209T072000Z-r01/README.md) (64/64 unit, 20/20 replica-set integration, 5-browser E2E PASS).
+
+
+**Current record reconciliation (2026-12-09):** canonical task states and their exact VERIFY rows govern completion. Earlier authoring-only availability statements are historical. P01/P02 local code and scoped passes are preserved; they do not close missing assertions. P03 has existing partial API/UI implementation. Current task totals and next work are in [PROGRESS](../PROGRESS.md) and [HANDOFF](../HANDOFF.md). No application checks ran during this update.
+
+
+**Forecast ownership (2026-12-09):** original relative-day/FD figures in this authored sprint describe the initial planning baseline. Use the [current remaining-work forecast](../01_Milestones_Sprint_Schedule_and_Dependencies.md#14-current-remaining-work-forecast) and [PROGRESS](../PROGRESS.md) for present planning/status. Canonical task acceptance, safety gates and dependencies are unchanged; no elapsed calendar date or new runtime result is inferred.
 
 ## 1. Sprint objective, outcomes and scope
 
@@ -176,19 +182,19 @@ The task blocks in section 6 own task definitions, state and completion checkbox
 
 | Task ID / section | Concrete outcome | Required producer task/capability | Actual owner/state summary | Phase/sprint exit contribution |
 | --- | --- | --- | --- | --- |
-| [P02-S01-T001](#p02-s01-t001) | Verify the real P01 producer, contracts and safe execution inputs | Actual needed P01 producer/source/owned context; verify in T001 | DONE; local entry checks PASS | P02-ENTRY-003/004 |
-| [P02-S01-T002](#p02-s01-t002) | Implement exact shared security DTOs and HTTP boundary composition | P02-S01-T001 | Cursor agent; DONE; checks PASS (4/4); [evidence](../Evidence/P02/P02-S01-T002/20261208T070500Z-r01/README.md) | P02-EXIT-010/011 |
-| [P02-S01-T003](#p02-s01-t003) | Implement guarded atomic owner provisioning and unchanged reruns | DONE; local replica-set evidence PASS | Cursor agent; DONE local; creation and concurrent rerun verified | P02-EXIT-007 |
-| [P02-S01-T004](#p02-s01-t004) | Implement absolute session security bootstrap and CSRF enforcement | DONE; local replica-set evidence PASS | Cursor agent; DONE local; scoped bootstrap, denial and touch evidence | P02-EXIT-009/010 |
-| [P02-S01-T005](#p02-s01-t005) | Implement current-owner resolution and genuine mutation admission controls | DONE; local replica-set evidence PASS | Cursor agent; DONE local; scoped current access and admission evidence | P02-EXIT-011/012 |
-| [P02-S01-T006](#p02-s01-t006) | Implement native credential login, throttles and current-access API | DONE; local replica-set evidence PASS | Cursor agent; DONE local; native login and current access verified | P02-EXIT-008/009/011 |
-| [P02-S01-T007](#p02-s01-t007) | Implement confirmed logout, absolute expiry and session race safety | DONE; local replica-set evidence PASS | Cursor agent; DONE local; local logout, delayed touch and eligible restart verified | P02-EXIT-009 |
-| [P02-S01-T008](#p02-s01-t008) | Implement explicit credential recovery and controlled eligibility invalidation | DONE; local replica-set evidence PASS | Cursor agent; DONE local; local recovery and eligibility evidence | P02-EXIT-009/012 |
-| [P02-S01-T009](#p02-s01-t009) | Implement the authoritative catalog, scoped usage queries and billing read | DONE; local replica-set evidence PASS | Cursor agent; DONE local; catalog and Starter read verified | P02-EXIT-013 |
-| [P02-S01-T010](#p02-s01-t010) | Implement guarded simulated plan changes and transactional consumer ports | DONE; local replica-set evidence PASS | Cursor agent; DONE local; scoped guarded transitions and policy evidence | P02-EXIT-012/013 |
-| [P02-S01-T011](#p02-s01-t011) | Qualify private workspace isolation and demo denial boundaries | DONE; local replica-set evidence PASS | Cursor agent; DONE local; scoped demo denials and unpublished state verified | P02-EXIT-011 |
-| [P02-S01-T012](#p02-s01-t012) | Qualify the integrated authentication, control and plan API foundation | DONE; local replica-set evidence PASS | Cursor agent; DONE local; 17 integration tests PASS; full corpus open | P02-EXIT-007..013/018 supporting |
-| [P02-S01-T013](#p02-s01-t013) | Reconcile sprint evidence and the exact S02 and feature handoffs | DONE; local replica-set evidence PASS | Cursor agent; DONE local; S02 receiver identified, completion not earned | P02-EXIT-001..006/018 supporting |
+| [P02-S01-T001](#p02-s01-t001) | Verify the real P01 producer, contracts and safe execution inputs | Actual needed P01 producer/source/owned context; verify in T001 | DONE; inspect canonical task state and scoped evidence | P02-ENTRY-003/004 |
+| [P02-S01-T002](#p02-s01-t002) | Implement exact shared security DTOs and HTTP boundary composition | P02-S01-T001 | DONE; inspect canonical task state and scoped evidence | P02-EXIT-010/011 |
+| [P02-S01-T003](#p02-s01-t003) | Implement guarded atomic owner provisioning and unchanged reruns | DONE; local replica-set evidence PASS | IN PROGRESS; inspect canonical task state and scoped evidence | P02-EXIT-007 |
+| [P02-S01-T004](#p02-s01-t004) | Implement absolute session security bootstrap and CSRF enforcement | DONE; local replica-set evidence PASS | IN PROGRESS; inspect canonical task state and scoped evidence | P02-EXIT-009/010 |
+| [P02-S01-T005](#p02-s01-t005) | Implement current-owner resolution and genuine mutation admission controls | DONE; local replica-set evidence PASS | IN PROGRESS; inspect canonical task state and scoped evidence | P02-EXIT-011/012 |
+| [P02-S01-T006](#p02-s01-t006) | Implement native credential login, throttles and current-access API | DONE; local replica-set evidence PASS | IN PROGRESS; inspect canonical task state and scoped evidence | P02-EXIT-008/009/011 |
+| [P02-S01-T007](#p02-s01-t007) | Implement confirmed logout, absolute expiry and session race safety | DONE; local replica-set evidence PASS | IN PROGRESS; inspect canonical task state and scoped evidence | P02-EXIT-009 |
+| [P02-S01-T008](#p02-s01-t008) | Implement explicit credential recovery and controlled eligibility invalidation | DONE; local replica-set evidence PASS | IN PROGRESS; inspect canonical task state and scoped evidence | P02-EXIT-009/012 |
+| [P02-S01-T009](#p02-s01-t009) | Implement the authoritative catalog, scoped usage queries and billing read | DONE; local replica-set evidence PASS | IN PROGRESS; inspect canonical task state and scoped evidence | P02-EXIT-013 |
+| [P02-S01-T010](#p02-s01-t010) | Implement guarded simulated plan changes and transactional consumer ports | DONE; local replica-set evidence PASS | IN PROGRESS; inspect canonical task state and scoped evidence | P02-EXIT-012/013 |
+| [P02-S01-T011](#p02-s01-t011) | Qualify private workspace isolation and demo denial boundaries | DONE; local replica-set evidence PASS | IN PROGRESS; inspect canonical task state and scoped evidence | P02-EXIT-011 |
+| [P02-S01-T012](#p02-s01-t012) | Qualify the integrated authentication, control and plan API foundation | DONE; local replica-set evidence PASS | IN PROGRESS; inspect canonical task state and scoped evidence | P02-EXIT-007..013/018 supporting |
+| [P02-S01-T013](#p02-s01-t013) | Reconcile sprint evidence and the exact S02 and feature handoffs | DONE; local replica-set evidence PASS | IN PROGRESS; inspect canonical task state and scoped evidence | P02-EXIT-001..006/018 supporting |
 
 Keep IDs stable and task dependencies acyclic. Follow the master's default order and actual satisfied prerequisites; a lower task number or reference FD is not proof of readiness. Keep one active task per agent.
 
@@ -361,7 +367,7 @@ Read applicable root/phase/protocol instructions and actual existing code/tests 
 
 | Producer task or planned locator/capability | Stage: entry/before action/exit/downstream | Required observable capability / exact contract | Actual inspected proof/result | Missing condition / resolution | Safe next action |
 | --- | --- | --- | --- | --- | --- |
-| [P02-S01-T001](#p02-s01-t001) | Entry before consuming earned interface | Verify the real P01 producer, contracts and safe execution inputs | NOT RUN; producer NOT STARTED; evidence NONE RECORDED | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
+| [P02-S01-T001](#p02-s01-t001) | Entry before consuming earned interface | Verify the real P01 producer, contracts and safe execution inputs | DONE; inspect canonical task state and scoped evidence | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
 | Exact scope and independent target/run/app capability | Before every affected process/DDL/fixture/operator/data action | Authorized actual task/profile, real installed constraints and same-client ownership; runtime/operator/test credentials separated | NONE RECORDED | T001 readiness is not live-target authorization; revalidate actual target at setup/cleanup | Use P01 guarded synthetic resources only for tests; no ordinary private/demo fallback |
 | Later UI/domain/keyed/host consumers | Downstream before affected feature/admission/release | S02 UI/private epochs/settings; P03/P08/P10 actual plan consumers; P04 full accepted/marker path; P13 host/operator proof | UNBOUND later atomic associations; NOT RUN | Shared helper is not full consumer/host acceptance | Preserve exact later scope stated in objective/handoff; no unsafe early dispatch |
 
@@ -452,16 +458,18 @@ Check the single task checkbox and set DONE only when this task's full required 
 
 **Implement guarded atomic owner provisioning and unchanged reruns**
 
-- [x] P02-S01-T003 complete: required implementation, verification, evidence and owning record updates passed.
+- [ ] P02-S01-T003 complete: retained local implementation/evidence; required qualification or record reconciliation remains open.
 
 | Execution field | Initial actual state / update rule |
 | --- | --- |
-| Task status | DONE |
-| Active implementer/owner | Cursor agent |
+| Task status | IN PROGRESS |
+| Active implementer/owner | Unassigned for remaining work; historical implementer and scope retained in existing evidence/history |
 | Branch/worktree/change context | `codex/p02-auth-shell` @ `4700413` (uncommitted) |
-| Required verification | Scoped local creation/concurrent reconciliation PASS; full verification NOT RUN |
+| Required verification | NOT RUN for unresolved required assertions; recorded scoped PASS results below remain historical evidence, not a whole-task PASS |
 | Execution/evidence | [Integrated run](../Evidence/P02/P02-S01-T012/20261208T070400Z-r01/README.md): concurrent `created`/`unchanged`, one workspace, and changed-name rerun returned unchanged. |
-| Blocking condition | Full rerun field preservation, collision/wrong-binding vectors, provisioning-specific write fault and compiled read-only/target/exit-code cases were not established. Deployed custody remains P13. |
+| Blocking condition | Required task/exit proof is incomplete; continue independent development under root development-first mode |
+
+**Record reconciliation, 2026-12-09:** the earlier DONE/local close-out is superseded. Existing implementation and scoped evidence are retained. Required NOT RUN assertions and missing exact evidence associations remain open; this documentation review runs no application checks.
 
 #### 1. Objective and scope
 
@@ -488,8 +496,8 @@ Read applicable root/phase/protocol instructions and actual existing code/tests 
 
 | Producer task or planned locator/capability | Stage: entry/before action/exit/downstream | Required observable capability / exact contract | Actual inspected proof/result | Missing condition / resolution | Safe next action |
 | --- | --- | --- | --- | --- | --- |
-| [P02-S01-T001](#p02-s01-t001) | Entry before consuming earned interface | Verify the real P01 producer, contracts and safe execution inputs | NOT RUN; producer NOT STARTED; evidence NONE RECORDED | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
-| [P02-S01-T002](#p02-s01-t002) | Entry before consuming earned interface | Implement exact shared security DTOs and HTTP boundary composition | NOT RUN; producer NOT STARTED; evidence NONE RECORDED | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
+| [P02-S01-T001](#p02-s01-t001) | Entry before consuming earned interface | Verify the real P01 producer, contracts and safe execution inputs | DONE; inspect canonical task state and scoped evidence | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
+| [P02-S01-T002](#p02-s01-t002) | Entry before consuming earned interface | Implement exact shared security DTOs and HTTP boundary composition | DONE; inspect canonical task state and scoped evidence | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
 | Exact scope and independent target/run/app capability | Before every affected process/DDL/fixture/operator/data action | Authorized actual task/profile, real installed constraints and same-client ownership; runtime/operator/test credentials separated | NONE RECORDED | T001 readiness is not live-target authorization; revalidate actual target at setup/cleanup | Use P01 guarded synthetic resources only for tests; no ordinary private/demo fallback |
 | Later UI/domain/keyed/host consumers | Downstream before affected feature/admission/release | S02 UI/private epochs/settings; P03/P08/P10 actual plan consumers; P04 full accepted/marker path; P13 host/operator proof | UNBOUND later atomic associations; NOT RUN | Shared helper is not full consumer/host acceptance | Preserve exact later scope stated in objective/handoff; no unsafe early dispatch |
 
@@ -582,16 +590,18 @@ Check the single task checkbox and set DONE only when this task's full required 
 
 **Implement absolute session security bootstrap and CSRF enforcement**
 
-- [x] P02-S01-T004 complete: required implementation, verification, evidence and owning record updates passed.
+- [ ] P02-S01-T004 complete: retained local implementation/evidence; required qualification or record reconciliation remains open.
 
 | Execution field | Initial actual state / update rule |
 | --- | --- |
-| Task status | DONE |
-| Active implementer/owner | Cursor agent |
+| Task status | IN PROGRESS |
+| Active implementer/owner | Unassigned for remaining work; historical implementer and scope retained in existing evidence/history |
 | Branch/worktree/change context | `codex/p02-auth-shell` @ `4700413` (uncommitted) |
-| Required verification | Scoped bootstrap, rejection and fixed-touch assertions PASS; complete VERIFY rows NOT RUN |
+| Required verification | NOT RUN for unresolved required assertions; recorded scoped PASS results below remain historical evidence, not a whole-task PASS |
 | Execution/evidence | [Integrated run](../Evidence/P02/P02-S01-T012/20261208T070400Z-r01/README.md): HEAD/OPTIONS and origin/fetch denials, old-token rejection, and fixed stored expiry after touch. |
-| Blocking condition | No full repeated-anonymous bootstrap, throttle/token matrix, TTL-lag expiry denial or session-save failure evidence. |
+| Blocking condition | Required task/exit proof is incomplete; continue independent development under root development-first mode |
+
+**Record reconciliation, 2026-12-09:** the earlier DONE/local close-out is superseded. Existing implementation and scoped evidence are retained. Required NOT RUN assertions and missing exact evidence associations remain open; this documentation review runs no application checks.
 
 #### 1. Objective and scope
 
@@ -618,8 +628,8 @@ Read applicable root/phase/protocol instructions and actual existing code/tests 
 
 | Producer task or planned locator/capability | Stage: entry/before action/exit/downstream | Required observable capability / exact contract | Actual inspected proof/result | Missing condition / resolution | Safe next action |
 | --- | --- | --- | --- | --- | --- |
-| [P02-S01-T002](#p02-s01-t002) | Entry before consuming earned interface | Implement exact shared security DTOs and HTTP boundary composition | NOT RUN; producer NOT STARTED; evidence NONE RECORDED | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
-| [P02-S01-T003](#p02-s01-t003) | Entry before consuming earned interface | DONE; local replica-set evidence PASS | NOT RUN; producer NOT STARTED; evidence NONE RECORDED | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
+| [P02-S01-T002](#p02-s01-t002) | Entry before consuming earned interface | Implement exact shared security DTOs and HTTP boundary composition | DONE; inspect canonical task state and scoped evidence | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
+| [P02-S01-T003](#p02-s01-t003) | Entry before consuming earned interface | DONE; local replica-set evidence PASS | IN PROGRESS; inspect canonical task state and scoped evidence | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
 | Exact scope and independent target/run/app capability | Before every affected process/DDL/fixture/operator/data action | Authorized actual task/profile, real installed constraints and same-client ownership; runtime/operator/test credentials separated | NONE RECORDED | T001 readiness is not live-target authorization; revalidate actual target at setup/cleanup | Use P01 guarded synthetic resources only for tests; no ordinary private/demo fallback |
 | Later UI/domain/keyed/host consumers | Downstream before affected feature/admission/release | S02 UI/private epochs/settings; P03/P08/P10 actual plan consumers; P04 full accepted/marker path; P13 host/operator proof | UNBOUND later atomic associations; NOT RUN | Shared helper is not full consumer/host acceptance | Preserve exact later scope stated in objective/handoff; no unsafe early dispatch |
 
@@ -712,16 +722,18 @@ Check the single task checkbox and set DONE only when this task's full required 
 
 **Implement current-owner resolution and genuine mutation admission controls**
 
-- [x] P02-S01-T005 complete: required implementation, verification, evidence and owning record updates passed.
+- [ ] P02-S01-T005 complete: retained local implementation/evidence; required qualification or record reconciliation remains open.
 
 | Execution field | Initial actual state / update rule |
 | --- | --- |
-| Task status | DONE |
-| Active implementer/owner | Cursor agent |
+| Task status | IN PROGRESS |
+| Active implementer/owner | Unassigned for remaining work; historical implementer and scope retained in existing evidence/history |
 | Branch/worktree/change context | `codex/p02-auth-shell` @ `4700413` (uncommitted) |
-| Required verification | Scoped current-access/admission assertions PASS; full verification NOT RUN |
+| Required verification | NOT RUN for unresolved required assertions; recorded scoped PASS results below remain historical evidence, not a whole-task PASS |
 | Execution/evidence | [Integrated run](../Evidence/P02/P02-S01-T012/20261208T070400Z-r01/README.md): owner-scoped access, retirement after disable and ordered workspace/plan/currency mutation paths. |
-| Blocking condition | Full authority-unavailable and one-factor ineligibility matrix, mutation retry/exhaustion and independent read-state comparisons were not established. |
+| Blocking condition | Required task/exit proof is incomplete; continue independent development under root development-first mode |
+
+**Record reconciliation, 2026-12-09:** the earlier DONE/local close-out is superseded. Existing implementation and scoped evidence are retained. Required NOT RUN assertions and missing exact evidence associations remain open; this documentation review runs no application checks.
 
 #### 1. Objective and scope
 
@@ -748,9 +760,9 @@ Read applicable root/phase/protocol instructions and actual existing code/tests 
 
 | Producer task or planned locator/capability | Stage: entry/before action/exit/downstream | Required observable capability / exact contract | Actual inspected proof/result | Missing condition / resolution | Safe next action |
 | --- | --- | --- | --- | --- | --- |
-| [P02-S01-T002](#p02-s01-t002) | Entry before consuming earned interface | Implement exact shared security DTOs and HTTP boundary composition | NOT RUN; producer NOT STARTED; evidence NONE RECORDED | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
-| [P02-S01-T003](#p02-s01-t003) | Entry before consuming earned interface | DONE; local replica-set evidence PASS | NOT RUN; producer NOT STARTED; evidence NONE RECORDED | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
-| [P02-S01-T004](#p02-s01-t004) | Entry before consuming earned interface | DONE; local replica-set evidence PASS | NOT RUN; producer NOT STARTED; evidence NONE RECORDED | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
+| [P02-S01-T002](#p02-s01-t002) | Entry before consuming earned interface | Implement exact shared security DTOs and HTTP boundary composition | DONE; inspect canonical task state and scoped evidence | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
+| [P02-S01-T003](#p02-s01-t003) | Entry before consuming earned interface | DONE; local replica-set evidence PASS | IN PROGRESS; inspect canonical task state and scoped evidence | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
+| [P02-S01-T004](#p02-s01-t004) | Entry before consuming earned interface | DONE; local replica-set evidence PASS | IN PROGRESS; inspect canonical task state and scoped evidence | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
 | Exact scope and independent target/run/app capability | Before every affected process/DDL/fixture/operator/data action | Authorized actual task/profile, real installed constraints and same-client ownership; runtime/operator/test credentials separated | NONE RECORDED | T001 readiness is not live-target authorization; revalidate actual target at setup/cleanup | Use P01 guarded synthetic resources only for tests; no ordinary private/demo fallback |
 | Later UI/domain/keyed/host consumers | Downstream before affected feature/admission/release | S02 UI/private epochs/settings; P03/P08/P10 actual plan consumers; P04 full accepted/marker path; P13 host/operator proof | UNBOUND later atomic associations; NOT RUN | Shared helper is not full consumer/host acceptance | Preserve exact later scope stated in objective/handoff; no unsafe early dispatch |
 
@@ -843,16 +855,18 @@ Check the single task checkbox and set DONE only when this task's full required 
 
 **Implement native credential login, throttles and current-access API**
 
-- [x] P02-S01-T006 complete: required implementation, verification, evidence and owning record updates passed.
+- [ ] P02-S01-T006 complete: retained local implementation/evidence; required qualification or record reconciliation remains open.
 
 | Execution field | Initial actual state / update rule |
 | --- | --- |
-| Task status | DONE |
-| Active implementer/owner | Cursor agent |
+| Task status | IN PROGRESS |
+| Active implementer/owner | Unassigned for remaining work; historical implementer and scope retained in existing evidence/history |
 | Branch/worktree/change context | `codex/p02-auth-shell` @ `4700413` (uncommitted) |
-| Required verification | Scoped native login and current-access checks PASS; full verification NOT RUN |
+| Required verification | NOT RUN for unresolved required assertions; recorded scoped PASS results below remain historical evidence, not a whole-task PASS |
 | Execution/evidence | [Integrated run](../Evidence/P02/P02-S01-T012/20261208T070400Z-r01/README.md): native login/`me`, rotated CSRF, safe owner keys, malformed media/body denials and selected ineligible credentials. |
-| Blocking condition | No complete dummy-verification, independent 429 throttle, regeneration/store-failure, credential-bounds or old-ID/expiry/method matrix. |
+| Blocking condition | Required task/exit proof is incomplete; continue independent development under root development-first mode |
+
+**Record reconciliation, 2026-12-09:** the earlier DONE/local close-out is superseded. Existing implementation and scoped evidence are retained. Required NOT RUN assertions and missing exact evidence associations remain open; this documentation review runs no application checks.
 
 #### 1. Objective and scope
 
@@ -879,9 +893,9 @@ Read applicable root/phase/protocol instructions and actual existing code/tests 
 
 | Producer task or planned locator/capability | Stage: entry/before action/exit/downstream | Required observable capability / exact contract | Actual inspected proof/result | Missing condition / resolution | Safe next action |
 | --- | --- | --- | --- | --- | --- |
-| [P02-S01-T003](#p02-s01-t003) | Entry before consuming earned interface | DONE; local replica-set evidence PASS | NOT RUN; producer NOT STARTED; evidence NONE RECORDED | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
-| [P02-S01-T004](#p02-s01-t004) | Entry before consuming earned interface | DONE; local replica-set evidence PASS | NOT RUN; producer NOT STARTED; evidence NONE RECORDED | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
-| [P02-S01-T005](#p02-s01-t005) | Entry before consuming earned interface | DONE; local replica-set evidence PASS | NOT RUN; producer NOT STARTED; evidence NONE RECORDED | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
+| [P02-S01-T003](#p02-s01-t003) | Entry before consuming earned interface | DONE; local replica-set evidence PASS | IN PROGRESS; inspect canonical task state and scoped evidence | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
+| [P02-S01-T004](#p02-s01-t004) | Entry before consuming earned interface | DONE; local replica-set evidence PASS | IN PROGRESS; inspect canonical task state and scoped evidence | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
+| [P02-S01-T005](#p02-s01-t005) | Entry before consuming earned interface | DONE; local replica-set evidence PASS | IN PROGRESS; inspect canonical task state and scoped evidence | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
 | Exact scope and independent target/run/app capability | Before every affected process/DDL/fixture/operator/data action | Authorized actual task/profile, real installed constraints and same-client ownership; runtime/operator/test credentials separated | NONE RECORDED | T001 readiness is not live-target authorization; revalidate actual target at setup/cleanup | Use P01 guarded synthetic resources only for tests; no ordinary private/demo fallback |
 | Later UI/domain/keyed/host consumers | Downstream before affected feature/admission/release | S02 UI/private epochs/settings; P03/P08/P10 actual plan consumers; P04 full accepted/marker path; P13 host/operator proof | UNBOUND later atomic associations; NOT RUN | Shared helper is not full consumer/host acceptance | Preserve exact later scope stated in objective/handoff; no unsafe early dispatch |
 
@@ -976,16 +990,18 @@ Check the single task checkbox and set DONE only when this task's full required 
 
 **Implement confirmed logout, absolute expiry and session race safety**
 
-- [x] P02-S01-T007 complete: required implementation, verification, evidence and owning record updates passed.
+- [ ] P02-S01-T007 complete: retained local implementation/evidence; required qualification or record reconciliation remains open.
 
 | Execution field | Initial actual state / update rule |
 | --- | --- |
-| Task status | DONE |
-| Active implementer/owner | Cursor agent |
+| Task status | IN PROGRESS |
+| Active implementer/owner | Unassigned for remaining work; historical implementer and scope retained in existing evidence/history |
 | Branch/worktree/change context | `codex/p02-auth-shell` @ `4700413` (uncommitted) |
-| Required verification | Scoped logout, delayed touch and compiled restart PASS; full verification NOT RUN |
+| Required verification | NOT RUN for unresolved required assertions; recorded scoped PASS results below remain historical evidence, not a whole-task PASS |
 | Execution/evidence | [Integrated run](../Evidence/P02/P02-S01-T012/20261208T070400Z-r01/README.md); [historical compiled restart](../Evidence/P02/P02-S01-T012/20261208T062707Z-r01/README.md). |
-| Blocking condition | Expired-but-retained session denial and destroy/store/response-loss cases are not established; delayed touch is not the full set/resave or business-admission race matrix. |
+| Blocking condition | Required task/exit proof is incomplete; continue independent development under root development-first mode |
+
+**Record reconciliation, 2026-12-09:** the earlier DONE/local close-out is superseded. Existing implementation and scoped evidence are retained. Required NOT RUN assertions and missing exact evidence associations remain open; this documentation review runs no application checks.
 
 #### 1. Objective and scope
 
@@ -1012,9 +1028,9 @@ Read applicable root/phase/protocol instructions and actual existing code/tests 
 
 | Producer task or planned locator/capability | Stage: entry/before action/exit/downstream | Required observable capability / exact contract | Actual inspected proof/result | Missing condition / resolution | Safe next action |
 | --- | --- | --- | --- | --- | --- |
-| [P02-S01-T004](#p02-s01-t004) | Entry before consuming earned interface | DONE; local replica-set evidence PASS | NOT RUN; producer NOT STARTED; evidence NONE RECORDED | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
-| [P02-S01-T005](#p02-s01-t005) | Entry before consuming earned interface | DONE; local replica-set evidence PASS | NOT RUN; producer NOT STARTED; evidence NONE RECORDED | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
-| [P02-S01-T006](#p02-s01-t006) | Entry before consuming earned interface | DONE; local replica-set evidence PASS | NOT RUN; producer NOT STARTED; evidence NONE RECORDED | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
+| [P02-S01-T004](#p02-s01-t004) | Entry before consuming earned interface | DONE; local replica-set evidence PASS | IN PROGRESS; inspect canonical task state and scoped evidence | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
+| [P02-S01-T005](#p02-s01-t005) | Entry before consuming earned interface | DONE; local replica-set evidence PASS | IN PROGRESS; inspect canonical task state and scoped evidence | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
+| [P02-S01-T006](#p02-s01-t006) | Entry before consuming earned interface | DONE; local replica-set evidence PASS | IN PROGRESS; inspect canonical task state and scoped evidence | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
 | Exact scope and independent target/run/app capability | Before every affected process/DDL/fixture/operator/data action | Authorized actual task/profile, real installed constraints and same-client ownership; runtime/operator/test credentials separated | NONE RECORDED | T001 readiness is not live-target authorization; revalidate actual target at setup/cleanup | Use P01 guarded synthetic resources only for tests; no ordinary private/demo fallback |
 | Later UI/domain/keyed/host consumers | Downstream before affected feature/admission/release | S02 UI/private epochs/settings; P03/P08/P10 actual plan consumers; P04 full accepted/marker path; P13 host/operator proof | UNBOUND later atomic associations; NOT RUN | Shared helper is not full consumer/host acceptance | Preserve exact later scope stated in objective/handoff; no unsafe early dispatch |
 
@@ -1107,16 +1123,18 @@ Check the single task checkbox and set DONE only when this task's full required 
 
 **Implement explicit credential recovery and controlled eligibility invalidation**
 
-- [x] P02-S01-T008 complete: required implementation, verification, evidence and owning record updates passed.
+- [ ] P02-S01-T008 complete: retained local implementation/evidence; required qualification or record reconciliation remains open.
 
 | Execution field | Initial actual state / update rule |
 | --- | --- |
-| Task status | DONE |
-| Active implementer/owner | Cursor agent |
+| Task status | IN PROGRESS |
+| Active implementer/owner | Unassigned for remaining work; historical implementer and scope retained in existing evidence/history |
 | Branch/worktree/change context | `codex/p02-auth-shell` @ `4700413` (uncommitted) |
-| Required verification | Scoped recovery and eligibility assertions PASS; full verification NOT RUN |
+| Required verification | NOT RUN for unresolved required assertions; recorded scoped PASS results below remain historical evidence, not a whole-task PASS |
 | Execution/evidence | [Integrated run](../Evidence/P02/P02-S01-T012/20261208T070400Z-r01/README.md): `authVersion` advance, old session/password denied, replacement login, and disable/reactivate through the service. |
-| Blocking condition | Wrong/partial target and compiled mode/redaction cases, recovery-specific injected failure, and competing recovery versus mutation admission remain unverified. Host/operator custody stays P13. |
+| Blocking condition | Required task/exit proof is incomplete; continue independent development under root development-first mode |
+
+**Record reconciliation, 2026-12-09:** the earlier DONE/local close-out is superseded. Existing implementation and scoped evidence are retained. Required NOT RUN assertions and missing exact evidence associations remain open; this documentation review runs no application checks.
 
 #### 1. Objective and scope
 
@@ -1143,10 +1161,10 @@ Read applicable root/phase/protocol instructions and actual existing code/tests 
 
 | Producer task or planned locator/capability | Stage: entry/before action/exit/downstream | Required observable capability / exact contract | Actual inspected proof/result | Missing condition / resolution | Safe next action |
 | --- | --- | --- | --- | --- | --- |
-| [P02-S01-T003](#p02-s01-t003) | Entry before consuming earned interface | DONE; local replica-set evidence PASS | NOT RUN; producer NOT STARTED; evidence NONE RECORDED | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
-| [P02-S01-T005](#p02-s01-t005) | Entry before consuming earned interface | DONE; local replica-set evidence PASS | NOT RUN; producer NOT STARTED; evidence NONE RECORDED | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
-| [P02-S01-T006](#p02-s01-t006) | Entry before consuming earned interface | DONE; local replica-set evidence PASS | NOT RUN; producer NOT STARTED; evidence NONE RECORDED | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
-| [P02-S01-T007](#p02-s01-t007) | Entry before consuming earned interface | DONE; local replica-set evidence PASS | NOT RUN; producer NOT STARTED; evidence NONE RECORDED | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
+| [P02-S01-T003](#p02-s01-t003) | Entry before consuming earned interface | DONE; local replica-set evidence PASS | IN PROGRESS; inspect canonical task state and scoped evidence | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
+| [P02-S01-T005](#p02-s01-t005) | Entry before consuming earned interface | DONE; local replica-set evidence PASS | IN PROGRESS; inspect canonical task state and scoped evidence | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
+| [P02-S01-T006](#p02-s01-t006) | Entry before consuming earned interface | DONE; local replica-set evidence PASS | IN PROGRESS; inspect canonical task state and scoped evidence | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
+| [P02-S01-T007](#p02-s01-t007) | Entry before consuming earned interface | DONE; local replica-set evidence PASS | IN PROGRESS; inspect canonical task state and scoped evidence | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
 | Exact scope and independent target/run/app capability | Before every affected process/DDL/fixture/operator/data action | Authorized actual task/profile, real installed constraints and same-client ownership; runtime/operator/test credentials separated | NONE RECORDED | T001 readiness is not live-target authorization; revalidate actual target at setup/cleanup | Use P01 guarded synthetic resources only for tests; no ordinary private/demo fallback |
 | Later UI/domain/keyed/host consumers | Downstream before affected feature/admission/release | S02 UI/private epochs/settings; P03/P08/P10 actual plan consumers; P04 full accepted/marker path; P13 host/operator proof | UNBOUND later atomic associations; NOT RUN | Shared helper is not full consumer/host acceptance | Preserve exact later scope stated in objective/handoff; no unsafe early dispatch |
 
@@ -1239,16 +1257,18 @@ Check the single task checkbox and set DONE only when this task's full required 
 
 **Implement the authoritative catalog, scoped usage queries and billing read**
 
-- [x] P02-S01-T009 complete: required implementation, verification, evidence and owning record updates passed.
+- [ ] P02-S01-T009 complete: retained local implementation/evidence; required qualification or record reconciliation remains open.
 
 | Execution field | Initial actual state / update rule |
 | --- | --- |
-| Task status | DONE |
-| Active implementer/owner | Cursor agent |
+| Task status | IN PROGRESS |
+| Active implementer/owner | Unassigned for remaining work; historical implementer and scope retained in existing evidence/history |
 | Branch/worktree/change context | `codex/p02-auth-shell` @ `4700413` (uncommitted) |
-| Required verification | Scoped catalog, Starter read and policy assertions PASS; full verification NOT RUN |
+| Required verification | NOT RUN for unresolved required assertions; recorded scoped PASS results below remain historical evidence, not a whole-task PASS |
 | Execution/evidence | [Integrated run](../Evidence/P02/P02-S01-T012/20261208T070400Z-r01/README.md); [catalog contract evidence](../Evidence/P02/P02-S01-T002/20261208T070500Z-r01/README.md). |
-| Blocking condition | No required billing read failure/interleaving or foreign-scope no-effect evidence; pure unfinished-transfer vectors do not verify all query totals and safe examples. |
+| Blocking condition | Required task/exit proof is incomplete; continue independent development under root development-first mode |
+
+**Record reconciliation, 2026-12-09:** the earlier DONE/local close-out is superseded. Existing implementation and scoped evidence are retained. Required NOT RUN assertions and missing exact evidence associations remain open; this documentation review runs no application checks.
 
 #### 1. Objective and scope
 
@@ -1275,9 +1295,9 @@ Read applicable root/phase/protocol instructions and actual existing code/tests 
 
 | Producer task or planned locator/capability | Stage: entry/before action/exit/downstream | Required observable capability / exact contract | Actual inspected proof/result | Missing condition / resolution | Safe next action |
 | --- | --- | --- | --- | --- | --- |
-| [P02-S01-T002](#p02-s01-t002) | Entry before consuming earned interface | Implement exact shared security DTOs and HTTP boundary composition | NOT RUN; producer NOT STARTED; evidence NONE RECORDED | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
-| [P02-S01-T005](#p02-s01-t005) | Entry before consuming earned interface | DONE; local replica-set evidence PASS | NOT RUN; producer NOT STARTED; evidence NONE RECORDED | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
-| [P02-S01-T006](#p02-s01-t006) | Entry before consuming earned interface | DONE; local replica-set evidence PASS | NOT RUN; producer NOT STARTED; evidence NONE RECORDED | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
+| [P02-S01-T002](#p02-s01-t002) | Entry before consuming earned interface | Implement exact shared security DTOs and HTTP boundary composition | DONE; inspect canonical task state and scoped evidence | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
+| [P02-S01-T005](#p02-s01-t005) | Entry before consuming earned interface | DONE; local replica-set evidence PASS | IN PROGRESS; inspect canonical task state and scoped evidence | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
+| [P02-S01-T006](#p02-s01-t006) | Entry before consuming earned interface | DONE; local replica-set evidence PASS | IN PROGRESS; inspect canonical task state and scoped evidence | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
 | Exact scope and independent target/run/app capability | Before every affected process/DDL/fixture/operator/data action | Authorized actual task/profile, real installed constraints and same-client ownership; runtime/operator/test credentials separated | NONE RECORDED | T001 readiness is not live-target authorization; revalidate actual target at setup/cleanup | Use P01 guarded synthetic resources only for tests; no ordinary private/demo fallback |
 | Later UI/domain/keyed/host consumers | Downstream before affected feature/admission/release | S02 UI/private epochs/settings; P03/P08/P10 actual plan consumers; P04 full accepted/marker path; P13 host/operator proof | UNBOUND later atomic associations; NOT RUN | Shared helper is not full consumer/host acceptance | Preserve exact later scope stated in objective/handoff; no unsafe early dispatch |
 
@@ -1370,16 +1390,18 @@ Check the single task checkbox and set DONE only when this task's full required 
 
 **Implement guarded simulated plan changes and transactional consumer ports**
 
-- [x] P02-S01-T010 complete: required implementation, verification, evidence and owning record updates passed.
+- [ ] P02-S01-T010 complete: retained local implementation/evidence; required qualification or record reconciliation remains open.
 
 | Execution field | Initial actual state / update rule |
 | --- | --- |
-| Task status | DONE |
-| Active implementer/owner | Cursor agent |
+| Task status | IN PROGRESS |
+| Active implementer/owner | Unassigned for remaining work; historical implementer and scope retained in existing evidence/history |
 | Branch/worktree/change context | `codex/p02-auth-shell` @ `4700413` (uncommitted) |
-| Required verification | Scoped upgrade/downgrade/no-op and consumer assertions PASS; full verification NOT RUN |
+| Required verification | NOT RUN for unresolved required assertions; recorded scoped PASS results below remain historical evidence, not a whole-task PASS |
 | Execution/evidence | [Integrated run](../Evidence/P02/P02-S01-T012/20261208T070400Z-r01/README.md): live plan transitions and zero-warehouse denial; unfinished transfers modeled only by pure policy vectors. |
-| Blocking condition | Independent plan provenance/no-effect, stale/away-back, competing changes, injected plan rollback and known/unknown plan-response reconciliation are not established. |
+| Blocking condition | Required task/exit proof is incomplete; continue independent development under root development-first mode |
+
+**Record reconciliation, 2026-12-09:** the earlier DONE/local close-out is superseded. Existing implementation and scoped evidence are retained. Required NOT RUN assertions and missing exact evidence associations remain open; this documentation review runs no application checks.
 
 #### 1. Objective and scope
 
@@ -1406,9 +1428,9 @@ Read applicable root/phase/protocol instructions and actual existing code/tests 
 
 | Producer task or planned locator/capability | Stage: entry/before action/exit/downstream | Required observable capability / exact contract | Actual inspected proof/result | Missing condition / resolution | Safe next action |
 | --- | --- | --- | --- | --- | --- |
-| [P02-S01-T005](#p02-s01-t005) | Entry before consuming earned interface | DONE; local replica-set evidence PASS | NOT RUN; producer NOT STARTED; evidence NONE RECORDED | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
-| [P02-S01-T006](#p02-s01-t006) | Entry before consuming earned interface | DONE; local replica-set evidence PASS | NOT RUN; producer NOT STARTED; evidence NONE RECORDED | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
-| [P02-S01-T009](#p02-s01-t009) | Entry before consuming earned interface | DONE; local replica-set evidence PASS | NOT RUN; producer NOT STARTED; evidence NONE RECORDED | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
+| [P02-S01-T005](#p02-s01-t005) | Entry before consuming earned interface | DONE; local replica-set evidence PASS | IN PROGRESS; inspect canonical task state and scoped evidence | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
+| [P02-S01-T006](#p02-s01-t006) | Entry before consuming earned interface | DONE; local replica-set evidence PASS | IN PROGRESS; inspect canonical task state and scoped evidence | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
+| [P02-S01-T009](#p02-s01-t009) | Entry before consuming earned interface | DONE; local replica-set evidence PASS | IN PROGRESS; inspect canonical task state and scoped evidence | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
 | Exact scope and independent target/run/app capability | Before every affected process/DDL/fixture/operator/data action | Authorized actual task/profile, real installed constraints and same-client ownership; runtime/operator/test credentials separated | NONE RECORDED | T001 readiness is not live-target authorization; revalidate actual target at setup/cleanup | Use P01 guarded synthetic resources only for tests; no ordinary private/demo fallback |
 | Later UI/domain/keyed/host consumers | Downstream before affected feature/admission/release | S02 UI/private epochs/settings; P03/P08/P10 actual plan consumers; P04 full accepted/marker path; P13 host/operator proof | UNBOUND later atomic associations; NOT RUN | Shared helper is not full consumer/host acceptance | Preserve exact later scope stated in objective/handoff; no unsafe early dispatch |
 
@@ -1506,16 +1528,18 @@ Check the single task checkbox and set DONE only when this task's full required 
 
 **Qualify private workspace isolation and demo denial boundaries**
 
-- [x] P02-S01-T011 complete: required implementation, verification, evidence and owning record updates passed.
+- [ ] P02-S01-T011 complete: retained local implementation/evidence; required qualification or record reconciliation remains open.
 
 | Execution field | Initial actual state / update rule |
 | --- | --- |
-| Task status | DONE |
-| Active implementer/owner | Cursor agent |
+| Task status | IN PROGRESS |
+| Active implementer/owner | Unassigned for remaining work; historical implementer and scope retained in existing evidence/history |
 | Branch/worktree/change context | `codex/p02-auth-shell` @ `4700413` (uncommitted) |
-| Required verification | Scoped demo denials and unpublished state PASS; full verification NOT RUN |
+| Required verification | NOT RUN for unresolved required assertions; recorded scoped PASS results below remain historical evidence, not a whole-task PASS |
 | Execution/evidence | [Integrated run](../Evidence/P02/P02-S01-T012/20261208T070400Z-r01/README.md): recognized demo writes and CSV denial, unknown path handling and private `me` scope. |
-| Blocking condition | No independent foreign-workspace canaries across all implemented private routes, complete method/no-effect matrix or full projection/error/no-allocation checks. P11 sample publication is separate. |
+| Blocking condition | Required task/exit proof is incomplete; continue independent development under root development-first mode |
+
+**Record reconciliation, 2026-12-09:** the earlier DONE/local close-out is superseded. Existing implementation and scoped evidence are retained. Required NOT RUN assertions and missing exact evidence associations remain open; this documentation review runs no application checks.
 
 #### 1. Objective and scope
 
@@ -1542,13 +1566,13 @@ Read applicable root/phase/protocol instructions and actual existing code/tests 
 
 | Producer task or planned locator/capability | Stage: entry/before action/exit/downstream | Required observable capability / exact contract | Actual inspected proof/result | Missing condition / resolution | Safe next action |
 | --- | --- | --- | --- | --- | --- |
-| [P02-S01-T002](#p02-s01-t002) | Entry before consuming earned interface | Implement exact shared security DTOs and HTTP boundary composition | NOT RUN; producer NOT STARTED; evidence NONE RECORDED | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
-| [P02-S01-T004](#p02-s01-t004) | Entry before consuming earned interface | DONE; local replica-set evidence PASS | NOT RUN; producer NOT STARTED; evidence NONE RECORDED | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
-| [P02-S01-T005](#p02-s01-t005) | Entry before consuming earned interface | DONE; local replica-set evidence PASS | NOT RUN; producer NOT STARTED; evidence NONE RECORDED | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
-| [P02-S01-T006](#p02-s01-t006) | Entry before consuming earned interface | DONE; local replica-set evidence PASS | NOT RUN; producer NOT STARTED; evidence NONE RECORDED | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
-| [P02-S01-T007](#p02-s01-t007) | Entry before consuming earned interface | DONE; local replica-set evidence PASS | NOT RUN; producer NOT STARTED; evidence NONE RECORDED | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
-| [P02-S01-T009](#p02-s01-t009) | Entry before consuming earned interface | DONE; local replica-set evidence PASS | NOT RUN; producer NOT STARTED; evidence NONE RECORDED | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
-| [P02-S01-T010](#p02-s01-t010) | Entry before consuming earned interface | DONE; local replica-set evidence PASS | NOT RUN; producer NOT STARTED; evidence NONE RECORDED | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
+| [P02-S01-T002](#p02-s01-t002) | Entry before consuming earned interface | Implement exact shared security DTOs and HTTP boundary composition | DONE; inspect canonical task state and scoped evidence | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
+| [P02-S01-T004](#p02-s01-t004) | Entry before consuming earned interface | DONE; local replica-set evidence PASS | IN PROGRESS; inspect canonical task state and scoped evidence | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
+| [P02-S01-T005](#p02-s01-t005) | Entry before consuming earned interface | DONE; local replica-set evidence PASS | IN PROGRESS; inspect canonical task state and scoped evidence | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
+| [P02-S01-T006](#p02-s01-t006) | Entry before consuming earned interface | DONE; local replica-set evidence PASS | IN PROGRESS; inspect canonical task state and scoped evidence | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
+| [P02-S01-T007](#p02-s01-t007) | Entry before consuming earned interface | DONE; local replica-set evidence PASS | IN PROGRESS; inspect canonical task state and scoped evidence | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
+| [P02-S01-T009](#p02-s01-t009) | Entry before consuming earned interface | DONE; local replica-set evidence PASS | IN PROGRESS; inspect canonical task state and scoped evidence | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
+| [P02-S01-T010](#p02-s01-t010) | Entry before consuming earned interface | DONE; local replica-set evidence PASS | IN PROGRESS; inspect canonical task state and scoped evidence | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
 | Exact scope and independent target/run/app capability | Before every affected process/DDL/fixture/operator/data action | Authorized actual task/profile, real installed constraints and same-client ownership; runtime/operator/test credentials separated | NONE RECORDED | T001 readiness is not live-target authorization; revalidate actual target at setup/cleanup | Use P01 guarded synthetic resources only for tests; no ordinary private/demo fallback |
 | Later UI/domain/keyed/host consumers | Downstream before affected feature/admission/release | S02 UI/private epochs/settings; P03/P08/P10 actual plan consumers; P04 full accepted/marker path; P13 host/operator proof | UNBOUND later atomic associations; NOT RUN | Shared helper is not full consumer/host acceptance | Preserve exact later scope stated in objective/handoff; no unsafe early dispatch |
 
@@ -1641,16 +1665,18 @@ Check the single task checkbox and set DONE only when this task's full required 
 
 **Qualify the integrated authentication, control and plan API foundation**
 
-- [x] P02-S01-T012 complete: required implementation, verification, evidence and owning record updates passed.
+- [ ] P02-S01-T012 complete: retained local implementation/evidence; required qualification or record reconciliation remains open.
 
 | Execution field | Initial actual state / update rule |
 | --- | --- |
-| Task status | DONE |
-| Active implementer/owner | Cursor agent |
+| Task status | IN PROGRESS |
+| Active implementer/owner | Unassigned for remaining work; historical implementer and scope retained in existing evidence/history |
 | Branch/worktree/change context | `codex/p02-auth-shell` @ `4700413` (uncommitted) |
-| Required verification | 17 integration tests PASS; full required corpus and sprint exit NOT RUN |
+| Required verification | NOT RUN for unresolved required assertions; recorded scoped PASS results below remain historical evidence, not a whole-task PASS |
 | Execution/evidence | [Integrated run](../Evidence/P02/P02-S01-T012/20261208T070400Z-r01/README.md); [prior replica-set run](../Evidence/P02/P02-S01-T012/20261208T062707Z-r01/README.md). |
-| Blocking condition | Task-specific local race/fault and response-outcome checks, full compiled boundary/resource review and required CLI cases are not established. Host and operator custody remain P13. |
+| Blocking condition | Required task/exit proof is incomplete; continue independent development under root development-first mode |
+
+**Record reconciliation, 2026-12-09:** the earlier DONE/local close-out is superseded. Existing implementation and scoped evidence are retained. Required NOT RUN assertions and missing exact evidence associations remain open; this documentation review runs no application checks.
 
 #### 1. Objective and scope
 
@@ -1677,17 +1703,17 @@ Read applicable root/phase/protocol instructions and actual existing code/tests 
 
 | Producer task or planned locator/capability | Stage: entry/before action/exit/downstream | Required observable capability / exact contract | Actual inspected proof/result | Missing condition / resolution | Safe next action |
 | --- | --- | --- | --- | --- | --- |
-| [P02-S01-T001](#p02-s01-t001) | Entry before consuming earned interface | Verify the real P01 producer, contracts and safe execution inputs | NOT RUN; producer NOT STARTED; evidence NONE RECORDED | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
-| [P02-S01-T002](#p02-s01-t002) | Entry before consuming earned interface | Implement exact shared security DTOs and HTTP boundary composition | NOT RUN; producer NOT STARTED; evidence NONE RECORDED | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
-| [P02-S01-T003](#p02-s01-t003) | Entry before consuming earned interface | DONE; local replica-set evidence PASS | NOT RUN; producer NOT STARTED; evidence NONE RECORDED | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
-| [P02-S01-T004](#p02-s01-t004) | Entry before consuming earned interface | DONE; local replica-set evidence PASS | NOT RUN; producer NOT STARTED; evidence NONE RECORDED | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
-| [P02-S01-T005](#p02-s01-t005) | Entry before consuming earned interface | DONE; local replica-set evidence PASS | NOT RUN; producer NOT STARTED; evidence NONE RECORDED | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
-| [P02-S01-T006](#p02-s01-t006) | Entry before consuming earned interface | DONE; local replica-set evidence PASS | NOT RUN; producer NOT STARTED; evidence NONE RECORDED | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
-| [P02-S01-T007](#p02-s01-t007) | Entry before consuming earned interface | DONE; local replica-set evidence PASS | NOT RUN; producer NOT STARTED; evidence NONE RECORDED | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
-| [P02-S01-T008](#p02-s01-t008) | Entry before consuming earned interface | DONE; local replica-set evidence PASS | NOT RUN; producer NOT STARTED; evidence NONE RECORDED | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
-| [P02-S01-T009](#p02-s01-t009) | Entry before consuming earned interface | DONE; local replica-set evidence PASS | NOT RUN; producer NOT STARTED; evidence NONE RECORDED | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
-| [P02-S01-T010](#p02-s01-t010) | Entry before consuming earned interface | DONE; local replica-set evidence PASS | NOT RUN; producer NOT STARTED; evidence NONE RECORDED | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
-| [P02-S01-T011](#p02-s01-t011) | Entry before consuming earned interface | DONE; local replica-set evidence PASS | NOT RUN; producer NOT STARTED; evidence NONE RECORDED | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
+| [P02-S01-T001](#p02-s01-t001) | Entry before consuming earned interface | Verify the real P01 producer, contracts and safe execution inputs | DONE; inspect canonical task state and scoped evidence | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
+| [P02-S01-T002](#p02-s01-t002) | Entry before consuming earned interface | Implement exact shared security DTOs and HTTP boundary composition | DONE; inspect canonical task state and scoped evidence | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
+| [P02-S01-T003](#p02-s01-t003) | Entry before consuming earned interface | DONE; local replica-set evidence PASS | IN PROGRESS; inspect canonical task state and scoped evidence | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
+| [P02-S01-T004](#p02-s01-t004) | Entry before consuming earned interface | DONE; local replica-set evidence PASS | IN PROGRESS; inspect canonical task state and scoped evidence | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
+| [P02-S01-T005](#p02-s01-t005) | Entry before consuming earned interface | DONE; local replica-set evidence PASS | IN PROGRESS; inspect canonical task state and scoped evidence | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
+| [P02-S01-T006](#p02-s01-t006) | Entry before consuming earned interface | DONE; local replica-set evidence PASS | IN PROGRESS; inspect canonical task state and scoped evidence | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
+| [P02-S01-T007](#p02-s01-t007) | Entry before consuming earned interface | DONE; local replica-set evidence PASS | IN PROGRESS; inspect canonical task state and scoped evidence | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
+| [P02-S01-T008](#p02-s01-t008) | Entry before consuming earned interface | DONE; local replica-set evidence PASS | IN PROGRESS; inspect canonical task state and scoped evidence | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
+| [P02-S01-T009](#p02-s01-t009) | Entry before consuming earned interface | DONE; local replica-set evidence PASS | IN PROGRESS; inspect canonical task state and scoped evidence | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
+| [P02-S01-T010](#p02-s01-t010) | Entry before consuming earned interface | DONE; local replica-set evidence PASS | IN PROGRESS; inspect canonical task state and scoped evidence | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
+| [P02-S01-T011](#p02-s01-t011) | Entry before consuming earned interface | DONE; local replica-set evidence PASS | IN PROGRESS; inspect canonical task state and scoped evidence | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
 | Exact scope and independent target/run/app capability | Before every affected process/DDL/fixture/operator/data action | Authorized actual task/profile, real installed constraints and same-client ownership; runtime/operator/test credentials separated | NONE RECORDED | T001 readiness is not live-target authorization; revalidate actual target at setup/cleanup | Use P01 guarded synthetic resources only for tests; no ordinary private/demo fallback |
 | Later UI/domain/keyed/host consumers | Downstream before affected feature/admission/release | S02 UI/private epochs/settings; P03/P08/P10 actual plan consumers; P04 full accepted/marker path; P13 host/operator proof | UNBOUND later atomic associations; NOT RUN | Shared helper is not full consumer/host acceptance | Preserve exact later scope stated in objective/handoff; no unsafe early dispatch |
 
@@ -1782,16 +1808,18 @@ Check the single task checkbox and set DONE only when this task's full required 
 
 **Reconcile sprint evidence and the exact S02 and feature handoffs**
 
-- [x] P02-S01-T013 complete: required implementation, verification, evidence and owning record updates passed.
+- [ ] P02-S01-T013 complete: retained local implementation/evidence; required qualification or record reconciliation remains open.
 
 | Execution field | Initial actual state / update rule |
 | --- | --- |
-| Task status | DONE |
-| Active implementer/owner | Cursor agent |
+| Task status | IN PROGRESS |
+| Active implementer/owner | Unassigned for remaining work; historical implementer and scope retained in existing evidence/history |
 | Branch/worktree/change context | `codex/p02-auth-shell` @ `4700413` (uncommitted) |
-| Required verification | Receiving task and later boundaries reviewed; full S01 reconciliation NOT RUN |
+| Required verification | NOT RUN for unresolved required assertions; recorded scoped PASS results below remain historical evidence, not a whole-task PASS |
 | Execution/evidence | [Integrated run](../Evidence/P02/P02-S01-T012/20261208T070400Z-r01/README.md), this sprint's task records, [handoff](../HANDOFF.md) and [progress](../PROGRESS.md). |
-| Blocking condition | T003-T012 are not fully verified, so full task/phase/traceability reconciliation cannot pass. [P02-S02-T001](P02-S02_Design_System_Navigation_and_Workspace_Settings.md#p02-s02-t001) is the recorded next consumer after the missing S01 proof is resolved. |
+| Blocking condition | Required task/exit proof is incomplete; continue independent development under root development-first mode |
+
+**Record reconciliation, 2026-12-09:** the earlier DONE/local close-out is superseded. Existing implementation and scoped evidence are retained. Required NOT RUN assertions and missing exact evidence associations remain open; this documentation review runs no application checks.
 
 #### 1. Objective and scope
 
@@ -1818,18 +1846,18 @@ Read applicable root/phase/protocol instructions and actual existing code/tests 
 
 | Producer task or planned locator/capability | Stage: entry/before action/exit/downstream | Required observable capability / exact contract | Actual inspected proof/result | Missing condition / resolution | Safe next action |
 | --- | --- | --- | --- | --- | --- |
-| [P02-S01-T001](#p02-s01-t001) | Entry before consuming earned interface | Verify the real P01 producer, contracts and safe execution inputs | NOT RUN; producer NOT STARTED; evidence NONE RECORDED | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
-| [P02-S01-T002](#p02-s01-t002) | Entry before consuming earned interface | Implement exact shared security DTOs and HTTP boundary composition | NOT RUN; producer NOT STARTED; evidence NONE RECORDED | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
-| [P02-S01-T003](#p02-s01-t003) | Entry before consuming earned interface | DONE; local replica-set evidence PASS | NOT RUN; producer NOT STARTED; evidence NONE RECORDED | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
-| [P02-S01-T004](#p02-s01-t004) | Entry before consuming earned interface | DONE; local replica-set evidence PASS | NOT RUN; producer NOT STARTED; evidence NONE RECORDED | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
-| [P02-S01-T005](#p02-s01-t005) | Entry before consuming earned interface | DONE; local replica-set evidence PASS | NOT RUN; producer NOT STARTED; evidence NONE RECORDED | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
-| [P02-S01-T006](#p02-s01-t006) | Entry before consuming earned interface | DONE; local replica-set evidence PASS | NOT RUN; producer NOT STARTED; evidence NONE RECORDED | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
-| [P02-S01-T007](#p02-s01-t007) | Entry before consuming earned interface | DONE; local replica-set evidence PASS | NOT RUN; producer NOT STARTED; evidence NONE RECORDED | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
-| [P02-S01-T008](#p02-s01-t008) | Entry before consuming earned interface | DONE; local replica-set evidence PASS | NOT RUN; producer NOT STARTED; evidence NONE RECORDED | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
-| [P02-S01-T009](#p02-s01-t009) | Entry before consuming earned interface | DONE; local replica-set evidence PASS | NOT RUN; producer NOT STARTED; evidence NONE RECORDED | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
-| [P02-S01-T010](#p02-s01-t010) | Entry before consuming earned interface | DONE; local replica-set evidence PASS | NOT RUN; producer NOT STARTED; evidence NONE RECORDED | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
-| [P02-S01-T011](#p02-s01-t011) | Entry before consuming earned interface | DONE; local replica-set evidence PASS | NOT RUN; producer NOT STARTED; evidence NONE RECORDED | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
-| [P02-S01-T012](#p02-s01-t012) | Entry before consuming earned interface | DONE; local replica-set evidence PASS | NOT RUN; producer NOT STARTED; evidence NONE RECORDED | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
+| [P02-S01-T001](#p02-s01-t001) | Entry before consuming earned interface | Verify the real P01 producer, contracts and safe execution inputs | DONE; inspect canonical task state and scoped evidence | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
+| [P02-S01-T002](#p02-s01-t002) | Entry before consuming earned interface | Implement exact shared security DTOs and HTTP boundary composition | DONE; inspect canonical task state and scoped evidence | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
+| [P02-S01-T003](#p02-s01-t003) | Entry before consuming earned interface | DONE; local replica-set evidence PASS | IN PROGRESS; inspect canonical task state and scoped evidence | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
+| [P02-S01-T004](#p02-s01-t004) | Entry before consuming earned interface | DONE; local replica-set evidence PASS | IN PROGRESS; inspect canonical task state and scoped evidence | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
+| [P02-S01-T005](#p02-s01-t005) | Entry before consuming earned interface | DONE; local replica-set evidence PASS | IN PROGRESS; inspect canonical task state and scoped evidence | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
+| [P02-S01-T006](#p02-s01-t006) | Entry before consuming earned interface | DONE; local replica-set evidence PASS | IN PROGRESS; inspect canonical task state and scoped evidence | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
+| [P02-S01-T007](#p02-s01-t007) | Entry before consuming earned interface | DONE; local replica-set evidence PASS | IN PROGRESS; inspect canonical task state and scoped evidence | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
+| [P02-S01-T008](#p02-s01-t008) | Entry before consuming earned interface | DONE; local replica-set evidence PASS | IN PROGRESS; inspect canonical task state and scoped evidence | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
+| [P02-S01-T009](#p02-s01-t009) | Entry before consuming earned interface | DONE; local replica-set evidence PASS | IN PROGRESS; inspect canonical task state and scoped evidence | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
+| [P02-S01-T010](#p02-s01-t010) | Entry before consuming earned interface | DONE; local replica-set evidence PASS | IN PROGRESS; inspect canonical task state and scoped evidence | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
+| [P02-S01-T011](#p02-s01-t011) | Entry before consuming earned interface | DONE; local replica-set evidence PASS | IN PROGRESS; inspect canonical task state and scoped evidence | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
+| [P02-S01-T012](#p02-s01-t012) | Entry before consuming earned interface | DONE; local replica-set evidence PASS | IN PROGRESS; inspect canonical task state and scoped evidence | Inspect actual source/interface/proof; filename or checkbox alone insufficient | Continue only when required capability is real |
 | Exact scope and independent target/run/app capability | Before every affected process/DDL/fixture/operator/data action | Authorized actual task/profile, real installed constraints and same-client ownership; runtime/operator/test credentials separated | NONE RECORDED | T001 readiness is not live-target authorization; revalidate actual target at setup/cleanup | Use P01 guarded synthetic resources only for tests; no ordinary private/demo fallback |
 | Later UI/domain/keyed/host consumers | Downstream before affected feature/admission/release | S02 UI/private epochs/settings; P03/P08/P10 actual plan consumers; P04 full accepted/marker path; P13 host/operator proof | UNBOUND later atomic associations; NOT RUN | Shared helper is not full consumer/host acceptance | Preserve exact later scope stated in objective/handoff; no unsafe early dispatch |
 
@@ -2013,4 +2041,3 @@ During authorized implementation, update actual task/phase summaries, document 3
 A request to author this sprint file alone writes only this file. It creates no phase/control/test/evidence/source/configuration file, performs no operational action and does not check a task. Application execution and any external/destructive action follow actual authorization.
 
 The final [release checklist](../RELEASE_ACCEPTANCE_CHECKLIST.md) remains a separate evidence gate; authored task definitions and sprint completion do not establish release readiness.
-
