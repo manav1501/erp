@@ -271,8 +271,6 @@ const verifyCounts = (arr) => ({
   notRun: arr.filter((v) => v.result === 'NOT RUN').length,
   fail: arr.filter((v) => v.result === 'FAIL').length,
 });
-const phaseOfTask = (t) => t.id.slice(0, 3);
-
 const taskStatuses = tasks.map((t) => t.status);
 const sc = countStates(taskStatuses);
 const sprintStates = sprints.map(sprintState);
@@ -425,11 +423,9 @@ function regionText(text, begin, end) {
     .replace(/\n$/, '');
 }
 
-let progressText = fs.readFileSync(PROGRESS, 'utf8');
-const expected = applyRegions(progressText);
+const progressText = WRITE ? applyRegions(fs.readFileSync(PROGRESS, 'utf8')) : fs.readFileSync(PROGRESS, 'utf8');
 if (WRITE) {
-  fs.writeFileSync(PROGRESS, expected, 'utf8');
-  progressText = expected;
+  fs.writeFileSync(PROGRESS, progressText, 'utf8');
 } else {
   for (const r of REGIONS) {
     const cur = regionText(progressText, `<!-- BEGIN:${r.name} -->`, `<!-- END:${r.name} -->`);
