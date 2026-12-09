@@ -111,7 +111,7 @@ On 2026-12-09 the progress records were audited against AGENTS.md §10 step 4 an
 
 Next actions:
 
-1. Decide the per-row VERIFY binding scope for P01–P03 (about 54 P01 rows and about 270 P02/P03 rows). No P01–P03 task can become `DONE` without it.
+1. Decide the per-row VERIFY binding scope for P01–P03 (351 NOT RUN rows: 70 in the reopened P01 tasks, 96 in P02 and 185 in P03). No P01–P03 task can become `DONE` without it.
 2. Record user manual NVDA+Edge results for P02 and P03 (AT lane).
 3. While binding, re-home the three phase-level evidence folders under their primary task IDs, with measured run timestamps.
 4. Keep P04 unclaimed until the user confirms the P01–P03 close-out path.

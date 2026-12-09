@@ -43,7 +43,7 @@ Total: 403 tasks; DONE 20; IN PROGRESS 71; NOT STARTED 312; BLOCKED 0.
 
 ## 5. Open decisions and exact next actions
 
-1. **Per-row VERIFY binding scope** (decision needed from the user): about 54 P01 rows and about 270 P02/P03 rows are NOT RUN. Each row needs its own actual run, result and run record before its task can become `DONE`. Options are: bind P01 now and leave P02/P03 IN PROGRESS, bind all three phases, or leave all tasks IN PROGRESS and proceed on aggregate references.
+1. **Per-row VERIFY binding scope** (decision needed from the user): 351 VERIFY rows are NOT RUN: 70 in the reopened P01 tasks (S01 T002–T005; S02 T002–T010), 96 in P02 and 185 in P03. Each row needs its own actual run, result and run record before its task can become `DONE`. Options are: bind P01 now and leave P02/P03 IN PROGRESS, bind all three phases, or leave all tasks IN PROGRESS and proceed on aggregate references.
 2. **Manual NVDA + Edge results** for P02 and P03 (login, private shell/navigation, workspace settings, product/contact/address/warehouse/bin forms and archive dialogs). Record them under `Evidence/P02/` and `Evidence/P03/` with the real run context.
 3. **Evidence re-homing**: move the three phase-level evidence folders under their primary task IDs, with measured run timestamps, as part of binding. Until then their correction notes stand.
 4. **Commit references**: add commit references to the other P03 IN PROGRESS task blocks (their blocks still show the earlier `206a881` branch context).
