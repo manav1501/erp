@@ -1,8 +1,8 @@
 # P05-S02 - Partial receipts, bin placement and remainder closure
 
-> Implementation status: NOT STARTED
+> Implementation status: IN PROGRESS
 > Work mode: IMPLEMENTATION; qualification belongs to P14-S06
-> Updated: 2026-12-09 (Asia/Calcutta)
+> Updated: 2026-12-10 (Asia/Calcutta)
 
 ## 1. Sprint objective, outcomes and scope
 
@@ -18,11 +18,11 @@ Read [AGENTS](../../../AGENTS.md), [protocol](../AGENT_PROTOCOL.md), [phase](00_
 
 | Task | Implementation outcome | Status / kind | P14 qualification owner |
 | --- | --- | --- | --- |
-| [P05-S02-T001](#p05-s02-t001) | Verify the actual S01 issued-source and safe receiving context | NOT STARTED | [P14-S06-T014](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t014) |
-| [P05-S02-T002](#p05-s02-t002) | Implement exact receipt, placement, closure and immutable result contracts | NOT STARTED | [P14-S06-T015](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t015) |
-| [P05-S02-T003](#p05-s02-t003) | Implement exact receiving queue, receipt history and source-bound read interfaces | NOT STARTED | [P14-S06-T016](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t016) |
-| [P05-S02-T004](#p05-s02-t004) | Implement one complete atomic partial or final receipt with explicit bin placements | NOT STARTED | [P14-S06-T017](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t017) |
-| [P05-S02-T005](#p05-s02-t005) | Implement keyed whole remainder closure on a genuinely partially received PO | NOT STARTED | [P14-S06-T018](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t018) |
+| [P05-S02-T001](#p05-s02-t001) | Verify the actual S01 issued-source and safe receiving context | DONE | [P14-S06-T014](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t014) |
+| [P05-S02-T002](#p05-s02-t002) | Implement exact receipt, placement, closure and immutable result contracts | DONE | [P14-S06-T015](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t015) |
+| [P05-S02-T003](#p05-s02-t003) | Implement exact receiving queue, receipt history and source-bound read interfaces | DONE | [P14-S06-T016](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t016) |
+| [P05-S02-T004](#p05-s02-t004) | Implement one complete atomic partial or final receipt with explicit bin placements | DONE | [P14-S06-T017](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t017) |
+| [P05-S02-T005](#p05-s02-t005) | Implement keyed whole remainder closure on a genuinely partially received PO | DONE | [P14-S06-T018](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t018) |
 | [P05-S02-T006](#p05-s02-t006) | Qualify real receipt and terminal races, atomic rollback and accepted identity | MIGRATED | [P14-S06-T019](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t019) |
 | [P05-S02-T007](#p05-s02-t007) | Integrate populated progress/history, immutable evidence and current read consumers | NOT STARTED | [P14-S06-T020](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t020) |
 | [P05-S02-T008](#p05-s02-t008) | Deliver real receiving queue, receipt history and immutable detail UI | NOT STARTED | [P14-S06-T021](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t021) |
@@ -39,16 +39,16 @@ Read [AGENTS](../../../AGENTS.md), [protocol](../AGENT_PROTOCOL.md), [phase](00_
 
 **Verify the actual S01 issued-source and safe receiving context**
 
-- [ ] P05-S02-T001 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P05-S02-T001 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Codex |
+| Branch/worktree/change context | codex/p05-purchasing-receiving from main e36ec65; isolated p05-purchasing-receiving/ERP checkout |
+| Execution/evidence | 2026-12-10: existing storage manifest and posting/master infrastructure reused; complete purchase contracts, typed persistence, scoped reads, atomic Draft saves and keyed issue/cancel/receipt/closure implemented. Contracts build and API typecheck PASS. No database operation or suite executed; qualification remains P14-S06. |
+| Blocking condition | No implementation blocker; tests/evidence remain P14-S06. |
 | Qualification owner | [P14-S06-T014](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t014) |
 
 #### 1. Objective and scope
@@ -110,16 +110,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 **Implement exact receipt, placement, closure and immutable result contracts**
 
-- [ ] P05-S02-T002 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P05-S02-T002 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Codex |
+| Branch/worktree/change context | codex/p05-purchasing-receiving from main e36ec65; isolated p05-purchasing-receiving/ERP checkout |
+| Execution/evidence | 2026-12-10: existing storage manifest and posting/master infrastructure reused; complete purchase contracts, typed persistence, scoped reads, atomic Draft saves and keyed issue/cancel/receipt/closure implemented. Contracts build and API typecheck PASS. No database operation or suite executed; qualification remains P14-S06. |
+| Blocking condition | No implementation blocker; tests/evidence remain P14-S06. |
 | Qualification owner | [P14-S06-T015](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t015) |
 
 #### 1. Objective and scope
@@ -191,16 +191,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 **Implement exact receiving queue, receipt history and source-bound read interfaces**
 
-- [ ] P05-S02-T003 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P05-S02-T003 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Codex |
+| Branch/worktree/change context | codex/p05-purchasing-receiving from main e36ec65; isolated p05-purchasing-receiving/ERP checkout |
+| Execution/evidence | 2026-12-10: existing storage manifest and posting/master infrastructure reused; complete purchase contracts, typed persistence, scoped reads, atomic Draft saves and keyed issue/cancel/receipt/closure implemented. Contracts build and API typecheck PASS. No database operation or suite executed; qualification remains P14-S06. |
+| Blocking condition | No implementation blocker; tests/evidence remain P14-S06. |
 | Qualification owner | [P14-S06-T016](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t016) |
 
 #### 1. Objective and scope
@@ -271,16 +271,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 **Implement one complete atomic partial or final receipt with explicit bin placements**
 
-- [ ] P05-S02-T004 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P05-S02-T004 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Codex |
+| Branch/worktree/change context | codex/p05-purchasing-receiving from main e36ec65; isolated p05-purchasing-receiving/ERP checkout |
+| Execution/evidence | 2026-12-10: existing storage manifest and posting/master infrastructure reused; complete purchase contracts, typed persistence, scoped reads, atomic Draft saves and keyed issue/cancel/receipt/closure implemented. Contracts build and API typecheck PASS. No database operation or suite executed; qualification remains P14-S06. |
+| Blocking condition | No implementation blocker; tests/evidence remain P14-S06. |
 | Qualification owner | [P14-S06-T017](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t017) |
 
 #### 1. Objective and scope
@@ -356,16 +356,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 **Implement keyed whole remainder closure on a genuinely partially received PO**
 
-- [ ] P05-S02-T005 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P05-S02-T005 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Codex |
+| Branch/worktree/change context | codex/p05-purchasing-receiving from main e36ec65; isolated p05-purchasing-receiving/ERP checkout |
+| Execution/evidence | 2026-12-10: existing storage manifest and posting/master infrastructure reused; complete purchase contracts, typed persistence, scoped reads, atomic Draft saves and keyed issue/cancel/receipt/closure implemented. Contracts build and API typecheck PASS. No database operation or suite executed; qualification remains P14-S06. |
+| Blocking condition | No implementation blocker; tests/evidence remain P14-S06. |
 | Qualification owner | [P14-S06-T018](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t018) |
 
 #### 1. Objective and scope

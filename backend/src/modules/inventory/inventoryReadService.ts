@@ -1,3 +1,4 @@
+import { readIncomingPurchases } from '../purchasing/purchasing.public.js';
 import {
   InventoryRowSchema,
   MovementSchema,
@@ -399,41 +400,7 @@ async function warehouseContext(
       [warehouse]: oid(pair.warehouseId),
     })),
   });
-  const po = await scope.deps.db
-    .collection('purchase_orders')
-    .aggregate<Totals>(
-      [
-        {
-          $match: {
-            workspaceId: scope.workspaceId,
-            status: { $in: ['issued', 'partiallyReceived'] },
-          },
-        },
-        { $unwind: '$lines' },
-        { $match: matchPairs('lines.product.productId', 'warehouse.warehouseId') },
-        {
-          $set: {
-            remaining: {
-              $subtract: [
-                {
-                  $subtract: [{ $toDecimal: '$lines.ordered' }, { $toDecimal: '$lines.received' }],
-                },
-                { $toDecimal: '$lines.closedRemainder' },
-              ],
-            },
-          },
-        },
-        {
-          $group: {
-            _id: { productId: '$lines.product.productId', warehouseId: '$warehouse.warehouseId' },
-            quantity: { $sum: '$remaining' },
-            invalid: { $sum: { $cond: [{ $lt: ['$remaining', 0] }, 1, 0] } },
-          },
-        },
-      ],
-      options(scope),
-    )
-    .toArray();
+  const po = await readIncomingPurchases(scope.deps.db, scope, pairs);
   const transfers = async (side: 'sourceWarehouse' | 'destinationWarehouse') =>
     scope.deps.db
       .collection('transfers')

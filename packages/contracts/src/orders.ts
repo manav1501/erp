@@ -50,21 +50,44 @@ export const POListRowSchema = z.strictObject({
 
 export const POQuerySchema = listQueryBase(['expected-date', 'reference'] as const)
   .extend({
-    status: z.enum(PO_STATUSES).optional(),
+    status: z
+      .union([
+        z.enum(PO_STATUSES),
+        z
+          .array(z.enum(PO_STATUSES))
+          .min(1)
+          .max(6)
+          .refine(
+            (values) => new Set(values).size === values.length,
+            'Status filters must be distinct',
+          ),
+      ])
+      .transform((value) =>
+        PO_STATUSES.filter((status) => (Array.isArray(value) ? value : [value]).includes(status)),
+      )
+      .optional(),
     supplierId: IdSchema.optional(),
     warehouseId: IdSchema.optional(),
+    warehouseScope: z.literal('active').optional(),
     from: DaySchema.optional(),
     to: DaySchema.optional(),
   })
-  .strict();
+  .strict()
+  .refine(
+    (value) =>
+      !(value.warehouseId && value.warehouseScope) &&
+      (!value.from || !value.to || value.from <= value.to),
+    'Check the warehouse scope and date range',
+  );
 
 export const POAppliedQuerySchema = z.strictObject({
   page: CountSchema.min(1),
   pageSize: z.union([z.literal(25), z.literal(50), z.literal(100)]),
   q: textSchema(100).nullable(),
-  status: z.enum(PO_STATUSES).nullable(),
+  status: z.array(z.enum(PO_STATUSES)).max(6),
   supplierId: IdSchema.nullable(),
   warehouseId: IdSchema.nullable(),
+  warehouseScope: z.literal('active').nullable(),
   from: DaySchema.nullable(),
   to: DaySchema.nullable(),
   sort: z.enum(['expected-date', 'reference']),
@@ -92,7 +115,14 @@ export const ReceiptHistoryQuerySchema = listQueryBase(['posted-at'] as const)
     from: DaySchema.optional(),
     to: DaySchema.optional(),
   })
-  .strict();
+  .strict()
+  .refine(
+    (value) =>
+      (!value.from || !value.to || value.from <= value.to) &&
+      (!value.sort || value.sort === 'posted-at') &&
+      (!value.order || value.order === 'desc'),
+    'Check the history dates and sorting',
+  );
 
 export const ReceiptHistoryAppliedQuerySchema = z.strictObject({
   view: z.literal('history'),

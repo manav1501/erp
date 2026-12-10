@@ -100,6 +100,7 @@ export const handleApiError: ErrorRequestHandler = (error: unknown, req, res, ne
 };
 
 type SuccessOptions = {
+  assignments?: Assignment[];
   replayed?: boolean;
   changed?: boolean;
   observation?: z.infer<typeof ObservationSchema>;
@@ -128,7 +129,7 @@ function detailEnvelope<T extends z.ZodType>(
       observation: options?.observation ?? null,
       replayed: options?.replayed ?? null,
       changed: options?.changed ?? null,
-      assignments: [],
+      assignments: options?.assignments ?? [],
       summary: null,
     },
   });

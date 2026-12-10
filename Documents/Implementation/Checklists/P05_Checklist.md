@@ -4,40 +4,40 @@
 
 Completion scope: **implementation and buildability; qualification is separate in P14**.
 
-- [ ] P05 NOT STARTED
+- [ ] P05 IN PROGRESS
 
 ## P05-S01
 
-- [ ] P05-S01 NOT STARTED
+- [ ] P05-S01 IN PROGRESS
 
 ### P05-S01-T001
 
-- [ ] [Verify actual producer readiness, instructions and owned execution context](../Phase_05_Purchasing_and_Receiving/P05-S01_Purchase_Order_Drafts_Issue_and_Cancellation.md#p05-s01-t001) — NOT STARTED
+- [x] [Verify actual producer readiness, instructions and owned execution context](../Phase_05_Purchasing_and_Receiving/P05-S01_Purchase_Order_Drafts_Issue_and_Cancellation.md#p05-s01-t001) — DONE
   - Qualification: [P14-S06-T001](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t001) (does not block implementation DONE)
 
 ### P05-S01-T002
 
-- [ ] [Implement exact purchase contracts, model constraints and DTO mappings](../Phase_05_Purchasing_and_Receiving/P05-S01_Purchase_Order_Drafts_Issue_and_Cancellation.md#p05-s01-t002) — NOT STARTED
+- [x] [Implement exact purchase contracts, model constraints and DTO mappings](../Phase_05_Purchasing_and_Receiving/P05-S01_Purchase_Order_Drafts_Issue_and_Cancellation.md#p05-s01-t002) — DONE
   - Qualification: [P14-S06-T002](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t002) (does not block implementation DONE)
 
 ### P05-S01-T003
 
-- [ ] [Implement atomic non-keyed valid Draft creation and complete replacement](../Phase_05_Purchasing_and_Receiving/P05-S01_Purchase_Order_Drafts_Issue_and_Cancellation.md#p05-s01-t003) — NOT STARTED
+- [x] [Implement atomic non-keyed valid Draft creation and complete replacement](../Phase_05_Purchasing_and_Receiving/P05-S01_Purchase_Order_Drafts_Issue_and_Cancellation.md#p05-s01-t003) — DONE
   - Qualification: [P14-S06-T003](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t003) (does not block implementation DONE)
 
 ### P05-S01-T004
 
-- [ ] [Implement scoped PO reads and narrow source, incoming and dependency interfaces](../Phase_05_Purchasing_and_Receiving/P05-S01_Purchase_Order_Drafts_Issue_and_Cancellation.md#p05-s01-t004) — NOT STARTED
+- [x] [Implement scoped PO reads and narrow source, incoming and dependency interfaces](../Phase_05_Purchasing_and_Receiving/P05-S01_Purchase_Order_Drafts_Issue_and_Cancellation.md#p05-s01-t004) — DONE
   - Qualification: [P14-S06-T004](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t004) (does not block implementation DONE)
 
 ### P05-S01-T005
 
-- [ ] [Implement real keyed expected-only PO issue and accepted source lookup](../Phase_05_Purchasing_and_Receiving/P05-S01_Purchase_Order_Drafts_Issue_and_Cancellation.md#p05-s01-t005) — NOT STARTED
+- [x] [Implement real keyed expected-only PO issue and accepted source lookup](../Phase_05_Purchasing_and_Receiving/P05-S01_Purchase_Order_Drafts_Issue_and_Cancellation.md#p05-s01-t005) — DONE
   - Qualification: [P14-S06-T005](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t005) (does not block implementation DONE)
 
 ### P05-S01-T006
 
-- [ ] [Implement real keyed whole unreceived cancellation and dependency release](../Phase_05_Purchasing_and_Receiving/P05-S01_Purchase_Order_Drafts_Issue_and_Cancellation.md#p05-s01-t006) — NOT STARTED
+- [x] [Implement real keyed whole unreceived cancellation and dependency release](../Phase_05_Purchasing_and_Receiving/P05-S01_Purchase_Order_Drafts_Issue_and_Cancellation.md#p05-s01-t006) — DONE
   - Qualification: [P14-S06-T006](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t006) (does not block implementation DONE)
 
 ### P05-S01-T008
@@ -52,31 +52,31 @@ Completion scope: **implementation and buildability; qualification is separate i
 
 ## P05-S02
 
-- [ ] P05-S02 NOT STARTED
+- [ ] P05-S02 IN PROGRESS
 
 ### P05-S02-T001
 
-- [ ] [Verify the actual S01 issued-source and safe receiving context](../Phase_05_Purchasing_and_Receiving/P05-S02_Partial_Receipts_Bin_Placement_and_Remainder_Closure.md#p05-s02-t001) — NOT STARTED
+- [x] [Verify the actual S01 issued-source and safe receiving context](../Phase_05_Purchasing_and_Receiving/P05-S02_Partial_Receipts_Bin_Placement_and_Remainder_Closure.md#p05-s02-t001) — DONE
   - Qualification: [P14-S06-T014](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t014) (does not block implementation DONE)
 
 ### P05-S02-T002
 
-- [ ] [Implement exact receipt, placement, closure and immutable result contracts](../Phase_05_Purchasing_and_Receiving/P05-S02_Partial_Receipts_Bin_Placement_and_Remainder_Closure.md#p05-s02-t002) — NOT STARTED
+- [x] [Implement exact receipt, placement, closure and immutable result contracts](../Phase_05_Purchasing_and_Receiving/P05-S02_Partial_Receipts_Bin_Placement_and_Remainder_Closure.md#p05-s02-t002) — DONE
   - Qualification: [P14-S06-T015](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t015) (does not block implementation DONE)
 
 ### P05-S02-T003
 
-- [ ] [Implement exact receiving queue, receipt history and source-bound read interfaces](../Phase_05_Purchasing_and_Receiving/P05-S02_Partial_Receipts_Bin_Placement_and_Remainder_Closure.md#p05-s02-t003) — NOT STARTED
+- [x] [Implement exact receiving queue, receipt history and source-bound read interfaces](../Phase_05_Purchasing_and_Receiving/P05-S02_Partial_Receipts_Bin_Placement_and_Remainder_Closure.md#p05-s02-t003) — DONE
   - Qualification: [P14-S06-T016](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t016) (does not block implementation DONE)
 
 ### P05-S02-T004
 
-- [ ] [Implement one complete atomic partial or final receipt with explicit bin placements](../Phase_05_Purchasing_and_Receiving/P05-S02_Partial_Receipts_Bin_Placement_and_Remainder_Closure.md#p05-s02-t004) — NOT STARTED
+- [x] [Implement one complete atomic partial or final receipt with explicit bin placements](../Phase_05_Purchasing_and_Receiving/P05-S02_Partial_Receipts_Bin_Placement_and_Remainder_Closure.md#p05-s02-t004) — DONE
   - Qualification: [P14-S06-T017](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t017) (does not block implementation DONE)
 
 ### P05-S02-T005
 
-- [ ] [Implement keyed whole remainder closure on a genuinely partially received PO](../Phase_05_Purchasing_and_Receiving/P05-S02_Partial_Receipts_Bin_Placement_and_Remainder_Closure.md#p05-s02-t005) — NOT STARTED
+- [x] [Implement keyed whole remainder closure on a genuinely partially received PO](../Phase_05_Purchasing_and_Receiving/P05-S02_Partial_Receipts_Bin_Placement_and_Remainder_Closure.md#p05-s02-t005) — DONE
   - Qualification: [P14-S06-T018](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t018) (does not block implementation DONE)
 
 ### P05-S02-T007

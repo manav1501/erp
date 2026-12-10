@@ -1,8 +1,8 @@
 # P05-S01 - Purchase order Drafts, issue and cancellation
 
-> Implementation status: NOT STARTED
+> Implementation status: IN PROGRESS
 > Work mode: IMPLEMENTATION; qualification belongs to P14-S06
-> Updated: 2026-12-09 (Asia/Calcutta)
+> Updated: 2026-12-10 (Asia/Calcutta)
 
 ## 1. Sprint objective, outcomes and scope
 
@@ -18,12 +18,12 @@ Read [AGENTS](../../../AGENTS.md), [protocol](../AGENT_PROTOCOL.md), [phase](00_
 
 | Task | Implementation outcome | Status / kind | P14 qualification owner |
 | --- | --- | --- | --- |
-| [P05-S01-T001](#p05-s01-t001) | Verify actual producer readiness, instructions and owned execution context | NOT STARTED | [P14-S06-T001](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t001) |
-| [P05-S01-T002](#p05-s01-t002) | Implement exact purchase contracts, model constraints and DTO mappings | NOT STARTED | [P14-S06-T002](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t002) |
-| [P05-S01-T003](#p05-s01-t003) | Implement atomic non-keyed valid Draft creation and complete replacement | NOT STARTED | [P14-S06-T003](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t003) |
-| [P05-S01-T004](#p05-s01-t004) | Implement scoped PO reads and narrow source, incoming and dependency interfaces | NOT STARTED | [P14-S06-T004](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t004) |
-| [P05-S01-T005](#p05-s01-t005) | Implement real keyed expected-only PO issue and accepted source lookup | NOT STARTED | [P14-S06-T005](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t005) |
-| [P05-S01-T006](#p05-s01-t006) | Implement real keyed whole unreceived cancellation and dependency release | NOT STARTED | [P14-S06-T006](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t006) |
+| [P05-S01-T001](#p05-s01-t001) | Verify actual producer readiness, instructions and owned execution context | DONE | [P14-S06-T001](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t001) |
+| [P05-S01-T002](#p05-s01-t002) | Implement exact purchase contracts, model constraints and DTO mappings | DONE | [P14-S06-T002](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t002) |
+| [P05-S01-T003](#p05-s01-t003) | Implement atomic non-keyed valid Draft creation and complete replacement | DONE | [P14-S06-T003](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t003) |
+| [P05-S01-T004](#p05-s01-t004) | Implement scoped PO reads and narrow source, incoming and dependency interfaces | DONE | [P14-S06-T004](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t004) |
+| [P05-S01-T005](#p05-s01-t005) | Implement real keyed expected-only PO issue and accepted source lookup | DONE | [P14-S06-T005](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t005) |
+| [P05-S01-T006](#p05-s01-t006) | Implement real keyed whole unreceived cancellation and dependency release | DONE | [P14-S06-T006](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t006) |
 | [P05-S01-T007](#p05-s01-t007) | Qualify actual server source, atomicity, identity and current producer races | MIGRATED | [P14-S06-T007](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t007) |
 | [P05-S01-T008](#p05-s01-t008) | Deliver actual purchase list, recorded detail and stable Draft forms | NOT STARTED | [P14-S06-T008](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t008) |
 | [P05-S01-T009](#p05-s01-t009) | Integrate real issue/cancel review, markers and outcome recovery before dispatch | NOT STARTED | [P14-S06-T009](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t009) |
@@ -37,16 +37,16 @@ Read [AGENTS](../../../AGENTS.md), [protocol](../AGENT_PROTOCOL.md), [phase](00_
 
 **Verify actual producer readiness, instructions and owned execution context**
 
-- [ ] P05-S01-T001 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P05-S01-T001 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Codex |
+| Branch/worktree/change context | codex/p05-purchasing-receiving from main e36ec65; isolated p05-purchasing-receiving/ERP checkout |
+| Execution/evidence | 2026-12-10: existing storage manifest and posting/master infrastructure reused; complete purchase contracts, typed persistence, scoped reads, atomic Draft saves and keyed issue/cancel/receipt/closure implemented. Contracts build and API typecheck PASS. No database operation or suite executed; qualification remains P14-S06. |
+| Blocking condition | No implementation blocker; tests/evidence remain P14-S06. |
 | Qualification owner | [P14-S06-T001](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t001) |
 
 #### 1. Objective and scope
@@ -103,16 +103,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 **Implement exact purchase contracts, model constraints and DTO mappings**
 
-- [ ] P05-S01-T002 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P05-S01-T002 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Codex |
+| Branch/worktree/change context | codex/p05-purchasing-receiving from main e36ec65; isolated p05-purchasing-receiving/ERP checkout |
+| Execution/evidence | 2026-12-10: existing storage manifest and posting/master infrastructure reused; complete purchase contracts, typed persistence, scoped reads, atomic Draft saves and keyed issue/cancel/receipt/closure implemented. Contracts build and API typecheck PASS. No database operation or suite executed; qualification remains P14-S06. |
+| Blocking condition | No implementation blocker; tests/evidence remain P14-S06. |
 | Qualification owner | [P14-S06-T002](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t002) |
 
 #### 1. Objective and scope
@@ -178,16 +178,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 **Implement atomic non-keyed valid Draft creation and complete replacement**
 
-- [ ] P05-S01-T003 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P05-S01-T003 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Codex |
+| Branch/worktree/change context | codex/p05-purchasing-receiving from main e36ec65; isolated p05-purchasing-receiving/ERP checkout |
+| Execution/evidence | 2026-12-10: existing storage manifest and posting/master infrastructure reused; complete purchase contracts, typed persistence, scoped reads, atomic Draft saves and keyed issue/cancel/receipt/closure implemented. Contracts build and API typecheck PASS. No database operation or suite executed; qualification remains P14-S06. |
+| Blocking condition | No implementation blocker; tests/evidence remain P14-S06. |
 | Qualification owner | [P14-S06-T003](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t003) |
 
 #### 1. Objective and scope
@@ -258,16 +258,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 **Implement scoped PO reads and narrow source, incoming and dependency interfaces**
 
-- [ ] P05-S01-T004 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P05-S01-T004 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Codex |
+| Branch/worktree/change context | codex/p05-purchasing-receiving from main e36ec65; isolated p05-purchasing-receiving/ERP checkout |
+| Execution/evidence | 2026-12-10: existing storage manifest and posting/master infrastructure reused; complete purchase contracts, typed persistence, scoped reads, atomic Draft saves and keyed issue/cancel/receipt/closure implemented. Contracts build and API typecheck PASS. No database operation or suite executed; qualification remains P14-S06. |
+| Blocking condition | No implementation blocker; tests/evidence remain P14-S06. |
 | Qualification owner | [P14-S06-T004](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t004) |
 
 #### 1. Objective and scope
@@ -338,16 +338,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 **Implement real keyed expected-only PO issue and accepted source lookup**
 
-- [ ] P05-S01-T005 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P05-S01-T005 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Codex |
+| Branch/worktree/change context | codex/p05-purchasing-receiving from main e36ec65; isolated p05-purchasing-receiving/ERP checkout |
+| Execution/evidence | 2026-12-10: existing storage manifest and posting/master infrastructure reused; complete purchase contracts, typed persistence, scoped reads, atomic Draft saves and keyed issue/cancel/receipt/closure implemented. Contracts build and API typecheck PASS. No database operation or suite executed; qualification remains P14-S06. |
+| Blocking condition | No implementation blocker; tests/evidence remain P14-S06. |
 | Qualification owner | [P14-S06-T005](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t005) |
 
 #### 1. Objective and scope
@@ -419,16 +419,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 **Implement real keyed whole unreceived cancellation and dependency release**
 
-- [ ] P05-S01-T006 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P05-S01-T006 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Codex |
+| Branch/worktree/change context | codex/p05-purchasing-receiving from main e36ec65; isolated p05-purchasing-receiving/ERP checkout |
+| Execution/evidence | 2026-12-10: existing storage manifest and posting/master infrastructure reused; complete purchase contracts, typed persistence, scoped reads, atomic Draft saves and keyed issue/cancel/receipt/closure implemented. Contracts build and API typecheck PASS. No database operation or suite executed; qualification remains P14-S06. |
+| Blocking condition | No implementation blocker; tests/evidence remain P14-S06. |
 | Qualification owner | [P14-S06-T006](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t006) |
 
 #### 1. Objective and scope

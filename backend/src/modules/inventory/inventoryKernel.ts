@@ -80,6 +80,7 @@ function distinctIds(values: ObjectId[]): ObjectId[] {
 export async function admitStockTuples(
   context: PostingAttempt,
   selections: readonly StockSelection[],
+  afterProducts?: () => Promise<void>,
 ): Promise<StockTuple[]> {
   if (!selections.length || selections.length > 200)
     throw new ApiProblem(422, 'INPUT_INVALID', 'Invalid stock selection size.');
@@ -95,6 +96,7 @@ export async function admitStockTuples(
       checkRevision(row, selection.productRevision);
     products.set(id.toHexString(), row!);
   }
+  await afterProducts?.();
   for (const id of distinctIds(selections.map((selection) => selection.warehouseId))) {
     const row = await acquireWarehouseControl(context.db, context.workspaceId, id, {
       session: context.session,

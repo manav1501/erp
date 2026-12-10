@@ -1,6 +1,6 @@
 # P05 - Purchasing and Receiving
 
-> Implementation status: NOT STARTED
+> Implementation status: IN PROGRESS
 > Completion scope: IMPLEMENTATION
 > Updated: 2026-12-09 (Asia/Calcutta)
 
@@ -20,8 +20,8 @@ Inspect actual upstream implementation and consumed interfaces before selecting 
 
 | Sprint | Active implementation tasks | Implementation status |
 | --- | --- | --- |
-| [P05-S01](P05-S01_Purchase_Order_Drafts_Issue_and_Cancellation.md) | 8 | NOT STARTED |
-| [P05-S02](P05-S02_Partial_Receipts_Bin_Placement_and_Remainder_Closure.md) | 9 | NOT STARTED |
+| [P05-S01](P05-S01_Purchase_Order_Drafts_Issue_and_Cancellation.md) | 8 | IN PROGRESS |
+| [P05-S02](P05-S02_Partial_Receipts_Bin_Placement_and_Remainder_Closure.md) | 9 | IN PROGRESS |
 
 ## 9. Phase implementation completion
 
