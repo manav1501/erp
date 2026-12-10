@@ -1,8 +1,8 @@
 # P07-S01 - Pick queue, pick lists and Picked-order cancellation
 
-> Implementation status: IN PROGRESS
+> Implementation status: DONE
 > Work mode: IMPLEMENTATION; qualification belongs to P14-S08
-> Updated: 2026-12-09 (Asia/Calcutta)
+> Updated: 2026-12-10 (Asia/Calcutta)
 
 ## 1. Sprint objective, outcomes and scope
 
@@ -20,11 +20,11 @@ Read [AGENTS](../../../AGENTS.md), [protocol](../AGENT_PROTOCOL.md), [phase](00_
 | --- | --- | --- | --- |
 | [P07-S01-T001](#p07-s01-t001) | Establish actual P06 and stock-platform readiness | DONE | [P14-S08-T001](../Phase_14_Verification_Testing_and_Reconciliation/P14-S08_P07_Qualification.md#p14-s08-t001) |
 | [P07-S01-T002](#p07-s01-t002) | Integrate exact pick and return contracts in canonical owners | DONE | [P14-S08-T002](../Phase_14_Verification_Testing_and_Reconciliation/P14-S08_P07_Qualification.md#p14-s08-t002) |
-| [P07-S01-T003](#p07-s01-t003) | Deliver scoped fulfillment queues and complete pick-list reads | NOT STARTED | [P14-S08-T003](../Phase_14_Verification_Testing_and_Reconciliation/P14-S08_P07_Qualification.md#p14-s08-t003) |
+| [P07-S01-T003](#p07-s01-t003) | Deliver scoped fulfillment queues and complete pick-list reads | DONE | [P14-S08-T003](../Phase_14_Verification_Testing_and_Reconciliation/P14-S08_P07_Qualification.md#p14-s08-t003) |
 | [P07-S01-T004](#p07-s01-t004) | Implement atomic full preparation on the existing sales coordinator | DONE | [P14-S08-T004](../Phase_14_Verification_Testing_and_Reconciliation/P14-S08_P07_Qualification.md#p14-s08-t004) |
-| [P07-S01-T005](#p07-s01-t005) | Complete same-owner Picked return cancellation and real review UI | NOT STARTED | [P14-S08-T005](../Phase_14_Verification_Testing_and_Reconciliation/P14-S08_P07_Qualification.md#p14-s08-t005) |
-| [P07-S01-T006](#p07-s01-t006) | Deliver full preparation review and safe Mark picked consumer | NOT STARTED | [P14-S08-T006](../Phase_14_Verification_Testing_and_Reconciliation/P14-S08_P07_Qualification.md#p14-s08-t006) |
-| [P07-S01-T007](#p07-s01-t007) | Integrate real Picked and returned source history consumers | NOT STARTED | [P14-S08-T007](../Phase_14_Verification_Testing_and_Reconciliation/P14-S08_P07_Qualification.md#p14-s08-t007) |
+| [P07-S01-T005](#p07-s01-t005) | Complete same-owner Picked return cancellation and real review UI | DONE | [P14-S08-T005](../Phase_14_Verification_Testing_and_Reconciliation/P14-S08_P07_Qualification.md#p14-s08-t005) |
+| [P07-S01-T006](#p07-s01-t006) | Deliver full preparation review and safe Mark picked consumer | DONE | [P14-S08-T006](../Phase_14_Verification_Testing_and_Reconciliation/P14-S08_P07_Qualification.md#p14-s08-t006) |
+| [P07-S01-T007](#p07-s01-t007) | Integrate real Picked and returned source history consumers | DONE | [P14-S08-T007](../Phase_14_Verification_Testing_and_Reconciliation/P14-S08_P07_Qualification.md#p14-s08-t007) |
 | [P07-S01-T008](#p07-s01-t008) | Qualify preparation and return atomic faults and legal races | MIGRATED | [P14-S08-T008](../Phase_14_Verification_Testing_and_Reconciliation/P14-S08_P07_Qualification.md#p14-s08-t008) |
 | [P07-S01-T009](#p07-s01-t009) | Qualify original-intent recovery and action lifetimes | MIGRATED | [P14-S08-T009](../Phase_14_Verification_Testing_and_Reconciliation/P14-S08_P07_Qualification.md#p14-s08-t009) |
 | [P07-S01-T010](#p07-s01-t010) | Verify current scope, admission and cleanup constraints | MIGRATED | [P14-S08-T010](../Phase_14_Verification_Testing_and_Reconciliation/P14-S08_P07_Qualification.md#p14-s08-t010) |
@@ -178,16 +178,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 **Deliver scoped fulfillment queues and complete pick-list reads**
 
-- [ ] P07-S01-T003 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P07-S01-T003 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Codex |
+| Branch/worktree/change context | codex/p07-picking-shipments; isolated attached worktree |
+| Execution/evidence | Default To pick/Ready to ship queues and complete read-only historical walking lists are connected with scoped filters and stable pagination. Workspace typecheck, production build and targeted lint PASS; qualification/evidence remain P14-S08. |
+| Blocking condition | No implementation blocker; qualification remains P14-S08 |
 | Qualification owner | [P14-S08-T003](../Phase_14_Verification_Testing_and_Reconciliation/P14-S08_P07_Qualification.md#p14-s08-t003) |
 
 #### 1. Objective and scope
@@ -331,16 +331,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 **Complete same-owner Picked return cancellation and real review UI**
 
-- [ ] P07-S01-T005 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P07-S01-T005 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Codex |
+| Branch/worktree/change context | codex/p07-picking-shipments; isolated attached worktree |
+| Execution/evidence | Picked return checklist starts unchecked and submits exact original-bin full acknowledgements through the existing cancellation owner; Draft/Confirmed behavior is retained. Workspace typecheck, production build and targeted lint PASS; qualification/evidence remain P14-S08. |
+| Blocking condition | No implementation blocker; qualification remains P14-S08 |
 | Qualification owner | [P14-S08-T005](../Phase_14_Verification_Testing_and_Reconciliation/P14-S08_P07_Qualification.md#p14-s08-t005) |
 
 #### 1. Objective and scope
@@ -410,16 +410,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 **Deliver full preparation review and safe Mark picked consumer**
 
-- [ ] P07-S01-T006 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P07-S01-T006 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Codex |
+| Branch/worktree/change context | codex/p07-picking-shipments; isolated attached worktree |
+| Execution/evidence | Mark picked uses original revision, complete acknowledgements, access-scoped posting recovery and dirty-form protection; no physical stock deduction occurs. Workspace typecheck, production build and targeted lint PASS; qualification/evidence remain P14-S08. |
+| Blocking condition | No implementation blocker; qualification remains P14-S08 |
 | Qualification owner | [P14-S08-T006](../Phase_14_Verification_Testing_and_Reconciliation/P14-S08_P07_Qualification.md#p14-s08-t006) |
 
 #### 1. Objective and scope
@@ -486,16 +486,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 **Integrate real Picked and returned source history consumers**
 
-- [ ] P07-S01-T007 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P07-S01-T007 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Codex |
+| Branch/worktree/change context | codex/p07-picking-shipments; isolated attached worktree |
+| Execution/evidence | Source/customer/bin/product links, immutable event/accepted history and release/pick cache invalidations are connected without rewriting current source state from historical results. Workspace typecheck, production build and targeted lint PASS; qualification/evidence remain P14-S08. |
+| Blocking condition | No implementation blocker; qualification remains P14-S08 |
 | Qualification owner | [P14-S08-T007](../Phase_14_Verification_Testing_and_Reconciliation/P14-S08_P07_Qualification.md#p14-s08-t007) |
 
 #### 1. Objective and scope

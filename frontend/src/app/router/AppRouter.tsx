@@ -30,10 +30,11 @@ import { SalesListPage } from '../../pages/private/sales/SalesListPage';
 import { SalesFormPage } from '../../pages/private/sales/SalesFormPage';
 import { SalesDetailPage } from '../../pages/private/sales/SalesDetailPage';
 import { SalesActionPage } from '../../pages/private/sales/SalesActionPage';
+import { FulfillmentPage } from '../../pages/private/sales/FulfillmentPage';
+import { ShipmentDetailPage } from '../../pages/private/sales/ShipmentDetailPage';
 const plannedRoutes = [
   ['transfers', 'Transfers'],
   ['counts', 'Counts'],
-  ['shipments', 'Shipments'],
   ['reports', 'Reports'],
   ['settings/billing', 'Plan details'],
 ] as const;
@@ -88,6 +89,16 @@ function AccessRoutes() {
           <Route path="inventory" element={<InventoryPage />} />
           <Route path="movements" element={<MovementsPage />} />
           <Route path="movements/:movementId" element={<MovementDetailPage />} />
+          <Route path="shipments" element={<FulfillmentPage />} />
+          <Route path="shipments/:shipmentId" element={<ShipmentDetailPage />} />
+          <Route
+            path="sales-orders/:salesOrderId/pick-list"
+            element={<SalesActionPage action="pick" />}
+          />
+          <Route
+            path="sales-orders/:salesOrderId/ship"
+            element={<SalesActionPage action="ship" />}
+          />
           <Route path="sales-orders" element={<SalesListPage />} />
           <Route path="sales-orders/new" element={<SalesFormPage mode="create" />} />
           <Route path="sales-orders/:salesOrderId" element={<SalesDetailPage />} />

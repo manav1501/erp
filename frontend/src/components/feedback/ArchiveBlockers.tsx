@@ -26,6 +26,7 @@ export function ArchiveBlockers({ preview }: { preview: ArchivePreview }) {
                   purchaseOrder: 'purchase-orders',
                   receipt: 'receipts',
                   salesOrder: 'sales-orders',
+                  shipment: 'shipments',
                 }[example.kind as 'product' | 'supplier' | 'customer' | 'warehouse'];
                 const path = family
                   ? `/app/${family}/${example.id}`

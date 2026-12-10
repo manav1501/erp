@@ -306,8 +306,14 @@ export function ContactDetailPage({ family }: { family: Family }) {
                   <tbody>
                     {shipments.data.data.map((sh) => (
                       <tr key={sh.id}>
-                        <td>{sh.reference}</td>
-                        <td>{sh.salesOrderReference}</td>
+                        <td>
+                          <Link to={`/app/shipments/${sh.id}`}>{sh.reference}</Link>
+                        </td>
+                        <td>
+                          <Link to={`/app/sales-orders/${sh.salesOrderId}`}>
+                            {sh.salesOrderReference}
+                          </Link>
+                        </td>
                         <td>{sh.warehouse.code}</td>
                         <td>{sh.trackingReference ?? '—'}</td>
                         <td>{sh.postedAt}</td>

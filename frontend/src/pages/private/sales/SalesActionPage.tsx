@@ -1,16 +1,25 @@
 import { useEffect, useRef, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Link, useParams } from 'react-router-dom';
-import { ActionInputSchemas, type SO, type ConfirmationPreview } from '@stockroom/contracts';
+import {
+  ActionInputSchemas,
+  type SO,
+  type ConfirmationPreview,
+  type PickList,
+} from '@stockroom/contracts';
 import { useAccess } from '../../../app/providers/AccessContext';
 import { usePostingOperations } from '../../../app/providers/postingContext';
 import { useCatalogApi } from '../../../lib/api/useCatalogApi';
 import { RequestProblem } from '../../../lib/api/transport';
+import { RecordedPickListPanel } from '../../../features/sales/RecordedPickListPanel';
 import { SOFacts } from '../../../features/sales/SOFacts';
 import { useSalesRefresh } from '../../../features/sales/useSalesRefresh';
+import { useFormIssues } from '../../../components/forms/useFormIssues';
+import { FormErrorSummary, FieldError } from '../../../components/forms/FormErrors';
+import { useMasterDraft } from '../../../components/forms/useMasterDraft';
 import { ReviewDialog } from '../../../components/ui/ReviewDialog';
-type Review = { order: SO; preview: ConfirmationPreview | null };
-export function SalesActionPage({ action }: { action: 'confirm' | 'cancel' }) {
+type Review = { order: SO; preview: ConfirmationPreview | null; pickList: PickList | null };
+export function SalesActionPage({ action }: { action: 'confirm' | 'cancel' | 'pick' | 'ship' }) {
   const { salesOrderId } = useParams();
   const access = useAccess(),
     api = useCatalogApi(),
@@ -19,8 +28,20 @@ export function SalesActionPage({ action }: { action: 'confirm' | 'cancel' }) {
   const [review, setReview] = useState<Review | null>(null),
     [message, setMessage] = useState<string | null>(null),
     [busy, setBusy] = useState(false),
-    [accepted, setAccepted] = useState(false),
+    [acceptedHere, setAccepted] = useState(false),
     [open, setOpen] = useState(false);
+  const issues = useFormIssues();
+  const fields = useMasterDraft<SO, { checked: string[]; tracking: string }>(
+    review?.order,
+    { checked: [], tracking: '' },
+    () => ({ checked: [], tracking: '' }),
+  );
+  const [submittedKey, setSubmittedKey] = useState<string | null>(null);
+  const liveOutcome = posting.entries.find((e) => e.marker.operationKey === submittedKey);
+  const accepted = acceptedHere || liveOutcome?.state === 'accepted';
+  useEffect(() => {
+    if (liveOutcome?.state === 'accepted') fields.accepted();
+  }, [liveOutcome?.state, fields]);
   const inFlight = useRef(false),
     focus = useRef<HTMLElement | null>(null);
   const mounted = useRef(true);
@@ -50,15 +71,27 @@ export function SalesActionPage({ action }: { action: 'confirm' | 'cancel' }) {
       const row = response.data;
       if (
         (action === 'confirm' && row.status !== 'draft') ||
-        (action === 'cancel' && !['draft', 'confirmed'].includes(row.status))
+        (action === 'cancel' && !['draft', 'confirmed', 'picked'].includes(row.status)) ||
+        (action === 'pick' && (!row.confirmed || row.status === 'draft')) ||
+        (action === 'ship' && row.status !== 'picked')
       )
         throw new Error('The current order cannot perform this action. Inspect its current state.');
       const preview = action === 'confirm' ? (await api.getConfirmationPreview(row.id)).data : null;
       if (preview && preview.expectedRevision !== row.revision)
         throw new Error('The source changed while loading the preview. Load a fresh review.');
+      const pickList =
+        action === 'pick' || action === 'ship' || (action === 'cancel' && row.status === 'picked')
+          ? (await api.getPickList(row.id)).data
+          : null;
+      if (pickList && pickList.revision !== row.revision)
+        throw new Error(
+          'The source changed while loading its committed plan. Reload the complete review.',
+        );
       if (current()) {
-        setReview({ order: structuredClone(row), preview });
+        setReview({ order: structuredClone(row), preview, pickList });
+        fields.reset(row);
         setNeedsReview(false);
+        setSubmittedKey(null);
       }
     } catch (error) {
       if (current())
@@ -75,45 +108,92 @@ export function SalesActionPage({ action }: { action: 'confirm' | 'cancel' }) {
     }
   }
   async function submit() {
-    if (!review || inFlight.current || pending || accepted || needsReview) return;
+    if (
+      !review ||
+      inFlight.current ||
+      pending ||
+      accepted ||
+      needsReview ||
+      liveOutcome?.state === 'rejected'
+    )
+      return;
+    if (
+      (action === 'pick' || (action === 'cancel' && review.order.status === 'picked')) &&
+      fields.fields.checked.length !== review.pickList!.allocations.length
+    ) {
+      setMessage('Acknowledge each full allocation after performing the physical handling.');
+      return;
+    }
     const saved = review;
+    issues.clear();
     inFlight.current = true;
     setBusy(true);
     setMessage(null);
     try {
+      const acknowledgements =
+        saved.pickList?.allocations
+          .filter((a) => fields.fields.checked.includes(a.allocationId))
+          .map((a) => ({ allocationId: a.allocationId, quantity: String(a.quantity) })) ?? [];
       const result =
-        action === 'confirm'
+        action === 'pick'
           ? await posting.submit(
-              'sales.confirm',
+              'sales.pick',
               saved.order.id,
-              ActionInputSchemas['sales.confirm'].parse({
+              ActionInputSchemas['sales.pick'].parse({
                 expectedRevision: saved.order.revision,
-                allocations: saved.preview!.allocations.map((a) => ({
-                  salesOrderLineId: a.salesOrderLineId,
-                  productId: a.productId,
-                  binId: a.bin.binId,
-                  binRevision: a.binRevision,
-                  balanceId: a.balanceId,
-                  balanceRevision: a.balanceRevision,
-                  quantity: String(a.quantity),
-                })),
+                acknowledgements,
               }),
               refresh,
             )
-          : await posting.submit(
-              'sales.cancel',
-              saved.order.id,
-              { expectedRevision: saved.order.revision, returnAcknowledgements: [] },
-              refresh,
-            );
+          : action === 'ship'
+            ? await posting.submit(
+                'sales.ship',
+                saved.order.id,
+                ActionInputSchemas['sales.ship'].parse({
+                  expectedRevision: saved.order.revision,
+                  trackingReference: fields.fields.tracking.trim() ? fields.fields.tracking : null,
+                }),
+                refresh,
+              )
+            : action === 'confirm'
+              ? await posting.submit(
+                  'sales.confirm',
+                  saved.order.id,
+                  ActionInputSchemas['sales.confirm'].parse({
+                    expectedRevision: saved.order.revision,
+                    allocations: saved.preview!.allocations.map((a) => ({
+                      salesOrderLineId: a.salesOrderLineId,
+                      productId: a.productId,
+                      binId: a.bin.binId,
+                      binRevision: a.binRevision,
+                      balanceId: a.balanceId,
+                      balanceRevision: a.balanceRevision,
+                      quantity: String(a.quantity),
+                    })),
+                  }),
+                  refresh,
+                )
+              : await posting.submit(
+                  'sales.cancel',
+                  saved.order.id,
+                  {
+                    expectedRevision: saved.order.revision,
+                    returnAcknowledgements: saved.order.status === 'picked' ? acknowledgements : [],
+                  },
+                  refresh,
+                );
       if (!current()) return;
+      if (result) setSubmittedKey(result.marker.operationKey);
       if (result?.state === 'accepted') {
+        fields.accepted();
         setAccepted(true);
         setOpen(false);
         setMessage(
           'Accepted. Current records refresh separately; the accepted outcome is retained above.',
         );
       } else if (result) {
+        setOpen(false);
+        if (result.problem) issues.capture(result.problem);
         if (result.state === 'rejected') setNeedsReview(true);
         setMessage(result.message);
         if (result.problem?.problem.context?.kind === 'shortages')
@@ -129,6 +209,10 @@ export function SalesActionPage({ action }: { action: 'confirm' | 'cancel' }) {
           );
       }
     } catch (error) {
+      if (current()) {
+        issues.capture(error);
+        setOpen(false);
+      }
       if (current())
         setMessage(error instanceof Error ? error.message : 'The action could not be prepared.');
     } finally {
@@ -140,10 +224,24 @@ export function SalesActionPage({ action }: { action: 'confirm' | 'cancel' }) {
     preview = review?.preview;
   const eligible =
     row &&
-    (action === 'confirm' ? row.status === 'draft' : ['draft', 'confirmed'].includes(row.status));
+    (action === 'confirm'
+      ? row.status === 'draft'
+      : action === 'pick'
+        ? row.status === 'confirmed'
+        : action === 'ship'
+          ? row.status === 'picked'
+          : ['draft', 'confirmed', 'picked'].includes(row.status));
   return (
     <section className="surface stack">
-      <h1>{action === 'confirm' ? 'Confirm sales order' : 'Cancel whole sales order'}</h1>
+      <h1>
+        {action === 'pick'
+          ? 'Recorded pick list and preparation'
+          : action === 'ship'
+            ? 'Ship the complete order'
+            : action === 'confirm'
+              ? 'Confirm sales order'
+              : 'Cancel whole sales order'}
+      </h1>
       <Link to={`/app/sales-orders/${salesOrderId}`}>Inspect current order</Link>
       {!row && (
         <p role={order.isError ? 'alert' : 'status'}>
@@ -165,6 +263,13 @@ export function SalesActionPage({ action }: { action: 'confirm' | 'cancel' }) {
           )}
         </>
       )}
+      {action === 'pick' && !review && <RecordedPickListPanel id={salesOrderId!} />}
+      {pending && (
+        <p role="status">
+          An original posting outcome remains unresolved. Inspect the operation above and current
+          records; do not repeat physical handling or start another posting.
+        </p>
+      )}
       {order.isError && row && (
         <p role="alert">The last loaded source is shown; current refresh failed.</p>
       )}
@@ -174,12 +279,12 @@ export function SalesActionPage({ action }: { action: 'confirm' | 'cancel' }) {
         </p>
       )}
       <button
-        disabled={busy || pending || accepted || !eligible}
+        disabled={busy || pending || accepted || (action === 'pick' ? !row?.confirmed : !eligible)}
         onClick={() => {
           void loadReview();
         }}
       >
-        {review ? 'Reload complete review' : 'Load complete review'}
+        {review ? 'Discard checklist/input and reload complete review' : 'Load complete review'}
       </button>
       {action === 'confirm' && (
         <p>
@@ -245,6 +350,101 @@ export function SalesActionPage({ action }: { action: 'confirm' | 'cancel' }) {
           )}
         </div>
       )}
+      {review?.pickList && (
+        <div
+          className="overflow-auto"
+          role="region"
+          aria-label="Recorded walking list"
+          tabIndex={0}
+        >
+          <table>
+            <caption>Recorded allocations in bin/SKU order — {review.pickList.status}</caption>
+            <thead>
+              <tr>
+                <th>SKU / unit</th>
+                <th>Original warehouse / bin</th>
+                <th>Full quantity</th>
+                {action !== 'ship' &&
+                  !(action === 'pick' && review.order.status !== 'confirmed') && (
+                    <th>Owner acknowledgement</th>
+                  )}
+              </tr>
+            </thead>
+            <tbody>
+              {review.pickList.allocations.map((a) => (
+                <tr key={a.allocationId}>
+                  <td>
+                    {a.product.sku} — {a.product.name} ({a.product.unit})
+                  </td>
+                  <td>
+                    {review.pickList!.warehouse.code} / {a.bin.code}
+                  </td>
+                  <td>{a.quantity}</td>
+                  {action !== 'ship' &&
+                    !(action === 'pick' && review.order.status !== 'confirmed') && (
+                      <td>
+                        <label>
+                          <input
+                            type="checkbox"
+                            disabled={busy || pending || accepted}
+                            checked={fields.fields.checked.includes(a.allocationId)}
+                            onChange={(e) =>
+                              fields.edit((v) => ({
+                                ...v,
+                                checked: e.target.checked
+                                  ? [...v.checked, a.allocationId]
+                                  : v.checked.filter((id) => id !== a.allocationId),
+                              }))
+                            }
+                          />
+                          {action === 'cancel' ? 'I returned' : 'I prepared'} all {a.quantity}{' '}
+                          {a.product.unit} of {a.product.sku} {action === 'cancel' ? 'to' : 'from'}{' '}
+                          {a.bin.code}
+                        </label>
+                      </td>
+                    )}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+      {action === 'pick' && row?.status === 'confirmed' && (
+        <p>
+          Prepare every allocation from its assigned bin before acknowledging it. These checkboxes
+          record your attestation; they do not move or verify goods. If preparation is incomplete,
+          keep the order Confirmed and return handled goods to the assigned bins before abandoning
+          preparation or cancelling.
+        </p>
+      )}
+      {action === 'cancel' && review?.order.status === 'picked' && (
+        <p>
+          Physically return all goods to the original assigned bins before checking every row.
+          Software records your attestation and releases commitments; it creates no positive return
+          movement. Coordinate physical handling across tabs. An uncertain result requires
+          inspecting the original operation, not repeating returns or releasing again.
+        </p>
+      )}
+      {action === 'ship' && (
+        <p>
+          Review the full recorded shipment before dispatch. If the response is uncertain, inspect
+          the original operation and source; do not send goods again, return them or create a
+          replacement posting to guess the outcome.
+        </p>
+      )}
+      {action === 'ship' && review && (
+        <label>
+          Optional tracking reference (plain text, up to 120 characters)
+          <input
+            id="trackingReference"
+            aria-invalid={issues.errors('trackingReference').length > 0}
+            aria-describedby="tracking-error"
+            disabled={busy || pending || accepted}
+            value={fields.fields.tracking}
+            onChange={(e) => fields.edit((v) => ({ ...v, tracking: e.target.value }))}
+          />
+        </label>
+      )}
       {action === 'cancel' && review && (
         <p>
           {review.order.status === 'draft'
@@ -253,50 +453,86 @@ export function SalesActionPage({ action }: { action: 'confirm' | 'cancel' }) {
           No cancellation reason is required.
         </p>
       )}
+      <FormErrorSummary
+        issues={issues.issues.map((i) => ({
+          message: i.message,
+          target: i.path === 'trackingReference' ? 'trackingReference' : undefined,
+        }))}
+      />
+      <FieldError id="tracking-error" messages={issues.errors('trackingReference')} />
       {message && <p role="status">{message}</p>}
-      {needsReview && (
+      {(needsReview || liveOutcome?.state === 'rejected') && (
         <p>
           Inspect the current source and load a new review before another deliberate submission.
           This rejection does not settle any earlier unresolved action.
         </p>
       )}
-      {review && (
+      {review && eligible && (
         <button
           disabled={
             busy ||
             pending ||
             accepted ||
             needsReview ||
-            (action === 'confirm' && preview?.kind !== 'ready')
+            liveOutcome?.state === 'rejected' ||
+            (action === 'confirm' && preview?.kind !== 'ready') ||
+            ((action === 'pick' || (action === 'cancel' && review.order.status === 'picked')) &&
+              fields.fields.checked.length !== review.pickList?.allocations.length)
           }
           onClick={(e) => {
             focus.current = e.currentTarget;
             setOpen(true);
           }}
         >
-          Review final {action === 'confirm' ? 'confirmation' : 'cancellation'}
+          Review final{' '}
+          {action === 'pick'
+            ? 'Mark picked'
+            : action === 'ship'
+              ? 'shipment'
+              : action === 'confirm'
+                ? 'confirmation'
+                : 'cancellation'}
         </button>
       )}
       <ReviewDialog
         open={open}
-        title={action === 'confirm' ? 'Confirm complete order' : 'Cancel complete order'}
+        title={
+          action === 'pick'
+            ? 'Mark the complete order Picked'
+            : action === 'ship'
+              ? 'Post full shipment'
+              : action === 'confirm'
+                ? 'Confirm complete order'
+                : 'Cancel complete order'
+        }
         description="Submit this reviewed revision explicitly. Closing this review does not cancel server work."
         onOpenChange={setOpen}
         returnFocus={() => focus.current}
       >
         <p>
           {review?.order.reference} · revision {review?.order.revision}.{' '}
-          {action === 'confirm'
-            ? 'Reserve every reviewed line.'
-            : 'End the whole order and release its own commitments.'}
+          {action === 'pick'
+            ? 'Record completion of every acknowledged allocation without changing stock.'
+            : action === 'ship'
+              ? `Consume this order’s full commitments and physical stock. Tracking: ${fields.fields.tracking.trim() || 'None'}.`
+              : action === 'confirm'
+                ? 'Reserve every reviewed line.'
+                : 'End the whole order and release its own commitments.'}
         </p>
         <button
-          disabled={busy || pending || accepted || needsReview}
+          disabled={busy || pending || accepted || needsReview || liveOutcome?.state === 'rejected'}
           onClick={() => {
             void submit();
           }}
         >
-          Submit {action === 'confirm' ? 'confirmation' : 'cancellation'}
+          Submit{' '}
+          {action === 'pick'
+            ? 'Mark picked'
+            : action === 'ship'
+              ? 'shipment'
+              : action === 'confirm'
+                ? 'confirmation'
+                : 'cancellation'}
         </button>
         <button onClick={() => setOpen(false)}>Close review</button>
       </ReviewDialog>
