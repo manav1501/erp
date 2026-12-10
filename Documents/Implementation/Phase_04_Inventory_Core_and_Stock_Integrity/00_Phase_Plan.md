@@ -1,8 +1,8 @@
 # P04 - Inventory Core and Stock Integrity
 
-> Implementation status: NOT STARTED
+> Implementation status: DONE
 > Completion scope: IMPLEMENTATION
-> Updated: 2026-12-09 (Asia/Calcutta)
+> Updated: 2026-12-10 (Asia/Calcutta)
 
 ## 1. Phase purpose, outcomes and scope
 
@@ -20,8 +20,8 @@ Inspect actual upstream implementation and consumed interfaces before selecting 
 
 | Sprint | Active implementation tasks | Implementation status |
 | --- | --- | --- |
-| [P04-S01](P04-S01_Balances_Movements_and_Opening_Stock.md) | 11 | NOT STARTED |
-| [P04-S02](P04-S02_Atomic_Posting_Idempotency_and_Concurrency.md) | 10 | NOT STARTED |
+| [P04-S01](P04-S01_Balances_Movements_and_Opening_Stock.md) | 11 | DONE |
+| [P04-S02](P04-S02_Atomic_Posting_Idempotency_and_Concurrency.md) | 10 | DONE |
 
 ## 9. Phase implementation completion
 
@@ -51,3 +51,5 @@ Record implemented capabilities, real implementation blockers and the exact next
 <a id="10-planned-deliverables-and-acceptance-references"></a>
 <a id="11-risks-decisions-blockers-and-scope-changes"></a>
 <a id="12-downstream-handoff-and-record-updates"></a>
+
+Implementation completion (2026-12-10): all 21 active tasks are implemented and buildable. Existing storage definitions, transaction runner and master controls were reused. Delivered coherent inventory/movement reads and screens, trusted internal opening, accepted-operation coordination/history/lookup, stock/reservation primitives, typed later-source adapters and access-scoped marker/recovery presentation. Workspace typecheck, build and changed-source lint PASS; Vite reports a non-blocking bundle-size warning. No stock operation, schema apply, suite, browser or evidence execution occurred. P14-S05 retains qualification; P05–P09 own their source lifecycles and normal posting producers.

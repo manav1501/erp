@@ -16,7 +16,7 @@ export function StockContextSection({ productId, warehouseId, binId, emptySetupH
   const api = useCatalogApi();
   const [inventoryPage, setInventoryPage] = useState(1);
 
-  const inventoryParams = new URLSearchParams({ page: String(inventoryPage) });
+  const inventoryParams = new URLSearchParams({ page: String(inventoryPage), state: 'all' });
   if (productId) inventoryParams.set('productId', productId);
   if (warehouseId) inventoryParams.set('warehouseId', warehouseId);
   if (binId) inventoryParams.set('binId', binId);
@@ -45,13 +45,6 @@ export function StockContextSection({ productId, warehouseId, binId, emptySetupH
     queryFn: ({ signal }) => api.listMovements(movementParams, signal),
   });
 
-  const contextByPair = new Map(
-    (inventory.data?.meta.summary?.warehouseContext ?? []).map((ctx) => [
-      `${ctx.productId}:${ctx.warehouseId}`,
-      ctx,
-    ]),
-  );
-
   return (
     <div className="stack">
       <section aria-label="Current stock">
@@ -64,7 +57,21 @@ export function StockContextSection({ productId, warehouseId, binId, emptySetupH
           </p>
         )}
         {inventory.isPending && <p role="status">Loading stock balances…</p>}
-        {inventory.isError && <p role="alert">Stock balances are unavailable.</p>}
+        {inventory.isError && (
+          <p role="alert">
+            {inventory.data
+              ? 'Stock refresh failed; showing the last read balances.'
+              : 'Stock balances are unavailable.'}{' '}
+            <button
+              type="button"
+              onClick={() => {
+                void inventory.refetch();
+              }}
+            >
+              Retry stock
+            </button>
+          </p>
+        )}
         {inventory.data && inventory.data.data.length === 0 && (
           <p>{emptySetupHint ?? 'No active stock locations match this record yet.'}</p>
         )}
@@ -78,15 +85,10 @@ export function StockContextSection({ productId, warehouseId, binId, emptySetupH
                 <th>On hand</th>
                 <th>Reserved</th>
                 <th>Available</th>
-                <th>Incoming PO</th>
-                <th>In transit (in/out)</th>
               </tr>
             </thead>
             <tbody>
               {inventory.data.data.map((row) => {
-                const ctx = contextByPair.get(
-                  `${row.product.productId}:${row.warehouse.warehouseId}`,
-                );
                 return (
                   <tr key={row.displayKey}>
                     {!productId && (
@@ -121,11 +123,6 @@ export function StockContextSection({ productId, warehouseId, binId, emptySetupH
                     </td>
                     <td>{row.reserved}</td>
                     <td>{row.available}</td>
-                    <td>{ctx?.incomingPurchases ?? 'Unavailable'}</td>
-                    <td>
-                      {ctx?.inboundTransit ?? 'Unavailable'} /{' '}
-                      {ctx?.outboundTransit ?? 'Unavailable'}
-                    </td>
                   </tr>
                 );
               })}
@@ -151,10 +148,35 @@ export function StockContextSection({ productId, warehouseId, binId, emptySetupH
               </button>
             </div>
           )}
+        {inventory.data?.meta.summary && (
+          <section>
+            <h3>Warehouse context</h3>
+            <p>These product/warehouse quantities are separate from bin stock.</p>
+            <ul>
+              {inventory.data.meta.summary.warehouseContext.map((context) => {
+                const row = inventory.data!.data.find(
+                  (item) =>
+                    item.product.productId === context.productId &&
+                    item.warehouse.warehouseId === context.warehouseId,
+                );
+                return (
+                  <li key={`${context.productId}:${context.warehouseId}`}>
+                    {row?.product.sku} / {row?.warehouse.code}: incoming purchases{' '}
+                    {context.incomingPurchases}; transit inbound {context.inboundTransit}, outbound{' '}
+                    {context.outboundTransit}
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        )}
+        <Link to={`/app/inventory?${inventoryParams}`}>Browse matching inventory</Link>
       </section>
 
       <section aria-label="Stock movements">
         <h2>Recent stock movements</h2>
+        <p>This section shows at most the latest 25 matching movements.</p>
+        <Link to={`/app/movements?${movementParams}`}>Browse all matching movements</Link>
         {movements.data?.meta.page && (
           <p>
             Latest {movements.data.data.length} of {movements.data.meta.page.totalRows} matching
@@ -162,7 +184,21 @@ export function StockContextSection({ productId, warehouseId, binId, emptySetupH
           </p>
         )}
         {movements.isPending && <p role="status">Loading movements…</p>}
-        {movements.isError && <p role="alert">Movement history is unavailable.</p>}
+        {movements.isError && (
+          <p role="alert">
+            {movements.data
+              ? 'History refresh failed; showing the last read movements.'
+              : 'Movement history is unavailable.'}{' '}
+            <button
+              type="button"
+              onClick={() => {
+                void movements.refetch();
+              }}
+            >
+              Retry movements
+            </button>
+          </p>
+        )}
         {movements.data && movements.data.data.length === 0 && (
           <p>No posted stock movements recorded yet.</p>
         )}
@@ -181,7 +217,9 @@ export function StockContextSection({ productId, warehouseId, binId, emptySetupH
             <tbody>
               {movements.data.data.map((m) => (
                 <tr key={m.id}>
-                  <td>{m.postedAt}</td>
+                  <td>
+                    <Link to={`/app/movements/${m.id}`}>{m.postedAt}</Link>
+                  </td>
                   <td>{m.type}</td>
                   <td>{m.source.reference}</td>
                   {!productId && (

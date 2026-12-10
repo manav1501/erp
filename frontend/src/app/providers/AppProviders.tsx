@@ -8,6 +8,7 @@ import {
   RequestProblem,
 } from '../../lib/api/accessApi';
 import { AccessContext, type Access, type Me } from './AccessContext';
+import { PostingOperationsProvider } from './PostingOperations';
 
 function client() {
   return new QueryClient({
@@ -306,7 +307,7 @@ export function AppProviders({ children }: { children: ReactNode }) {
           },
         }}
       >
-        {children}
+        <PostingOperationsProvider>{children}</PostingOperationsProvider>
       </AccessContext.Provider>
     </QueryClientProvider>
   );

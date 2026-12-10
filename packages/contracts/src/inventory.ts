@@ -35,7 +35,7 @@ export const MOVEMENT_TYPES = [
 
 export const MovementTypeSchema = z.enum(MOVEMENT_TYPES);
 
-export const SourceRefKindSchema = z.enum([
+export const SourceRefTypeSchema = z.enum([
   'opening',
   'purchaseOrder',
   'receipt',
@@ -45,11 +45,24 @@ export const SourceRefKindSchema = z.enum([
   'stockCount',
 ]);
 
-export const SourceRefSchema = z.strictObject({
-  kind: SourceRefKindSchema,
-  id: IdSchema,
-  reference: textSchema(64),
-});
+export const SourceRefSchema = z
+  .strictObject({
+    type: SourceRefTypeSchema,
+    id: IdSchema,
+    reference: textSchema(27),
+  })
+  .refine((value) => {
+    const prefixes = {
+      opening: 'OP',
+      purchaseOrder: 'PO',
+      receipt: 'RC',
+      salesOrder: 'SO',
+      shipment: 'SH',
+      transfer: 'TR',
+      stockCount: 'CT',
+    } as const;
+    return value.reference === `${prefixes[value.type]}-${value.id.toUpperCase()}`;
+  }, 'The recorded reference must match its source identity');
 
 export const GroupKeySchema = z.strictObject({
   productId: IdSchema,
@@ -96,11 +109,18 @@ export const InventorySummarySchema = z.strictObject({
 export const InventoryQuerySchema = listQueryBase(INVENTORY_SORTS)
   .extend({
     warehouseId: IdSchema.optional(),
+    warehouseScope: z.literal('active').optional(),
     binId: IdSchema.optional(),
     productId: IdSchema.optional(),
+    state: z.enum(['active', 'archived', 'all']).optional(),
     lowStock: z.enum(['true', 'false']).optional(),
   })
-  .strict();
+  .strict()
+  .refine(
+    (value) =>
+      !(value.warehouseId && value.warehouseScope) && (!value.binId || Boolean(value.warehouseId)),
+    'Select one warehouse scope and the matching parent for a bin',
+  );
 
 export const InventoryAppliedQuerySchema = z.strictObject({
   page: CountSchema.min(1),
@@ -110,6 +130,8 @@ export const InventoryAppliedQuerySchema = z.strictObject({
   binId: IdSchema.nullable(),
   productId: IdSchema.nullable(),
   lowStock: z.boolean().nullable(),
+  state: z.enum(['active', 'archived', 'all']),
+  warehouseScope: z.literal('active').nullable(),
   sort: z.enum(INVENTORY_SORTS),
   order: z.enum(['asc', 'desc']),
 });
@@ -132,7 +154,11 @@ export const MovementSchema = z.strictObject({
   createdBy: ActorSchema,
 });
 
-const SignedAggregateSchema = z.number().int().min(-9_007_199_254_740_991).max(9_007_199_254_740_991);
+const SignedAggregateSchema = z
+  .number()
+  .int()
+  .min(-9_007_199_254_740_991)
+  .max(9_007_199_254_740_991);
 
 export const MovementGroupSchema = z.strictObject({
   key: GroupKeySchema,
@@ -148,19 +174,28 @@ export const MovementSummarySchema = z.strictObject({
 export const MovementQuerySchema = listQueryBase(['posted-at'] as const)
   .extend({
     warehouseId: IdSchema.optional(),
+    warehouseScope: z.literal('active').optional(),
     binId: IdSchema.optional(),
     productId: IdSchema.optional(),
     movementType: MovementTypeSchema.optional(),
     from: DaySchema.optional(),
     to: DaySchema.optional(),
   })
-  .strict();
+  .strict()
+  .refine(
+    (value) =>
+      !(value.warehouseId && value.warehouseScope) &&
+      (!value.binId || Boolean(value.warehouseId)) &&
+      (!value.from || !value.to || value.from <= value.to),
+    'Check the warehouse/bin and date range',
+  );
 
 export const MovementAppliedQuerySchema = z.strictObject({
   page: CountSchema.min(1),
   pageSize: z.union([z.literal(25), z.literal(50), z.literal(100)]),
   q: textSchema(100).nullable(),
   warehouseId: IdSchema.nullable(),
+  warehouseScope: z.literal('active').nullable(),
   binId: IdSchema.nullable(),
   productId: IdSchema.nullable(),
   movementType: MovementTypeSchema.nullable(),

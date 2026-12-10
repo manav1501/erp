@@ -6,6 +6,7 @@ import {
   MongoNetworkError,
   MongoOperationTimeoutError,
   MongoServerSelectionError,
+  MongoServerError,
   MongoWriteConcernError,
   type ClientSession,
   type MongoClient,
@@ -26,6 +27,8 @@ export class TransactionDeadline extends Error {
     super('Database transaction deadline exhausted');
   }
 }
+/** Explicit, definite pre-commit contention; never used for ambiguous commits. */
+export class CoreRetryableConflict extends Error {}
 
 export type CoreTransactionResult<T> =
   | { status: 'committed'; value: T; attempts: number }
@@ -50,14 +53,17 @@ export async function drainCoreTransactions(client: MongoClient): Promise<void> 
 }
 
 function retryBody(error: unknown): boolean {
-  return error instanceof MongoError && error.hasErrorLabel('TransientTransactionError');
+  return (
+    error instanceof CoreRetryableConflict ||
+    (error instanceof MongoError && error.hasErrorLabel('TransientTransactionError'))
+  );
 }
 
 function ambiguousCommit(error: unknown): boolean {
   // The locked driver labels ambiguous commit and transport responses. An
   // unexpected exception after dispatch cannot establish a definite abort.
   return (
-    !(error instanceof MongoError) ||
+    !(error instanceof MongoServerError) ||
     error.hasErrorLabel('UnknownTransactionCommitResult') ||
     error instanceof MongoNetworkError ||
     error instanceof MongoOperationTimeoutError ||
@@ -79,13 +85,18 @@ export async function runCoreTransaction<T>(
   options: {
     admittedAt?: number;
     kind?: 'mutation' | 'read';
+    readBudgetMs?: 2_000 | 5_000;
+    deadlineAt?: number;
     onLateResult?: (status: CoreTransactionResult<T>['status']) => void;
   } = {},
 ): Promise<CoreTransactionResult<T>> {
   const start = options.admittedAt ?? performance.now();
   const readsOnly = options.kind === 'read';
   const budget = CORE_TRANSACTION_BUDGETS;
-  const responseDeadline = start + (readsOnly ? budget.readBudgetMs : budget.responseMs);
+  const responseDeadline = Math.min(
+    options.deadlineAt ?? Infinity,
+    start + (readsOnly ? (options.readBudgetMs ?? budget.readBudgetMs) : budget.responseMs),
+  );
   const bodyDeadline = readsOnly ? responseDeadline : start + budget.bodyMs;
   const commitReserve = readsOnly ? 0 : budget.minCommitRemainingMs;
   let attempts = 0;
@@ -113,7 +124,7 @@ export async function runCoreTransaction<T>(
         const value = await work(session, remainingBodyMs);
         remainingBodyMs();
         for (let call = 1; call <= budget.maxCommitCalls; call += 1) {
-          if (closed || responseDeadline - performance.now() <= commitReserve) break;
+          if (closed || responseDeadline - performance.now() < commitReserve) break;
           const hadUnresolvedCommit = commitPossible;
           commitPossible = true;
           try {

@@ -1,6 +1,6 @@
 # P03-S01 - Products, categories, units and pricing
 
-> Implementation status: IN PROGRESS
+> Implementation status: DONE
 > Work mode: IMPLEMENTATION; qualification belongs to P14-S04
 > Updated: 2026-12-10 (Asia/Calcutta)
 
@@ -26,7 +26,7 @@ Read [AGENTS](../../../AGENTS.md), [protocol](../AGENT_PROTOCOL.md), [phase](00_
 | [P03-S01-T006](#p03-s01-t006) | Implement atomic product edits with unit, currency and revision guards | DONE | [P14-S04-T006](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t006) |
 | [P03-S01-T007](#p03-s01-t007) | Implement full canonical archive predicates and read-only preview | DONE | [P14-S04-T007](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t007) |
 | [P03-S01-T008](#p03-s01-t008) | Implement transactional archive, repeated archive and retained identity | DONE | [P14-S04-T008](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t008) |
-| [P03-S01-T009](#p03-s01-t009) | Implement canonical product stock and movement read composition | IN PROGRESS | [P14-S04-T009](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t009) |
+| [P03-S01-T009](#p03-s01-t009) | Implement canonical product stock and movement read composition | DONE | [P14-S04-T009](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t009) |
 | [P03-S01-T010](#p03-s01-t010) | Implement real product list, detail and create/edit screens | DONE | [P14-S04-T010](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t010) |
 | [P03-S01-T011](#p03-s01-t011) | Implement archive confirmation, blocker resolution and honest CRUD outcomes | DONE | [P14-S04-T011](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t011) |
 | [P03-S01-T012](#p03-s01-t012) | Qualify real product currency, unit, archive, read and UI invariants | MIGRATED | [P14-S04-T012](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t012) |
@@ -660,16 +660,16 @@ Implementation update (2026-12-10): Shared populated inventory/movement contract
 
 **Implement canonical product stock and movement read composition**
 
-- [ ] P03-S01-T009 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P03-S01-T009 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | IN PROGRESS |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | `codex/p03-catalog-contacts-locations`; canonical read implementation `f5f95a2` (defect fixes `0ab1c69`, tests/UI `5a8ed6f`); merged to `main` at `fca208d` |
-| Execution/evidence | Implementation commit `f5f95a2`; aggregate automated run `Evidence/P03/P03-EXIT/20261209T072000Z-r01` (not bound to these VERIFY rows) |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Codex |
+| Branch/worktree/change context | codex/p04-inventory-core; isolated p04-inventory-core/ERP checkout |
+| Execution/evidence | 2026-12-10: implementation complete; contracts/API typecheck PASS. Existing manifest and primitives reused. No stock posting or suite run; qualification remains with the linked P14 owner. |
+| Blocking condition | No implementation blocker; qualification remains pending in P14. |
 | Qualification owner | [P14-S04-T009](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t009) |
 
 #### 1. Objective and scope

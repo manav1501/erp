@@ -2,6 +2,8 @@ import { randomUUID } from 'node:crypto';
 import { STATUS_CODES } from 'node:http';
 import type { Assignment, FieldError, ObservationSchema, Page } from '@stockroom/contracts';
 import {
+  AcceptedOperationSchema,
+  KeySchema,
   accessSuccessSchema,
   createSuccessMetaSchema,
   type AttemptOutcome,
@@ -70,30 +72,35 @@ function sendProblem(
 
 export const handleApiError: ErrorRequestHandler = (error: unknown, req, res, next) => {
   if (res.headersSent) return next(error);
-  if (error instanceof ApiProblem) return writeProblem(res, error, req.method);
+  const method =
+    req.method === 'POST' && req.originalUrl.split('?')[0] === '/api/v1/operations/lookup'
+      ? 'GET'
+      : req.method;
+  if (error instanceof ApiProblem) return writeProblem(res, error, method);
   const parserError = error as { type?: string };
   if (parserError.type === 'entity.too.large') {
     return writeProblem(
       res,
       new ApiProblem(413, 'REQUEST_TOO_LARGE', 'The request body is too large.'),
-      req.method,
+      method,
     );
   }
   if (parserError.type === 'entity.parse.failed') {
     return writeProblem(
       res,
       new ApiProblem(400, 'MALFORMED_JSON', 'The request body is malformed.'),
-      req.method,
+      method,
     );
   }
   return writeProblem(
     res,
     new ApiProblem(503, 'SERVICE_UNAVAILABLE', 'The service is temporarily unavailable.'),
-    req.method,
+    method,
   );
 };
 
 type SuccessOptions = {
+  replayed?: boolean;
   changed?: boolean;
   observation?: z.infer<typeof ObservationSchema>;
 };
@@ -119,7 +126,7 @@ function detailEnvelope<T extends z.ZodType>(
       applied: {},
       page: null,
       observation: options?.observation ?? null,
-      replayed: null,
+      replayed: options?.replayed ?? null,
       changed: options?.changed ?? null,
       assignments: [],
       summary: null,
@@ -133,7 +140,33 @@ export function success<T extends z.ZodType>(
   data: z.input<T>,
   options?: SuccessOptions,
 ) {
+  if (options?.replayed !== undefined) res.set('Idempotency-Replayed', String(options.replayed));
   sendEnvelope(res, 200, detailEnvelope(res, schema, data, options));
+}
+
+/** Finite K response adapter for the later domain-owned action handlers. */
+export function postingSuccess(
+  res: Response,
+  value: z.input<typeof AcceptedOperationSchema>,
+  replayed: boolean,
+): void {
+  const data = AcceptedOperationSchema.parse(value);
+  const createdId = data.result.receiptId ?? data.result.shipmentId;
+  if (createdId)
+    res.set('Location', `/api/v1/${data.result.receiptId ? 'receipts' : 'shipments'}/${createdId}`);
+  res.set('Idempotency-Replayed', String(replayed));
+  sendEnvelope(
+    res,
+    createdId && !replayed ? 201 : 200,
+    detailEnvelope(res, AcceptedOperationSchema, data, { replayed }),
+  );
+}
+
+export function operationKey(req: Request): string {
+  const parsed = KeySchema.safeParse(req.headers['idempotency-key']);
+  if (!parsed.success)
+    throw new ApiProblem(422, 'INPUT_INVALID', 'Provide one canonical operation key.');
+  return parsed.data;
 }
 
 export function created<T extends z.ZodType>(
@@ -185,7 +218,11 @@ type ListOptions<S extends z.ZodType> = SuccessOptions & {
   summary?: { schema: S; value: z.input<S> };
 };
 
-export function listSuccess<T extends z.ZodType, Q extends z.ZodType, S extends z.ZodType = z.ZodNull>(
+export function listSuccess<
+  T extends z.ZodType,
+  Q extends z.ZodType,
+  S extends z.ZodType = z.ZodNull,
+>(
   res: Response,
   rowSchema: T,
   appliedSchema: Q,
@@ -276,7 +313,7 @@ export function methods(
   router: Router,
   path: string,
   handlers: Partial<Record<'GET' | 'HEAD' | 'POST' | 'PATCH', RequestHandler>>,
-  options: { allowQuery?: boolean } = {},
+  options: { allowQuery?: boolean; keyed?: boolean } = {},
 ) {
   const allows = [...Object.keys(handlers), 'OPTIONS'].join(', ');
   router.all(path, async (req, res, next) => {
@@ -293,7 +330,7 @@ export function methods(
     const queryAllowed = options.allowQuery && (req.method === 'GET' || req.method === 'HEAD');
     if (req.originalUrl.includes('?') && !queryAllowed)
       throw new ApiProblem(422, 'INPUT_INVALID', 'This route does not accept query parameters.');
-    if (req.headers['idempotency-key'] !== undefined) {
+    if (!options.keyed && req.headers['idempotency-key'] !== undefined) {
       throw new ApiProblem(
         422,
         'UNEXPECTED_IDEMPOTENCY_KEY',

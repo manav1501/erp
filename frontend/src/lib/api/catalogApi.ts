@@ -245,6 +245,8 @@ export function catalogApi(scope: PrivateAccess) {
         scope,
         signal,
       ),
+    getMovement: (id: string, signal?: AbortSignal) =>
+      fetchCatalog(`/movements/${id}`, MovementSchema, readOptions(scope, signal)),
     listPurchaseOrders: (params: URLSearchParams, signal?: AbortSignal) =>
       fetchList(
         '/purchase-orders' + queryString(params),

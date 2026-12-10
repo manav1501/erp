@@ -4,118 +4,118 @@
 
 Completion scope: **implementation and buildability; qualification is separate in P14**.
 
-- [ ] P04 NOT STARTED
+- [x] P04 DONE
 
 ## P04-S01
 
-- [ ] P04-S01 NOT STARTED
+- [x] P04-S01 DONE
 
 ### P04-S01-T001
 
-- [ ] [Verify actual product/location, runner and owned fixture prerequisites](../Phase_04_Inventory_Core_and_Stock_Integrity/P04-S01_Balances_Movements_and_Opening_Stock.md#p04-s01-t001) — NOT STARTED
+- [x] [Verify actual product/location, runner and owned fixture prerequisites](../Phase_04_Inventory_Core_and_Stock_Integrity/P04-S01_Balances_Movements_and_Opening_Stock.md#p04-s01-t001) — DONE
   - Qualification: [P14-S05-T001](../Phase_14_Verification_Testing_and_Reconciliation/P14-S05_P04_Qualification.md#p14-s05-t001) (does not block implementation DONE)
 
 ### P04-S01-T002
 
-- [ ] [Implement exact inventory schemas, arithmetic and persistence mappings](../Phase_04_Inventory_Core_and_Stock_Integrity/P04-S01_Balances_Movements_and_Opening_Stock.md#p04-s01-t002) — NOT STARTED
+- [x] [Implement exact inventory schemas, arithmetic and persistence mappings](../Phase_04_Inventory_Core_and_Stock_Integrity/P04-S01_Balances_Movements_and_Opening_Stock.md#p04-s01-t002) — DONE
   - Qualification: [P14-S05-T002](../Phase_14_Verification_Testing_and_Reconciliation/P14-S05_P04_Qualification.md#p14-s05-t002) (does not block implementation DONE)
 
 ### P04-S01-T003
 
-- [ ] [Implement strict canonical intent and frozen opening descriptors](../Phase_04_Inventory_Core_and_Stock_Integrity/P04-S01_Balances_Movements_and_Opening_Stock.md#p04-s01-t003) — NOT STARTED
+- [x] [Implement strict canonical intent and frozen opening descriptors](../Phase_04_Inventory_Core_and_Stock_Integrity/P04-S01_Balances_Movements_and_Opening_Stock.md#p04-s01-t003) — DONE
   - Qualification: [P14-S05-T003](../Phase_14_Verification_Testing_and_Reconciliation/P14-S05_P04_Qualification.md#p14-s05-t003) (does not block implementation DONE)
 
 ### P04-S01-T004
 
-- [ ] [Complete the bounded Core transaction runner needed before opening](../Phase_04_Inventory_Core_and_Stock_Integrity/P04-S01_Balances_Movements_and_Opening_Stock.md#p04-s01-t004) — NOT STARTED
+- [x] [Complete the bounded Core transaction runner needed before opening](../Phase_04_Inventory_Core_and_Stock_Integrity/P04-S01_Balances_Movements_and_Opening_Stock.md#p04-s01-t004) — DONE
   - Qualification: [P14-S05-T004](../Phase_14_Verification_Testing_and_Reconciliation/P14-S05_P04_Qualification.md#p14-s05-t004) (does not block implementation DONE)
 
 ### P04-S01-T005
 
-- [ ] [Implement accepted evidence, replay ordering and coordinator readiness](../Phase_04_Inventory_Core_and_Stock_Integrity/P04-S01_Balances_Movements_and_Opening_Stock.md#p04-s01-t005) — NOT STARTED
+- [x] [Implement accepted evidence, replay ordering and coordinator readiness](../Phase_04_Inventory_Core_and_Stock_Integrity/P04-S01_Balances_Movements_and_Opening_Stock.md#p04-s01-t005) — DONE
   - Qualification: [P14-S05-T005](../Phase_14_Verification_Testing_and_Reconciliation/P14-S05_P04_Qualification.md#p14-s05-t005) (does not block implementation DONE)
 
 ### P04-S01-T006
 
-- [ ] [Implement current opening master, unit, currency and virginity guards](../Phase_04_Inventory_Core_and_Stock_Integrity/P04-S01_Balances_Movements_and_Opening_Stock.md#p04-s01-t006) — NOT STARTED
+- [x] [Implement current opening master, unit, currency and virginity guards](../Phase_04_Inventory_Core_and_Stock_Integrity/P04-S01_Balances_Movements_and_Opening_Stock.md#p04-s01-t006) — DONE
   - Qualification: [P14-S05-T006](../Phase_14_Verification_Testing_and_Reconciliation/P14-S05_P04_Qualification.md#p14-s05-t006) (does not block implementation DONE)
 
 ### P04-S01-T007
 
-- [ ] [Implement guarded first-row, positive intake and immutable opening effects](../Phase_04_Inventory_Core_and_Stock_Integrity/P04-S01_Balances_Movements_and_Opening_Stock.md#p04-s01-t007) — NOT STARTED
+- [x] [Implement guarded first-row, positive intake and immutable opening effects](../Phase_04_Inventory_Core_and_Stock_Integrity/P04-S01_Balances_Movements_and_Opening_Stock.md#p04-s01-t007) — DONE
   - Qualification: [P14-S05-T007](../Phase_14_Verification_Testing_and_Reconciliation/P14-S05_P04_Qualification.md#p14-s05-t007) (does not block implementation DONE)
 
 ### P04-S01-T008
 
-- [ ] [Post the first fully safe trusted positive opening through the shared coordinator](../Phase_04_Inventory_Core_and_Stock_Integrity/P04-S01_Balances_Movements_and_Opening_Stock.md#p04-s01-t008) — NOT STARTED
+- [x] [Post the first fully safe trusted positive opening through the shared coordinator](../Phase_04_Inventory_Core_and_Stock_Integrity/P04-S01_Balances_Movements_and_Opening_Stock.md#p04-s01-t008) — DONE
   - Qualification: [P14-S05-T008](../Phase_14_Verification_Testing_and_Reconciliation/P14-S05_P04_Qualification.md#p14-s05-t008) (does not block implementation DONE)
 
 ### P04-S01-T010
 
-- [ ] [Implement safe own-opening history and independent read-only reconciliation](../Phase_04_Inventory_Core_and_Stock_Integrity/P04-S01_Balances_Movements_and_Opening_Stock.md#p04-s01-t010) — NOT STARTED
+- [x] [Implement safe own-opening history and independent read-only reconciliation](../Phase_04_Inventory_Core_and_Stock_Integrity/P04-S01_Balances_Movements_and_Opening_Stock.md#p04-s01-t010) — DONE
   - Qualification: [P14-S05-T010](../Phase_14_Verification_Testing_and_Reconciliation/P14-S05_P04_Qualification.md#p14-s05-t010) (does not block implementation DONE)
 
 ### P04-S01-T011
 
-- [ ] [Complete real inventory and movement read contracts over auditable stock](../Phase_04_Inventory_Core_and_Stock_Integrity/P04-S01_Balances_Movements_and_Opening_Stock.md#p04-s01-t011) — NOT STARTED
+- [x] [Complete real inventory and movement read contracts over auditable stock](../Phase_04_Inventory_Core_and_Stock_Integrity/P04-S01_Balances_Movements_and_Opening_Stock.md#p04-s01-t011) — DONE
   - Qualification: [P14-S05-T011](../Phase_14_Verification_Testing_and_Reconciliation/P14-S05_P04_Qualification.md#p14-s05-t011) (does not block implementation DONE)
 
 ### P04-S01-T012
 
-- [ ] [Build actual inventory, movement list and movement-detail screens](../Phase_04_Inventory_Core_and_Stock_Integrity/P04-S01_Balances_Movements_and_Opening_Stock.md#p04-s01-t012) — NOT STARTED
+- [x] [Build actual inventory, movement list and movement-detail screens](../Phase_04_Inventory_Core_and_Stock_Integrity/P04-S01_Balances_Movements_and_Opening_Stock.md#p04-s01-t012) — DONE
   - Qualification: [P14-S05-T012](../Phase_14_Verification_Testing_and_Reconciliation/P14-S05_P04_Qualification.md#p14-s05-t012) (does not block implementation DONE)
 
 ## P04-S02
 
-- [ ] P04-S02 NOT STARTED
+- [x] P04-S02 DONE
 
 ### P04-S02-T001
 
-- [ ] [Verify the actual S01 mechanism, source context and safe execution handoff](../Phase_04_Inventory_Core_and_Stock_Integrity/P04-S02_Atomic_Posting_Idempotency_and_Concurrency.md#p04-s02-t001) — NOT STARTED
+- [x] [Verify the actual S01 mechanism, source context and safe execution handoff](../Phase_04_Inventory_Core_and_Stock_Integrity/P04-S02_Atomic_Posting_Idempotency_and_Concurrency.md#p04-s02-t001) — DONE
   - Qualification: [P14-S05-T016](../Phase_14_Verification_Testing_and_Reconciliation/P14-S05_P04_Qualification.md#p14-s05-t016) (does not block implementation DONE)
 
 ### P04-S02-T002
 
-- [ ] [Complete exact action, intent, result and source-adapter contracts](../Phase_04_Inventory_Core_and_Stock_Integrity/P04-S02_Atomic_Posting_Idempotency_and_Concurrency.md#p04-s02-t002) — NOT STARTED
+- [x] [Complete exact action, intent, result and source-adapter contracts](../Phase_04_Inventory_Core_and_Stock_Integrity/P04-S02_Atomic_Posting_Idempotency_and_Concurrency.md#p04-s02-t002) — DONE
   - Qualification: [P14-S05-T017](../Phase_14_Verification_Testing_and_Reconciliation/P14-S05_P04_Qualification.md#p14-s05-t017) (does not block implementation DONE)
 
 ### P04-S02-T003
 
-- [ ] [Complete guarded inventory quantity, freshness and control primitives](../Phase_04_Inventory_Core_and_Stock_Integrity/P04-S02_Atomic_Posting_Idempotency_and_Concurrency.md#p04-s02-t003) — NOT STARTED
+- [x] [Complete guarded inventory quantity, freshness and control primitives](../Phase_04_Inventory_Core_and_Stock_Integrity/P04-S02_Atomic_Posting_Idempotency_and_Concurrency.md#p04-s02-t003) — DONE
   - Qualification: [P14-S05-T018](../Phase_14_Verification_Testing_and_Reconciliation/P14-S05_P04_Qualification.md#p14-s05-t018) (does not block implementation DONE)
 
 ### P04-S02-T004
 
-- [ ] [Complete exact own-reservation and source commitment collaborators](../Phase_04_Inventory_Core_and_Stock_Integrity/P04-S02_Atomic_Posting_Idempotency_and_Concurrency.md#p04-s02-t004) — NOT STARTED
+- [x] [Complete exact own-reservation and source commitment collaborators](../Phase_04_Inventory_Core_and_Stock_Integrity/P04-S02_Atomic_Posting_Idempotency_and_Concurrency.md#p04-s02-t004) — DONE
   - Qualification: [P14-S05-T019](../Phase_14_Verification_Testing_and_Reconciliation/P14-S05_P04_Qualification.md#p14-s05-t019) (does not block implementation DONE)
 
 ### P04-S02-T005
 
-- [ ] [Complete generic accepted coordinator, source CAS and constraint translation](../Phase_04_Inventory_Core_and_Stock_Integrity/P04-S02_Atomic_Posting_Idempotency_and_Concurrency.md#p04-s02-t005) — NOT STARTED
+- [x] [Complete generic accepted coordinator, source CAS and constraint translation](../Phase_04_Inventory_Core_and_Stock_Integrity/P04-S02_Atomic_Posting_Idempotency_and_Concurrency.md#p04-s02-t005) — DONE
   - Qualification: [P14-S05-T020](../Phase_14_Verification_Testing_and_Reconciliation/P14-S05_P04_Qualification.md#p14-s05-t020) (does not block implementation DONE)
 
 ### P04-S02-T008
 
-- [ ] [Implement protected source-bound operation lookup and safe history](../Phase_04_Inventory_Core_and_Stock_Integrity/P04-S02_Atomic_Posting_Idempotency_and_Concurrency.md#p04-s02-t008) — NOT STARTED
+- [x] [Implement protected source-bound operation lookup and safe history](../Phase_04_Inventory_Core_and_Stock_Integrity/P04-S02_Atomic_Posting_Idempotency_and_Concurrency.md#p04-s02-t008) — DONE
   - Qualification: [P14-S05-T023](../Phase_14_Verification_Testing_and_Reconciliation/P14-S05_P04_Qualification.md#p14-s05-t023) (does not block implementation DONE)
 
 ### P04-S02-T009
 
-- [ ] [Implement exact bounded minimal marker storage and scope retirement](../Phase_04_Inventory_Core_and_Stock_Integrity/P04-S02_Atomic_Posting_Idempotency_and_Concurrency.md#p04-s02-t009) — NOT STARTED
+- [x] [Implement exact bounded minimal marker storage and scope retirement](../Phase_04_Inventory_Core_and_Stock_Integrity/P04-S02_Atomic_Posting_Idempotency_and_Concurrency.md#p04-s02-t009) — DONE
   - Qualification: [P14-S05-T024](../Phase_14_Verification_Testing_and_Reconciliation/P14-S05_P04_Qualification.md#p14-s05-t024) (does not block implementation DONE)
 
 ### P04-S02-T010
 
-- [ ] [Implement frozen command dispatch and route-lived outcome coordination](../Phase_04_Inventory_Core_and_Stock_Integrity/P04-S02_Atomic_Posting_Idempotency_and_Concurrency.md#p04-s02-t010) — NOT STARTED
+- [x] [Implement frozen command dispatch and route-lived outcome coordination](../Phase_04_Inventory_Core_and_Stock_Integrity/P04-S02_Atomic_Posting_Idempotency_and_Concurrency.md#p04-s02-t010) — DONE
   - Qualification: [P14-S05-T025](../Phase_14_Verification_Testing_and_Reconciliation/P14-S05_P04_Qualification.md#p14-s05-t025) (does not block implementation DONE)
 
 ### P04-S02-T011
 
-- [ ] [Implement bounded read-only recovery, explicit replay and payload-loss behavior](../Phase_04_Inventory_Core_and_Stock_Integrity/P04-S02_Atomic_Posting_Idempotency_and_Concurrency.md#p04-s02-t011) — NOT STARTED
+- [x] [Implement bounded read-only recovery, explicit replay and payload-loss behavior](../Phase_04_Inventory_Core_and_Stock_Integrity/P04-S02_Atomic_Posting_Idempotency_and_Concurrency.md#p04-s02-t011) — DONE
   - Qualification: [P14-S05-T026](../Phase_14_Verification_Testing_and_Reconciliation/P14-S05_P04_Qualification.md#p14-s05-t026) (does not block implementation DONE)
 
 ### P04-S02-T012
 
-- [ ] [Integrate accessible shared outcomes and existing private read consumers](../Phase_04_Inventory_Core_and_Stock_Integrity/P04-S02_Atomic_Posting_Idempotency_and_Concurrency.md#p04-s02-t012) — NOT STARTED
+- [x] [Integrate accessible shared outcomes and existing private read consumers](../Phase_04_Inventory_Core_and_Stock_Integrity/P04-S02_Atomic_Posting_Idempotency_and_Concurrency.md#p04-s02-t012) — DONE
   - Qualification: [P14-S05-T027](../Phase_14_Verification_Testing_and_Reconciliation/P14-S05_P04_Qualification.md#p14-s05-t027) (does not block implementation DONE)
 

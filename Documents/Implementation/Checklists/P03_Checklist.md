@@ -4,11 +4,11 @@
 
 Completion scope: **implementation and buildability; qualification is separate in P14**.
 
-- [ ] P03 IN PROGRESS
+- [x] P03 DONE
 
 ## P03-S01
 
-- [ ] P03-S01 IN PROGRESS
+- [x] P03-S01 DONE
 
 ### P03-S01-T001
 
@@ -52,7 +52,7 @@ Completion scope: **implementation and buildability; qualification is separate i
 
 ### P03-S01-T009
 
-- [ ] [Implement canonical product stock and movement read composition](../Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S01_Products_Categories_Units_and_Pricing.md#p03-s01-t009) — IN PROGRESS
+- [x] [Implement canonical product stock and movement read composition](../Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S01_Products_Categories_Units_and_Pricing.md#p03-s01-t009) — DONE
   - Qualification: [P14-S04-T009](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t009) (does not block implementation DONE)
 
 ### P03-S01-T010
@@ -126,7 +126,7 @@ Completion scope: **implementation and buildability; qualification is separate i
 
 ## P03-S03
 
-- [ ] P03-S03 IN PROGRESS
+- [x] P03-S03 DONE
 
 ### P03-S03-T001
 
@@ -180,7 +180,7 @@ Completion scope: **implementation and buildability; qualification is separate i
 
 ### P03-S03-T011
 
-- [ ] [Implement canonical warehouse/bin stock and movement read composition](../Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S03_Warehouses_Bins_and_Archive_Constraints.md#p03-s03-t011) — IN PROGRESS
+- [x] [Implement canonical warehouse/bin stock and movement read composition](../Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S03_Warehouses_Bins_and_Archive_Constraints.md#p03-s03-t011) — DONE
   - Qualification: [P14-S04-T039](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t039) (does not block implementation DONE)
 
 ### P03-S03-T012

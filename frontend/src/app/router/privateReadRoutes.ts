@@ -1,13 +1,21 @@
+import { validStockDestination } from '../../features/inventory/readPolicy';
+
 export const privateHome = '/app';
 export const settingsSegment = 'settings';
 export const privateSettings = `${privateHome}/${settingsSegment}`;
 
 /** Only implemented reads can be resumed. Unavailable route placeholders are not reads. */
 export function privateReadDestination(value: string): string {
-  if (/[\\%#\p{Cc}]/u.test(value)) return privateHome;
+  if (/[\\#\p{Cc}]/u.test(value) || /%(?![a-f0-9]{2})/i.test(value)) return privateHome;
   const [path, query, extra] = value.split('?');
-  if (extra !== undefined) return privateHome;
+  if (extra !== undefined || path?.includes('%')) return privateHome;
   if (path === privateSettings && query === undefined) return privateSettings;
+  if (path === '/app/inventory' || path === '/app/movements') {
+    return validStockDestination(new URLSearchParams(query ?? ''), path === '/app/movements')
+      ? value
+      : privateHome;
+  }
+  if (/^\/app\/movements\/[a-f0-9]{24}$/.test(path ?? '') && query === undefined) return value;
   if (path !== privateHome || !query) return privateHome;
 
   // D28 dashboard scope: one warehouse or the explicit all-active scope, never both.

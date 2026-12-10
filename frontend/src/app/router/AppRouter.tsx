@@ -16,13 +16,14 @@ import { WarehouseDetailPage } from '../../pages/private/warehouses/WarehouseDet
 import { WarehouseFormPage } from '../../pages/private/warehouses/WarehouseFormPage';
 import { BinDetailPage } from '../../pages/private/warehouses/BinDetailPage';
 import { BinFormPage } from '../../pages/private/warehouses/BinFormPage';
+import { InventoryPage } from '../../pages/private/inventory/InventoryPage';
+import { MovementsPage } from '../../pages/private/inventory/MovementsPage';
+import { MovementDetailPage } from '../../pages/private/inventory/MovementDetailPage';
 import { privateHome, settingsSegment } from './privateReadRoutes';
 
 const plannedRoutes = [
-  ['inventory', 'Inventory'],
   ['transfers', 'Transfers'],
   ['counts', 'Counts'],
-  ['movements', 'Movements'],
   ['purchase-orders', 'Purchase orders'],
   ['receipts', 'Receipts'],
   ['sales-orders', 'Sales orders'],
@@ -78,6 +79,9 @@ function AccessRoutes() {
             }
           />
           <Route path={settingsSegment} element={<SettingsPage />} />
+          <Route path="inventory" element={<InventoryPage />} />
+          <Route path="movements" element={<MovementsPage />} />
+          <Route path="movements/:movementId" element={<MovementDetailPage />} />
           <Route path="products" element={<ProductsListPage />} />
           <Route path="products/new" element={<ProductFormPage mode="create" />} />
           <Route path="products/:productId" element={<ProductDetailPage />} />
