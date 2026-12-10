@@ -1,6 +1,6 @@
 # P06-S01 - Sales order Drafts and confirmation entry
 
-> Implementation status: NOT STARTED
+> Implementation status: IN PROGRESS
 > Work mode: IMPLEMENTATION; qualification belongs to P14-S07
 > Updated: 2026-12-09 (Asia/Calcutta)
 
@@ -19,7 +19,7 @@ Read [AGENTS](../../../AGENTS.md), [protocol](../AGENT_PROTOCOL.md), [phase](00_
 | Task | Implementation outcome | Status / kind | P14 qualification owner |
 | --- | --- | --- | --- |
 | [P06-S01-T001](#p06-s01-t001) | Verify actual producer readiness and owned sales execution context | NOT STARTED | [P14-S07-T001](../Phase_14_Verification_Testing_and_Reconciliation/P14-S07_P06_Qualification.md#p14-s07-t001) |
-| [P06-S01-T002](#p06-s01-t002) | Implement exact SO, Draft event and confirmation-entry contracts | NOT STARTED | [P14-S07-T002](../Phase_14_Verification_Testing_and_Reconciliation/P14-S07_P06_Qualification.md#p14-s07-t002) |
+| [P06-S01-T002](#p06-s01-t002) | Implement exact SO, Draft event and confirmation-entry contracts | IN PROGRESS | [P14-S07-T002](../Phase_14_Verification_Testing_and_Reconciliation/P14-S07_P06_Qualification.md#p14-s07-t002) |
 | [P06-S01-T003](#p06-s01-t003) | Implement atomic valid SO Draft creation with material source event | NOT STARTED | [P14-S07-T003](../Phase_14_Verification_Testing_and_Reconciliation/P14-S07_P06_Qualification.md#p14-s07-t003) |
 | [P06-S01-T004](#p06-s01-t004) | Implement complete Draft replacement, retained snapshots and no-op events | NOT STARTED | [P14-S07-T004](../Phase_14_Verification_Testing_and_Reconciliation/P14-S07_P06_Qualification.md#p14-s07-t004) |
 | [P06-S01-T005](#p06-s01-t005) | Implement scoped SO lists, recorded detail, finite timeline and public source readers | NOT STARTED | [P14-S07-T005](../Phase_14_Verification_Testing_and_Reconciliation/P14-S07_P06_Qualification.md#p14-s07-t005) |
@@ -112,10 +112,10 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
+| Task status | IN PROGRESS |
+| Active implementer/owner | Codex |
+| Branch/worktree/change context | codex/p06-sales-reservations; C:/Users/PC/.codex/worktrees/p06-sales-reservations/ERP |
+| Execution/evidence | Strict Draft/detail/preview/event contracts, shortage decoding and collection-schema index registration implemented. Source/query consumers remain open; qualification P14-S07. |
 | Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
 | Qualification owner | [P14-S07-T002](../Phase_14_Verification_Testing_and_Reconciliation/P14-S07_P06_Qualification.md#p14-s07-t002) |
 

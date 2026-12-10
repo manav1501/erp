@@ -1,3 +1,15 @@
+# Phase 6 active implementation checkpoint
+
+Updated: 2026-12-10 (Asia/Calcutta). Active task P06-S01-T002, IN PROGRESS, on codex/p06-sales-reservations at C:/Users/PC/.codex/worktrees/p06-sales-reservations/ERP, based on main 42784a5. Original checkout changes preserved.
+
+Added strict SO create/replacement/detail, preview, event/query contracts and shortage problem decoding. Reused purchasing snapshots/stamps and Phase 4 action schemas. Corrected sales-order/event index registration to the collection schemas. No sales command endpoints or UI actions enabled by this slice.
+
+Checks for this slice: workspace typecheck PASS, production build PASS, targeted ESLint PASS, progress --check Errors: 0. Vite retains its nonblocking chunk-size warning. No unit/integration/browser tests or evidence work run.
+
+Remaining: source mappings/query consumers, atomic Draft/event saves, scoped reads, deterministic full-universe preview, keyed confirmation/cancellation and sales screens. Next: finish P06-S01-T002, then P06-S01-T003. Phase 6 is incomplete and unmerged. Qualification remains P14-S07. No data operations or remote actions.
+
+---
+
 # Stockroom Session Handoff
 
 > Updated: 2026-12-10 (Asia/Calcutta)

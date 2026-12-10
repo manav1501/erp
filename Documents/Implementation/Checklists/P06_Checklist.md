@@ -4,11 +4,11 @@
 
 Completion scope: **implementation and buildability; qualification is separate in P14**.
 
-- [ ] P06 NOT STARTED
+- [ ] P06 IN PROGRESS
 
 ## P06-S01
 
-- [ ] P06-S01 NOT STARTED
+- [ ] P06-S01 IN PROGRESS
 
 ### P06-S01-T001
 
@@ -17,7 +17,7 @@ Completion scope: **implementation and buildability; qualification is separate i
 
 ### P06-S01-T002
 
-- [ ] [Implement exact SO, Draft event and confirmation-entry contracts](../Phase_06_Sales_Orders_and_Reservations/P06-S01_Sales_Order_Drafts_and_Confirmation.md#p06-s01-t002) — NOT STARTED
+- [ ] [Implement exact SO, Draft event and confirmation-entry contracts](../Phase_06_Sales_Orders_and_Reservations/P06-S01_Sales_Order_Drafts_and_Confirmation.md#p06-s01-t002) — IN PROGRESS
   - Qualification: [P14-S07-T002](../Phase_14_Verification_Testing_and_Reconciliation/P14-S07_P06_Qualification.md#p14-s07-t002) (does not block implementation DONE)
 
 ### P06-S01-T003

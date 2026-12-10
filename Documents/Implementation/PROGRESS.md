@@ -24,11 +24,11 @@ The 2026-12-09 user-approved split is recorded in DEC-023. The P14 migration ind
 <!-- BEGIN:TOTALS -->
 | Inventory | Total | NOT STARTED | IN PROGRESS | BLOCKED | DONE |
 | --- | --- | --- | --- | --- | --- |
-| Implementation tasks (P00–P13) | 230 | 109 | 0 | 0 | 121 |
+| Implementation tasks (P00–P13) | 230 | 108 | 1 | 0 | 121 |
 | Qualification tasks (P14) | 448 | 421 | 6 | 0 | 21 |
-| Implementation phases (P00–P13) | 14 | 8 | 0 | 0 | 6 |
+| Implementation phases (P00–P13) | 14 | 7 | 1 | 0 | 6 |
 | Qualification phase (P14) | 1 | 0 | 1 | 0 | 0 |
-| Sprints | 45 | 29 | 3 | 0 | 13 |
+| Sprints | 45 | 28 | 4 | 0 | 13 |
 
 | Qualification checks | Total | PASS | NOT RUN | FAIL |
 | --- | --- | --- | --- | --- |
@@ -69,7 +69,7 @@ P00 completion now derives from its already-DONE documentation/contract tasks. I
 | [P03](Phase_03_Catalog_Contacts_and_Warehouse_Setup/00_Phase_Plan.md) | 35 | 35 / 0 / 0 / 0 | Implementation and buildability | DONE |
 | [P04](Phase_04_Inventory_Core_and_Stock_Integrity/00_Phase_Plan.md) | 21 | 21 / 0 / 0 / 0 | Implementation and buildability | DONE |
 | [P05](Phase_05_Purchasing_and_Receiving/00_Phase_Plan.md) | 17 | 17 / 0 / 0 / 0 | Implementation and buildability | DONE |
-| [P06](Phase_06_Sales_Orders_and_Reservations/00_Phase_Plan.md) | 16 | 0 / 0 / 16 / 0 | Implementation and buildability | NOT STARTED |
+| [P06](Phase_06_Sales_Orders_and_Reservations/00_Phase_Plan.md) | 16 | 0 / 1 / 15 / 0 | Implementation and buildability | IN PROGRESS |
 | [P07](Phase_07_Picking_and_Shipments/00_Phase_Plan.md) | 13 | 0 / 0 / 13 / 0 | Implementation and buildability | NOT STARTED |
 | [P08](Phase_08_Inter_Warehouse_Transfers/00_Phase_Plan.md) | 13 | 0 / 0 / 13 / 0 | Implementation and buildability | NOT STARTED |
 | [P09](Phase_09_Stock_Counts_and_Adjustments/00_Phase_Plan.md) | 14 | 0 / 0 / 14 / 0 | Implementation and buildability | NOT STARTED |
@@ -98,7 +98,7 @@ P00 completion now derives from its already-DONE documentation/contract tasks. I
 | [P04-S02](Phase_04_Inventory_Core_and_Stock_Integrity/P04-S02_Atomic_Posting_Idempotency_and_Concurrency.md) | 10 | 10 / 0 / 0 / 0 | Implementation | DONE |
 | [P05-S01](Phase_05_Purchasing_and_Receiving/P05-S01_Purchase_Order_Drafts_Issue_and_Cancellation.md) | 8 | 8 / 0 / 0 / 0 | Implementation | DONE |
 | [P05-S02](Phase_05_Purchasing_and_Receiving/P05-S02_Partial_Receipts_Bin_Placement_and_Remainder_Closure.md) | 9 | 9 / 0 / 0 / 0 | Implementation | DONE |
-| [P06-S01](Phase_06_Sales_Orders_and_Reservations/P06-S01_Sales_Order_Drafts_and_Confirmation.md) | 8 | 0 / 0 / 8 / 0 | Implementation | NOT STARTED |
+| [P06-S01](Phase_06_Sales_Orders_and_Reservations/P06-S01_Sales_Order_Drafts_and_Confirmation.md) | 8 | 0 / 1 / 7 / 0 | Implementation | IN PROGRESS |
 | [P06-S02](Phase_06_Sales_Orders_and_Reservations/P06-S02_Bin_Reservations_Shortages_and_Cancellation.md) | 8 | 0 / 0 / 8 / 0 | Implementation | NOT STARTED |
 | [P07-S01](Phase_07_Picking_and_Shipments/P07-S01_Pick_Queue_Pick_Lists_and_Picked_Order_Cancellation.md) | 7 | 0 / 0 / 7 / 0 | Implementation | NOT STARTED |
 | [P07-S02](Phase_07_Picking_and_Shipments/P07-S02_Shipment_Posting_Tracking_and_History.md) | 6 | 0 / 0 / 6 / 0 | Implementation | NOT STARTED |

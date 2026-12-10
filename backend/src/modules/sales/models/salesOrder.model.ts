@@ -81,7 +81,7 @@ const SalesOrderSchema = new Schema(
   { ...stockroomSchemaOptions, collection: 'sales_orders' },
 );
 
-applyModelDefinition(SOLineSchema, salesOrderDefinition);
+applyModelDefinition(SalesOrderSchema, salesOrderDefinition);
 
 export type SalesOrderDocument = { _id: Schema.Types.ObjectId };
 
