@@ -4,6 +4,7 @@ import { validPurchaseDestination } from '../../features/purchasing/readPolicy';
 import { validSalesDestination } from '../../features/sales/readPolicy';
 
 import { validFulfillmentDestination } from '../../features/sales/fulfillmentPolicy';
+import { validTransferDestination } from '../../features/transfers/readPolicy';
 export const privateHome = '/app';
 export const settingsSegment = 'settings';
 export const privateSettings = `${privateHome}/${settingsSegment}`;
@@ -14,6 +15,9 @@ export function privateReadDestination(value: string): string {
   const [path, query, extra] = value.split('?');
   if (extra !== undefined || path?.includes('%')) return privateHome;
   if (path === privateSettings && query === undefined) return privateSettings;
+  if (path === '/app/transfers')
+    return validTransferDestination(new URLSearchParams(query ?? '')) ? value : privateHome;
+  if (/^\/app\/transfers\/[a-f0-9]{24}$/.test(path ?? '') && query === undefined) return value;
   if (path === '/app/shipments')
     return validFulfillmentDestination(new URLSearchParams(query ?? '')) ? value : privateHome;
   if (/^\/app\/shipments\/[a-f0-9]{24}$/.test(path ?? '') && query === undefined) return value;

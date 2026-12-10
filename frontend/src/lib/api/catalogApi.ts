@@ -1,5 +1,8 @@
 import {
   ArchivePreviewSchema,
+  TransferSchema,
+  TransferRowSchema,
+  TransferAppliedQuerySchema,
   BinAppliedQuerySchema,
   BinSchema,
   ContactAppliedQuerySchema,
@@ -305,6 +308,21 @@ export function catalogApi(scope: PrivateAccess) {
         scope,
         signal,
       ),
+    getTransfer: (id: string, signal?: AbortSignal) =>
+      fetchCatalog(`/transfers/${id}`, TransferSchema, readOptions(scope, signal)),
+    listTransfers: (params: URLSearchParams, signal?: AbortSignal) =>
+      fetchList(
+        '/transfers' + queryString(params),
+        TransferRowSchema,
+        TransferAppliedQuerySchema,
+        z.null(),
+        scope,
+        signal,
+      ),
+    createTransfer: (body: unknown, token: string) =>
+      fetchCatalog('/transfers', TransferSchema, { ...write('POST', body, token), created: true }),
+    replaceTransfer: (id: string, body: unknown, token: string) =>
+      fetchCatalog(`/transfers/${id}`, TransferSchema, write('PATCH', body, token)),
     getSalesOrder: (id: string, signal?: AbortSignal) =>
       fetchCatalog(`/sales-orders/${id}`, SOSchema, readOptions(scope, signal)),
     createSalesOrder: (body: unknown, token: string) =>

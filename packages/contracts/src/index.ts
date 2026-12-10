@@ -16,3 +16,5 @@ export * from './operations.js';
 export * from './purchasing.js';
 
 export * from './sales.js';
+
+export * from './transfers.js';

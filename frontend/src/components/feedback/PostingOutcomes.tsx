@@ -82,6 +82,11 @@ export function PostingOutcomes() {
               <p>
                 Accepted {entry.accepted?.acceptedAt} · {entry.accepted?.source.reference}
               </p>
+              {entry.accepted?.source.type === 'transfer' && (
+                <Link to={`/app/transfers/${entry.accepted.source.id}`}>
+                  Inspect current transfer
+                </Link>
+              )}
               {entry.accepted?.source.type === 'salesOrder' && (
                 <Link to={`/app/sales-orders/${entry.accepted.source.id}`}>
                   Inspect current sales order

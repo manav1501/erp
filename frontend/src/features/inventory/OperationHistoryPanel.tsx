@@ -52,6 +52,11 @@ export function OperationHistoryPanel({ operationId }: { operationId: string }) 
                   Recorded shipment
                 </Link>
               )}
+              {query.data.data.accepted.source.type === 'transfer' && (
+                <Link to={`/app/transfers/${query.data.data.accepted.source.id}`}>
+                  Current transfer (separate from this recorded acceptance)
+                </Link>
+              )}
               <ul>
                 {query.data.data.opening.lines.map((line) => (
                   <li key={line.lineId}>

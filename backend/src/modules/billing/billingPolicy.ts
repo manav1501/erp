@@ -3,6 +3,9 @@ import type { ClientSession, Db } from 'mongodb';
 import type { Workspace } from '../auth/ownerRepository.js';
 import { examples, group, type Blocker } from '../workspaces/scopeObservations.js';
 
+import { ApiProblem } from '../../http/apiResponse.js';
+import { countActiveWarehouses } from '../warehouses/warehouseRepository.js';
+
 const catalog = [
   {
     plan: 'starter',
@@ -124,4 +127,30 @@ export async function observeBilling(
       blockers,
     },
   });
+}
+
+/** New transfer admission shares the canonical plan policy; accepted replay precedes this gate. */
+export async function requireTransferPlan(
+  db: Db,
+  workspace: Workspace,
+  session: ClientSession,
+  remaining: () => number,
+) {
+  if (canAdmitTransfer(workspace.plan)) return;
+  const activeWarehouses = await countActiveWarehouses(db, workspace._id, {
+    session,
+    timeoutMS: remaining(),
+  });
+  throw new ApiProblem(
+    403,
+    'PLAN_REQUIRED',
+    'Transfers require Pro. Review your plan before another new transfer action.',
+    {
+      kind: 'plan',
+      plan: workspace.plan,
+      activeWarehouses,
+      warehouseLimit: planEntitlements(workspace.plan).warehouseLimit,
+      requiredPlan: 'pro',
+    },
+  );
 }
