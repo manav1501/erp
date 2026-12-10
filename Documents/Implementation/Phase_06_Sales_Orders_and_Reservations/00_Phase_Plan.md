@@ -21,7 +21,7 @@ Inspect actual upstream implementation and consumed interfaces before selecting 
 | Sprint | Active implementation tasks | Implementation status |
 | --- | --- | --- |
 | [P06-S01](P06-S01_Sales_Order_Drafts_and_Confirmation.md) | 8 | IN PROGRESS |
-| [P06-S02](P06-S02_Bin_Reservations_Shortages_and_Cancellation.md) | 8 | NOT STARTED |
+| [P06-S02](P06-S02_Bin_Reservations_Shortages_and_Cancellation.md) | 8 | IN PROGRESS |
 
 ## 9. Phase implementation completion
 

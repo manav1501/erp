@@ -1,6 +1,6 @@
 # P06-S02 - Bin reservations, shortages and cancellation
 
-> Implementation status: NOT STARTED
+> Implementation status: IN PROGRESS
 > Work mode: IMPLEMENTATION; qualification belongs to P14-S07
 > Updated: 2026-12-09 (Asia/Calcutta)
 
@@ -18,12 +18,12 @@ Read [AGENTS](../../../AGENTS.md), [protocol](../AGENT_PROTOCOL.md), [phase](00_
 
 | Task | Implementation outcome | Status / kind | P14 qualification owner |
 | --- | --- | --- | --- |
-| [P06-S02-T001](#p06-s02-t001) | Verify actual S01 source and safe stock/coordinator readiness | NOT STARTED | [P14-S07-T014](../Phase_14_Verification_Testing_and_Reconciliation/P14-S07_P06_Qualification.md#p14-s07-t014) |
-| [P06-S02-T002](#p06-s02-t002) | Complete exact allocation, reservation, confirm/cancel and event contracts | NOT STARTED | [P14-S07-T015](../Phase_14_Verification_Testing_and_Reconciliation/P14-S07_P06_Qualification.md#p14-s07-t015) |
-| [P06-S02-T003](#p06-s02-t003) | Implement complete candidate discovery and real read-only greedy preview | NOT STARTED | [P14-S07-T016](../Phase_14_Verification_Testing_and_Reconciliation/P14-S07_P06_Qualification.md#p14-s07-t016) |
-| [P06-S02-T004](#p06-s02-t004) | Implement complete atomic reviewed confirmation and active own reservations | NOT STARTED | [P14-S07-T017](../Phase_14_Verification_Testing_and_Reconciliation/P14-S07_P06_Qualification.md#p14-s07-t017) |
-| [P06-S02-T005](#p06-s02-t005) | Implement Draft/Confirmed whole cancellation and exact own release | NOT STARTED | [P14-S07-T018](../Phase_14_Verification_Testing_and_Reconciliation/P14-S07_P06_Qualification.md#p14-s07-t018) |
-| [P06-S02-T006](#p06-s02-t006) | Integrate populated commitments, timeline, lookup and no-repair reconciliation | NOT STARTED | [P14-S07-T019](../Phase_14_Verification_Testing_and_Reconciliation/P14-S07_P06_Qualification.md#p14-s07-t019) |
+| [P06-S02-T001](#p06-s02-t001) | Verify actual S01 source and safe stock/coordinator readiness | DONE | [P14-S07-T014](../Phase_14_Verification_Testing_and_Reconciliation/P14-S07_P06_Qualification.md#p14-s07-t014) |
+| [P06-S02-T002](#p06-s02-t002) | Complete exact allocation, reservation, confirm/cancel and event contracts | DONE | [P14-S07-T015](../Phase_14_Verification_Testing_and_Reconciliation/P14-S07_P06_Qualification.md#p14-s07-t015) |
+| [P06-S02-T003](#p06-s02-t003) | Implement complete candidate discovery and real read-only greedy preview | DONE | [P14-S07-T016](../Phase_14_Verification_Testing_and_Reconciliation/P14-S07_P06_Qualification.md#p14-s07-t016) |
+| [P06-S02-T004](#p06-s02-t004) | Implement complete atomic reviewed confirmation and active own reservations | DONE | [P14-S07-T017](../Phase_14_Verification_Testing_and_Reconciliation/P14-S07_P06_Qualification.md#p14-s07-t017) |
+| [P06-S02-T005](#p06-s02-t005) | Implement Draft/Confirmed whole cancellation and exact own release | DONE | [P14-S07-T018](../Phase_14_Verification_Testing_and_Reconciliation/P14-S07_P06_Qualification.md#p14-s07-t018) |
+| [P06-S02-T006](#p06-s02-t006) | Integrate populated commitments, timeline, lookup and no-repair reconciliation | DONE | [P14-S07-T019](../Phase_14_Verification_Testing_and_Reconciliation/P14-S07_P06_Qualification.md#p14-s07-t019) |
 | [P06-S02-T007](#p06-s02-t007) | Qualify full candidate, last-unit, source, identity and rollback races | MIGRATED | [P14-S07-T020](../Phase_14_Verification_Testing_and_Reconciliation/P14-S07_P06_Qualification.md#p14-s07-t020) |
 | [P06-S02-T008](#p06-s02-t008) | Wire actual full server confirmation review before dispatch | NOT STARTED | [P14-S07-T021](../Phase_14_Verification_Testing_and_Reconciliation/P14-S07_P06_Qualification.md#p14-s07-t021) |
 | [P06-S02-T009](#p06-s02-t009) | Deliver actual Draft/Confirmed cancellation review and guarded P07 return interface | NOT STARTED | [P14-S07-T022](../Phase_14_Verification_Testing_and_Reconciliation/P14-S07_P06_Qualification.md#p14-s07-t022) |
@@ -39,16 +39,16 @@ Read [AGENTS](../../../AGENTS.md), [protocol](../AGENT_PROTOCOL.md), [phase](00_
 
 **Verify actual S01 source and safe stock/coordinator readiness**
 
-- [ ] P06-S02-T001 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P06-S02-T001 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Codex |
+| Branch/worktree/change context | codex/p06-sales-reservations; isolated p06-sales-reservations/ERP worktree |
+| Execution/evidence | Implemented through canonical sales source, read, allocation and posting services; workspace typecheck and backend production compile PASS. Runtime qualification/evidence remain P14-S07. |
+| Blocking condition | No implementation blocker; qualification remains with P14-S07 |
 | Qualification owner | [P14-S07-T014](../Phase_14_Verification_Testing_and_Reconciliation/P14-S07_P06_Qualification.md#p14-s07-t014) |
 
 #### 1. Objective and scope
@@ -115,16 +115,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 **Complete exact allocation, reservation, confirm/cancel and event contracts**
 
-- [ ] P06-S02-T002 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P06-S02-T002 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Codex |
+| Branch/worktree/change context | codex/p06-sales-reservations; isolated p06-sales-reservations/ERP worktree |
+| Execution/evidence | Implemented through canonical sales source, read, allocation and posting services; workspace typecheck and backend production compile PASS. Runtime qualification/evidence remain P14-S07. |
+| Blocking condition | No implementation blocker; qualification remains with P14-S07 |
 | Qualification owner | [P14-S07-T015](../Phase_14_Verification_Testing_and_Reconciliation/P14-S07_P06_Qualification.md#p14-s07-t015) |
 
 #### 1. Objective and scope
@@ -195,16 +195,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 **Implement complete candidate discovery and real read-only greedy preview**
 
-- [ ] P06-S02-T003 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P06-S02-T003 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Codex |
+| Branch/worktree/change context | codex/p06-sales-reservations; isolated p06-sales-reservations/ERP worktree |
+| Execution/evidence | Implemented through canonical sales source, read, allocation and posting services; workspace typecheck and backend production compile PASS. Runtime qualification/evidence remain P14-S07. |
+| Blocking condition | No implementation blocker; qualification remains with P14-S07 |
 | Qualification owner | [P14-S07-T016](../Phase_14_Verification_Testing_and_Reconciliation/P14-S07_P06_Qualification.md#p14-s07-t016) |
 
 #### 1. Objective and scope
@@ -273,16 +273,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 **Implement complete atomic reviewed confirmation and active own reservations**
 
-- [ ] P06-S02-T004 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P06-S02-T004 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Codex |
+| Branch/worktree/change context | codex/p06-sales-reservations; isolated p06-sales-reservations/ERP worktree |
+| Execution/evidence | Implemented through canonical sales source, read, allocation and posting services; workspace typecheck and backend production compile PASS. Runtime qualification/evidence remain P14-S07. |
+| Blocking condition | No implementation blocker; qualification remains with P14-S07 |
 | Qualification owner | [P14-S07-T017](../Phase_14_Verification_Testing_and_Reconciliation/P14-S07_P06_Qualification.md#p14-s07-t017) |
 
 #### 1. Objective and scope
@@ -355,16 +355,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 **Implement Draft/Confirmed whole cancellation and exact own release**
 
-- [ ] P06-S02-T005 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P06-S02-T005 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Codex |
+| Branch/worktree/change context | codex/p06-sales-reservations; isolated p06-sales-reservations/ERP worktree |
+| Execution/evidence | Implemented through canonical sales source, read, allocation and posting services; workspace typecheck and backend production compile PASS. Runtime qualification/evidence remain P14-S07. |
+| Blocking condition | No implementation blocker; qualification remains with P14-S07 |
 | Qualification owner | [P14-S07-T018](../Phase_14_Verification_Testing_and_Reconciliation/P14-S07_P06_Qualification.md#p14-s07-t018) |
 
 #### 1. Objective and scope
@@ -433,16 +433,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 **Integrate populated commitments, timeline, lookup and no-repair reconciliation**
 
-- [ ] P06-S02-T006 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P06-S02-T006 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Codex |
+| Branch/worktree/change context | codex/p06-sales-reservations; isolated p06-sales-reservations/ERP worktree |
+| Execution/evidence | Implemented through canonical sales source, read, allocation and posting services; workspace typecheck and backend production compile PASS. Runtime qualification/evidence remain P14-S07. |
+| Blocking condition | No implementation blocker; qualification remains with P14-S07 |
 | Qualification owner | [P14-S07-T019](../Phase_14_Verification_Testing_and_Reconciliation/P14-S07_P06_Qualification.md#p14-s07-t019) |
 
 #### 1. Objective and scope

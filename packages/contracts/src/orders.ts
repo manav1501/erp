@@ -156,21 +156,44 @@ export const SOListRowSchema = z.strictObject({
 
 export const SOQuerySchema = listQueryBase(['ship-date', 'reference'] as const)
   .extend({
-    status: z.enum(SO_STATUSES).optional(),
+    status: z
+      .union([
+        z.enum(SO_STATUSES),
+        z
+          .array(z.enum(SO_STATUSES))
+          .min(1)
+          .max(5)
+          .refine(
+            (values) => new Set(values).size === values.length,
+            'Status filters must be distinct',
+          ),
+      ])
+      .transform((value) =>
+        SO_STATUSES.filter((status) => (Array.isArray(value) ? value : [value]).includes(status)),
+      )
+      .optional(),
     customerId: IdSchema.optional(),
     warehouseId: IdSchema.optional(),
+    warehouseScope: z.literal('active').optional(),
     from: DaySchema.optional(),
     to: DaySchema.optional(),
   })
-  .strict();
+  .strict()
+  .refine(
+    (value) =>
+      !(value.warehouseId && value.warehouseScope) &&
+      (!value.from || !value.to || value.from <= value.to),
+    'Check the warehouse scope and date range',
+  );
 
 export const SOAppliedQuerySchema = z.strictObject({
   page: CountSchema.min(1),
   pageSize: z.union([z.literal(25), z.literal(50), z.literal(100)]),
   q: textSchema(100).nullable(),
-  status: z.enum(SO_STATUSES).nullable(),
+  status: z.array(z.enum(SO_STATUSES)).max(5),
   customerId: IdSchema.nullable(),
   warehouseId: IdSchema.nullable(),
+  warehouseScope: z.literal('active').nullable(),
   from: DaySchema.nullable(),
   to: DaySchema.nullable(),
   sort: z.enum(['ship-date', 'reference']),
