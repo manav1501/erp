@@ -1,5 +1,6 @@
 import { ACTION_SOURCE_TYPES, type ActionInput, type PublicAction } from '@stockroom/contracts';
 import { ObjectId } from 'mongodb';
+import { requireTransferPlan } from '../billing/billingPolicy.js';
 import { ApiProblem } from '../../http/apiResponse.js';
 import {
   acquirePostingControls,
@@ -71,8 +72,13 @@ export function postSourceAction<A extends PublicAction, Prepared>(
     action: owner.action,
     prepare: async (context, descriptor) => {
       await acquirePostingControls(context, controls[owner.action]);
-      if (owner.action.startsWith('transfer.') && context.workspace.plan !== 'pro')
-        throw new ApiProblem(403, 'PLAN_REQUIRED', 'Transfers require Pro.');
+      if (owner.action.startsWith('transfer.'))
+        await requireTransferPlan(
+          context.db,
+          context.workspace,
+          context.session,
+          context.remaining,
+        );
       if (requiresLock.has(owner.action) && !context.workspace.currencyLock)
         throw new ApiProblem(503, 'DATA_INTEGRITY', 'The predecessor currency lock is missing.');
       return owner.prepare(context, descriptor.input, descriptor);

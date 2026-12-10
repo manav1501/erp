@@ -20,10 +20,10 @@ Read [AGENTS](../../../AGENTS.md), [protocol](../AGENT_PROTOCOL.md), [phase](00_
 | --- | --- | --- | --- |
 | [P08-S01-T001](#p08-s01-t001) | Establish actual Pro, location and stock-platform readiness | DONE | [P14-S09-T001](../Phase_14_Verification_Testing_and_Reconciliation/P14-S09_P08_Qualification.md#p14-s09-t001) |
 | [P08-S01-T002](#p08-s01-t002) | Reconcile the dispatch-review guarantee in its owning contracts | DONE | [P14-S09-T002](../Phase_14_Verification_Testing_and_Reconciliation/P14-S09_P08_Qualification.md#p14-s09-t002) |
-| [P08-S01-T003](#p08-s01-t003) | Implement guarded manual Transfer Draft create and replacement | IN PROGRESS | [P14-S09-T003](../Phase_14_Verification_Testing_and_Reconciliation/P14-S09_P08_Qualification.md#p14-s09-t003) |
+| [P08-S01-T003](#p08-s01-t003) | Implement guarded manual Transfer Draft create and replacement | DONE | [P14-S09-T003](../Phase_14_Verification_Testing_and_Reconciliation/P14-S09_P08_Qualification.md#p14-s09-t003) |
 | [P08-S01-T004](#p08-s01-t004) | Deliver manual Draft forms and bounded transfer list/detail | NOT STARTED | [P14-S09-T004](../Phase_14_Verification_Testing_and_Reconciliation/P14-S09_P08_Qualification.md#p14-s09-t004) |
 | [P08-S01-T005](#p08-s01-t005) | Deliver Draft-only cancellation and exact own source retention | NOT STARTED | [P14-S09-T005](../Phase_14_Verification_Testing_and_Reconciliation/P14-S09_P08_Qualification.md#p14-s09-t005) |
-| [P08-S01-T006](#p08-s01-t006) | Implement atomic full source dispatch and unavailable transit | NOT STARTED | [P14-S09-T006](../Phase_14_Verification_Testing_and_Reconciliation/P14-S09_P08_Qualification.md#p14-s09-t006) |
+| [P08-S01-T006](#p08-s01-t006) | Implement atomic full source dispatch and unavailable transit | DONE | [P14-S09-T006](../Phase_14_Verification_Testing_and_Reconciliation/P14-S09_P08_Qualification.md#p14-s09-t006) |
 | [P08-S01-T007](#p08-s01-t007) | Deliver complete dispatch review and actual In Transit feedback | NOT STARTED | [P14-S09-T007](../Phase_14_Verification_Testing_and_Reconciliation/P14-S09_P08_Qualification.md#p14-s09-t007) |
 | [P08-S01-T008](#p08-s01-t008) | Qualify canonical plan, unfinished work and master dependencies | MIGRATED | [P14-S09-T008](../Phase_14_Verification_Testing_and_Reconciliation/P14-S09_P08_Qualification.md#p14-s09-t008) |
 | [P08-S01-T009](#p08-s01-t009) | Prove full dispatch faults, stock floors and source races | MIGRATED | [P14-S09-T009](../Phase_14_Verification_Testing_and_Reconciliation/P14-S09_P08_Qualification.md#p14-s09-t009) |
@@ -197,16 +197,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 **Implement guarded manual Transfer Draft create and replacement**
 
-- [ ] P08-S01-T003 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P08-S01-T003 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | IN PROGRESS |
+| Task status | DONE |
 | Active implementer/owner | Codex |
 | Branch/worktree/change context | codex/p08-inter-warehouse-transfers; isolated attached worktree |
-| Execution/evidence | Strict Transfer create/replacement/detail/row/query and receipt contracts added; model indexes attach to the collection schema. Draft services and consumers remain to implement. Qualification remains P14-S09. |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Execution/evidence | Guarded canonical Draft/read/source posting services implement exact stock, identity, plan and accepted-operation contracts. Workspace typecheck, production build and changed-source lint PASS; runtime qualification remains P14-S09. |
+| Blocking condition | No implementation blocker; qualification remains P14-S09 |
 | Qualification owner | [P14-S09-T003](../Phase_14_Verification_Testing_and_Reconciliation/P14-S09_P08_Qualification.md#p14-s09-t003) |
 
 #### 1. Objective and scope
@@ -441,16 +441,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 **Implement atomic full source dispatch and unavailable transit**
 
-- [ ] P08-S01-T006 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P08-S01-T006 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Codex |
+| Branch/worktree/change context | codex/p08-inter-warehouse-transfers; isolated attached worktree |
+| Execution/evidence | Guarded canonical Draft/read/source posting services implement exact stock, identity, plan and accepted-operation contracts. Workspace typecheck, production build and changed-source lint PASS; runtime qualification remains P14-S09. |
+| Blocking condition | No implementation blocker; qualification remains P14-S09 |
 | Qualification owner | [P14-S09-T006](../Phase_14_Verification_Testing_and_Reconciliation/P14-S09_P08_Qualification.md#p14-s09-t006) |
 
 #### 1. Objective and scope

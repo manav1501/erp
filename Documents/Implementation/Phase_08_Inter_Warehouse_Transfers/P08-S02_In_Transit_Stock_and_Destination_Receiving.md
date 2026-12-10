@@ -1,6 +1,6 @@
 # P08-S02 - In-transit stock and destination receiving
 
-> Implementation status: NOT STARTED
+> Implementation status: IN PROGRESS
 > Work mode: IMPLEMENTATION; qualification belongs to P14-S09
 > Updated: 2026-12-09 (Asia/Calcutta)
 
@@ -18,10 +18,10 @@ Read [AGENTS](../../../AGENTS.md), [protocol](../AGENT_PROTOCOL.md), [phase](00_
 
 | Task | Implementation outcome | Status / kind | P14 qualification owner |
 | --- | --- | --- | --- |
-| [P08-S02-T001](#p08-s02-t001) | Establish actual dispatch and destination-intake readiness | NOT STARTED | [P14-S09-T016](../Phase_14_Verification_Testing_and_Reconciliation/P14-S09_P08_Qualification.md#p14-s09-t016) |
-| [P08-S02-T002](#p08-s02-t002) | Integrate exact complete receipt and terminal-history contracts | NOT STARTED | [P14-S09-T017](../Phase_14_Verification_Testing_and_Reconciliation/P14-S09_P08_Qualification.md#p14-s09-t017) |
+| [P08-S02-T001](#p08-s02-t001) | Establish actual dispatch and destination-intake readiness | DONE | [P14-S09-T016](../Phase_14_Verification_Testing_and_Reconciliation/P14-S09_P08_Qualification.md#p14-s09-t016) |
+| [P08-S02-T002](#p08-s02-t002) | Integrate exact complete receipt and terminal-history contracts | DONE | [P14-S09-T017](../Phase_14_Verification_Testing_and_Reconciliation/P14-S09_P08_Qualification.md#p14-s09-t017) |
 | [P08-S02-T003](#p08-s02-t003) | Complete unavailable transit reads and fixed-destination review data | NOT STARTED | [P14-S09-T018](../Phase_14_Verification_Testing_and_Reconciliation/P14-S09_P08_Qualification.md#p14-s09-t018) |
-| [P08-S02-T004](#p08-s02-t004) | Implement atomic full destination receipt and canonical intake | NOT STARTED | [P14-S09-T019](../Phase_14_Verification_Testing_and_Reconciliation/P14-S09_P08_Qualification.md#p14-s09-t019) |
+| [P08-S02-T004](#p08-s02-t004) | Implement atomic full destination receipt and canonical intake | DONE | [P14-S09-T019](../Phase_14_Verification_Testing_and_Reconciliation/P14-S09_P08_Qualification.md#p14-s09-t019) |
 | [P08-S02-T005](#p08-s02-t005) | Deliver full destination-placement review and safe receipt consumer | NOT STARTED | [P14-S09-T020](../Phase_14_Verification_Testing_and_Reconciliation/P14-S09_P08_Qualification.md#p14-s09-t020) |
 | [P08-S02-T006](#p08-s02-t006) | Complete immutable two-leg history and current consumer integration | NOT STARTED | [P14-S09-T021](../Phase_14_Verification_Testing_and_Reconciliation/P14-S09_P08_Qualification.md#p14-s09-t021) |
 | [P08-S02-T007](#p08-s02-t007) | Prove receipt atomic faults and one-time canonical intake races | MIGRATED | [P14-S09-T022](../Phase_14_Verification_Testing_and_Reconciliation/P14-S09_P08_Qualification.md#p14-s09-t022) |
@@ -39,16 +39,16 @@ Read [AGENTS](../../../AGENTS.md), [protocol](../AGENT_PROTOCOL.md), [phase](00_
 
 **Establish actual dispatch and destination-intake readiness**
 
-- [ ] P08-S02-T001 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P08-S02-T001 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Codex |
+| Branch/worktree/change context | codex/p08-inter-warehouse-transfers; isolated attached worktree |
+| Execution/evidence | Guarded canonical Draft/read/source posting services implement exact stock, identity, plan and accepted-operation contracts. Workspace typecheck, production build and changed-source lint PASS; runtime qualification remains P14-S09. |
+| Blocking condition | No implementation blocker; qualification remains P14-S09 |
 | Qualification owner | [P14-S09-T016](../Phase_14_Verification_Testing_and_Reconciliation/P14-S09_P08_Qualification.md#p14-s09-t016) |
 
 #### 1. Objective and scope
@@ -117,16 +117,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 **Integrate exact complete receipt and terminal-history contracts**
 
-- [ ] P08-S02-T002 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P08-S02-T002 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Codex |
+| Branch/worktree/change context | codex/p08-inter-warehouse-transfers; isolated attached worktree |
+| Execution/evidence | Guarded canonical Draft/read/source posting services implement exact stock, identity, plan and accepted-operation contracts. Workspace typecheck, production build and changed-source lint PASS; runtime qualification remains P14-S09. |
+| Blocking condition | No implementation blocker; qualification remains P14-S09 |
 | Qualification owner | [P14-S09-T017](../Phase_14_Verification_Testing_and_Reconciliation/P14-S09_P08_Qualification.md#p14-s09-t017) |
 
 #### 1. Objective and scope
@@ -273,16 +273,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 **Implement atomic full destination receipt and canonical intake**
 
-- [ ] P08-S02-T004 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P08-S02-T004 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Codex |
+| Branch/worktree/change context | codex/p08-inter-warehouse-transfers; isolated attached worktree |
+| Execution/evidence | Guarded canonical Draft/read/source posting services implement exact stock, identity, plan and accepted-operation contracts. Workspace typecheck, production build and changed-source lint PASS; runtime qualification remains P14-S09. |
+| Blocking condition | No implementation blocker; qualification remains P14-S09 |
 | Qualification owner | [P14-S09-T019](../Phase_14_Verification_Testing_and_Reconciliation/P14-S09_P08_Qualification.md#p14-s09-t019) |
 
 #### 1. Objective and scope

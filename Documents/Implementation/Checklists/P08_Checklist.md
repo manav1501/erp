@@ -22,7 +22,7 @@ Completion scope: **implementation and buildability; qualification is separate i
 
 ### P08-S01-T003
 
-- [ ] [Implement guarded manual Transfer Draft create and replacement](../Phase_08_Inter_Warehouse_Transfers/P08-S01_Transfer_Drafts_Source_Allocation_and_Dispatch.md#p08-s01-t003) — IN PROGRESS
+- [x] [Implement guarded manual Transfer Draft create and replacement](../Phase_08_Inter_Warehouse_Transfers/P08-S01_Transfer_Drafts_Source_Allocation_and_Dispatch.md#p08-s01-t003) — DONE
   - Qualification: [P14-S09-T003](../Phase_14_Verification_Testing_and_Reconciliation/P14-S09_P08_Qualification.md#p14-s09-t003) (does not block implementation DONE)
 
 ### P08-S01-T004
@@ -37,7 +37,7 @@ Completion scope: **implementation and buildability; qualification is separate i
 
 ### P08-S01-T006
 
-- [ ] [Implement atomic full source dispatch and unavailable transit](../Phase_08_Inter_Warehouse_Transfers/P08-S01_Transfer_Drafts_Source_Allocation_and_Dispatch.md#p08-s01-t006) — NOT STARTED
+- [x] [Implement atomic full source dispatch and unavailable transit](../Phase_08_Inter_Warehouse_Transfers/P08-S01_Transfer_Drafts_Source_Allocation_and_Dispatch.md#p08-s01-t006) — DONE
   - Qualification: [P14-S09-T006](../Phase_14_Verification_Testing_and_Reconciliation/P14-S09_P08_Qualification.md#p14-s09-t006) (does not block implementation DONE)
 
 ### P08-S01-T007
@@ -47,16 +47,16 @@ Completion scope: **implementation and buildability; qualification is separate i
 
 ## P08-S02
 
-- [ ] P08-S02 NOT STARTED
+- [ ] P08-S02 IN PROGRESS
 
 ### P08-S02-T001
 
-- [ ] [Establish actual dispatch and destination-intake readiness](../Phase_08_Inter_Warehouse_Transfers/P08-S02_In_Transit_Stock_and_Destination_Receiving.md#p08-s02-t001) — NOT STARTED
+- [x] [Establish actual dispatch and destination-intake readiness](../Phase_08_Inter_Warehouse_Transfers/P08-S02_In_Transit_Stock_and_Destination_Receiving.md#p08-s02-t001) — DONE
   - Qualification: [P14-S09-T016](../Phase_14_Verification_Testing_and_Reconciliation/P14-S09_P08_Qualification.md#p14-s09-t016) (does not block implementation DONE)
 
 ### P08-S02-T002
 
-- [ ] [Integrate exact complete receipt and terminal-history contracts](../Phase_08_Inter_Warehouse_Transfers/P08-S02_In_Transit_Stock_and_Destination_Receiving.md#p08-s02-t002) — NOT STARTED
+- [x] [Integrate exact complete receipt and terminal-history contracts](../Phase_08_Inter_Warehouse_Transfers/P08-S02_In_Transit_Stock_and_Destination_Receiving.md#p08-s02-t002) — DONE
   - Qualification: [P14-S09-T017](../Phase_14_Verification_Testing_and_Reconciliation/P14-S09_P08_Qualification.md#p14-s09-t017) (does not block implementation DONE)
 
 ### P08-S02-T003
@@ -66,7 +66,7 @@ Completion scope: **implementation and buildability; qualification is separate i
 
 ### P08-S02-T004
 
-- [ ] [Implement atomic full destination receipt and canonical intake](../Phase_08_Inter_Warehouse_Transfers/P08-S02_In_Transit_Stock_and_Destination_Receiving.md#p08-s02-t004) — NOT STARTED
+- [x] [Implement atomic full destination receipt and canonical intake](../Phase_08_Inter_Warehouse_Transfers/P08-S02_In_Transit_Stock_and_Destination_Receiving.md#p08-s02-t004) — DONE
   - Qualification: [P14-S09-T019](../Phase_14_Verification_Testing_and_Reconciliation/P14-S09_P08_Qualification.md#p14-s09-t019) (does not block implementation DONE)
 
 ### P08-S02-T005

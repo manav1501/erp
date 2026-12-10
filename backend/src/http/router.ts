@@ -11,6 +11,8 @@ import { mountPurchasingReadRoutes } from '../modules/purchasing/purchasingReadR
 import { mountSalesReadRoutes } from '../modules/sales/salesReadRoutes.js';
 import { mountWarehouseRoutes } from '../modules/warehouses/warehouseRoutes.js';
 
+import { mountTransferRoutes } from '../modules/transfers/transferRoutes.js';
+
 const demoWrites = [
   /^\/(?:products|suppliers|customers|warehouses)(?:\/[0-9a-f]{24}(?:\/archive)?)?$/,
   /^\/warehouses\/[0-9a-f]{24}\/bins(?:\/[0-9a-f]{24}(?:\/archive)?)?$/,
@@ -80,6 +82,7 @@ export function createRouter(
     mountOperationRoutes(router, deps, accessRoutes);
     mountPurchasingReadRoutes(router, deps, accessRoutes);
     mountSalesReadRoutes(router, deps, accessRoutes);
+    mountTransferRoutes(router, deps, accessRoutes);
   }
   return router;
 }
