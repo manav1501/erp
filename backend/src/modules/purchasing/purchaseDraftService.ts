@@ -3,6 +3,7 @@ import { BSON, Long, ObjectId } from 'mongodb';
 import type { Request } from 'express';
 import { ApiProblem } from '../../http/apiResponse.js';
 import { assertRev } from '../../infrastructure/database/checkedPrimitives.js';
+import { CoreRetryableConflict } from '../../infrastructure/database/transactionRunner.js';
 import type { AccessDependencies } from '../auth/accessRoutes.js';
 import { acquireContactControl } from '../contacts/contactRepository.js';
 import { admitPartyReference } from '../contacts/contactService.js';
@@ -295,17 +296,7 @@ export function savePurchaseDraft(
         options(),
       );
       if (update.matchedCount !== 1 || update.modifiedCount !== 1)
-        throw new ApiProblem(
-          409,
-          'REVISION_CONFLICT',
-          'The purchase order changed. Reload and review.',
-          {
-            kind: 'revision',
-            target: purchaseTarget(original),
-            expectedRevision: original.revision.toString(),
-            currentRevision: original.revision.toString(),
-          },
-        );
+        throw new CoreRetryableConflict('Purchase Draft source contention');
     } else await collection.insertOne(record, options());
     return { record, changed: true, assignments };
   });

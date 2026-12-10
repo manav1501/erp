@@ -4,11 +4,11 @@
 
 Completion scope: **implementation and buildability; qualification is separate in P14**.
 
-- [ ] P05 IN PROGRESS
+- [x] P05 DONE
 
 ## P05-S01
 
-- [ ] P05-S01 IN PROGRESS
+- [x] P05-S01 DONE
 
 ### P05-S01-T001
 
@@ -42,17 +42,17 @@ Completion scope: **implementation and buildability; qualification is separate i
 
 ### P05-S01-T008
 
-- [ ] [Deliver actual purchase list, recorded detail and stable Draft forms](../Phase_05_Purchasing_and_Receiving/P05-S01_Purchase_Order_Drafts_Issue_and_Cancellation.md#p05-s01-t008) — NOT STARTED
+- [x] [Deliver actual purchase list, recorded detail and stable Draft forms](../Phase_05_Purchasing_and_Receiving/P05-S01_Purchase_Order_Drafts_Issue_and_Cancellation.md#p05-s01-t008) — DONE
   - Qualification: [P14-S06-T008](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t008) (does not block implementation DONE)
 
 ### P05-S01-T009
 
-- [ ] [Integrate real issue/cancel review, markers and outcome recovery before dispatch](../Phase_05_Purchasing_and_Receiving/P05-S01_Purchase_Order_Drafts_Issue_and_Cancellation.md#p05-s01-t009) — NOT STARTED
+- [x] [Integrate real issue/cancel review, markers and outcome recovery before dispatch](../Phase_05_Purchasing_and_Receiving/P05-S01_Purchase_Order_Drafts_Issue_and_Cancellation.md#p05-s01-t009) — DONE
   - Qualification: [P14-S06-T009](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t009) (does not block implementation DONE)
 
 ## P05-S02
 
-- [ ] P05-S02 IN PROGRESS
+- [x] P05-S02 DONE
 
 ### P05-S02-T001
 
@@ -81,21 +81,21 @@ Completion scope: **implementation and buildability; qualification is separate i
 
 ### P05-S02-T007
 
-- [ ] [Integrate populated progress/history, immutable evidence and current read consumers](../Phase_05_Purchasing_and_Receiving/P05-S02_Partial_Receipts_Bin_Placement_and_Remainder_Closure.md#p05-s02-t007) — NOT STARTED
+- [x] [Integrate populated progress/history, immutable evidence and current read consumers](../Phase_05_Purchasing_and_Receiving/P05-S02_Partial_Receipts_Bin_Placement_and_Remainder_Closure.md#p05-s02-t007) — DONE
   - Qualification: [P14-S06-T020](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t020) (does not block implementation DONE)
 
 ### P05-S02-T008
 
-- [ ] [Deliver real receiving queue, receipt history and immutable detail UI](../Phase_05_Purchasing_and_Receiving/P05-S02_Partial_Receipts_Bin_Placement_and_Remainder_Closure.md#p05-s02-t008) — NOT STARTED
+- [x] [Deliver real receiving queue, receipt history and immutable detail UI](../Phase_05_Purchasing_and_Receiving/P05-S02_Partial_Receipts_Bin_Placement_and_Remainder_Closure.md#p05-s02-t008) — DONE
   - Qualification: [P14-S06-T021](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t021) (does not block implementation DONE)
 
 ### P05-S02-T009
 
-- [ ] [Deliver deliberate arriving-now placement form and receipt review](../Phase_05_Purchasing_and_Receiving/P05-S02_Partial_Receipts_Bin_Placement_and_Remainder_Closure.md#p05-s02-t009) — NOT STARTED
+- [x] [Deliver deliberate arriving-now placement form and receipt review](../Phase_05_Purchasing_and_Receiving/P05-S02_Partial_Receipts_Bin_Placement_and_Remainder_Closure.md#p05-s02-t009) — DONE
   - Qualification: [P14-S06-T022](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t022) (does not block implementation DONE)
 
 ### P05-S02-T010
 
-- [ ] [Deliver complete reasoned remainder-closure review](../Phase_05_Purchasing_and_Receiving/P05-S02_Partial_Receipts_Bin_Placement_and_Remainder_Closure.md#p05-s02-t010) — NOT STARTED
+- [x] [Deliver complete reasoned remainder-closure review](../Phase_05_Purchasing_and_Receiving/P05-S02_Partial_Receipts_Bin_Placement_and_Remainder_Closure.md#p05-s02-t010) — DONE
   - Qualification: [P14-S06-T023](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t023) (does not block implementation DONE)
 

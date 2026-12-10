@@ -300,6 +300,7 @@ export function PostingOperationsProvider({ children }: { children: ReactNode })
       value={{
         entries: [...entries.values()],
         storageFailure: current() ? storage.failure : null,
+        recheckStorage: update,
         submit: async (
           action: PublicAction,
           sourceId: string,
@@ -342,6 +343,7 @@ export function PostingOperationsProvider({ children }: { children: ReactNode })
           // Reserve synchronously before token acquisition so two clicks cannot allocate two keys.
           record.view.state = 'unresolved';
           await dispatch(record, false);
+          return current() && record.epoch === access.epoch ? { ...record.view } : undefined;
         },
         inspect,
         replay: async (marker) => {

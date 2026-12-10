@@ -156,6 +156,12 @@ export function MovementDetailPage() {
               <dt>Source</dt>
               <dd>
                 {movement.source.reference} ({movement.source.type})
+                {movement.source.type === 'receipt' && (
+                  <>
+                    {' '}
+                    · <Link to={`/app/receipts/${movement.source.id}`}>Recorded receipt</Link>
+                  </>
+                )}
               </dd>
               <dt>Posted</dt>
               <dd>{movement.postedAt}</dd>

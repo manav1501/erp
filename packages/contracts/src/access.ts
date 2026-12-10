@@ -2,7 +2,14 @@ import { z } from 'zod';
 import { CurrencySchema, CountryCodeSchema } from './common/currency.js';
 import { ObservationSchema } from './common/pagination.js';
 import { ProblemDetailsSchema } from './common/errors.js';
-import { CountSchema, IdSchema, InstantSchema, KeySchema, RevSchema } from './common/scalars.js';
+import {
+  CountSchema,
+  IdSchema,
+  InstantSchema,
+  KeySchema,
+  QtySchema,
+  RevSchema,
+} from './common/scalars.js';
 
 function text(max: number) {
   return z.string().refine((value) => {
@@ -168,6 +175,20 @@ const blockerGroups = z
 export const AccessProblemSchema = ProblemDetailsSchema.extend({
   context: z
     .discriminatedUnion('kind', [
+      z.strictObject({
+        kind: z.literal('receipt'),
+        purchaseOrderId: IdSchema,
+        lines: z
+          .array(
+            z.strictObject({
+              purchaseOrderLineId: IdSchema,
+              remaining: QtySchema,
+              requested: QtySchema,
+            }),
+          )
+          .min(1)
+          .max(100),
+      }),
       z.strictObject({
         kind: z.literal('revision'),
         target: TargetRefSchema,

@@ -60,6 +60,12 @@ function byId(a: ObjectId, b: ObjectId) {
 function checkRevision(
   value: { revision: Long; status: string } | null,
   expected: string | undefined,
+  target: {
+    kind: 'product' | 'warehouse' | 'bin';
+    id: string;
+    reference: string;
+    parentId: string | null;
+  },
 ): void {
   if (
     !value ||
@@ -70,6 +76,16 @@ function checkRevision(
       409,
       'MASTER_CHANGED',
       'A selected stock master changed. Review it again.',
+      value && expected !== undefined && value.revision.toString() !== expected
+        ? {
+            kind: 'revision',
+            target,
+            expectedRevision: expected,
+            currentRevision: value.revision.toString(),
+          }
+        : value
+          ? { kind: 'state', target, currentStatus: value.status, allowedActions: [] }
+          : null,
     );
 }
 function distinctIds(values: ObjectId[]): ObjectId[] {
@@ -93,7 +109,12 @@ export async function admitStockTuples(
       timeoutMS: context.remaining(),
     });
     for (const selection of selections.filter((value) => value.productId.equals(id)))
-      checkRevision(row, selection.productRevision);
+      checkRevision(row, selection.productRevision, {
+        kind: 'product',
+        id: id.toHexString(),
+        reference: row?.sku ?? id.toHexString(),
+        parentId: null,
+      });
     products.set(id.toHexString(), row!);
   }
   await afterProducts?.();
@@ -103,7 +124,12 @@ export async function admitStockTuples(
       timeoutMS: context.remaining(),
     });
     for (const selection of selections.filter((value) => value.warehouseId.equals(id)))
-      checkRevision(row, selection.warehouseRevision);
+      checkRevision(row, selection.warehouseRevision, {
+        kind: 'warehouse',
+        id: id.toHexString(),
+        reference: row?.code ?? id.toHexString(),
+        parentId: null,
+      });
     warehouses.set(id.toHexString(), row!);
   }
   for (const id of distinctIds(selections.map((selection) => selection.binId))) {
@@ -118,7 +144,13 @@ export async function admitStockTuples(
       { session: context.session, timeoutMS: context.remaining() },
       parent,
     );
-    for (const selection of matches) checkRevision(row, selection.binRevision);
+    for (const selection of matches)
+      checkRevision(row, selection.binRevision, {
+        kind: 'bin',
+        id: id.toHexString(),
+        reference: row?.code ?? id.toHexString(),
+        parentId: parent.toHexString(),
+      });
     if (!row?.warehouseId.equals(parent))
       throw new ApiProblem(
         422,

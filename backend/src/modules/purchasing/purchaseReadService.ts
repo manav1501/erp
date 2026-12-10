@@ -130,15 +130,18 @@ export function listPurchasePage(
     const collection = purchaseOrders(deps.db);
     const direction = applied.order === 'asc' ? 1 : -1;
     const totalRows = await collection.countDocuments(filter, { session, timeoutMS: remaining() });
-    const page = await collection
-      .find(filter, { session, timeoutMS: remaining() })
-      .sort({
-        [applied.sort === 'reference' ? 'reference' : 'expectedDate']: direction,
-        _id: direction,
-      })
-      .skip((applied.page - 1) * applied.pageSize)
-      .limit(applied.pageSize)
-      .toArray();
+    const page =
+      (applied.page - 1) * applied.pageSize >= totalRows
+        ? []
+        : await collection
+            .find(filter, { session, timeoutMS: remaining() })
+            .sort({
+              [applied.sort === 'reference' ? 'reference' : 'expectedDate']: direction,
+              _id: direction,
+            })
+            .skip((applied.page - 1) * applied.pageSize)
+            .limit(applied.pageSize)
+            .toArray();
     return { rows: page.map(projectPORow), totalRows };
   });
 }
@@ -174,12 +177,15 @@ export function listReceiptHistory(
       );
     const collection = receipts(deps.db);
     const totalRows = await collection.countDocuments(filter, { session, timeoutMS: remaining() });
-    const page = await collection
-      .find(filter, { session, timeoutMS: remaining() })
-      .sort({ postedAt: -1, _id: -1 })
-      .skip((applied.page - 1) * applied.pageSize)
-      .limit(applied.pageSize)
-      .toArray();
+    const page =
+      (applied.page - 1) * applied.pageSize >= totalRows
+        ? []
+        : await collection
+            .find(filter, { session, timeoutMS: remaining() })
+            .sort({ postedAt: -1, _id: -1 })
+            .skip((applied.page - 1) * applied.pageSize)
+            .limit(applied.pageSize)
+            .toArray();
     return { rows: page.map(projectReceiptRow), totalRows };
   });
 }

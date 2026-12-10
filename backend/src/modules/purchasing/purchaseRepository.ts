@@ -1,6 +1,6 @@
 import type { Currency, PO, POListRow, PostedReceiptRow, Receipt } from '@stockroom/contracts';
 import { POSchema, ReceiptSchema } from '@stockroom/contracts';
-import type { Long} from 'mongodb';
+import type { Long } from 'mongodb';
 import { ObjectId, type Db, type ClientSession, type Document } from 'mongodb';
 import { ApiProblem } from '../../http/apiResponse.js';
 import { toMinorNumber } from '../../domain/money.js';

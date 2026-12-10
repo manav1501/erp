@@ -83,7 +83,11 @@ function createBook(
   return resolveAddressBook(args);
 }
 
-export async function createSupplier(deps: AccessDependencies, req: Request, input: SupplierCreate) {
+export async function createSupplier(
+  deps: AccessDependencies,
+  req: Request,
+  input: SupplierCreate,
+) {
   return masterMutation(deps, req, undefined, async ({ workspace, actor, session, remaining }) => {
     const book = createBook(input.addresses, input.primaryAddressRef);
     const now = new Date(deps.now());
@@ -118,7 +122,11 @@ export async function createSupplier(deps: AccessDependencies, req: Request, inp
   });
 }
 
-export async function createCustomer(deps: AccessDependencies, req: Request, input: CustomerCreate) {
+export async function createCustomer(
+  deps: AccessDependencies,
+  req: Request,
+  input: CustomerCreate,
+) {
   return masterMutation(deps, req, undefined, async ({ workspace, actor, session, remaining }) => {
     const book = createBook(
       input.addresses,
@@ -194,7 +202,11 @@ function patchContactCore(
             if (patch.primaryAddressRef !== undefined) {
               args.primaryAddressRef = patch.primaryAddressRef;
             }
-            if (family === 'customer' && 'defaultShippingAddressRef' in patch && patch.defaultShippingAddressRef !== undefined) {
+            if (
+              family === 'customer' &&
+              'defaultShippingAddressRef' in patch &&
+              patch.defaultShippingAddressRef !== undefined
+            ) {
               args.shippingAddressRef = patch.defaultShippingAddressRef;
             }
             return args;
@@ -221,24 +233,44 @@ function patchContactCore(
         const addressId = patch.primaryAddressRef.addressId;
         const match = addresses.find((row) => row.addressId.toHexString() === addressId);
         if (!match) {
-          throw new ApiProblem(422, 'RELATIONSHIP_INVALID', 'The selected address is not in this book.');
+          throw new ApiProblem(
+            422,
+            'RELATIONSHIP_INVALID',
+            'The selected address is not in this book.',
+          );
         }
         primaryAddressId = match.addressId;
       } else {
-        throw new ApiProblem(422, 'RELATIONSHIP_INVALID', 'New address keys require an addresses array.');
+        throw new ApiProblem(
+          422,
+          'RELATIONSHIP_INVALID',
+          'New address keys require an addresses array.',
+        );
       }
     }
-    if (family === 'customer' && 'defaultShippingAddressRef' in patch && patch.defaultShippingAddressRef !== undefined) {
+    if (
+      family === 'customer' &&
+      'defaultShippingAddressRef' in patch &&
+      patch.defaultShippingAddressRef !== undefined
+    ) {
       const ref = patch.defaultShippingAddressRef;
       if (ref === null) defaultShippingAddressId = null;
       else if (ref.kind === 'existing') {
         const match = addresses.find((row) => row.addressId.toHexString() === ref.addressId);
         if (!match) {
-          throw new ApiProblem(422, 'RELATIONSHIP_INVALID', 'The selected address is not in this book.');
+          throw new ApiProblem(
+            422,
+            'RELATIONSHIP_INVALID',
+            'The selected address is not in this book.',
+          );
         }
         defaultShippingAddressId = match.addressId;
       } else {
-        throw new ApiProblem(422, 'RELATIONSHIP_INVALID', 'New address keys require an addresses array.');
+        throw new ApiProblem(
+          422,
+          'RELATIONSHIP_INVALID',
+          'New address keys require an addresses array.',
+        );
       }
     }
   }
@@ -279,7 +311,12 @@ export async function patchSupplier(
       updatedBy: actor,
     };
     const result = await suppliers(deps.db).updateOne(
-      { _id: contact._id, workspaceId: workspace._id, revision: contact.revision, status: 'active' },
+      {
+        _id: contact._id,
+        workspaceId: workspace._id,
+        revision: contact.revision,
+        status: 'active',
+      },
       { $set: update },
       { session, timeoutMS: remaining() },
     );
@@ -324,7 +361,12 @@ export async function patchCustomer(
       updatedBy: actor,
     };
     const result = await customers(deps.db).updateOne(
-      { _id: contact._id, workspaceId: workspace._id, revision: contact.revision, status: 'active' },
+      {
+        _id: contact._id,
+        workspaceId: workspace._id,
+        revision: contact.revision,
+        status: 'active',
+      },
       { $set: update },
       { session, timeoutMS: remaining() },
     );
@@ -367,7 +409,12 @@ async function archiveContact(
     };
     const collection = family === 'supplier' ? suppliers(deps.db) : customers(deps.db);
     const result = await collection.updateOne(
-      { _id: contact._id, workspaceId: workspace._id, revision: contact.revision, status: 'active' },
+      {
+        _id: contact._id,
+        workspaceId: workspace._id,
+        revision: contact.revision,
+        status: 'active',
+      },
       { $set: update },
       { session, timeoutMS: remaining() },
     );
@@ -461,7 +508,17 @@ export async function admitPartyReference(
   }
   if (selection.mode === 'select') {
     if (contact.revision.toString() !== selection.expectedRevision) {
-      throw new ApiProblem(409, 'MASTER_CHANGED', 'The selected contact changed. Review it again.');
+      throw new ApiProblem(
+        409,
+        'MASTER_CHANGED',
+        'The selected contact changed. Review it again.',
+        {
+          kind: 'revision',
+          target: contactRef(family, contact),
+          expectedRevision: selection.expectedRevision,
+          currentRevision: contact.revision.toString(),
+        },
+      );
     }
     if (selection.addressId) {
       const match = contact.addresses.find(

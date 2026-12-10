@@ -1,8 +1,8 @@
 # P05 - Purchasing and Receiving
 
-> Implementation status: IN PROGRESS
+> Implementation status: DONE
 > Completion scope: IMPLEMENTATION
-> Updated: 2026-12-09 (Asia/Calcutta)
+> Updated: 2026-12-10 (Asia/Calcutta)
 
 ## 1. Phase purpose, outcomes and scope
 
@@ -20,8 +20,8 @@ Inspect actual upstream implementation and consumed interfaces before selecting 
 
 | Sprint | Active implementation tasks | Implementation status |
 | --- | --- | --- |
-| [P05-S01](P05-S01_Purchase_Order_Drafts_Issue_and_Cancellation.md) | 8 | IN PROGRESS |
-| [P05-S02](P05-S02_Partial_Receipts_Bin_Placement_and_Remainder_Closure.md) | 9 | IN PROGRESS |
+| [P05-S01](P05-S01_Purchase_Order_Drafts_Issue_and_Cancellation.md) | 8 | DONE |
+| [P05-S02](P05-S02_Partial_Receipts_Bin_Placement_and_Remainder_Closure.md) | 9 | DONE |
 
 ## 9. Phase implementation completion
 
@@ -51,3 +51,5 @@ Record implemented capabilities, real implementation blockers and the exact next
 <a id="10-planned-deliverables-and-acceptance-references"></a>
 <a id="11-risks-decisions-blockers-and-scope-changes"></a>
 <a id="12-downstream-handoff-and-record-updates"></a>
+
+Implementation completion (2026-12-10): all 17 active tasks are complete and buildable. Delivered valid non-keyed Drafts, keyed issue/cancel/partial-or-final receipt/whole remainder closure, coherent scoped reads, actual purchasing/receiving screens, immutable snapshot reviews, explicit placements, shared posting recovery and affected context/history links. Existing storage definitions and transaction/master/UI infrastructure were reused. Typecheck, production build and changed-source lint PASS; Vite retains a non-blocking bundle warning. No schema apply, seed/reset, stock posting, suite, browser/AT or evidence execution occurred. Qualification remains P14-S06.

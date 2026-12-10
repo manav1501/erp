@@ -11,7 +11,12 @@ export function PostingOutcomes() {
   return (
     <>
       {operations.storageFailure && (
-        <p role="alert">{operations.storageFailure} Existing results can still be inspected.</p>
+        <p role="alert">
+          {operations.storageFailure} Existing results can still be inspected.{' '}
+          <button type="button" onClick={operations.recheckStorage}>
+            Retry recovery storage
+          </button>
+        </p>
       )}
       {operations.entries.map((entry) => (
         <section
@@ -77,6 +82,16 @@ export function PostingOutcomes() {
               <p>
                 Accepted {entry.accepted?.acceptedAt} · {entry.accepted?.source.reference}
               </p>
+              {entry.accepted?.source.type === 'purchaseOrder' && (
+                <Link to={`/app/purchase-orders/${entry.accepted.source.id}`}>
+                  Inspect current purchase order
+                </Link>
+              )}
+              {entry.accepted?.result.receiptId && (
+                <Link to={`/app/receipts/${entry.accepted.result.receiptId}`}>
+                  Inspect accepted receipt
+                </Link>
+              )}
               {entry.refresh === 'reading' && <p role="status">Refreshing current records…</p>}
               {entry.refresh === 'failed' && (
                 <p role="alert">

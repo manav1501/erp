@@ -1,10 +1,24 @@
 # Stockroom Session Handoff
 
 > Updated: 2026-12-10 (Asia/Calcutta)
-> Scope: P05 implementation in progress; qualification/release OPEN in P14
+> Scope: P00–P05 implementation complete; qualification/release OPEN in P14
 
-P00–P04 are integrated on main e36ec65 in C:/Users/PC/.codex/worktrees/phase-integration/ERP. Active branch codex/p05-purchasing-receiving is attached at C:/Users/PC/.codex/worktrees/p05-purchasing-receiving/ERP. The original D:/POC/ERP remains on the migration branch with unrelated staged P08/P09 plans/helper and untracked P10 plan preserved.
+## Integration and preserved work
 
-Phase 5 backend now provides complete purchase/receipt contracts and mappings, non-keyed valid Draft create/replacement, keyed issue/cancel/partial-or-final receipt/remainder closure using Phase 4's accepted-operation coordinator, scoped PO/receipt details and receiving/history queues. Canonical incoming projection is shared with inventory. Existing model-owned storage validators, master controls, transaction runner and stock primitives are reused. Contracts build and API typecheck PASS; suites and real transaction evidence remain P14-S06. No schema apply, seed/reset or stock action was executed.
+P00–P04 are integrated on main e36ec65 in C:/Users/PC/.codex/worktrees/phase-integration/ERP. Phase 5 completion branch codex/p05-purchasing-receiving is attached at C:/Users/PC/.codex/worktrees/p05-purchasing-receiving/ERP. Backend slice 2637a72 and the UI completion slice implement all 17 active Phase 5 tasks. The original D:/POC/ERP remains on codex/p14-qualification-split with staged P08/P09 plans and ops/local/close-phase-records.mjs plus the untracked P10 plan preserved. All phase branches remain.
 
-Next: finish P05-S01-T008/T009 and P05-S02-T007–T010 application screens, immutable snapshot forms, reviews and posting recovery. Run workspace typecheck/build and targeted lint; update remaining source statuses and generate/check progress (Errors: 0). Commit coherent slices and merge completed Phase 5 locally to main, preserving branches. No deployment, push or PR.
+## Completed implementation
+
+Backend: complete D30 purchase/receipt contracts and typed mappings; valid non-keyed Draft create/complete replacement with stable lines, retained snapshots, exact money, unit/currency/master controls and unchanged-save semantics; keyed issue, whole unreceived cancellation, atomic partial/final receipts and complete reasoned remainder closure through the Phase 4 coordinator. Receipt placement/balance/movement/source/accepted facts commit together. Existing model-owned validators/indexes were retained. Coherent scoped lists/details provide the default receiving queue, explicit immutable history, repeated status filters, active warehouse scopes, safe pagination and workspace-local posted-date boundaries. Inventory reuses purchasing's canonical incoming projection.
+
+Client: PO list/detail/create/edit, receiving queue, posted receipt history/detail, explicit arriving-now/bin-placement form and complete issue/cancel/closure/receipt reviews. Forms retain dirty input/original revisions and require deliberate reload/reselection. Shared non-keyed saves and keyed marker/recovery providers own outcomes above screens; acceptance precedes refresh and historical accepted summaries never replace current PO data. Added receipt conflict decoding, minimal storage retry, current/accepted result links and affected supplier/warehouse/movement/archive context links. Existing form, table, selection, tokens and navigation guards were reused; no competing posting store/engine or new public opening/execute endpoint.
+
+## Compile/build checks and pending qualification
+
+Workspace pnpm typecheck and pnpm build PASS. Targeted ESLint over every changed source file PASS. The final frontend cache-consumer/feedback changes also passed targeted lint and production frontend build. Vite reports a non-blocking main chunk warning (approximately 733 kB minified). Progress generation/check reports Errors: 0. Reviews of stale edits, snapshots, quantity/placement bounds, source races, replay, marker/access retirement and timezone/pagination paths were code inspection only, not runtime qualification.
+
+No schema apply, seed/reset, stock posting, test suite, browser/AT qualification, evidence collection, deployment, remote push or PR occurred. P14-S06 retains receiving/closure contention, rollback, replay/conflicting keys, master/archive/currency races, exact money/history, marker failures, uncertain delivery, isolation, accessibility and workload proof. Historical check results retain their original scope; no new qualification PASS is claimed.
+
+## Exact next action
+
+Merge the completed P05 branch locally into main with a merge commit, preserve the phase branch and update this integration context. Next implementation owner, when assigned: P06-S01-T001 in Phase_06_Sales_Orders_and_Reservations/P06-S01_Sales_Order_Drafts_and_Confirmation.md. Reuse the typed source posting adapter, stock/reservation primitives, purchase source contracts and shared form/posting lifetimes. Qualification remains P14.

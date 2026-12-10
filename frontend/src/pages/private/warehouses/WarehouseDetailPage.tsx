@@ -87,6 +87,11 @@ export function WarehouseDetailPage() {
         <dd>{row.status}</dd>
       </dl>
       <BinsList warehouseId={row.id} />
+      <p>
+        <Link to={`/app/purchase-orders?warehouseId=${row.id}`}>Related purchase orders</Link> ·{' '}
+        <Link to={`/app/receipts?warehouseId=${row.id}`}>Receiving queue</Link> ·{' '}
+        <Link to={`/app/receipts?view=history&warehouseId=${row.id}`}>Posted receipt history</Link>
+      </p>
       <StockContextSection
         warehouseId={row.id}
         emptySetupHint="No active products or stock balances in this warehouse yet."

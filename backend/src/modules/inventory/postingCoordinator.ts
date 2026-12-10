@@ -124,6 +124,28 @@ async function matchingEvidence(
   return record;
 }
 class ReplayObserved extends Error {}
+async function alreadyPostedContext(context: PostingAttempt, frozen: FrozenPosting) {
+  if (frozen.action === 'opening.post') return null;
+  const kind = ACTION_SOURCE_TYPES[frozen.action];
+  const row = await context.db
+    .collection<{ _id: ObjectId; status: string; reference: string }>(SOURCE_COLLECTIONS[kind])
+    .findOne(
+      { _id: new ObjectId(frozen.sourceId), workspaceId: context.workspaceId },
+      {
+        session: context.session,
+        timeoutMS: context.remaining(),
+        projection: { _id: 1, status: 1, reference: 1 },
+      },
+    );
+  if (!row || typeof row.status !== 'string' || !row.status.length || row.status.length > 24)
+    throw new ApiProblem(503, 'DATA_INTEGRITY', 'The accepted source context is inconsistent.');
+  return {
+    kind: 'state',
+    target: { kind, id: row._id.toHexString(), reference: row.reference, parentId: null },
+    currentStatus: row.status,
+    allowedActions: [],
+  };
+}
 
 /** Bounded current-attempt relations; required history cannot be replaced by a claimed result ID. */
 async function validateRequiredEffects(
@@ -207,29 +229,27 @@ async function validateRequiredEffects(
   )
     fail();
   if (physicalRule && result.movementIds.length) {
-    const count = await context.db
-      .collection('stock_movements')
-      .countDocuments(
-        {
-          workspaceId: context.workspaceId,
-          _id: { $in: result.movementIds },
-          operationId: frozen.operationId,
-          type: physicalRule.type,
-          leg: physicalRule.leg,
-          'source.type': physicalRule.sourceType,
-          'source.id': physicalRule.sourceId,
-          createdAt: context.now,
-          postedAt: context.now,
-          createdBy: context.actor,
-          quantityDelta:
-            physicalRule.positive === null
-              ? { $ne: Long.ZERO }
-              : physicalRule.positive
-                ? { $gt: Long.ZERO }
-                : { $lt: Long.ZERO },
-        },
-        read(),
-      );
+    const count = await context.db.collection('stock_movements').countDocuments(
+      {
+        workspaceId: context.workspaceId,
+        _id: { $in: result.movementIds },
+        operationId: frozen.operationId,
+        type: physicalRule.type,
+        leg: physicalRule.leg,
+        'source.type': physicalRule.sourceType,
+        'source.id': physicalRule.sourceId,
+        createdAt: context.now,
+        postedAt: context.now,
+        createdBy: context.actor,
+        quantityDelta:
+          physicalRule.positive === null
+            ? { $ne: Long.ZERO }
+            : physicalRule.positive
+              ? { $gt: Long.ZERO }
+              : { $lt: Long.ZERO },
+      },
+      read(),
+    );
     if (count !== result.movementIds.length) fail();
   }
   for (const [collection, id, parent] of [
@@ -238,20 +258,18 @@ async function validateRequiredEffects(
   ] as const) {
     if (
       id &&
-      !(await context.db
-        .collection(collection)
-        .findOne(
-          {
-            _id: id,
-            workspaceId: context.workspaceId,
-            operationId: frozen.operationId,
-            [parent]: record.source.id,
-            postedAt: context.now,
-            createdAt: context.now,
-            createdBy: context.actor,
-          },
-          { ...read(), projection: { _id: 1 } },
-        ))
+      !(await context.db.collection(collection).findOne(
+        {
+          _id: id,
+          workspaceId: context.workspaceId,
+          operationId: frozen.operationId,
+          [parent]: record.source.id,
+          postedAt: context.now,
+          createdAt: context.now,
+          createdBy: context.actor,
+        },
+        { ...read(), projection: { _id: 1 } },
+      ))
     )
       fail();
   }
@@ -264,44 +282,40 @@ async function validateRequiredEffects(
     } as const;
     if (
       !frozen.action.startsWith('sales.') ||
-      !(await context.db
-        .collection('sales_order_events')
-        .findOne(
-          {
-            _id: result.salesOrderEventId,
-            workspaceId: context.workspaceId,
-            salesOrderId: record.source.id,
-            sourceRevision: result.sourceRevision,
-            operationId: frozen.operationId,
-            eventType: eventType[frozen.action as keyof typeof eventType],
-            createdAt: context.now,
-            createdBy: context.actor,
-          },
-          { ...read(), projection: { _id: 1 } },
-        ))
+      !(await context.db.collection('sales_order_events').findOne(
+        {
+          _id: result.salesOrderEventId,
+          workspaceId: context.workspaceId,
+          salesOrderId: record.source.id,
+          sourceRevision: result.sourceRevision,
+          operationId: frozen.operationId,
+          eventType: eventType[frozen.action as keyof typeof eventType],
+          createdAt: context.now,
+          createdBy: context.actor,
+        },
+        { ...read(), projection: { _id: 1 } },
+      ))
     )
       fail();
   }
   if (result.reservationIds.length) {
     if (!frozen.action.startsWith('sales.')) fail();
-    const count = await context.db
-      .collection('reservations')
-      .countDocuments(
-        {
-          workspaceId: context.workspaceId,
-          _id: { $in: result.reservationIds },
-          salesOrderId: record.source.id,
-          ...(frozen.action === 'sales.confirm'
-            ? { confirmationOperationId: frozen.operationId, status: 'active' }
-            : frozen.action === 'sales.ship' || frozen.action === 'sales.cancel'
-              ? {
-                  'terminal.operationId': frozen.operationId,
-                  status: frozen.action === 'sales.ship' ? 'consumed' : 'released',
-                }
-              : {}),
-        },
-        read(),
-      );
+    const count = await context.db.collection('reservations').countDocuments(
+      {
+        workspaceId: context.workspaceId,
+        _id: { $in: result.reservationIds },
+        salesOrderId: record.source.id,
+        ...(frozen.action === 'sales.confirm'
+          ? { confirmationOperationId: frozen.operationId, status: 'active' }
+          : frozen.action === 'sales.ship' || frozen.action === 'sales.cancel'
+            ? {
+                'terminal.operationId': frozen.operationId,
+                status: frozen.action === 'sales.ship' ? 'consumed' : 'released',
+              }
+            : {}),
+      },
+      read(),
+    );
     if (count !== result.reservationIds.length) fail();
   }
 }
@@ -369,7 +383,12 @@ export async function executePosting<A extends Action, Prepared>(
           { session, timeoutMS: remaining() },
         );
         if (terminal)
-          throw new ApiProblem(409, 'ALREADY_POSTED', 'This source action was already accepted.');
+          throw new ApiProblem(
+            409,
+            'ALREADY_POSTED',
+            'This source action was already accepted. Inspect its current source.',
+            await alreadyPostedContext(context, frozen),
+          );
       }
       const prepared = await adapter.prepare(context, frozen);
       const effect = await adapter.apply(context, frozen, prepared);
@@ -446,7 +465,12 @@ export async function executePosting<A extends Action, Prepared>(
             409,
             'ALREADY_POSTED',
             'This source action was already accepted.',
-            null,
+            await observePosting(
+              authority,
+              (context) => alreadyPostedContext(context, frozen),
+              2_000,
+              deadlineAt,
+            ),
             'rolledBack',
           );
         throw new ApiProblem(
