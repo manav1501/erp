@@ -1,5 +1,8 @@
 # 36 - Monitoring, Backup and Recovery
 
+**Qualification routing (DEC-023, 2026-12-09):** P00–P13 own implementation; all test authoring/execution, evidence, accessibility/AT qualification and formal reconciliation now belong to [P14](Implementation/Phase_14_Verification_Testing_and_Reconciliation/00_Phase_Plan.md). Earlier phase labels in procedure/traceability tables identify source context and route through the [migration index](Implementation/Phase_14_Verification_Testing_and_Reconciliation/MIGRATION_INDEX.md). They do not gate implementation completion. Product requirements and independent proof obligations are unchanged.
+
+
 > Project: Stockroom - Inventory & Warehouse ERP  
 > Document version: 1.0.0  
 > Date and operational-source review: 2026-12-03 (Asia/Calcutta)  
@@ -589,4 +592,3 @@ Execution binds to the planned [P13 phase](Implementation/Phase_13_Deployment_an
 A recovery/cutover completion gate requires valid target/artifact provenance, compatible schema, full reconciliation, authorized security state, lost-tail resolution, single-writer service qualification and recorded actual results. A restore command's success, responsive health route, matched total stock or owner login alone cannot satisfy it.
 
 At this documentation stage, the file is complete after content/path/consistency review. Monitoring, backups and recovery remain planned until executable implementation and applicable checks are actually verified. This request creates no implementation records, backup set, credential, source/configuration change or operational action.
-

@@ -1,5 +1,8 @@
 # 04 - Project Structure
 
+**Qualification routing (DEC-023, 2026-12-09):** P00–P13 own implementation; all test authoring/execution, evidence, accessibility/AT qualification and formal reconciliation now belong to [P14](Implementation/Phase_14_Verification_Testing_and_Reconciliation/00_Phase_Plan.md). Earlier phase labels in procedure/traceability tables identify source context and route through the [migration index](Implementation/Phase_14_Verification_Testing_and_Reconciliation/MIGRATION_INDEX.md). They do not gate implementation completion. Product requirements and independent proof obligations are unchanged.
+
+
 > Project: Stockroom - Inventory & Warehouse ERP\
 > Document version: 1.0.0\
 > Date: 2026-12-02 (Asia/Calcutta)\

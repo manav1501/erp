@@ -1,5 +1,7 @@
 # Stockroom Implementation Evidence Guide
 
+**Current owner (DEC-023):** Formal evidence is collected in P14. New runs use `Evidence/P14/<P14-task>/<UTC>-rNN/`. Explicitly mapped legacy check evidence retains its source task path and original context; do not fabricate new dates or copy aggregate proof as per-task acceptance. See [migration index](../Phase_14_Verification_Testing_and_Reconciliation/MIGRATION_INDEX.md). No evidence is required to close P00–P13 implementation tasks.
+
 > Project: Stockroom - Inventory & Warehouse ERP\
 > Document version: 1.0.0\
 > Date: 2026-12-03 (Asia/Calcutta)\

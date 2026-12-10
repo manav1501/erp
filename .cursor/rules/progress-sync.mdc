@@ -1,44 +1,16 @@
 ---
-description: Update every progress record after each task, VERIFY, exit or blocker change under Documents/Implementation, and keep PROGRESS checkboxes generated from the owning records
+description: Track implementation and qualification separately; regenerate progress from canonical records
 alwaysApply: true
 ---
 
-# Progress sync after every task change (every agent)
+# Progress synchronization
 
-Applies to every agent in this repository, including subagents. Mirrors `AGENTS.md` §10 step 4 and `Documents/Implementation/AGENT_PROTOCOL.md` §10 and §10.1.
+P00–P13 canonical tasks use Work type IMPLEMENTATION; DONE requires complete buildable implementation and consumers. Pending P14 qualification does not prevent completion. Source Work type MIGRATED entries preserve old anchors and are excluded from active counts.
 
-The user asked that progress records always be updated when a task finishes. This rule is that explicit request. It overrides the exclusion of HANDOFF/PROGRESS updates in `development-first.mdc` for progress records only. It does not require running test suites that development-first defers.
+On implementation status changes, update the task status/checkbox, sprint/phase implementation headers and sprint summary, a brief PROGRESS active-work note and HANDOFF next action. Record material implementation blockers/contract changes in existing owners. Run `node ops/progress/progress-sync.mjs --write`, then `--check`; require Errors: 0 before reporting completion. Do not manually edit generated totals or Checklists.
 
-## When it applies
+P14 canonical tasks use Work type QUALIFICATION. DONE requires all required checks PASS with valid per-task timestamped evidence. Keep FAIL/NOT RUN visible. New evidence uses Evidence/P14/<P14-task>/<UTC>-rNN/. Only explicitly mapped legacy checks may reuse their original source task's evidence; aggregate runs do not substitute for required assertions.
 
-Any change to a task's status, checkbox, acceptance or VERIFY result, evidence link, sprint or phase exit result, blocker, or traceability binding. This includes completing, reopening, partially verifying or blocking a task, including during ordinary development work.
+P14 owns full AC/VERIFY, D37, release-gate and evidence reconciliation. Brief development status updates are not that qualification work. Migration coverage and cross-phase source links are validated by ops/progress/progress-model.mjs. `--audit-migration` additionally verifies the initial moved rows/results and is for auditing this migration, not ordinary future qualification updates.
 
-## Same-change updates
-
-Make these in the same working session as the task change, and commit them with that task (`task-wise-commits.mdc`):
-
-1. Owning sprint file `Documents/Implementation/Phase_XX_*/PXX-SYY_*.md`: the task block's `Task status`, `Required verification`, `Execution/evidence`, and the `- [ ]` / `- [x]` line; each changed VERIFY row's `Actual result` and evidence link; the sprint `> Implementation status:` header.
-2. Sprint exit rows (`PXX-SYY-EXIT-nnn`) when their basis changed.
-3. Phase plan `00_Phase_Plan.md`: the `> Implementation status:` header, the sprint table row, and phase exit rows (`PXX-EXIT-nnn`) when their basis changed.
-4. Run `node ops/progress/progress-sync.mjs --write` from the repository root. It regenerates the derived regions of `Documents/Implementation/PROGRESS.md` (sections 2, 5, 6 and 13; section 13 indexes the per-phase files in `Documents/Implementation/Checklists/`, which are regenerated too) from the records above.
-5. Update the hand-written `PROGRESS.md` sections: 7 (active work and next actions), 8 (known gaps), 9 (verification summary) and 12 (one dated snapshot entry per material change).
-6. `Documents/Implementation/HANDOFF.md`: active phase, sprint and task; completed and remaining work; blockers; exact next action; counts that match `PROGRESS.md`.
-7. `BLOCKERS_AND_OPEN_QUESTIONS.md` when a blocker opens, changes or closes; `DECISIONS_LOG.md` for a decision.
-8. `Documents/37_Requirements_Traceability_Matrix.md` bindings for the requirement rows the changed VERIFY rows cover.
-9. Evidence for any PASS: `Documents/Implementation/Evidence/PXX/PXX-SYY-TNNN/<UTC>-rNN/README.md`, following the Evidence README. Use the real UTC time of the run (for example `[DateTime]::UtcNow.ToString('yyyyMMddTHHmmssZ')`), not an estimate.
-
-## Checklist rules
-
-- Checkboxes in `Documents/Implementation/Checklists/PXX_Checklist.md` (linked from `PROGRESS.md` section 13) are generated. Do not tick or untick them by hand. Change the owning record and run `--write`.
-- `--check` enforces these rules and exits with code 1 on any error:
-  - A VERIFY row may be `PASS` only if its evidence cell links an existing per-task folder for that same task, with a run timestamp. Integrated runs of another task, placeholder paths (`TNNx`), spec anchors and prose are not evidence. Use `NOT RUN` with the reason instead.
-  - A task is DONE only when its status is DONE, its checkbox is `[x]` and every VERIFY row is PASS. Otherwise it is IN PROGRESS or NOT STARTED.
-  - A sprint is DONE only when all its tasks are DONE and all its exit rows are PASS. A phase is DONE only when all its sprints and tasks are DONE and all its phase exit rows are PASS.
-  - Sprint and phase header states must match the derived states.
-
-## Other rules
-
-- A PASS needs an actual run or inspection recorded in the evidence folder. Aggregate phase observations are supporting only (`AGENT_PROTOCOL.md` §10.1). Do not mark PASS from prose, a planned command or a screenshot slot.
-- When a task is reopened, change every VERIFY row whose claim no longer holds to `NOT RUN`, and say why in the result cell. Do not leave PASS rows that describe a superseded state.
-- Before reporting a task or phase as complete, run `node ops/progress/progress-sync.mjs --check` and report `Errors: 0`. If it reports an error, fix the owning record. Do not suppress or edit around the check.
-- If a required check cannot run, keep the row `NOT RUN`, state the reason, and keep the task IN PROGRESS.
+Commit related updates with their task/sprint slice. Retain unrelated staged/untracked work. Local phase completion/merge follows task-wise-commits.mdc and means implementation completion for P00–P13; release readiness remains separate.

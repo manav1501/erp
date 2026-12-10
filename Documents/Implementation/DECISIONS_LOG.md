@@ -470,3 +470,18 @@ Do not put secrets, password hashes, session/CSRF values, private operation keys
 ## 9. Authoring boundary and next action
 
 This log now includes DEC-022 for the requested 2026-12-09 reconciliation. Earlier authoring-only snapshots are historical. PROGRESS/HANDOFF own current state and next action; the existing P03 branch contains partial source. No implementation, application test, credential/data change, installation, deployment, backup/restore or new runtime evidence is performed by updating these records.
+
+
+## DEC-023 — Implementation first, centralized Phase 14 qualification
+
+**Disposition:** SPECIFIED and documentation/tooling migration implemented, 2026-12-09 (Asia/Calcutta).
+
+**Authority:** User requested moving tests/evidence/accessibility/reconciliation from every source phase to P14, approved the decision-complete plan, then requested implementation. Chosen defaults: P12 remains implementation hardening; test authoring and execution both move; P13 is deployment preparation; development retains brief progress/handoff updates.
+
+**Decision:** P00–P13 DONE means complete buildable implementation and affected consumers, independent of P14 results. P14 owns qualification and formal reconciliation; ordinary entry follows all source implementation DONE, with explicit earlier targeted requests permitted. Production stock/security/accessibility/runtime recovery behavior stays with implementation. Deployment and external actions retain separate authorization.
+
+**Migration:** 403 original task qualifications and 44 sprint/phase procedure registers have explicit P14 owners; 230 original tasks retain implementation and 173 become compatibility routing entries. P14-S01–S14 correspond to P00–P13; S15 owns final acceptance. Original check/criterion IDs, historical results/evidence and source anchors remain traceable through MIGRATION_INDEX.md and MIGRATION_MAP.json. Existing implementation status is not bulk-promoted. P00 phase completion derives from its already-DONE baseline tasks under the new implementation-only meaning.
+
+**Consumers:** Root/Cursor instructions, protocol/templates, master/schedule/indexes, all source phase/sprint records, numbered specification scheduling references, progress tooling/views, D37 routing and release checklist. Legacy qualification dependencies no longer gate source implementation. Initial combined estimates are historical; a separate implementation/qualification reforecast is pending.
+
+**Verification:** Migration coverage, link/anchor consistency, tracker regression checks and progress-sync are required for this change. Actual command outcomes are recorded in HANDOFF at delivery. No application qualification, data operation or deployment is performed by this migration; runtime results retain their prior scopes.
