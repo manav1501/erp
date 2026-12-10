@@ -27,17 +27,19 @@ The proposal describes intended requirements. Its approval language does not req
 - Defer public signup, invitations, portal logins, additional staff roles, live payments, accounting, tax invoicing, payroll, manufacturing, AI forecasting, storefront/carrier integrations, barcode scanning, returns, expiry/serial tracking, partial sales shipments, and split fulfillment.
 - Record new feature requests against scope before adding them to implementation. Do not import features merely because a reference project implements them.
 
-## 3. Development-first mode (all agents)
+## 3. Development first; Phase 14 qualification (all agents)
 
-Every agent working in this repository must prioritize application development over testing and verification cadence unless the user explicitly asks for tests, evidence, or record reconciliation.
+P00–P13 own implementation. P14 owns test authoring and expansion, suite execution, evidence, browser/visual/accessibility/AT qualification, workload measurement, formal acceptance, full traceability/progress reconciliation and release acceptance. This is the permanent execution structure adopted on 2026-12-09 (DEC-023), not a temporary mode requiring another user decision.
 
-- Implement requested behavior in `backend/`, `frontend/`, and `packages/` first.
-- Fix compile/type errors needed to keep the change buildable, then continue development.
-- Do not default to running unit, integration, or Playwright suites; expanding test matrices; writing `Documents/Implementation/Evidence/**`; or closing sprint AC/VERIFY, phase exits, D37, HANDOFF, or PROGRESS as part of ordinary coding.
-- Do not block feature work on unavailable browser, AT, or host lanes.
-- This section overrides routine verification language elsewhere in this file, `Documents/Implementation/AGENT_PROTOCOL.md`, and sprint/phase plans until the user re-enables full test-and-evidence mode.
+- Complete requested production behavior and affected consumers first. Preserve stock/security/accessibility/runtime recovery requirements; deferring proof never defers the behavior.
+- Fix introduced compile/type/build failures. Do not default to authoring/running unit, integration or Playwright suites, collecting evidence or closing qualification gates during development.
+- P00–P13 task/sprint/phase `DONE` means its scoped implementation is complete and buildable. It does not require P14 PASS and does not imply release readiness. Continue the next dependency-ready implementation task without asking whether the user also wants tests/evidence/reconciliation.
+- Keep brief task status, real implementation blockers and resumable handoff current; regenerate progress after status changes. Full acceptance/evidence/D37 reconciliation belongs to P14.
+- Ordinary P14 execution follows P00–P13 implementation completion. An explicit user request can authorize earlier targeted tests/reconciliation. Historical observations retain their original scope.
+- P12 addresses known implementation hardening/integration gaps without filler tasks. P13 prepares deployment configuration/tooling and handoff drafts; actual deployment and external actions retain separate authorization.
+- Use [P14 migration index](Documents/Implementation/Phase_14_Verification_Testing_and_Reconciliation/MIGRATION_INDEX.md) to find each source task's qualification owner. Source `MIGRATED` entries are routing anchors, not active implementation tasks.
 
-Companion Cursor rule: `.cursor/rules/development-first.mdc` (`alwaysApply: true`).
+Companion rules: `.cursor/rules/development-first.mdc` and `.cursor/rules/progress-sync.mdc`. Legacy plan references to qualification in P00–P13 route to P14; they cannot reinstate per-feature qualification gates.
 
 ## 4. Source authority and document ownership
 
@@ -194,15 +196,15 @@ For each implementation task:
 
 1. Verify the assigned scope and actual prerequisite capabilities. Keep one active task per agent.
 2. Inspect existing code and tests, then implement the smallest complete outcome, including affected API and UI consumers.
-3. Run relevant checks and fix introduced failures. Keep unresolved verification visible.
-4. Update the owning sprint task, phase summary, `PROGRESS.md`, affected specifications and document 37's traceability bindings as applicable.
-5. Record evidence and the next action in the existing control files. Continue dependency-ready work within the user's authorized scope.
+3. Fix introduced compile/type/build failures. Keep deferred qualification linked to P14; do not run suites by default.
+4. Update the owning implementation task/phase status, brief `PROGRESS.md`/`HANDOFF.md`, and material contract decisions. Full D37/assertion/evidence reconciliation belongs to P14.
+5. Record a brief implementation summary and next action in existing controls. P14 records formal evidence. Continue dependency-ready work within the user's authorized scope.
 
 **Progress sync (all agents):** Every task, VERIFY, exit or blocker change updates the owning records in the same session, and `PROGRESS.md`'s checkbox view is generated from them by `node ops/progress/progress-sync.mjs --write`; `--check` must report `Errors: 0` before completion is claimed. Companion Cursor rule: `.cursor/rules/progress-sync.mdc` (`alwaysApply: true`).
 
-Use `NOT STARTED`, `IN PROGRESS`, `BLOCKED` and `DONE` consistently. Check a task only when its implementation and required verification pass. Use `PASS`, `FAIL` and `NOT RUN` for check results. Documentation authoring alone does not complete application tasks.
+Use `NOT STARTED`, `IN PROGRESS`, `BLOCKED` and `DONE` consistently. For P00–P13, check a task when its scoped implementation is complete and buildable. For P14, check a task only when its required qualification passes with evidence. Use `PASS`, `FAIL` and `NOT RUN` for check results. Documentation authoring alone does not complete application tasks.
 
-Phase completion requires its defined exit checks and reconciled task/requirement records. Passing a task does not prove release readiness. Record a precise blocker while continuing independent work; do not waive required acceptance to make progress percentages green.
+P00–P13 completion requires active implementation tasks complete and buildable; P14 owns qualification exits and formal requirement reconciliation. Implementation completion does not prove release readiness. Record a precise blocker while continuing independent work; do not waive required acceptance to make progress percentages green.
 
 Inspect Git status before editing. Use an assigned branch/worktree; when phase implementation needs isolation, prefer `codex/pXX-<short-name>` from the current agreed integration branch. Do not assume `main`, Git initialization, commits, automatic merges or remote access exist. Follow the documented authorized Git workflow, use Conventional Commit descriptions with task IDs when committing, and preserve unrelated changes.
 
@@ -210,7 +212,9 @@ Inspect Git status before editing. Use an assigned branch/worktree; when phase i
 
 Do not spawn subagents or parallel writers unless explicitly authorized by the user or an applicable workflow. When authorized, assign task/file ownership, isolate concurrent code changes where appropriate, and coordinate shared contracts. Do not copy automatic merge, push or branch-deletion policies from the reference projects.
 
-## 11. Verification and evidence
+## 11. Phase 14 verification and evidence
+
+The procedures below govern P14 or explicitly requested earlier targeted qualification; they do not gate P00–P13 implementation completion.
 
 - Use Vitest for appropriate unit/component/service tests, Supertest for API behavior and Playwright for the required browser workflows. Confirm actual scripts before running them.
 - Prioritize real assertions for stock conservation, partial receipt bounds, shortage rollback, competing last-unit requests, duplicate posting, cancellation releases, transfer receipt, stale counts, reservation floors, immutable history, workspace isolation and plan/demo enforcement.
@@ -230,8 +234,8 @@ Verify current official documentation when selecting versions or relying on prov
 
 Do not discard user changes, reset databases, rewrite shared history, push, merge, publish, deploy, purchase services or send external communications unless covered by the user's request and applicable workflow. Keep authorized implementation moving without treating these boundaries as reasons to stop independent work.
 
-Before ending an implementation session, update the existing `Documents/Implementation/HANDOFF.md` with the active phase/sprint/task, completed and remaining work, verification evidence, blockers, branch/worktree context and exact next action. Keep progress and traceability synchronized. This implementation-record requirement does not authorize creating extra files during the current one-file-at-a-time documentation stage.
+Before ending an implementation session, update the existing `Documents/Implementation/HANDOFF.md` with the active phase/sprint/task, completed and remaining work, verification evidence, blockers, branch/worktree context and exact next action. Keep brief implementation progress synchronized; P14 owns full traceability reconciliation. This implementation-record requirement does not authorize creating extra files during the current one-file-at-a-time documentation stage.
 
 For a document request, write only the requested file at its agreed path and provide a concise link. Do not paste its full contents or create a duplicate output copy unless requested. For implementation work, report what changed, what was verified and any material remaining limitation. Distinguish planned, implemented and verified behavior.
 
-**Completion rule:** requirements, contracts, implementation, applicable verification, and progress records must agree before work is reported complete.
+**Completion rule:** report P00–P13 completion explicitly as implementation complete, with brief progress records and linked pending P14 qualification. Verified/release-complete claims require actual applicable qualification, evidence and reconciled acceptance in P14. Never promote an unrun check to PASS.

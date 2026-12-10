@@ -1,5 +1,8 @@
 # Stockroom Documentation
 
+**Qualification routing (DEC-023, 2026-12-09):** P00–P13 own implementation; all test authoring/execution, evidence, accessibility/AT qualification and formal reconciliation now belong to [P14](Implementation/Phase_14_Verification_Testing_and_Reconciliation/00_Phase_Plan.md). Earlier phase labels in procedure/traceability tables identify source context and route through the [migration index](Implementation/Phase_14_Verification_Testing_and_Reconciliation/MIGRATION_INDEX.md). They do not gate implementation completion. Product requirements and independent proof obligations are unchanged.
+
+
 > Project: Stockroom - Inventory & Warehouse ERP\
 > Document version: 1.0.0\
 > Last reconciled: 2026-12-09 (Asia/Calcutta)\
@@ -161,93 +164,7 @@ All files in this section are planned. Paths are relative to `Documents/`.
 
 ## 10. Agreed phase and sprint inventory
 
-The agreed organization contains **14 phase directories (P00-P13)** and **30 sprint files**. These are planned work groupings, not authored atomic tasks, fixed-duration sprints, staffing commitments or completion claims. Each directory has its own `00_Phase_Plan.md`. Future phase/sprint authoring must establish actual dependencies and verification boundaries before execution.
-
-### P00 - Scope and contract baseline
-
-- [00_Phase_Plan.md](Implementation/Phase_00_Scope_and_Contract_Baseline/00_Phase_Plan.md)
-- [P00-S01_Requirements_Scope_and_Open_Decisions.md](Implementation/Phase_00_Scope_and_Contract_Baseline/P00-S01_Requirements_Scope_and_Open_Decisions.md)
-- [P00-S02_Domain_States_Data_and_API_Contracts.md](Implementation/Phase_00_Scope_and_Contract_Baseline/P00-S02_Domain_States_Data_and_API_Contracts.md)
-
-### P01 - Foundation and tooling
-
-- [00_Phase_Plan.md](Implementation/Phase_01_Foundation_and_Tooling/00_Phase_Plan.md)
-- [P01-S01_Repository_Tooling_and_Application_Scaffolds.md](Implementation/Phase_01_Foundation_and_Tooling/P01-S01_Repository_Tooling_and_Application_Scaffolds.md)
-- [P01-S02_Database_Replica_Set_and_Test_Infrastructure.md](Implementation/Phase_01_Foundation_and_Tooling/P01-S02_Database_Replica_Set_and_Test_Infrastructure.md)
-
-### P02 - Authentication and application shell
-
-- [00_Phase_Plan.md](Implementation/Phase_02_Authentication_and_Application_Shell/00_Phase_Plan.md)
-- [P02-S01_Owner_Provisioning_Sessions_and_Workspace_Isolation.md](Implementation/Phase_02_Authentication_and_Application_Shell/P02-S01_Owner_Provisioning_Sessions_and_Workspace_Isolation.md)
-- [P02-S02_Design_System_Navigation_and_Workspace_Settings.md](Implementation/Phase_02_Authentication_and_Application_Shell/P02-S02_Design_System_Navigation_and_Workspace_Settings.md)
-
-### P03 - Catalog, contacts and warehouse setup
-
-- [00_Phase_Plan.md](Implementation/Phase_03_Catalog_Contacts_and_Warehouse_Setup/00_Phase_Plan.md)
-- [P03-S01_Products_Categories_Units_and_Pricing.md](Implementation/Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S01_Products_Categories_Units_and_Pricing.md)
-- [P03-S02_Suppliers_Customers_and_Addresses.md](Implementation/Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S02_Suppliers_Customers_and_Addresses.md)
-- [P03-S03_Warehouses_Bins_and_Archive_Constraints.md](Implementation/Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S03_Warehouses_Bins_and_Archive_Constraints.md)
-
-### P04 - Inventory core and stock integrity
-
-- [00_Phase_Plan.md](Implementation/Phase_04_Inventory_Core_and_Stock_Integrity/00_Phase_Plan.md)
-- [P04-S01_Balances_Movements_and_Opening_Stock.md](Implementation/Phase_04_Inventory_Core_and_Stock_Integrity/P04-S01_Balances_Movements_and_Opening_Stock.md)
-- [P04-S02_Atomic_Posting_Idempotency_and_Concurrency.md](Implementation/Phase_04_Inventory_Core_and_Stock_Integrity/P04-S02_Atomic_Posting_Idempotency_and_Concurrency.md)
-
-### P05 - Purchasing and receiving
-
-- [00_Phase_Plan.md](Implementation/Phase_05_Purchasing_and_Receiving/00_Phase_Plan.md)
-- [P05-S01_Purchase_Order_Drafts_Issue_and_Cancellation.md](Implementation/Phase_05_Purchasing_and_Receiving/P05-S01_Purchase_Order_Drafts_Issue_and_Cancellation.md)
-- [P05-S02_Partial_Receipts_Bin_Placement_and_Remainder_Closure.md](Implementation/Phase_05_Purchasing_and_Receiving/P05-S02_Partial_Receipts_Bin_Placement_and_Remainder_Closure.md)
-
-### P06 - Sales orders and reservations
-
-- [00_Phase_Plan.md](Implementation/Phase_06_Sales_Orders_and_Reservations/00_Phase_Plan.md)
-- [P06-S01_Sales_Order_Drafts_and_Confirmation.md](Implementation/Phase_06_Sales_Orders_and_Reservations/P06-S01_Sales_Order_Drafts_and_Confirmation.md)
-- [P06-S02_Bin_Reservations_Shortages_and_Cancellation.md](Implementation/Phase_06_Sales_Orders_and_Reservations/P06-S02_Bin_Reservations_Shortages_and_Cancellation.md)
-
-### P07 - Picking and shipments
-
-- [00_Phase_Plan.md](Implementation/Phase_07_Picking_and_Shipments/00_Phase_Plan.md)
-- [P07-S01_Pick_Queue_Pick_Lists_and_Picked_Order_Cancellation.md](Implementation/Phase_07_Picking_and_Shipments/P07-S01_Pick_Queue_Pick_Lists_and_Picked_Order_Cancellation.md)
-- [P07-S02_Shipment_Posting_Tracking_and_History.md](Implementation/Phase_07_Picking_and_Shipments/P07-S02_Shipment_Posting_Tracking_and_History.md)
-
-### P08 - Inter-warehouse transfers
-
-- [00_Phase_Plan.md](Implementation/Phase_08_Inter_Warehouse_Transfers/00_Phase_Plan.md)
-- [P08-S01_Transfer_Drafts_Source_Allocation_and_Dispatch.md](Implementation/Phase_08_Inter_Warehouse_Transfers/P08-S01_Transfer_Drafts_Source_Allocation_and_Dispatch.md)
-- [P08-S02_In_Transit_Stock_and_Destination_Receiving.md](Implementation/Phase_08_Inter_Warehouse_Transfers/P08-S02_In_Transit_Stock_and_Destination_Receiving.md)
-
-### P09 - Stock counts and adjustments
-
-- [00_Phase_Plan.md](Implementation/Phase_09_Stock_Counts_and_Adjustments/00_Phase_Plan.md)
-- [P09-S01_Bin_Counts_Variance_Review_and_Stale_Balances.md](Implementation/Phase_09_Stock_Counts_and_Adjustments/P09-S01_Bin_Counts_Variance_Review_and_Stale_Balances.md)
-- [P09-S02_Adjustment_Posting_Reservation_Guards_and_Audit.md](Implementation/Phase_09_Stock_Counts_and_Adjustments/P09-S02_Adjustment_Posting_Reservation_Guards_and_Audit.md)
-
-### P10 - Dashboard, inventory and reports
-
-- [00_Phase_Plan.md](Implementation/Phase_10_Dashboard_Inventory_and_Reports/00_Phase_Plan.md)
-- [P10-S01_Inventory_Search_Dashboard_Metrics_and_Drilldowns.md](Implementation/Phase_10_Dashboard_Inventory_and_Reports/P10-S01_Inventory_Search_Dashboard_Metrics_and_Drilldowns.md)
-- [P10-S02_Operational_Reports_Filters_and_CSV_Export.md](Implementation/Phase_10_Dashboard_Inventory_and_Reports/P10-S02_Operational_Reports_Filters_and_CSV_Export.md)
-
-### P11 - Plans, public demo and landing page
-
-- [00_Phase_Plan.md](Implementation/Phase_11_Plans_Public_Demo_and_Landing_Page/00_Phase_Plan.md)
-- [P11-S01_Plan_Enforcement_Simulated_Changes_and_Downgrade_Guards.md](Implementation/Phase_11_Plans_Public_Demo_and_Landing_Page/P11-S01_Plan_Enforcement_Simulated_Changes_and_Downgrade_Guards.md)
-- [P11-S02_Seeded_Pro_Demo_Read_Only_Access_and_Data_Redaction.md](Implementation/Phase_11_Plans_Public_Demo_and_Landing_Page/P11-S02_Seeded_Pro_Demo_Read_Only_Access_and_Data_Redaction.md)
-- [P11-S03_Landing_Page_Pricing_FAQ_and_Application_Screenshots.md](Implementation/Phase_11_Plans_Public_Demo_and_Landing_Page/P11-S03_Landing_Page_Pricing_FAQ_and_Application_Screenshots.md)
-
-### P12 - End-to-end verification and hardening
-
-- [00_Phase_Plan.md](Implementation/Phase_12_End_to_End_Verification_and_Hardening/00_Phase_Plan.md)
-- [P12-S01_Workflow_Concurrency_Security_and_Traceability_Verification.md](Implementation/Phase_12_End_to_End_Verification_and_Hardening/P12-S01_Workflow_Concurrency_Security_and_Traceability_Verification.md)
-- [P12-S02_Responsive_Accessibility_Performance_and_Release_Readiness.md](Implementation/Phase_12_End_to_End_Verification_and_Hardening/P12-S02_Responsive_Accessibility_Performance_and_Release_Readiness.md)
-
-### P13 - Deployment and portfolio release
-
-- [00_Phase_Plan.md](Implementation/Phase_13_Deployment_and_Portfolio_Release/00_Phase_Plan.md)
-- [P13-S01_Production_Configuration_Deployment_Backup_and_Restore.md](Implementation/Phase_13_Deployment_and_Portfolio_Release/P13-S01_Production_Configuration_Deployment_Backup_and_Restore.md)
-- [P13-S02_Release_Smoke_Checks_Demo_Walkthrough_and_Handoff.md](Implementation/Phase_13_Deployment_and_Portfolio_Release/P13-S02_Release_Smoke_Checks_Demo_Walkthrough_and_Handoff.md)
+The active structure contains **15 phases P00–P14** and **45 canonical sprint files**. P00–P13 implement; P14 qualifies after implementation. Use the [implementation index](Implementation/README.md) for the complete phase/sprint register and the [migration index](Implementation/Phase_14_Verification_Testing_and_Reconciliation/MIGRATION_INDEX.md) for every moved task/check owner. Original filenames and task anchors remain compatible.
 
 ## 11. Proposal milestones and planning boundaries
 
@@ -259,9 +176,9 @@ The following groups the agreed phases against the proposal's five delivery mile
 | 2. Purchase to receipt | P05 | Issue a purchase order, receive in parts, close a remainder and verify linked stock movements. |
 | 3. Order to shipment | P06-P07 | Reserve from bins, show shortages, cancel safely, pick and confirm a full shipment. |
 | 4. Warehouse operations | P08-P10 | Complete a transfer and stock count; inspect current/low-stock/outstanding-purchase/movement reports. |
-| 5. Portfolio release | P11-P13 | Verify plan rules and read-only demo access, add real landing screenshots, complete release checks and deploy within authorization. |
+| 5. Portfolio release | P11-P14 | Verify plan rules and read-only demo access, add real landing screenshots, complete release checks and deploy within authorization. |
 
-Cross-cutting rules apply from the first affected implementation. P11's final entitlement/demo integration does not permit earlier warehouse, transfer or export APIs to bypass plan checks. Likewise, P12's integrated verification does not postpone task-level tests or security checks. Foundational seed records may be introduced earlier; the final coherent demo dataset is completed and verified with its owning tasks.
+Cross-cutting rules apply from the first affected implementation. P11's final entitlement/demo integration does not permit earlier warehouse, transfer or export APIs to bypass plan checks. All formal test authoring/execution and qualification belong to P14; required security behavior remains implemented before affected consumers. Foundational seed records may be introduced earlier; the final coherent demo dataset is completed and verified with its owning tasks.
 
 The current request creates no delivery dates, task estimates, application code, deployment resources or implementation assignments. A phase title does not authorize deployment, publishing, external messages or paid services.
 

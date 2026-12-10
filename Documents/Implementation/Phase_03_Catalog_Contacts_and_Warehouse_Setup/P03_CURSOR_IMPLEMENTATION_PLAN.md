@@ -1,5 +1,7 @@
 # Phase 03 Cursor implementation plan
 
+**Current execution contract (DEC-023):** This guide is implementation scope only. P00–P13 DONE means complete buildable implementation and brief progress/handoff updates; continue without asking to run deferred checks. All test authoring/execution, evidence, accessibility/AT qualification and formal reconciliation in the older guide below are routed to [P14](../Phase_14_Verification_Testing_and_Reconciliation/00_Phase_Plan.md) through the [migration index](../Phase_14_Verification_Testing_and_Reconciliation/MIGRATION_INDEX.md). Source task records/protocol own current completion rules. Preserve required production behavior.
+
 > Project — Stockroom Inventory and Warehouse ERP\
 > Prepared — 2026-12-08, Asia/Calcutta\
 > Purpose — Instructions for Cursor to implement Phase 03\

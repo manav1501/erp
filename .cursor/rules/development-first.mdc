@@ -1,26 +1,14 @@
 ---
-description: Prefer pure development over testing for every agent in this repo
+description: Complete P00-P13 implementation first; all formal testing and qualification belong to P14
 alwaysApply: true
 ---
 
 # Development first (every agent)
 
-Applies to every agent in this repository, including subagents. Prefer writing and finishing application code. Do not spend the session on test suites, evidence folders, sprint VERIFY grids, or progress/handoff reconciliation unless the user explicitly asks for testing or documentation updates. Mirror `AGENTS.md` §3.
+Follow AGENTS.md §3 and DEC-023. P00–P13 own complete buildable production behavior and affected consumers. Fix introduced compile/type/build failures, then continue dependency-ready implementation. Preserve all stock, security, accessible UI and runtime recovery requirements.
 
-## Do
+P14 owns test authoring/expansion, suites, evidence, browser/visual/AT/accessibility qualification, workload measurements, formal reconciliation and release acceptance. Do not ask whether “complete phase” includes these deferred checks. Ordinary P14 entry follows P00–P13 implementation; an explicit user request may authorize earlier targeted qualification.
 
-- Implement the requested behavior in source (`backend/`, `frontend/`, `packages/`)
-- Fix compile/type errors needed to keep the change buildable
-- Move to the next development task when the code change is in place
+P00–P13 DONE means implementation complete, not verified or release-ready. Pending P14 checks and unavailable browser/AT/host lanes cannot block independent implementation. Keep brief task/progress/handoff updates using progress-sync.mdc. Source MIGRATED entries are compatibility routes, excluded from implementation counts. Look up each original task in Documents/Implementation/Phase_14_Verification_Testing_and_Reconciliation/MIGRATION_INDEX.md.
 
-## Do not (unless the user asks)
-
-- Run unit, integration, or Playwright suites as a default next step
-- Expand test coverage, add qualification cases, or invent missing test matrices
-- Author or update `Documents/Implementation/Evidence/**`
-- Close sprint AC/VERIFY rows, phase exits, D37 bindings, or HANDOFF/PROGRESS as part of ordinary coding
-- Block development on unavailable browser/AT/host lanes
-
-## Conflict with other instructions
-
-If `AGENTS.md` or sprint protocol language requires verification after every task, defer that work. User direction for development-first overrides routine test-and-evidence cadence until the user re-enables it.
+P12 resolves known implementation gaps; do not invent filler work. P13 prepares deployment and recovery tooling plus handoff drafts. Deployment/publication/real recovery actions retain their action-specific permission requirements. Legacy source-phase test/evidence gates route to P14.

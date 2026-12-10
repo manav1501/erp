@@ -30,7 +30,7 @@ fix(P02-S02): polish settings currency conflict handling
 
 ## When a phase is completed
 
-When the phase’s required implementation is done and the owning phase/sprint records treat the phase as complete for the authorized local scope:
+For P00–P13, phase completion means active implementation tasks DONE and buildable; pending P14 checks do not block the local merge. For P14, completion requires qualification and evidence. When that phase is complete for its authorized local scope:
 
 1. Ensure the phase branch is clean of unrelated untracked work you should not merge (for example later-phase draft docs).
 2. Checkout `main`, update it if a remote tracking branch exists and the user has not forbidden network use for this step.

@@ -1,5 +1,8 @@
 # 34 - Testing Strategy and Test Data
 
+**Qualification routing (DEC-023, 2026-12-09):** P00–P13 own implementation; all test authoring/execution, evidence, accessibility/AT qualification and formal reconciliation now belong to [P14](Implementation/Phase_14_Verification_Testing_and_Reconciliation/00_Phase_Plan.md). Earlier phase labels in procedure/traceability tables identify source context and route through the [migration index](Implementation/Phase_14_Verification_Testing_and_Reconciliation/MIGRATION_INDEX.md). They do not gate implementation completion. Product requirements and independent proof obligations are unchanged.
+
+
 > Project: Stockroom - Inventory & Warehouse ERP  
 > Document version: 1.0.0  
 > Date and technical-source review: 2026-12-03 (Asia/Calcutta)  
@@ -417,4 +420,3 @@ Foundation [P01-S01](Implementation/Phase_01_Foundation_and_Tooling/P01-S01_Repo
 | 37/control records | Bind every actual requirement/criterion/task/test/manual procedure and evidence; carry FAIL/NOT RUN/uncertain limitations without competing checkboxes |
 
 Official references above were reviewed on2026-12-03 for relevant protocol/testing semantics, not as proof of installed pins or a verified browser/native device. All V34 checks and runtime claims remain NOT RUN at this authoring step. Carry these selected procedures/data contracts into later environment/operations/traceability documents and authorized implementation. Only this file is authored; existing specifications/index, source/configuration, test/seed data, assets, databases and implementation records remain unchanged.
-

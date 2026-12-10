@@ -1,5 +1,7 @@
 # Stockroom Blockers and Open Questions
 
+**Current routing (DEC-023):** Qualification-only blockers (including browser/AT, evidence binding, actual host and recovery proof) now belong to P14 and do not block independent P00–P13 implementation. Use [migration index](Phase_14_Verification_Testing_and_Reconciliation/MIGRATION_INDEX.md) for exact source-task/register owners. Real missing production capabilities/contracts or before-action target safeguards still constrain their affected implementation/action. BLK-005/006/007 remain OPEN qualification obligations, not development closure gates.
+
 > Reconciled: 2026-12-09 (Asia/Calcutta)\
 > Register: 2 RESOLVED (planning/source), 5 OPEN with scoped local observations retained\
 > Runtime qualification: incomplete; no application check run by this update
@@ -162,4 +164,4 @@ Keep stable BLK IDs. Each future update records disposition/date, exact conditio
 
 ## 10. Current continuation
 
-Resume through HANDOFF on the existing P03 branch. Select actual unmet development work after reading its canonical task and existing source. Keep all missing qualification open and retain source/evidence history. The complete authored plan tree and planned bindings no longer constitute an absence blocker.
+Resume through HANDOFF on the actual current branch. Select actual unmet development work after reading its canonical task and existing source. Keep all missing qualification open and retain source/evidence history. The complete authored plan tree and planned bindings no longer constitute an absence blocker.

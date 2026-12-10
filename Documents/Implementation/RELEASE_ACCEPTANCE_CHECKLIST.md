@@ -1,5 +1,7 @@
 # Stockroom Release Acceptance Checklist
 
+**Current release owner (DEC-023):** P14-S15 owns final release reconciliation after P00–P13 implementation and all required P14 qualification. Source/P12/P13 references below retain their original capability context; checks route through [P14](Phase_14_Verification_Testing_and_Reconciliation/00_Phase_Plan.md). Implementation DONE never checks a REL gate or implies release READY. Actual deployment/external actions remain separately authorized.
+
 > Project: Stockroom - Inventory & Warehouse ERP\
 > Document version: 1.0.0\
 > Recorded / last reviewed: 2026-12-03 (Asia/Calcutta)\
