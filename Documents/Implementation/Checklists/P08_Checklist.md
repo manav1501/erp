@@ -4,11 +4,11 @@
 
 Completion scope: **implementation and buildability; qualification is separate in P14**.
 
-- [ ] P08 IN PROGRESS
+- [x] P08 DONE
 
 ## P08-S01
 
-- [ ] P08-S01 IN PROGRESS
+- [x] P08-S01 DONE
 
 ### P08-S01-T001
 
@@ -27,12 +27,12 @@ Completion scope: **implementation and buildability; qualification is separate i
 
 ### P08-S01-T004
 
-- [ ] [Deliver manual Draft forms and bounded transfer list/detail](../Phase_08_Inter_Warehouse_Transfers/P08-S01_Transfer_Drafts_Source_Allocation_and_Dispatch.md#p08-s01-t004) — NOT STARTED
+- [x] [Deliver manual Draft forms and bounded transfer list/detail](../Phase_08_Inter_Warehouse_Transfers/P08-S01_Transfer_Drafts_Source_Allocation_and_Dispatch.md#p08-s01-t004) — DONE
   - Qualification: [P14-S09-T004](../Phase_14_Verification_Testing_and_Reconciliation/P14-S09_P08_Qualification.md#p14-s09-t004) (does not block implementation DONE)
 
 ### P08-S01-T005
 
-- [ ] [Deliver Draft-only cancellation and exact own source retention](../Phase_08_Inter_Warehouse_Transfers/P08-S01_Transfer_Drafts_Source_Allocation_and_Dispatch.md#p08-s01-t005) — NOT STARTED
+- [x] [Deliver Draft-only cancellation and exact own source retention](../Phase_08_Inter_Warehouse_Transfers/P08-S01_Transfer_Drafts_Source_Allocation_and_Dispatch.md#p08-s01-t005) — DONE
   - Qualification: [P14-S09-T005](../Phase_14_Verification_Testing_and_Reconciliation/P14-S09_P08_Qualification.md#p14-s09-t005) (does not block implementation DONE)
 
 ### P08-S01-T006
@@ -42,12 +42,12 @@ Completion scope: **implementation and buildability; qualification is separate i
 
 ### P08-S01-T007
 
-- [ ] [Deliver complete dispatch review and actual In Transit feedback](../Phase_08_Inter_Warehouse_Transfers/P08-S01_Transfer_Drafts_Source_Allocation_and_Dispatch.md#p08-s01-t007) — NOT STARTED
+- [x] [Deliver complete dispatch review and actual In Transit feedback](../Phase_08_Inter_Warehouse_Transfers/P08-S01_Transfer_Drafts_Source_Allocation_and_Dispatch.md#p08-s01-t007) — DONE
   - Qualification: [P14-S09-T007](../Phase_14_Verification_Testing_and_Reconciliation/P14-S09_P08_Qualification.md#p14-s09-t007) (does not block implementation DONE)
 
 ## P08-S02
 
-- [ ] P08-S02 IN PROGRESS
+- [x] P08-S02 DONE
 
 ### P08-S02-T001
 
@@ -61,7 +61,7 @@ Completion scope: **implementation and buildability; qualification is separate i
 
 ### P08-S02-T003
 
-- [ ] [Complete unavailable transit reads and fixed-destination review data](../Phase_08_Inter_Warehouse_Transfers/P08-S02_In_Transit_Stock_and_Destination_Receiving.md#p08-s02-t003) — NOT STARTED
+- [x] [Complete unavailable transit reads and fixed-destination review data](../Phase_08_Inter_Warehouse_Transfers/P08-S02_In_Transit_Stock_and_Destination_Receiving.md#p08-s02-t003) — DONE
   - Qualification: [P14-S09-T018](../Phase_14_Verification_Testing_and_Reconciliation/P14-S09_P08_Qualification.md#p14-s09-t018) (does not block implementation DONE)
 
 ### P08-S02-T004
@@ -71,11 +71,11 @@ Completion scope: **implementation and buildability; qualification is separate i
 
 ### P08-S02-T005
 
-- [ ] [Deliver full destination-placement review and safe receipt consumer](../Phase_08_Inter_Warehouse_Transfers/P08-S02_In_Transit_Stock_and_Destination_Receiving.md#p08-s02-t005) — NOT STARTED
+- [x] [Deliver full destination-placement review and safe receipt consumer](../Phase_08_Inter_Warehouse_Transfers/P08-S02_In_Transit_Stock_and_Destination_Receiving.md#p08-s02-t005) — DONE
   - Qualification: [P14-S09-T020](../Phase_14_Verification_Testing_and_Reconciliation/P14-S09_P08_Qualification.md#p14-s09-t020) (does not block implementation DONE)
 
 ### P08-S02-T006
 
-- [ ] [Complete immutable two-leg history and current consumer integration](../Phase_08_Inter_Warehouse_Transfers/P08-S02_In_Transit_Stock_and_Destination_Receiving.md#p08-s02-t006) — NOT STARTED
+- [x] [Complete immutable two-leg history and current consumer integration](../Phase_08_Inter_Warehouse_Transfers/P08-S02_In_Transit_Stock_and_Destination_Receiving.md#p08-s02-t006) — DONE
   - Qualification: [P14-S09-T021](../Phase_14_Verification_Testing_and_Reconciliation/P14-S09_P08_Qualification.md#p14-s09-t021) (does not block implementation DONE)
 

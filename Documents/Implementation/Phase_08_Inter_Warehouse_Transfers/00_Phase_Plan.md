@@ -1,8 +1,8 @@
 # P08 - Inter Warehouse Transfers
 
-> Implementation status: IN PROGRESS
+> Implementation status: DONE
 > Completion scope: IMPLEMENTATION
-> Updated: 2026-12-09 (Asia/Calcutta)
+> Updated: 2026-12-10 (Asia/Calcutta)
 
 ## 1. Phase purpose, outcomes and scope
 
@@ -20,8 +20,8 @@ Inspect actual upstream implementation and consumed interfaces before selecting 
 
 | Sprint | Active implementation tasks | Implementation status |
 | --- | --- | --- |
-| [P08-S01](P08-S01_Transfer_Drafts_Source_Allocation_and_Dispatch.md) | 7 | IN PROGRESS |
-| [P08-S02](P08-S02_In_Transit_Stock_and_Destination_Receiving.md) | 6 | IN PROGRESS |
+| [P08-S01](P08-S01_Transfer_Drafts_Source_Allocation_and_Dispatch.md) | 7 | DONE |
+| [P08-S02](P08-S02_In_Transit_Stock_and_Destination_Receiving.md) | 6 | DONE |
 
 ## 9. Phase implementation completion
 

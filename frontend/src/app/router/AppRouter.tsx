@@ -32,8 +32,11 @@ import { SalesDetailPage } from '../../pages/private/sales/SalesDetailPage';
 import { SalesActionPage } from '../../pages/private/sales/SalesActionPage';
 import { FulfillmentPage } from '../../pages/private/sales/FulfillmentPage';
 import { ShipmentDetailPage } from '../../pages/private/sales/ShipmentDetailPage';
+import { TransferListPage } from '../../pages/private/transfers/TransferListPage';
+import { TransferFormPage } from '../../pages/private/transfers/TransferFormPage';
+import { TransferDetailPage } from '../../pages/private/transfers/TransferDetailPage';
+import { TransferActionPage } from '../../pages/private/transfers/TransferActionPage';
 const plannedRoutes = [
-  ['transfers', 'Transfers'],
   ['counts', 'Counts'],
   ['reports', 'Reports'],
   ['settings/billing', 'Plan details'],
@@ -89,6 +92,18 @@ function AccessRoutes() {
           <Route path="inventory" element={<InventoryPage />} />
           <Route path="movements" element={<MovementsPage />} />
           <Route path="movements/:movementId" element={<MovementDetailPage />} />
+          <Route path="transfers" element={<TransferListPage />} />
+          <Route path="transfers/new" element={<TransferFormPage mode="create" />} />
+          <Route path="transfers/:transferId" element={<TransferDetailPage />} />
+          <Route path="transfers/:transferId/edit" element={<TransferFormPage mode="edit" />} />
+          <Route
+            path="transfers/:transferId/dispatch"
+            element={<TransferActionPage action="transfer.dispatch" />}
+          />
+          <Route
+            path="transfers/:transferId/receive"
+            element={<TransferActionPage action="transfer.receive" />}
+          />
           <Route path="shipments" element={<FulfillmentPage />} />
           <Route path="shipments/:shipmentId" element={<ShipmentDetailPage />} />
           <Route
