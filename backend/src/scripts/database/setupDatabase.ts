@@ -15,8 +15,12 @@ import {
   verifyLocalPrimary,
   verifyTestRun,
 } from '../../infrastructure/database/target.js';
-import { MongoClient, type Db, type Document } from 'mongodb';
-import { APPLICATION_COLLECTIONS } from '../../infrastructure/database/registerModels.js';
+import { MongoClient, MongoServerError, type Db, type Document } from 'mongodb';
+import {
+  DATABASE_DEFINITIONS,
+  DATABASE_DEFINITION_FINGERPRINT,
+} from '../../infrastructure/database/manifest.js';
+import type { IndexDefinition } from '../../infrastructure/database/definitions.js';
 
 type Mode = 'plan' | 'apply' | 'verify';
 
@@ -31,288 +35,18 @@ function requireArg(name: string): string {
   return value;
 }
 
-const UNIQUE_INDEXES: Record<
-  string,
-  Array<{ name: string; key: Document; unique?: boolean; partial?: Document }>
-> = {
-  users: [
-    { name: 'uq_users_email', key: { emailKey: 1 }, unique: true },
-    { name: 'uq_users_workspace_owner', key: { workspaceId: 1 }, unique: true },
-  ],
-  workspaces: [
-    {
-      name: 'uq_workspaces_seed',
-      key: { 'seed.datasetKey': 1, 'seed.entityKey': 1 },
-      unique: true,
-      partial: { 'seed.datasetKey': { $type: 'string' }, 'seed.entityKey': { $type: 'string' } },
-    },
-  ],
-  products: [
-    { name: 'uq_products_workspace_sku', key: { workspaceId: 1, sku: 1 }, unique: true },
-    { name: 'ix_products_status_sku', key: { workspaceId: 1, status: 1, sku: 1, _id: 1 } },
-  ],
-  warehouses: [
-    { name: 'uq_warehouses_workspace_code', key: { workspaceId: 1, code: 1 }, unique: true },
-    { name: 'ix_warehouses_active', key: { workspaceId: 1, status: 1, code: 1, _id: 1 } },
-  ],
-  bins: [
-    {
-      name: 'uq_bins_workspace_warehouse_code',
-      key: { workspaceId: 1, warehouseId: 1, code: 1 },
-      unique: true,
-    },
-  ],
-  stock_balances: [
-    { name: 'uq_balances_tuple', key: { workspaceId: 1, productId: 1, binId: 1 }, unique: true },
-  ],
-  reservations: [
-    {
-      name: 'uq_reservations_allocation',
-      key: { workspaceId: 1, salesOrderId: 1, allocationId: 1 },
-      unique: true,
-    },
-    {
-      name: 'uq_reservations_line_bin',
-      key: { workspaceId: 1, salesOrderId: 1, salesOrderLineId: 1, binId: 1 },
-      unique: true,
-    },
-  ],
-  purchase_orders: [
-    { name: 'uq_purchase_orders_reference', key: { workspaceId: 1, reference: 1 }, unique: true },
-  ],
-  receipts: [
-    { name: 'uq_receipts_reference', key: { workspaceId: 1, reference: 1 }, unique: true },
-    { name: 'uq_receipts_operation', key: { workspaceId: 1, operationId: 1 }, unique: true },
-  ],
-  sales_orders: [
-    { name: 'uq_sales_orders_reference', key: { workspaceId: 1, reference: 1 }, unique: true },
-  ],
-  shipments: [
-    { name: 'uq_shipments_reference', key: { workspaceId: 1, reference: 1 }, unique: true },
-    { name: 'uq_shipments_order', key: { workspaceId: 1, salesOrderId: 1 }, unique: true },
-    { name: 'uq_shipments_operation', key: { workspaceId: 1, operationId: 1 }, unique: true },
-  ],
-  sales_order_events: [
-    {
-      name: 'uq_sales_order_events_revision',
-      key: { workspaceId: 1, salesOrderId: 1, sourceRevision: 1 },
-      unique: true,
-    },
-  ],
-  transfers: [
-    { name: 'uq_transfers_reference', key: { workspaceId: 1, reference: 1 }, unique: true },
-  ],
-  stock_counts: [
-    { name: 'uq_stock_counts_reference', key: { workspaceId: 1, reference: 1 }, unique: true },
-  ],
-  stock_movements: [
-    {
-      name: 'uq_stock_movements_contribution',
-      key: { workspaceId: 1, operationId: 1, contributionId: 1, leg: 1 },
-      unique: true,
-    },
-  ],
-  posting_operations: [
-    {
-      name: 'uq_posting_operations_key',
-      key: { workspaceId: 1, action: 1, operationKey: 1 },
-      unique: true,
-    },
-  ],
-};
-
-function baseValidator(required: string[]): Document {
-  return {
-    $jsonSchema: {
-      bsonType: 'object',
-      required,
-      additionalProperties: true,
-      properties: {
-        schemaVersion: { bsonType: 'int' },
-        workspaceId: { bsonType: 'objectId' },
-        createdAt: { bsonType: 'date' },
-        updatedAt: { bsonType: 'date' },
-      },
-    },
-  };
-}
-
-const oid = { bsonType: 'objectId' };
-const date = { bsonType: 'date' };
-const revision = { bsonType: 'long', minimum: 1, maximum: Number.MAX_SAFE_INTEGER };
-const name = { bsonType: 'string', minLength: 1, maxLength: 120 };
-const status = { enum: ['active', 'disabled'] };
-const planName = { enum: ['starter', 'pro'] };
-
-function exactObject(properties: Document) {
-  return {
-    bsonType: 'object',
-    required: Object.keys(properties),
-    additionalProperties: false,
-    properties,
-  };
-}
-
-const actor = exactObject({
-  kind: { enum: ['owner', 'operator', 'seed'] },
-  userId: { bsonType: ['objectId', 'null'] },
-  displayName: name,
-});
-const mutable = {
-  _id: oid,
-  schemaVersion: { bsonType: 'int', enum: [1] },
-  createdAt: date,
-  createdBy: actor,
-  updatedAt: date,
-  updatedBy: actor,
-  revision,
-};
-
-const COLLECTION_VALIDATORS: Record<string, Document> = {
-  users: {
-    $and: [
-      {
-        $jsonSchema: exactObject({
-          ...mutable,
-          workspaceId: oid,
-          seed: { bsonType: 'null' },
-          name,
-          email: { bsonType: 'string', minLength: 1, maxLength: 254 },
-          emailKey: { bsonType: 'string', minLength: 1, maxLength: 254 },
-          passwordHash: { bsonType: 'string', maxLength: 512, pattern: '^\\$argon2id\\$' },
-          status,
-          membership: exactObject({ role: { enum: ['owner'] }, status }),
-          authVersion: revision,
-          eligibilityRevision: revision,
-        }),
-      },
-      { $expr: { $eq: ['$email', '$emailKey'] } },
-    ],
-  },
-  workspaces: {
-    $jsonSchema: exactObject({
-      ...mutable,
-      kind: { enum: ['private', 'demo'] },
-      status,
-      name,
-      timezone: { bsonType: 'string', minLength: 1, maxLength: 100 },
-      seed: {
-        ...exactObject({
-          datasetKey: { bsonType: 'string', maxLength: 80, pattern: '^[a-z0-9][a-z0-9._-]*$' },
-          entityKey: { bsonType: 'string', maxLength: 160, pattern: '^[a-z0-9][a-z0-9._-]*$' },
-          version: { bsonType: 'int', minimum: 1 },
-        }),
-        bsonType: ['object', 'null'],
-      },
-      currency: {
-        oneOf: [
-          exactObject({
-            code: { enum: ['INR', 'USD', 'EUR', 'GBP', 'CAD', 'AUD', 'SGD', 'AED'] },
-            minorUnit: { bsonType: 'int', enum: [2] },
-          }),
-          exactObject({ code: { enum: ['JPY'] }, minorUnit: { bsonType: 'int', enum: [0] } }),
-        ],
-      },
-      plan: planName,
-      subscriptionMode: { enum: ['simulated'] },
-      planRevision: revision,
-      lastPlanChange: {
-        ...exactObject({ from: planName, to: planName, at: date, actor, planRevision: revision }),
-        bsonType: ['object', 'null'],
-      },
-      currencyLock: {
-        ...exactObject({
-          source: exactObject({
-            type: {
-              enum: [
-                'opening',
-                'purchaseOrder',
-                'receipt',
-                'salesOrder',
-                'shipment',
-                'transfer',
-                'stockCount',
-              ],
-            },
-            id: oid,
-            reference: { bsonType: 'string', minLength: 27, maxLength: 27 },
-          }),
-          operationId: oid,
-          at: date,
-          actor,
-        }),
-        bsonType: ['object', 'null'],
-      },
-      eligibilityRevision: revision,
-      planControlRevision: revision,
-      currencyControlRevision: revision,
-    }),
-  },
-  products: baseValidator(['schemaVersion', 'workspaceId', 'sku', 'name', 'unit', 'status']),
-  suppliers: baseValidator(['schemaVersion', 'workspaceId', 'businessName', 'status']),
-  customers: baseValidator(['schemaVersion', 'workspaceId', 'businessName', 'status']),
-  warehouses: baseValidator(['schemaVersion', 'workspaceId', 'code', 'name', 'status']),
-  bins: baseValidator(['schemaVersion', 'workspaceId', 'warehouseId', 'code', 'status']),
-  stock_balances: baseValidator([
-    'schemaVersion',
-    'workspaceId',
-    'productId',
-    'warehouseId',
-    'binId',
-    'onHand',
-    'reserved',
-  ]),
-  reservations: baseValidator([
-    'schemaVersion',
-    'workspaceId',
-    'salesOrderId',
-    'allocationId',
-    'quantity',
-    'status',
-  ]),
-  purchase_orders: baseValidator(['schemaVersion', 'workspaceId', 'reference', 'status', 'lines']),
-  receipts: baseValidator(['schemaVersion', 'workspaceId', 'reference', 'operationId', 'lines']),
-  sales_orders: baseValidator(['schemaVersion', 'workspaceId', 'reference', 'status', 'lines']),
-  shipments: baseValidator(['schemaVersion', 'workspaceId', 'reference', 'operationId', 'lines']),
-  sales_order_events: baseValidator([
-    'schemaVersion',
-    'workspaceId',
-    'salesOrderId',
-    'eventType',
-    'sourceRevision',
-  ]),
-  transfers: baseValidator(['schemaVersion', 'workspaceId', 'reference', 'status', 'lines']),
-  stock_counts: baseValidator(['schemaVersion', 'workspaceId', 'reference', 'status', 'lines']),
-  stock_movements: baseValidator([
-    'schemaVersion',
-    'workspaceId',
-    'operationId',
-    'quantityDelta',
-    'type',
-  ]),
-  posting_operations: baseValidator([
-    'schemaVersion',
-    'workspaceId',
-    'operationKey',
-    'action',
-    'status',
-    'intentDigest',
-  ]),
-};
-
 class SchemaDrift extends Error {}
 
 async function inspect(db: Db) {
   const existing = new Map(
-    (await db.listCollections({}, { nameOnly: false }).toArray()).map((entry) => [
-      entry.name,
-      entry,
-    ]),
+    (await db.listCollections({}, { nameOnly: false, promoteLongs: false }).toArray()).map(
+      (entry) => [entry.name, entry],
+    ),
   );
   const create: string[] = [];
-  const indexes: { collection: string; spec: (typeof UNIQUE_INDEXES)[string][number] }[] = [];
-  for (const name of APPLICATION_COLLECTIONS) {
-    const validator = COLLECTION_VALIDATORS[name];
+  const indexes: { collection: string; spec: IndexDefinition }[] = [];
+  for (const definition of DATABASE_DEFINITIONS) {
+    const { name, validator } = definition;
     if (!validator) throw new Error('Missing validator: ' + name);
     const entry = existing.get(name);
     if (!entry) create.push(name);
@@ -328,7 +62,15 @@ async function inspect(db: Db) {
       throw new SchemaDrift('Collection metadata differs: ' + name);
 
     const installedIndexes = entry ? await db.collection(name).indexes() : [];
-    for (const spec of UNIQUE_INDEXES[name] ?? []) {
+    if (
+      installedIndexes.some(
+        (installed) =>
+          installed.name !== '_id_' &&
+          !definition.indexes.some((expected) => expected.name === installed.name),
+      )
+    )
+      throw new SchemaDrift('Unexpected index metadata: ' + name);
+    for (const spec of definition.indexes) {
       const sameKey = (key: Document) =>
         isDeepStrictEqual(Object.entries(key), Object.entries(spec.key));
       const installed = installedIndexes.find((index) => index.name === spec.name);
@@ -340,29 +82,13 @@ async function inspect(db: Db) {
       } else if (
         !sameKey(installed.key) ||
         Boolean(installed.unique) !== Boolean(spec.unique) ||
-        !isDeepStrictEqual(installed.partialFilterExpression, spec.partial) ||
+        !isDeepStrictEqual(installed.partialFilterExpression, spec.partialFilterExpression) ||
         installed.sparse ||
         installed.hidden ||
-        installed.expireAfterSeconds !== undefined ||
+        installed.expireAfterSeconds !== spec.expireAfterSeconds ||
         (installed.collation && installed.collation.locale !== 'simple')
       )
         throw new SchemaDrift('Index metadata differs: ' + name + '.' + spec.name);
-    }
-  }
-  if (existing.has('sessions')) {
-    const ttl = (await db.collection('sessions').indexes()).find(
-      (index) => index.name === 'expires_1',
-    );
-    if (
-      !ttl ||
-      !isDeepStrictEqual(ttl.key, { expires: 1 }) ||
-      ttl.expireAfterSeconds !== 0 ||
-      ttl.unique ||
-      ttl.sparse ||
-      ttl.partialFilterExpression ||
-      ttl.hidden
-    ) {
-      throw new SchemaDrift('Session TTL index differs');
     }
   }
   return { create, indexes };
@@ -370,12 +96,16 @@ async function inspect(db: Db) {
 
 export async function setupVerifiedSchema(db: Db, mode: Mode) {
   const changes = await inspect(db);
-  const counts = { collections: changes.create.length, indexes: changes.indexes.length };
+  const counts = {
+    collections: changes.create.length,
+    indexes: changes.indexes.length,
+    definitionFingerprint: DATABASE_DEFINITION_FINGERPRINT,
+  };
   if (mode === 'plan') return counts;
   if (mode === 'apply') {
     for (const name of changes.create) {
       await db.createCollection(name, {
-        validator: COLLECTION_VALIDATORS[name]!,
+        validator: DATABASE_DEFINITIONS.find((definition) => definition.name === name)!.validator,
         validationLevel: 'strict',
         validationAction: 'error',
       });
@@ -384,7 +114,12 @@ export async function setupVerifiedSchema(db: Db, mode: Mode) {
       await db.collection(collection).createIndex(spec.key, {
         name: spec.name,
         unique: spec.unique ?? false,
-        ...(spec.partial ? { partialFilterExpression: spec.partial } : {}),
+        ...(spec.partialFilterExpression
+          ? { partialFilterExpression: spec.partialFilterExpression }
+          : {}),
+        ...(spec.expireAfterSeconds !== undefined
+          ? { expireAfterSeconds: spec.expireAfterSeconds }
+          : {}),
       });
     }
   }
@@ -396,6 +131,9 @@ export async function setupVerifiedSchema(db: Db, mode: Mode) {
 }
 
 async function main(): Promise<void> {
+  const flags = process.argv.slice(2);
+  if (flags.length !== 4 || !flags.includes('--mode') || !flags.includes('--expect-target'))
+    throw new InvalidDatabaseTarget('Supply exactly --mode and --expect-target');
   const mode = requireArg('mode');
   if (mode !== 'plan' && mode !== 'apply' && mode !== 'verify') {
     throw new InvalidDatabaseTarget('Invalid setup mode');
@@ -425,7 +163,10 @@ async function main(): Promise<void> {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   main().catch((error: unknown) => {
-    if (error instanceof InvalidDatabaseTarget || error instanceof SchemaDrift) {
+    if (error instanceof MongoServerError && [11000, 85, 86].includes(Number(error.code))) {
+      console.error('Schema setup conflicts with existing data or index metadata');
+      process.exitCode = 3;
+    } else if (error instanceof InvalidDatabaseTarget || error instanceof SchemaDrift) {
       console.error(error.message);
       process.exitCode = error instanceof InvalidDatabaseTarget ? 2 : 3;
     } else {

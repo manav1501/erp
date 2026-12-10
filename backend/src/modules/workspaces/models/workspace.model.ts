@@ -1,3 +1,5 @@
+import { applyModelDefinition } from '../../../infrastructure/database/definitions.js';
+import { workspaceDefinition } from './databaseDefinition.js';
 import { Schema, type Connection, type Model } from 'mongoose';
 import {
   ActorSchema,
@@ -68,17 +70,7 @@ const WorkspaceSchema = new Schema(
   { ...stockroomSchemaOptions, collection: 'workspaces' },
 );
 
-WorkspaceSchema.index(
-  { 'seed.datasetKey': 1, 'seed.entityKey': 1 },
-  {
-    unique: true,
-    name: 'uq_workspaces_seed',
-    partialFilterExpression: {
-      'seed.datasetKey': { $type: 'string' },
-      'seed.entityKey': { $type: 'string' },
-    },
-  },
-);
+applyModelDefinition(LastPlanChangeSchema, workspaceDefinition);
 
 export type WorkspaceDocument = { _id: Schema.Types.ObjectId };
 

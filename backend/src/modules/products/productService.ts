@@ -106,10 +106,12 @@ function requireWorkspaceCurrency(workspace: Workspace, reviewed: Currency) {
 }
 
 function duplicateSku(existing: ProductRecord | null): ApiProblem {
-  return new ApiProblem(409, 'DUPLICATE_IDENTITY', 'A product with this SKU already exists.', {
-    kind: 'duplicate',
-    target: existing ? productRef(existing) : null,
-  });
+  return new ApiProblem(
+    409,
+    'DUPLICATE_IDENTITY',
+    'A product with this SKU already exists.',
+    existing ? { kind: 'duplicate', target: productRef(existing) } : null,
+  );
 }
 
 function isDuplicateKey(error: unknown): boolean {

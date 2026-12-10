@@ -1,3 +1,5 @@
+import { applyModelDefinition } from '../../../infrastructure/database/definitions.js';
+import { balanceDefinition } from './databaseDefinition.js';
 import { Schema, type Connection, type Model } from 'mongoose';
 import {
   baseMutableFields,
@@ -39,10 +41,6 @@ const StockBalanceSchema = new Schema(
 );
 
 StockBalanceSchema.index(
-  { workspaceId: 1, productId: 1, binId: 1 },
-  { unique: true, name: 'uq_balances_tuple' },
-);
-StockBalanceSchema.index(
   { workspaceId: 1, 'seed.datasetKey': 1, 'seed.entityKey': 1 },
   {
     unique: true,
@@ -53,6 +51,8 @@ StockBalanceSchema.index(
     },
   },
 );
+
+applyModelDefinition(FirstUseSchema, balanceDefinition);
 
 export type StockBalanceDocument = { _id: Schema.Types.ObjectId };
 

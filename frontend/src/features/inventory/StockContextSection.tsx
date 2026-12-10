@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import { useAccess } from '../../app/providers/AccessContext';
@@ -13,8 +14,9 @@ type StockScope = {
 export function StockContextSection({ productId, warehouseId, binId, emptySetupHint }: StockScope) {
   const access = useAccess();
   const api = useCatalogApi();
+  const [inventoryPage, setInventoryPage] = useState(1);
 
-  const inventoryParams = new URLSearchParams();
+  const inventoryParams = new URLSearchParams({ page: String(inventoryPage) });
   if (productId) inventoryParams.set('productId', productId);
   if (warehouseId) inventoryParams.set('warehouseId', warehouseId);
   if (binId) inventoryParams.set('binId', binId);
@@ -25,7 +27,14 @@ export function StockContextSection({ productId, warehouseId, binId, emptySetupH
   if (binId) movementParams.set('binId', binId);
 
   const inventory = useQuery({
-    queryKey: ['inventory-context', access.epoch, productId ?? '', warehouseId ?? '', binId ?? ''],
+    queryKey: [
+      'inventory-context',
+      access.epoch,
+      productId ?? '',
+      warehouseId ?? '',
+      binId ?? '',
+      inventoryPage,
+    ],
     enabled: access.phase === 'private',
     queryFn: ({ signal }) => api.listInventory(inventoryParams, signal),
   });
@@ -47,6 +56,13 @@ export function StockContextSection({ productId, warehouseId, binId, emptySetupH
     <div className="stack">
       <section aria-label="Current stock">
         <h2>Current stock</h2>
+        {inventory.data?.meta.page && (
+          <p>
+            Page {inventory.data.meta.page.number} of {inventory.data.meta.page.totalPages || 1};
+            showing {inventory.data.data.length} of {inventory.data.meta.page.totalRows} matching
+            bin balances.
+          </p>
+        )}
         {inventory.isPending && <p role="status">Loading stock balances…</p>}
         {inventory.isError && <p role="alert">Stock balances are unavailable.</p>}
         {inventory.data && inventory.data.data.length === 0 && (
@@ -68,7 +84,9 @@ export function StockContextSection({ productId, warehouseId, binId, emptySetupH
             </thead>
             <tbody>
               {inventory.data.data.map((row) => {
-                const ctx = contextByPair.get(`${row.product.productId}:${row.warehouse.warehouseId}`);
+                const ctx = contextByPair.get(
+                  `${row.product.productId}:${row.warehouse.warehouseId}`,
+                );
                 return (
                   <tr key={row.displayKey}>
                     {!productId && (
@@ -88,7 +106,9 @@ export function StockContextSection({ productId, warehouseId, binId, emptySetupH
                     {!binId && (
                       <td>
                         {row.bin ? (
-                          <Link to={`/app/warehouses/${row.warehouse.warehouseId}/bins/${row.bin.binId}`}>
+                          <Link
+                            to={`/app/warehouses/${row.warehouse.warehouseId}/bins/${row.bin.binId}`}
+                          >
                             {row.bin.code}
                           </Link>
                         ) : (
@@ -101,9 +121,10 @@ export function StockContextSection({ productId, warehouseId, binId, emptySetupH
                     </td>
                     <td>{row.reserved}</td>
                     <td>{row.available}</td>
-                    <td>{ctx?.incomingPurchases ?? 0}</td>
+                    <td>{ctx?.incomingPurchases ?? 'Unavailable'}</td>
                     <td>
-                      {ctx?.inboundTransit ?? 0} / {ctx?.outboundTransit ?? 0}
+                      {ctx?.inboundTransit ?? 'Unavailable'} /{' '}
+                      {ctx?.outboundTransit ?? 'Unavailable'}
                     </td>
                   </tr>
                 );
@@ -111,10 +132,35 @@ export function StockContextSection({ productId, warehouseId, binId, emptySetupH
             </tbody>
           </table>
         )}
+        {inventory.data?.meta.page &&
+          (inventory.data.meta.page.totalPages > 1 || inventoryPage > 1) && (
+            <div className="actions">
+              <button
+                type="button"
+                disabled={!inventory.data.meta.page.hasPrevious || inventory.isFetching}
+                onClick={() => setInventoryPage((page) => page - 1)}
+              >
+                Previous stock page
+              </button>
+              <button
+                type="button"
+                disabled={!inventory.data.meta.page.hasNext || inventory.isFetching}
+                onClick={() => setInventoryPage((page) => page + 1)}
+              >
+                Next stock page
+              </button>
+            </div>
+          )}
       </section>
 
       <section aria-label="Stock movements">
         <h2>Recent stock movements</h2>
+        {movements.data?.meta.page && (
+          <p>
+            Latest {movements.data.data.length} of {movements.data.meta.page.totalRows} matching
+            movements.
+          </p>
+        )}
         {movements.isPending && <p role="status">Loading movements…</p>}
         {movements.isError && <p role="alert">Movement history is unavailable.</p>}
         {movements.data && movements.data.data.length === 0 && (
@@ -138,9 +184,15 @@ export function StockContextSection({ productId, warehouseId, binId, emptySetupH
                   <td>{m.postedAt}</td>
                   <td>{m.type}</td>
                   <td>{m.source.reference}</td>
-                  {!productId && <td>{m.product.sku}</td>}
+                  {!productId && (
+                    <td>
+                      <Link to={`/app/products/${m.product.productId}`}>{m.product.sku}</Link>
+                    </td>
+                  )}
                   <td>
-                    {m.warehouse.code} / {m.bin.code}
+                    <Link to={`/app/warehouses/${m.warehouse.warehouseId}/bins/${m.bin.binId}`}>
+                      {m.warehouse.code} / {m.bin.code}
+                    </Link>
                   </td>
                   <td>
                     {m.quantityDelta > 0 ? `+${m.quantityDelta}` : m.quantityDelta} {m.product.unit}

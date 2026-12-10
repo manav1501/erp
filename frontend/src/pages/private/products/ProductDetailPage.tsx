@@ -1,5 +1,7 @@
+import { useMasterMutation } from '../../../app/providers/useMasterMutation';
+import { ArchiveBlockers } from '../../../components/feedback/ArchiveBlockers';
 import { useRef, useState } from 'react';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useQuery } from '@tanstack/react-query';
 import { Link, useParams } from 'react-router-dom';
 import { useAccess } from '../../../app/providers/AccessContext';
 import { ReviewDialog } from '../../../components/ui/ReviewDialog';
@@ -12,9 +14,9 @@ export function ProductDetailPage() {
   const { productId } = useParams();
   const access = useAccess();
   const api = useCatalogApi();
-  const queryClient = useQueryClient();
   const archiveButton = useRef<HTMLButtonElement>(null);
   const [archiveOpen, setArchiveOpen] = useState(false);
+  const [reviewedRevision, setReviewedRevision] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
 
   const product = useQuery({
@@ -23,25 +25,21 @@ export function ProductDetailPage() {
     queryFn: ({ signal }) => api.getProduct(productId!, signal),
   });
   const preview = useQuery({
-    queryKey: ['product-archive-preview', access.epoch, productId],
-    enabled: archiveOpen && Boolean(productId),
+    queryKey: ['product-archive-preview', access.epoch, productId, reviewedRevision],
+    enabled: access.phase === 'private' && archiveOpen && Boolean(productId),
     queryFn: ({ signal }) => api.productArchivePreview(productId!, signal),
   });
 
-  const archive = useMutation({
-    mutationFn: async () => {
-      const token = await access.token();
-      return api.archiveProduct(
-        productId!,
-        { expectedRevision: product.data!.data.revision },
-        token,
-      );
+  const archive = useMasterMutation({
+    key: `product:archive:${productId}`,
+    label: 'Archive',
+    path: `/app/products/${productId}`,
+    mutationFn: async (token) => {
+      return api.archiveProduct(productId!, { expectedRevision: reviewedRevision! }, token);
     },
     onSuccess: () => {
       setArchiveOpen(false);
       setMessage(null);
-      void queryClient.invalidateQueries({ queryKey: ['product', access.epoch, productId] });
-      void queryClient.invalidateQueries({ queryKey: ['products'] });
     },
     onError: (error) => {
       if (error instanceof RequestProblem) setMessage(error.problem.detail);
@@ -54,7 +52,6 @@ export function ProductDetailPage() {
   if (product.isPending) return <p role="status">Loading product…</p>;
   if (product.isError || !product.data) return <p role="alert">Product could not be loaded.</p>;
   const row = product.data.data;
-  const blocked = preview.data?.data.eligible === false;
 
   return (
     <section className="surface">
@@ -64,7 +61,14 @@ export function ProductDetailPage() {
           <Link to="/app/products">Back to products</Link>
           {row.status === 'active' && <Link to={`/app/products/${row.id}/edit`}>Edit</Link>}
           {row.status === 'active' && (
-            <button ref={archiveButton} type="button" onClick={() => setArchiveOpen(true)}>
+            <button
+              ref={archiveButton}
+              type="button"
+              onClick={() => {
+                setReviewedRevision(row.revision);
+                setArchiveOpen(true);
+              }}
+            >
               Archive
             </button>
           )}
@@ -101,26 +105,46 @@ export function ProductDetailPage() {
         returnFocus={() => archiveButton.current}
         onOpenChange={setArchiveOpen}
       >
-        {preview.isPending && <p role="status">Checking archive eligibility…</p>}
-        {preview.isError && <p role="alert">Archive preview failed.</p>}
-        {preview.data && blocked && (
-          <div role="alert">
-            <p>This product cannot be archived yet.</p>
-            <ul>
-              {preview.data.data.blockers.map((group) => (
-                <li key={group.category}>
-                  {group.category}: {group.count}
-                </li>
-              ))}
-            </ul>
-          </div>
+        {preview.isPending && <p role="status">Checking archive eligibility�</p>}
+        {preview.isError && (
+          <p role="alert">
+            Archive preview failed.{' '}
+            <button type="button" onClick={() => void preview.refetch()}>
+              Retry preview
+            </button>
+          </p>
+        )}
+        {preview.data && <ArchiveBlockers preview={preview.data.data} />}
+        {reviewedRevision !== row.revision && (
+          <p role="alert">
+            This record changed during review. Close and reopen to review its current version.
+          </p>
+        )}
+        {archive.blocked && (
+          <p role="alert">
+            The earlier archive is unconfirmed.{' '}
+            <button
+              type="button"
+              onClick={() => void archive.inspect(() => product.refetch({ throwOnError: true }))}
+            >
+              Inspect current record
+            </button>
+          </p>
         )}
         <button type="button" onClick={() => setArchiveOpen(false)}>
           Cancel
         </button>
         <button
           type="button"
-          disabled={archive.isPending || blocked || preview.isPending}
+          disabled={
+            archive.isPending ||
+            archive.blocked ||
+            !preview.isSuccess ||
+            preview.isFetching ||
+            !preview.data.data.eligible ||
+            preview.data.data.alreadyArchived ||
+            reviewedRevision !== row.revision
+          }
           onClick={() => archive.mutate()}
         >
           {archive.isPending ? 'Archiving…' : 'Archive product'}

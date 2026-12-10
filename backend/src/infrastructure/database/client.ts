@@ -4,8 +4,9 @@ import type { MongoClient, MongoClientOptions, Db, ClientSession } from 'mongodb
 export const STOCKROOM_MONGO_CLIENT_OPTIONS = {
   maxPoolSize: 10,
   minPoolSize: 0,
+  maxConnecting: 2,
   maxIdleTimeMS: 60_000,
-  waitQueueTimeoutMS: 5_000,
+  waitQueueTimeoutMS: 1_000,
   serverSelectionTimeoutMS: 2_000,
   connectTimeoutMS: 5_000,
   socketTimeoutMS: 10_000,

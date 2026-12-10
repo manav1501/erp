@@ -1,3 +1,5 @@
+import { applyModelDefinition } from '../../../infrastructure/database/definitions.js';
+import { transferDefinition } from './databaseDefinition.js';
 import { Schema, type Connection, type Model } from 'mongoose';
 import {
   baseMutableFields,
@@ -64,10 +66,7 @@ const TransferSchema = new Schema(
   { ...stockroomSchemaOptions, collection: 'transfers' },
 );
 
-TransferSchema.index(
-  { workspaceId: 1, reference: 1 },
-  { unique: true, name: 'uq_transfers_reference' },
-);
+applyModelDefinition(TransferSourceAllocationSchema, transferDefinition);
 
 export type TransferDocument = { _id: Schema.Types.ObjectId };
 

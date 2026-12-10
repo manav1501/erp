@@ -1,3 +1,5 @@
+import { applyModelDefinition } from '../../../infrastructure/database/definitions.js';
+import { salesEventDefinition } from './databaseDefinition.js';
 import { Schema, type Connection, type Model } from 'mongoose';
 import {
   baseImmutableFields,
@@ -47,10 +49,7 @@ const SalesOrderEventSchema = new Schema(
   { ...stockroomSchemaOptions, collection: 'sales_order_events' },
 );
 
-SalesOrderEventSchema.index(
-  { workspaceId: 1, salesOrderId: 1, sourceRevision: 1 },
-  { unique: true, name: 'uq_sales_order_events_revision' },
-);
+applyModelDefinition(EventAllocationSchema, salesEventDefinition);
 
 export type SalesOrderEventDocument = { _id: Schema.Types.ObjectId };
 

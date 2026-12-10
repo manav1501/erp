@@ -1,3 +1,5 @@
+import { applyModelDefinition } from '../../../infrastructure/database/definitions.js';
+import { stockCountDefinition } from './databaseDefinition.js';
 import { Schema, type Connection, type Model } from 'mongoose';
 import {
   ActorSchema,
@@ -66,10 +68,7 @@ const StockCountSchema = new Schema(
   { ...stockroomSchemaOptions, collection: 'stock_counts' },
 );
 
-StockCountSchema.index(
-  { workspaceId: 1, reference: 1 },
-  { unique: true, name: 'uq_stock_counts_reference' },
-);
+applyModelDefinition(ReviewStampSchema, stockCountDefinition);
 
 export type StockCountDocument = { _id: Schema.Types.ObjectId };
 

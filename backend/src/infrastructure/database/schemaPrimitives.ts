@@ -6,6 +6,7 @@ export const stockroomSchemaOptions: SchemaOptions = {
   versionKey: false,
   minimize: false,
   autoIndex: false,
+  autoCreate: false,
   timestamps: false,
 };
 
@@ -22,7 +23,7 @@ export const SeedSchema = new Schema(
   {
     datasetKey: { type: String, required: true, maxlength: 80 },
     entityKey: { type: String, required: true, maxlength: 160 },
-    version: { type: Schema.Types.BigInt, required: true },
+    version: { type: Schema.Types.Int32, required: true },
   },
   { _id: false, id: false, strict: 'throw' },
 );
@@ -34,7 +35,7 @@ export const CurrencyEmbeddedSchema = new Schema(
       enum: ['INR', 'USD', 'EUR', 'GBP', 'CAD', 'AUD', 'SGD', 'AED', 'JPY'],
       required: true,
     },
-    minorUnit: { type: Number, enum: [0, 2], required: true },
+    minorUnit: { type: Schema.Types.Int32, enum: [0, 2], required: true },
   },
   { _id: false, id: false, strict: 'throw' },
 );
@@ -49,7 +50,7 @@ export const ArchiveSchema = new Schema(
 
 export function baseMutableFields(includeWorkspaceId: boolean): SchemaDefinition {
   const fields: SchemaDefinition = {
-    schemaVersion: { type: Number, required: true, default: 1 },
+    schemaVersion: { type: Schema.Types.Int32, required: true, default: 1 },
     createdAt: { type: Date, required: true },
     createdBy: { type: ActorSchema, required: true },
     seed: { type: SeedSchema, default: null },
@@ -65,7 +66,7 @@ export function baseMutableFields(includeWorkspaceId: boolean): SchemaDefinition
 
 export function baseImmutableFields(): SchemaDefinition {
   return {
-    schemaVersion: { type: Number, required: true, default: 1 },
+    schemaVersion: { type: Schema.Types.Int32, required: true, default: 1 },
     workspaceId: { type: Schema.Types.ObjectId, required: true },
     createdAt: { type: Date, required: true },
     createdBy: { type: ActorSchema, required: true },

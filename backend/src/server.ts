@@ -9,6 +9,7 @@ import { makeDummyHash } from './modules/auth/credentials.js';
 import { readCurrentOwner } from './modules/auth/ownerRepository.js';
 import { setupVerifiedSchema } from './scripts/database/setupDatabase.js';
 import { readSecret } from './scripts/ownerCommand.js';
+import { RuntimeReadiness } from './infrastructure/database/health.js';
 
 /**
  * Process entry. Explicit startup only — no implicit schema/seed/reset.
@@ -34,8 +35,8 @@ async function main(): Promise<void> {
   if (needsDatabase) {
     const db = await connectDatabase({ uri: uri!, dbName: dbName! });
     try {
-      await setupVerifiedSchema(db.db, 'verify');
       if (config.STOCKROOM_SERVE_MODE === 'open') {
+        await setupVerifiedSchema(db.db, 'verify');
         const binding = {
           workspaceId: new ObjectId(config.STOCKROOM_PRIVATE_WORKSPACE_ID!),
           userId: new ObjectId(config.STOCKROOM_OWNER_USER_ID!),
@@ -61,14 +62,17 @@ async function main(): Promise<void> {
         liveDb = db;
       } else {
         await db.db.command({ ping: 1 });
-        await disconnectDatabase(db);
+        liveDb = db;
       }
     } catch (error) {
       if (!liveDb) await disconnectDatabase(db).catch(() => undefined);
       throw error;
     }
   }
-  const app = createApp(access ? { config, logger, access } : { config, logger });
+  const readiness = new RuntimeReadiness(liveDb?.db);
+  const app = createApp(
+    access ? { config, logger, access, readiness } : { config, logger, readiness },
+  );
 
   const host =
     config.STOCKROOM_ENVIRONMENT === 'local' || config.STOCKROOM_ENVIRONMENT === 'test'
@@ -87,21 +91,41 @@ async function main(): Promise<void> {
   });
 
   const shutdown = (signal: string) => {
+    if (readiness.draining) return;
+    readiness.draining = true;
     logger.info({ signal }, 'Shutting down');
-    server.close(() => {
-      void (async () => {
-        if (liveDb) {
-          await drainCoreTransactions(liveDb.mongoClient);
-          await disconnectDatabase(liveDb);
-        }
-      })().catch(() => {
-        process.exitCode = 1;
-      });
+    const deadline = setTimeout(() => {
+      logger.error('Shutdown deadline reached; in-flight outcomes may be unknown');
+      server.closeAllConnections();
+      process.exit(1);
+    }, 25_000);
+    const closed = new Promise<void>((resolve) => {
+      server.close(() => resolve());
+    });
+    server.closeIdleConnections();
+    void (async () => {
+      await readiness.drain();
+      await closed;
+      if (liveDb) {
+        await drainCoreTransactions(liveDb.mongoClient);
+        await disconnectDatabase(liveDb);
+      }
+      clearTimeout(deadline);
+    })().catch(() => {
+      logger.error('Shutdown could not settle all owned resources');
+      process.exitCode = 1;
     });
   };
 
   process.on('SIGINT', () => shutdown('SIGINT'));
   process.on('SIGTERM', () => shutdown('SIGTERM'));
+  for (const event of ['uncaughtException', 'unhandledRejection'] as const) {
+    process.on(event, () => {
+      process.exitCode = 1;
+      logger.error({ category: event }, 'Fatal runtime failure');
+      shutdown(event);
+    });
+  }
 }
 
 main().catch(() => {

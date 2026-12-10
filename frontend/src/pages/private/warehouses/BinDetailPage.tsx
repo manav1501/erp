@@ -1,5 +1,7 @@
+import { useMasterMutation } from '../../../app/providers/useMasterMutation';
+import { ArchiveBlockers } from '../../../components/feedback/ArchiveBlockers';
 import { useRef, useState } from 'react';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useQuery } from '@tanstack/react-query';
 import { Link, useParams } from 'react-router-dom';
 import { useAccess } from '../../../app/providers/AccessContext';
 import { ReviewDialog } from '../../../components/ui/ReviewDialog';
@@ -11,9 +13,9 @@ export function BinDetailPage() {
   const { warehouseId, binId } = useParams();
   const access = useAccess();
   const api = useCatalogApi();
-  const queryClient = useQueryClient();
   const archiveButton = useRef<HTMLButtonElement>(null);
   const [archiveOpen, setArchiveOpen] = useState(false);
+  const [reviewedRevision, setReviewedRevision] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
 
   const bin = useQuery({
@@ -22,25 +24,20 @@ export function BinDetailPage() {
     queryFn: ({ signal }) => api.getBin(warehouseId!, binId!, signal),
   });
   const preview = useQuery({
-    queryKey: ['bin-archive-preview', access.epoch, warehouseId, binId],
-    enabled: archiveOpen && Boolean(warehouseId && binId),
+    queryKey: ['bin-archive-preview', access.epoch, warehouseId, binId, reviewedRevision],
+    enabled: access.phase === 'private' && archiveOpen && Boolean(warehouseId && binId),
     queryFn: ({ signal }) => api.binArchivePreview(warehouseId!, binId!, signal),
   });
 
-  const archive = useMutation({
-    mutationFn: async () => {
-      const token = await access.token();
-      return api.archiveBin(
-        warehouseId!,
-        binId!,
-        { expectedRevision: bin.data!.data.revision },
-        token,
-      );
+  const archive = useMasterMutation({
+    key: `bin:archive:${binId}`,
+    label: 'Archive',
+    path: `/app/warehouses/${warehouseId}/bins/${binId}`,
+    mutationFn: async (token) => {
+      return api.archiveBin(warehouseId!, binId!, { expectedRevision: reviewedRevision! }, token);
     },
     onSuccess: () => {
       setArchiveOpen(false);
-      void queryClient.invalidateQueries({ queryKey: ['bin', access.epoch, warehouseId, binId] });
-      void queryClient.invalidateQueries({ queryKey: ['bins', access.epoch, warehouseId] });
     },
     onError: (error) => {
       if (error instanceof RequestProblem) setMessage(error.problem.detail);
@@ -53,7 +50,6 @@ export function BinDetailPage() {
   if (bin.isPending) return <p role="status">Loading bin…</p>;
   if (bin.isError || !bin.data) return <p role="alert">Bin could not be loaded.</p>;
   const row = bin.data.data;
-  const blocked = preview.data?.data.eligible === false;
 
   return (
     <section className="surface">
@@ -65,7 +61,14 @@ export function BinDetailPage() {
             <Link to={`/app/warehouses/${warehouseId}/bins/${row.id}/edit`}>Edit</Link>
           )}
           {row.status === 'active' && (
-            <button ref={archiveButton} type="button" onClick={() => setArchiveOpen(true)}>
+            <button
+              ref={archiveButton}
+              type="button"
+              onClick={() => {
+                setReviewedRevision(row.revision);
+                setArchiveOpen(true);
+              }}
+            >
               Archive
             </button>
           )}
@@ -92,25 +95,46 @@ export function BinDetailPage() {
         returnFocus={() => archiveButton.current}
         onOpenChange={setArchiveOpen}
       >
-        {preview.isPending && <p role="status">Checking archive eligibility…</p>}
-        {preview.data && blocked && (
-          <div role="alert">
-            <p>This bin cannot be archived yet.</p>
-            <ul>
-              {preview.data.data.blockers.map((group) => (
-                <li key={group.category}>
-                  {group.category}: {group.count}
-                </li>
-              ))}
-            </ul>
-          </div>
+        {preview.isPending && <p role="status">Checking archive eligibility�</p>}
+        {preview.isError && (
+          <p role="alert">
+            Archive preview failed.{' '}
+            <button type="button" onClick={() => void preview.refetch()}>
+              Retry preview
+            </button>
+          </p>
+        )}
+        {preview.data && <ArchiveBlockers preview={preview.data.data} />}
+        {reviewedRevision !== row.revision && (
+          <p role="alert">
+            This record changed during review. Close and reopen to review its current version.
+          </p>
+        )}
+        {archive.blocked && (
+          <p role="alert">
+            The earlier archive is unconfirmed.{' '}
+            <button
+              type="button"
+              onClick={() => void archive.inspect(() => bin.refetch({ throwOnError: true }))}
+            >
+              Inspect current record
+            </button>
+          </p>
         )}
         <button type="button" onClick={() => setArchiveOpen(false)}>
           Cancel
         </button>
         <button
           type="button"
-          disabled={archive.isPending || blocked || preview.isPending}
+          disabled={
+            archive.isPending ||
+            archive.blocked ||
+            !preview.isSuccess ||
+            preview.isFetching ||
+            !preview.data.data.eligible ||
+            preview.data.data.alreadyArchived ||
+            reviewedRevision !== row.revision
+          }
           onClick={() => archive.mutate()}
         >
           {archive.isPending ? 'Archiving…' : 'Archive bin'}

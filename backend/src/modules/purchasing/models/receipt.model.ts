@@ -1,3 +1,5 @@
+import { applyModelDefinition } from '../../../infrastructure/database/definitions.js';
+import { receiptDefinition } from './databaseDefinition.js';
 import { Schema, type Connection, type Model } from 'mongoose';
 import {
   baseImmutableFields,
@@ -50,13 +52,11 @@ const ReceiptSchema = new Schema(
 );
 
 ReceiptSchema.index(
-  { workspaceId: 1, reference: 1 },
-  { unique: true, name: 'uq_receipts_reference' },
-);
-ReceiptSchema.index(
   { workspaceId: 1, operationId: 1 },
   { unique: true, name: 'uq_receipts_operation' },
 );
+
+applyModelDefinition(ReceiptPlacementSchema, receiptDefinition);
 
 export type ReceiptDocument = { _id: Schema.Types.ObjectId };
 

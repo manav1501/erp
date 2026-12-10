@@ -1,10 +1,19 @@
-import { useCallback, useEffect, useRef, useState, type MouseEvent } from 'react';
-import { NavLink, Navigate, Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { useCallback, useContext, useEffect, useRef, useState, type MouseEvent } from 'react';
+import {
+  NavLink,
+  Navigate,
+  Outlet,
+  useLocation,
+  useNavigate,
+  UNSAFE_DataRouterContext,
+} from 'react-router-dom';
 import { useAccess } from '../providers/AccessContext';
 import { SettingsOperationsProvider } from '../providers/SettingsOperations';
 import { useSettingsOperations } from '../providers/settingsOperationsContext';
 import { loginRedirect, privateSettings } from '../router/privateReadRoutes';
 import { OperationOutcomePanel } from '../../components/feedback/OperationOutcomePanel';
+import { MasterOperationsProvider } from '../providers/MasterOperations';
+import { RouteLeaveGuard } from '../../components/forms/RouteLeaveGuard';
 import { ReviewDialog } from '../../components/ui/ReviewDialog';
 
 const navigation = [
@@ -50,7 +59,7 @@ const navigation = [
     ],
   ],
 ] as const;
-type SettingsCard = 'owner' | 'workspace';
+type SettingsCard = string;
 export type PrivateOutlet = { setDirty: (card: SettingsCard, value: boolean) => void };
 
 function Nav() {
@@ -72,6 +81,7 @@ function Nav() {
 
 export function PrivateLayout() {
   const access = useAccess();
+  const dataRouter = useContext(UNSAFE_DataRouterContext);
   const location = useLocation();
   const navigate = useNavigate();
   const main = useRef<HTMLElement>(null);
@@ -135,6 +145,10 @@ export function PrivateLayout() {
       return;
     }
     if (href === location.pathname + location.search + location.hash) return;
+    if (dataRouter) {
+      closeMenu();
+      return;
+    }
     event.preventDefault();
     guard(() => {
       void navigate(href);
@@ -245,8 +259,11 @@ export function PrivateLayout() {
       </ReviewDialog>
       <main id="main-content" tabIndex={-1} ref={main}>
         <SettingsOperationsProvider key={access.epoch} me={access.me}>
-          <SettingsOutcomesAway />
-          <Outlet context={{ setDirty } satisfies PrivateOutlet} />
+          <MasterOperationsProvider>
+            <SettingsOutcomesAway />
+            {dataRouter && <RouteLeaveGuard dirty={() => dirtyCards.current.size > 0} />}
+            <Outlet key={location.pathname} context={{ setDirty } satisfies PrivateOutlet} />
+          </MasterOperationsProvider>
         </SettingsOperationsProvider>
       </main>
     </div>

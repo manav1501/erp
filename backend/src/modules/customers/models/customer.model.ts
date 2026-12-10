@@ -1,3 +1,5 @@
+import { applyModelDefinition } from '../../../infrastructure/database/definitions.js';
+import { customerDefinition } from '../../contacts/databaseDefinition.js';
 import { Schema, type Connection, type Model } from 'mongoose';
 import {
   ArchiveSchema,
@@ -42,10 +44,6 @@ const CustomerSchema = new Schema(
 );
 
 CustomerSchema.index(
-  { workspaceId: 1, status: 1, businessNameKey: 1, _id: 1 },
-  { name: 'ix_customers_status_name' },
-);
-CustomerSchema.index(
   { workspaceId: 1, 'seed.datasetKey': 1, 'seed.entityKey': 1 },
   {
     unique: true,
@@ -56,6 +54,8 @@ CustomerSchema.index(
     },
   },
 );
+
+applyModelDefinition(AddressEntrySchema, customerDefinition);
 
 export type CustomerDocument = { _id: Schema.Types.ObjectId };
 

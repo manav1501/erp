@@ -1,7 +1,11 @@
+import { performance } from 'node:perf_hooks';
 import { randomBytes } from 'node:crypto';
 import { MongoClient, ObjectId, type Db } from 'mongodb';
 import { STOCKROOM_MONGO_CLIENT_OPTIONS } from '../../src/infrastructure/database/client.js';
-import { drainCoreTransactions } from '../../src/infrastructure/database/transactionRunner.js';
+import {
+  drainCoreTransactions,
+  hasUncertainTransactions,
+} from '../../src/infrastructure/database/transactionRunner.js';
 import {
   LOCAL_REPLICA_URI,
   TEST_RUN_COLLECTION,
@@ -13,10 +17,30 @@ import {
   type LocalTarget,
 } from '../../src/infrastructure/database/target.js';
 
+async function withinStage<T>(work: Promise<T>, deadline: number): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    return await Promise.race([
+      work,
+      new Promise<never>((_resolve, reject) => {
+        timer = setTimeout(
+          () =>
+            reject(new Error('Owned resource cleanup did not settle; retain the isolated target')),
+          Math.max(0, deadline - performance.now()),
+        );
+      }),
+    ]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 type TestRun = {
   target: LocalTarget;
   fingerprint: string;
   capability: string;
+  own: (close: () => Promise<void>) => void;
+  retain: () => void;
 };
 
 export async function withRawClient<T>(
@@ -35,6 +59,9 @@ export async function withRawClient<T>(
   const fingerprint = targetFingerprint(target);
   const client = new MongoClient(LOCAL_REPLICA_URI, STOCKROOM_MONGO_CLIENT_OPTIONS);
   const db = client.db(target.database);
+  const resources: Array<() => Promise<void>> = [];
+  let retained = false;
+  let succeeded = false;
 
   try {
     await client.connect();
@@ -47,13 +74,45 @@ export async function withRawClient<T>(
     await verifyTestRun(db, target, capability);
     try {
       // The callback owns its application/processes and awaits shutdown before returning.
-      return await work(client, db, { target, fingerprint, capability });
+      const result = await work(client, db, {
+        target,
+        fingerprint,
+        capability,
+        own: (close) => {
+          resources.push(close);
+        },
+        retain: () => {
+          retained = true;
+        },
+      });
+      succeeded = true;
+      return result;
     } finally {
-      await drainCoreTransactions(client);
+      const cleanupDeadline = performance.now() + 60_000;
+      for (const close of resources.reverse()) {
+        if (performance.now() >= cleanupDeadline) {
+          retained = true;
+          break;
+        }
+        try {
+          await withinStage(close(), cleanupDeadline);
+        } catch {
+          retained = true;
+        }
+      }
+      try {
+        await withinStage(drainCoreTransactions(client), cleanupDeadline);
+      } catch {
+        retained = true;
+      }
       await verifyTestRun(db, target, capability);
-      await db.dropDatabase();
+      if (succeeded && !retained && !hasUncertainTransactions(client)) await db.dropDatabase();
+      else
+        console.error(
+          `Retained isolated database ${target.database}; cleanup requires outcome and ownership review.`,
+        );
     }
   } finally {
-    await client.close();
+    await withinStage(client.close(), performance.now() + 60_000);
   }
 }

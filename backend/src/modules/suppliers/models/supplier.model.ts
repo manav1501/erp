@@ -1,3 +1,5 @@
+import { applyModelDefinition } from '../../../infrastructure/database/definitions.js';
+import { supplierDefinition } from '../../contacts/databaseDefinition.js';
 import { Schema, type Connection, type Model } from 'mongoose';
 import {
   ArchiveSchema,
@@ -41,10 +43,6 @@ const SupplierSchema = new Schema(
 );
 
 SupplierSchema.index(
-  { workspaceId: 1, status: 1, businessNameKey: 1, _id: 1 },
-  { name: 'ix_suppliers_status_name' },
-);
-SupplierSchema.index(
   { workspaceId: 1, 'seed.datasetKey': 1, 'seed.entityKey': 1 },
   {
     unique: true,
@@ -55,6 +53,8 @@ SupplierSchema.index(
     },
   },
 );
+
+applyModelDefinition(AddressEntrySchema, supplierDefinition);
 
 export type SupplierDocument = { _id: Schema.Types.ObjectId };
 

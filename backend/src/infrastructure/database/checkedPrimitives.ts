@@ -10,6 +10,7 @@ export class CheckedPrimitiveError extends Error {
 const QTY_MAX = 1_000_000_000n;
 const MINOR_MAX = 9_000_000_000_000n;
 const REV_MAX = 9_007_199_254_740_991n;
+export type DatabaseAttempt = { session: ClientSession; remaining: () => number };
 
 export function assertQty(value: bigint, label = 'qty'): bigint {
   if (value < 0n || value > QTY_MAX) {
@@ -48,11 +49,12 @@ export async function conditionalUpdateOne(
   filter: Filter<Document>,
   expectedRevision: bigint,
   update: UpdateFilter<Document>,
-  session: ClientSession,
+  context: DatabaseAttempt,
 ): Promise<{ matched: boolean }> {
   assertRev(expectedRevision);
   const result = await collection.updateOne({ ...filter, revision: expectedRevision }, update, {
-    session,
+    session: context.session,
+    timeoutMS: context.remaining(),
   });
   return { matched: result.matchedCount === 1 };
 }
@@ -60,7 +62,7 @@ export async function conditionalUpdateOne(
 export async function sessionFindOne(
   collection: Collection<Document>,
   filter: Filter<Document>,
-  session: ClientSession,
+  context: DatabaseAttempt,
 ): Promise<Document | null> {
-  return collection.findOne(filter, { session });
+  return collection.findOne(filter, { session: context.session, timeoutMS: context.remaining() });
 }
