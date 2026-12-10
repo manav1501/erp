@@ -1,6 +1,6 @@
 # P09-S02 - Adjustment posting, reservation guards and audit
 
-> Implementation status: NOT STARTED
+> Implementation status: IN PROGRESS
 > Work mode: IMPLEMENTATION; qualification belongs to P14-S10
 > Updated: 2026-12-09 (Asia/Calcutta)
 
@@ -18,12 +18,12 @@ Read [AGENTS](../../../AGENTS.md), [protocol](../AGENT_PROTOCOL.md), [phase](00_
 
 | Task | Implementation outcome | Status / kind | P14 qualification owner |
 | --- | --- | --- | --- |
-| [P09-S02-T001](#p09-s02-t001) | Verify the real reviewed-source and posting-platform handoff | NOT STARTED | [P14-S10-T016](../Phase_14_Verification_Testing_and_Reconciliation/P14-S10_P09_Qualification.md#p14-s10-t016) |
-| [P09-S02-T002](#p09-s02-t002) | Integrate the exact count-post input, persisted effects and result contracts | NOT STARTED | [P14-S10-T017](../Phase_14_Verification_Testing_and_Reconciliation/P14-S10_P09_Qualification.md#p14-s10-t017) |
-| [P09-S02-T003](#p09-s02-t003) | Bind count.post to the shared command and scoped lookup coordinator | NOT STARTED | [P14-S10-T018](../Phase_14_Verification_Testing_and_Reconciliation/P14-S10_P09_Qualification.md#p14-s10-t018) |
-| [P09-S02-T004](#p09-s02-t004) | Implement the complete atomic whole-count posting transaction | NOT STARTED | [P14-S10-T019](../Phase_14_Verification_Testing_and_Reconciliation/P14-S10_P09_Qualification.md#p14-s10-t019) |
-| [P09-S02-T005](#p09-s02-t005) | Integrate Posted history, terminal guards and durable use boundaries | NOT STARTED | [P14-S10-T020](../Phase_14_Verification_Testing_and_Reconciliation/P14-S10_P09_Qualification.md#p14-s10-t020) |
-| [P09-S02-T006](#p09-s02-t006) | Integrate the source-specific pre-dispatch journal and recovery interface | NOT STARTED | [P14-S10-T021](../Phase_14_Verification_Testing_and_Reconciliation/P14-S10_P09_Qualification.md#p14-s10-t021) |
+| [P09-S02-T001](#p09-s02-t001) | Verify the real reviewed-source and posting-platform handoff | DONE | [P14-S10-T016](../Phase_14_Verification_Testing_and_Reconciliation/P14-S10_P09_Qualification.md#p14-s10-t016) |
+| [P09-S02-T002](#p09-s02-t002) | Integrate the exact count-post input, persisted effects and result contracts | DONE | [P14-S10-T017](../Phase_14_Verification_Testing_and_Reconciliation/P14-S10_P09_Qualification.md#p14-s10-t017) |
+| [P09-S02-T003](#p09-s02-t003) | Bind count.post to the shared command and scoped lookup coordinator | DONE | [P14-S10-T018](../Phase_14_Verification_Testing_and_Reconciliation/P14-S10_P09_Qualification.md#p14-s10-t018) |
+| [P09-S02-T004](#p09-s02-t004) | Implement the complete atomic whole-count posting transaction | DONE | [P14-S10-T019](../Phase_14_Verification_Testing_and_Reconciliation/P14-S10_P09_Qualification.md#p14-s10-t019) |
+| [P09-S02-T005](#p09-s02-t005) | Integrate Posted history, terminal guards and durable use boundaries | DONE | [P14-S10-T020](../Phase_14_Verification_Testing_and_Reconciliation/P14-S10_P09_Qualification.md#p14-s10-t020) |
+| [P09-S02-T006](#p09-s02-t006) | Integrate the source-specific pre-dispatch journal and recovery interface | IN PROGRESS | [P14-S10-T021](../Phase_14_Verification_Testing_and_Reconciliation/P14-S10_P09_Qualification.md#p14-s10-t021) |
 | [P09-S02-T007](#p09-s02-t007) | Deliver the real Post count review and accepted/blocked/unknown UI | NOT STARTED | [P14-S10-T022](../Phase_14_Verification_Testing_and_Reconciliation/P14-S10_P09_Qualification.md#p14-s10-t022) |
 | [P09-S02-T008](#p09-s02-t008) | Prove original-key replay and independent source/effect uniqueness | MIGRATED | [P14-S10-T023](../Phase_14_Verification_Testing_and_Reconciliation/P14-S10_P09_Qualification.md#p14-s10-t023) |
 | [P09-S02-T009](#p09-s02-t009) | Qualify real freshness, floors and valid concurrent stock/source actions | MIGRATED | [P14-S10-T024](../Phase_14_Verification_Testing_and_Reconciliation/P14-S10_P09_Qualification.md#p14-s10-t024) |
@@ -41,15 +41,15 @@ Read [AGENTS](../../../AGENTS.md), [protocol](../AGENT_PROTOCOL.md), [phase](00_
 
 **Verify the real reviewed-source and posting-platform handoff**
 
-- [ ] P09-S02-T001 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P09-S02-T001 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
+| Task status | DONE |
 | Active implementer/owner | Unassigned; one active task per agent |
 | Branch/worktree/change context | NONE RECORDED for execution; inspect current assigned context before starting |
-| Execution/evidence | NONE RECORDED |
+| Execution/evidence | Canonical count capture/ordinary lifecycle, coherent floor reads and atomic posting adapter implemented. Workspace typecheck PASS; runtime qualification remains P14-S10. |
 | Blocking condition | No executing task assessed; verify dependencies before claiming readiness |
 | Qualification owner | [P14-S10-T016](../Phase_14_Verification_Testing_and_Reconciliation/P14-S10_P09_Qualification.md#p14-s10-t016) |
 
@@ -112,15 +112,15 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 **Integrate the exact count-post input, persisted effects and result contracts**
 
-- [ ] P09-S02-T002 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P09-S02-T002 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
+| Task status | DONE |
 | Active implementer/owner | Unassigned; one active task per agent |
 | Branch/worktree/change context | NONE RECORDED for execution; inspect current assigned context before starting |
-| Execution/evidence | NONE RECORDED |
+| Execution/evidence | Canonical count capture/ordinary lifecycle, coherent floor reads and atomic posting adapter implemented. Workspace typecheck PASS; runtime qualification remains P14-S10. |
 | Blocking condition | No executing task assessed; verify dependencies before claiming readiness |
 | Qualification owner | [P14-S10-T017](../Phase_14_Verification_Testing_and_Reconciliation/P14-S10_P09_Qualification.md#p14-s10-t017) |
 
@@ -184,15 +184,15 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 **Bind count.post to the shared command and scoped lookup coordinator**
 
-- [ ] P09-S02-T003 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P09-S02-T003 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
+| Task status | DONE |
 | Active implementer/owner | Unassigned; one active task per agent |
 | Branch/worktree/change context | NONE RECORDED for execution; inspect current assigned context before starting |
-| Execution/evidence | NONE RECORDED |
+| Execution/evidence | Canonical count capture/ordinary lifecycle, coherent floor reads and atomic posting adapter implemented. Workspace typecheck PASS; runtime qualification remains P14-S10. |
 | Blocking condition | No executing task assessed; verify dependencies before claiming readiness |
 | Qualification owner | [P14-S10-T018](../Phase_14_Verification_Testing_and_Reconciliation/P14-S10_P09_Qualification.md#p14-s10-t018) |
 
@@ -257,15 +257,15 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 **Implement the complete atomic whole-count posting transaction**
 
-- [ ] P09-S02-T004 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P09-S02-T004 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
+| Task status | DONE |
 | Active implementer/owner | Unassigned; one active task per agent |
 | Branch/worktree/change context | NONE RECORDED for execution; inspect current assigned context before starting |
-| Execution/evidence | NONE RECORDED |
+| Execution/evidence | Canonical count capture/ordinary lifecycle, coherent floor reads and atomic posting adapter implemented. Workspace typecheck PASS; runtime qualification remains P14-S10. |
 | Blocking condition | No executing task assessed; verify dependencies before claiming readiness |
 | Qualification owner | [P14-S10-T019](../Phase_14_Verification_Testing_and_Reconciliation/P14-S10_P09_Qualification.md#p14-s10-t019) |
 
@@ -333,15 +333,15 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 **Integrate Posted history, terminal guards and durable use boundaries**
 
-- [ ] P09-S02-T005 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P09-S02-T005 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
+| Task status | DONE |
 | Active implementer/owner | Unassigned; one active task per agent |
 | Branch/worktree/change context | NONE RECORDED for execution; inspect current assigned context before starting |
-| Execution/evidence | NONE RECORDED |
+| Execution/evidence | Canonical count capture/ordinary lifecycle, coherent floor reads and atomic posting adapter implemented. Workspace typecheck PASS; runtime qualification remains P14-S10. |
 | Blocking condition | No executing task assessed; verify dependencies before claiming readiness |
 | Qualification owner | [P14-S10-T020](../Phase_14_Verification_Testing_and_Reconciliation/P14-S10_P09_Qualification.md#p14-s10-t020) |
 
@@ -411,7 +411,7 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
+| Task status | IN PROGRESS |
 | Active implementer/owner | Unassigned; one active task per agent |
 | Branch/worktree/change context | NONE RECORDED for execution; inspect current assigned context before starting |
 | Execution/evidence | NONE RECORDED |

@@ -4,35 +4,35 @@
 
 Completion scope: **implementation and buildability; qualification is separate in P14**.
 
-- [ ] P09 NOT STARTED
+- [ ] P09 IN PROGRESS
 
 ## P09-S01
 
-- [ ] P09-S01 NOT STARTED
+- [ ] P09-S01 IN PROGRESS
 
 ### P09-S01-T001
 
-- [ ] [Establish actual count, stock-freshness and current-access readiness](../Phase_09_Stock_Counts_and_Adjustments/P09-S01_Bin_Counts_Variance_Review_and_Stale_Balances.md#p09-s01-t001) — NOT STARTED
+- [x] [Establish actual count, stock-freshness and current-access readiness](../Phase_09_Stock_Counts_and_Adjustments/P09-S01_Bin_Counts_Variance_Review_and_Stale_Balances.md#p09-s01-t001) — DONE
   - Qualification: [P14-S10-T001](../Phase_14_Verification_Testing_and_Reconciliation/P14-S10_P09_Qualification.md#p14-s10-t001) (does not block implementation DONE)
 
 ### P09-S01-T002
 
-- [ ] [Integrate fixed count, snapshot and source-action contracts](../Phase_09_Stock_Counts_and_Adjustments/P09-S01_Bin_Counts_Variance_Review_and_Stale_Balances.md#p09-s01-t002) — NOT STARTED
+- [x] [Integrate fixed count, snapshot and source-action contracts](../Phase_09_Stock_Counts_and_Adjustments/P09-S01_Bin_Counts_Variance_Review_and_Stale_Balances.md#p09-s01-t002) — DONE
   - Qualification: [P14-S10-T002](../Phase_14_Verification_Testing_and_Reconciliation/P14-S10_P09_Qualification.md#p14-s10-t002) (does not block implementation DONE)
 
 ### P09-S01-T003
 
-- [ ] [Implement coherent fixed capture and durable zero identities](../Phase_09_Stock_Counts_and_Adjustments/P09-S01_Bin_Counts_Variance_Review_and_Stale_Balances.md#p09-s01-t003) — NOT STARTED
+- [x] [Implement coherent fixed capture and durable zero identities](../Phase_09_Stock_Counts_and_Adjustments/P09-S01_Bin_Counts_Variance_Review_and_Stale_Balances.md#p09-s01-t003) — DONE
   - Qualification: [P14-S10-T003](../Phase_14_Verification_Testing_and_Reconciliation/P14-S10_P09_Qualification.md#p14-s10-t003) (does not block implementation DONE)
 
 ### P09-S01-T004
 
-- [ ] [Implement saved entries and review-invalidation policy](../Phase_09_Stock_Counts_and_Adjustments/P09-S01_Bin_Counts_Variance_Review_and_Stale_Balances.md#p09-s01-t004) — NOT STARTED
+- [x] [Implement saved entries and review-invalidation policy](../Phase_09_Stock_Counts_and_Adjustments/P09-S01_Bin_Counts_Variance_Review_and_Stale_Balances.md#p09-s01-t004) — DONE
   - Qualification: [P14-S10-T004](../Phase_14_Verification_Testing_and_Reconciliation/P14-S10_P09_Qualification.md#p14-s10-t004) (does not block implementation DONE)
 
 ### P09-S01-T005
 
-- [ ] [Deliver fixed scope selection, entry forms and bounded count reads](../Phase_09_Stock_Counts_and_Adjustments/P09-S01_Bin_Counts_Variance_Review_and_Stale_Balances.md#p09-s01-t005) — NOT STARTED
+- [ ] [Deliver fixed scope selection, entry forms and bounded count reads](../Phase_09_Stock_Counts_and_Adjustments/P09-S01_Bin_Counts_Variance_Review_and_Stale_Balances.md#p09-s01-t005) — IN PROGRESS
   - Qualification: [P14-S10-T005](../Phase_14_Verification_Testing_and_Reconciliation/P14-S10_P09_Qualification.md#p14-s10-t005) (does not block implementation DONE)
 
 ### P09-S01-T006
@@ -47,36 +47,36 @@ Completion scope: **implementation and buildability; qualification is separate i
 
 ## P09-S02
 
-- [ ] P09-S02 NOT STARTED
+- [ ] P09-S02 IN PROGRESS
 
 ### P09-S02-T001
 
-- [ ] [Verify the real reviewed-source and posting-platform handoff](../Phase_09_Stock_Counts_and_Adjustments/P09-S02_Adjustment_Posting_Reservation_Guards_and_Audit.md#p09-s02-t001) — NOT STARTED
+- [x] [Verify the real reviewed-source and posting-platform handoff](../Phase_09_Stock_Counts_and_Adjustments/P09-S02_Adjustment_Posting_Reservation_Guards_and_Audit.md#p09-s02-t001) — DONE
   - Qualification: [P14-S10-T016](../Phase_14_Verification_Testing_and_Reconciliation/P14-S10_P09_Qualification.md#p14-s10-t016) (does not block implementation DONE)
 
 ### P09-S02-T002
 
-- [ ] [Integrate the exact count-post input, persisted effects and result contracts](../Phase_09_Stock_Counts_and_Adjustments/P09-S02_Adjustment_Posting_Reservation_Guards_and_Audit.md#p09-s02-t002) — NOT STARTED
+- [x] [Integrate the exact count-post input, persisted effects and result contracts](../Phase_09_Stock_Counts_and_Adjustments/P09-S02_Adjustment_Posting_Reservation_Guards_and_Audit.md#p09-s02-t002) — DONE
   - Qualification: [P14-S10-T017](../Phase_14_Verification_Testing_and_Reconciliation/P14-S10_P09_Qualification.md#p14-s10-t017) (does not block implementation DONE)
 
 ### P09-S02-T003
 
-- [ ] [Bind count.post to the shared command and scoped lookup coordinator](../Phase_09_Stock_Counts_and_Adjustments/P09-S02_Adjustment_Posting_Reservation_Guards_and_Audit.md#p09-s02-t003) — NOT STARTED
+- [x] [Bind count.post to the shared command and scoped lookup coordinator](../Phase_09_Stock_Counts_and_Adjustments/P09-S02_Adjustment_Posting_Reservation_Guards_and_Audit.md#p09-s02-t003) — DONE
   - Qualification: [P14-S10-T018](../Phase_14_Verification_Testing_and_Reconciliation/P14-S10_P09_Qualification.md#p14-s10-t018) (does not block implementation DONE)
 
 ### P09-S02-T004
 
-- [ ] [Implement the complete atomic whole-count posting transaction](../Phase_09_Stock_Counts_and_Adjustments/P09-S02_Adjustment_Posting_Reservation_Guards_and_Audit.md#p09-s02-t004) — NOT STARTED
+- [x] [Implement the complete atomic whole-count posting transaction](../Phase_09_Stock_Counts_and_Adjustments/P09-S02_Adjustment_Posting_Reservation_Guards_and_Audit.md#p09-s02-t004) — DONE
   - Qualification: [P14-S10-T019](../Phase_14_Verification_Testing_and_Reconciliation/P14-S10_P09_Qualification.md#p14-s10-t019) (does not block implementation DONE)
 
 ### P09-S02-T005
 
-- [ ] [Integrate Posted history, terminal guards and durable use boundaries](../Phase_09_Stock_Counts_and_Adjustments/P09-S02_Adjustment_Posting_Reservation_Guards_and_Audit.md#p09-s02-t005) — NOT STARTED
+- [x] [Integrate Posted history, terminal guards and durable use boundaries](../Phase_09_Stock_Counts_and_Adjustments/P09-S02_Adjustment_Posting_Reservation_Guards_and_Audit.md#p09-s02-t005) — DONE
   - Qualification: [P14-S10-T020](../Phase_14_Verification_Testing_and_Reconciliation/P14-S10_P09_Qualification.md#p14-s10-t020) (does not block implementation DONE)
 
 ### P09-S02-T006
 
-- [ ] [Integrate the source-specific pre-dispatch journal and recovery interface](../Phase_09_Stock_Counts_and_Adjustments/P09-S02_Adjustment_Posting_Reservation_Guards_and_Audit.md#p09-s02-t006) — NOT STARTED
+- [ ] [Integrate the source-specific pre-dispatch journal and recovery interface](../Phase_09_Stock_Counts_and_Adjustments/P09-S02_Adjustment_Posting_Reservation_Guards_and_Audit.md#p09-s02-t006) — IN PROGRESS
   - Qualification: [P14-S10-T021](../Phase_14_Verification_Testing_and_Reconciliation/P14-S10_P09_Qualification.md#p14-s10-t021) (does not block implementation DONE)
 
 ### P09-S02-T007

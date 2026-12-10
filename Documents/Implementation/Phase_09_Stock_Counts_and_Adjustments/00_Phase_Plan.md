@@ -21,7 +21,7 @@ Inspect actual upstream implementation and consumed interfaces before selecting 
 | Sprint | Active implementation tasks | Implementation status |
 | --- | --- | --- |
 | [P09-S01](P09-S01_Bin_Counts_Variance_Review_and_Stale_Balances.md) | 7 | IN PROGRESS |
-| [P09-S02](P09-S02_Adjustment_Posting_Reservation_Guards_and_Audit.md) | 7 | NOT STARTED |
+| [P09-S02](P09-S02_Adjustment_Posting_Reservation_Guards_and_Audit.md) | 7 | IN PROGRESS |
 
 ## 9. Phase implementation completion
 

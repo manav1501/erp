@@ -206,9 +206,24 @@ export const AccessProblemSchema = ProblemDetailsSchema.extend({
           .max(100),
       }),
       z.strictObject({
-        kind: z.literal('count'), countId: IdSchema, snapshotGeneration: RevSchema,
-        lines: z.array(z.strictObject({ lineId: IdSchema, productId: IdSchema, stale: z.boolean(), counted: QtySchema.nullable(), reserved: QtySchema })).min(1).max(100),
-        blockingOrderCount: CountSchema, blockingOrders: z.array(TargetRefSchema).max(25), truncated: z.boolean(),
+        kind: z.literal('count'),
+        countId: IdSchema,
+        snapshotGeneration: RevSchema,
+        lines: z
+          .array(
+            z.strictObject({
+              lineId: IdSchema,
+              productId: IdSchema,
+              stale: z.boolean(),
+              counted: QtySchema.nullable(),
+              reserved: QtySchema,
+            }),
+          )
+          .min(1)
+          .max(100),
+        blockingOrderCount: CountSchema,
+        blockingOrders: z.array(TargetRefSchema).max(25),
+        truncated: z.boolean(),
       }),
       z.strictObject({
         kind: z.literal('revision'),

@@ -20,9 +20,9 @@ Read [AGENTS](../../../AGENTS.md), [protocol](../AGENT_PROTOCOL.md), [phase](00_
 | --- | --- | --- | --- |
 | [P09-S01-T001](#p09-s01-t001) | Establish actual count, stock-freshness and current-access readiness | DONE | [P14-S10-T001](../Phase_14_Verification_Testing_and_Reconciliation/P14-S10_P09_Qualification.md#p14-s10-t001) |
 | [P09-S01-T002](#p09-s01-t002) | Integrate fixed count, snapshot and source-action contracts | DONE | [P14-S10-T002](../Phase_14_Verification_Testing_and_Reconciliation/P14-S10_P09_Qualification.md#p14-s10-t002) |
-| [P09-S01-T003](#p09-s01-t003) | Implement coherent fixed capture and durable zero identities | IN PROGRESS | [P14-S10-T003](../Phase_14_Verification_Testing_and_Reconciliation/P14-S10_P09_Qualification.md#p14-s10-t003) |
-| [P09-S01-T004](#p09-s01-t004) | Implement saved entries and review-invalidation policy | NOT STARTED | [P14-S10-T004](../Phase_14_Verification_Testing_and_Reconciliation/P14-S10_P09_Qualification.md#p14-s10-t004) |
-| [P09-S01-T005](#p09-s01-t005) | Deliver fixed scope selection, entry forms and bounded count reads | NOT STARTED | [P14-S10-T005](../Phase_14_Verification_Testing_and_Reconciliation/P14-S10_P09_Qualification.md#p14-s10-t005) |
+| [P09-S01-T003](#p09-s01-t003) | Implement coherent fixed capture and durable zero identities | DONE | [P14-S10-T003](../Phase_14_Verification_Testing_and_Reconciliation/P14-S10_P09_Qualification.md#p14-s10-t003) |
+| [P09-S01-T004](#p09-s01-t004) | Implement saved entries and review-invalidation policy | DONE | [P14-S10-T004](../Phase_14_Verification_Testing_and_Reconciliation/P14-S10_P09_Qualification.md#p14-s10-t004) |
+| [P09-S01-T005](#p09-s01-t005) | Deliver fixed scope selection, entry forms and bounded count reads | IN PROGRESS | [P14-S10-T005](../Phase_14_Verification_Testing_and_Reconciliation/P14-S10_P09_Qualification.md#p14-s10-t005) |
 | [P09-S01-T006](#p09-s01-t006) | Deliver saved complete review and authorized floor preview | NOT STARTED | [P14-S10-T006](../Phase_14_Verification_Testing_and_Reconciliation/P14-S10_P09_Qualification.md#p14-s10-t006) |
 | [P09-S01-T007](#p09-s01-t007) | Deliver explicit whole recount and unposted cancellation | NOT STARTED | [P14-S10-T007](../Phase_14_Verification_Testing_and_Reconciliation/P14-S10_P09_Qualification.md#p14-s10-t007) |
 | [P09-S01-T008](#p09-s01-t008) | Qualify durable freshness, current eligibility and zero-use boundaries | MIGRATED | [P14-S10-T008](../Phase_14_Verification_Testing_and_Reconciliation/P14-S10_P09_Qualification.md#p14-s10-t008) |
@@ -202,15 +202,15 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 **Implement coherent fixed capture and durable zero identities**
 
-- [ ] P09-S01-T003 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P09-S01-T003 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | IN PROGRESS |
+| Task status | DONE |
 | Active implementer/owner | Codex |
 | Branch/worktree/change context | codex/p09-stock-counts-adjustments; isolated attached worktree from main de1d089 |
-| Execution/evidence | NONE RECORDED |
+| Execution/evidence | Canonical count capture/ordinary lifecycle, coherent floor reads and atomic posting adapter implemented. Workspace typecheck PASS; runtime qualification remains P14-S10. |
 | Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
 | Qualification owner | [P14-S10-T003](../Phase_14_Verification_Testing_and_Reconciliation/P14-S10_P09_Qualification.md#p14-s10-t003) |
 
@@ -289,15 +289,15 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 **Implement saved entries and review-invalidation policy**
 
-- [ ] P09-S01-T004 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P09-S01-T004 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
+| Task status | DONE |
+| Active implementer/owner | Codex |
+| Branch/worktree/change context | codex/p09-stock-counts-adjustments; attached isolated worktree |
+| Execution/evidence | Canonical count capture/ordinary lifecycle, coherent floor reads and atomic posting adapter implemented. Workspace typecheck PASS; runtime qualification remains P14-S10. |
 | Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
 | Qualification owner | [P14-S10-T004](../Phase_14_Verification_Testing_and_Reconciliation/P14-S10_P09_Qualification.md#p14-s10-t004) |
 
@@ -380,9 +380,9 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
+| Task status | IN PROGRESS |
+| Active implementer/owner | Codex |
+| Branch/worktree/change context | codex/p09-stock-counts-adjustments; attached isolated worktree |
 | Execution/evidence | NONE RECORDED |
 | Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
 | Qualification owner | [P14-S10-T005](../Phase_14_Verification_Testing_and_Reconciliation/P14-S10_P09_Qualification.md#p14-s10-t005) |
