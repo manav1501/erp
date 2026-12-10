@@ -1,6 +1,6 @@
 # P08 - Inter Warehouse Transfers
 
-> Implementation status: NOT STARTED
+> Implementation status: IN PROGRESS
 > Completion scope: IMPLEMENTATION
 > Updated: 2026-12-09 (Asia/Calcutta)
 
@@ -20,7 +20,7 @@ Inspect actual upstream implementation and consumed interfaces before selecting 
 
 | Sprint | Active implementation tasks | Implementation status |
 | --- | --- | --- |
-| [P08-S01](P08-S01_Transfer_Drafts_Source_Allocation_and_Dispatch.md) | 7 | NOT STARTED |
+| [P08-S01](P08-S01_Transfer_Drafts_Source_Allocation_and_Dispatch.md) | 7 | IN PROGRESS |
 | [P08-S02](P08-S02_In_Transit_Stock_and_Destination_Receiving.md) | 6 | NOT STARTED |
 
 ## 9. Phase implementation completion

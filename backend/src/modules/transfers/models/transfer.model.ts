@@ -66,7 +66,7 @@ const TransferSchema = new Schema(
   { ...stockroomSchemaOptions, collection: 'transfers' },
 );
 
-applyModelDefinition(TransferSourceAllocationSchema, transferDefinition);
+applyModelDefinition(TransferSchema, transferDefinition);
 
 export type TransferDocument = { _id: Schema.Types.ObjectId };
 

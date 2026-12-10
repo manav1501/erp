@@ -4,25 +4,25 @@
 
 Completion scope: **implementation and buildability; qualification is separate in P14**.
 
-- [ ] P08 NOT STARTED
+- [ ] P08 IN PROGRESS
 
 ## P08-S01
 
-- [ ] P08-S01 NOT STARTED
+- [ ] P08-S01 IN PROGRESS
 
 ### P08-S01-T001
 
-- [ ] [Establish actual Pro, location and stock-platform readiness](../Phase_08_Inter_Warehouse_Transfers/P08-S01_Transfer_Drafts_Source_Allocation_and_Dispatch.md#p08-s01-t001) — NOT STARTED
+- [x] [Establish actual Pro, location and stock-platform readiness](../Phase_08_Inter_Warehouse_Transfers/P08-S01_Transfer_Drafts_Source_Allocation_and_Dispatch.md#p08-s01-t001) — DONE
   - Qualification: [P14-S09-T001](../Phase_14_Verification_Testing_and_Reconciliation/P14-S09_P08_Qualification.md#p14-s09-t001) (does not block implementation DONE)
 
 ### P08-S01-T002
 
-- [ ] [Reconcile the dispatch-review guarantee in its owning contracts](../Phase_08_Inter_Warehouse_Transfers/P08-S01_Transfer_Drafts_Source_Allocation_and_Dispatch.md#p08-s01-t002) — NOT STARTED
+- [x] [Reconcile the dispatch-review guarantee in its owning contracts](../Phase_08_Inter_Warehouse_Transfers/P08-S01_Transfer_Drafts_Source_Allocation_and_Dispatch.md#p08-s01-t002) — DONE
   - Qualification: [P14-S09-T002](../Phase_14_Verification_Testing_and_Reconciliation/P14-S09_P08_Qualification.md#p14-s09-t002) (does not block implementation DONE)
 
 ### P08-S01-T003
 
-- [ ] [Implement guarded manual Transfer Draft create and replacement](../Phase_08_Inter_Warehouse_Transfers/P08-S01_Transfer_Drafts_Source_Allocation_and_Dispatch.md#p08-s01-t003) — NOT STARTED
+- [ ] [Implement guarded manual Transfer Draft create and replacement](../Phase_08_Inter_Warehouse_Transfers/P08-S01_Transfer_Drafts_Source_Allocation_and_Dispatch.md#p08-s01-t003) — IN PROGRESS
   - Qualification: [P14-S09-T003](../Phase_14_Verification_Testing_and_Reconciliation/P14-S09_P08_Qualification.md#p14-s09-t003) (does not block implementation DONE)
 
 ### P08-S01-T004

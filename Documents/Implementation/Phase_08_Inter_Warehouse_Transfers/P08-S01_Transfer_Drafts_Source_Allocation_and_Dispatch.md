@@ -1,6 +1,6 @@
 # P08-S01 - Transfer Drafts, source allocation and dispatch
 
-> Implementation status: NOT STARTED
+> Implementation status: IN PROGRESS
 > Work mode: IMPLEMENTATION; qualification belongs to P14-S09
 > Updated: 2026-12-09 (Asia/Calcutta)
 
@@ -18,9 +18,9 @@ Read [AGENTS](../../../AGENTS.md), [protocol](../AGENT_PROTOCOL.md), [phase](00_
 
 | Task | Implementation outcome | Status / kind | P14 qualification owner |
 | --- | --- | --- | --- |
-| [P08-S01-T001](#p08-s01-t001) | Establish actual Pro, location and stock-platform readiness | NOT STARTED | [P14-S09-T001](../Phase_14_Verification_Testing_and_Reconciliation/P14-S09_P08_Qualification.md#p14-s09-t001) |
-| [P08-S01-T002](#p08-s01-t002) | Reconcile the dispatch-review guarantee in its owning contracts | NOT STARTED | [P14-S09-T002](../Phase_14_Verification_Testing_and_Reconciliation/P14-S09_P08_Qualification.md#p14-s09-t002) |
-| [P08-S01-T003](#p08-s01-t003) | Implement guarded manual Transfer Draft create and replacement | NOT STARTED | [P14-S09-T003](../Phase_14_Verification_Testing_and_Reconciliation/P14-S09_P08_Qualification.md#p14-s09-t003) |
+| [P08-S01-T001](#p08-s01-t001) | Establish actual Pro, location and stock-platform readiness | DONE | [P14-S09-T001](../Phase_14_Verification_Testing_and_Reconciliation/P14-S09_P08_Qualification.md#p14-s09-t001) |
+| [P08-S01-T002](#p08-s01-t002) | Reconcile the dispatch-review guarantee in its owning contracts | DONE | [P14-S09-T002](../Phase_14_Verification_Testing_and_Reconciliation/P14-S09_P08_Qualification.md#p14-s09-t002) |
+| [P08-S01-T003](#p08-s01-t003) | Implement guarded manual Transfer Draft create and replacement | IN PROGRESS | [P14-S09-T003](../Phase_14_Verification_Testing_and_Reconciliation/P14-S09_P08_Qualification.md#p14-s09-t003) |
 | [P08-S01-T004](#p08-s01-t004) | Deliver manual Draft forms and bounded transfer list/detail | NOT STARTED | [P14-S09-T004](../Phase_14_Verification_Testing_and_Reconciliation/P14-S09_P08_Qualification.md#p14-s09-t004) |
 | [P08-S01-T005](#p08-s01-t005) | Deliver Draft-only cancellation and exact own source retention | NOT STARTED | [P14-S09-T005](../Phase_14_Verification_Testing_and_Reconciliation/P14-S09_P08_Qualification.md#p14-s09-t005) |
 | [P08-S01-T006](#p08-s01-t006) | Implement atomic full source dispatch and unavailable transit | NOT STARTED | [P14-S09-T006](../Phase_14_Verification_Testing_and_Reconciliation/P14-S09_P08_Qualification.md#p14-s09-t006) |
@@ -39,15 +39,15 @@ Read [AGENTS](../../../AGENTS.md), [protocol](../AGENT_PROTOCOL.md), [phase](00_
 
 **Establish actual Pro, location and stock-platform readiness**
 
-- [ ] P08-S01-T001 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P08-S01-T001 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
+| Task status | DONE |
+| Active implementer/owner | Codex |
+| Branch/worktree/change context | codex/p08-inter-warehouse-transfers; isolated attached worktree |
+| Execution/evidence | Inspected existing Pro/plan/unfinished controls, transfer storage and canonical stock/posting producers; no data operations performed. Qualification remains P14-S09. |
 | Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
 | Qualification owner | [P14-S09-T001](../Phase_14_Verification_Testing_and_Reconciliation/P14-S09_P08_Qualification.md#p14-s09-t001) |
 
@@ -117,15 +117,15 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 **Reconcile the dispatch-review guarantee in its owning contracts**
 
-- [ ] P08-S01-T002 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P08-S01-T002 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
+| Task status | DONE |
+| Active implementer/owner | Codex |
+| Branch/worktree/change context | codex/p08-inter-warehouse-transfers; isolated attached worktree |
+| Execution/evidence | DEC-024 aligns D21/D28 with the D29/D30/D31 Expected-only saved-source/current-stock dispatch guarantee. Content consistency reviewed; no new wire fields or preview endpoint. Qualification remains P14-S09. |
 | Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
 | Qualification owner | [P14-S09-T002](../Phase_14_Verification_Testing_and_Reconciliation/P14-S09_P08_Qualification.md#p14-s09-t002) |
 
@@ -202,10 +202,10 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
+| Task status | IN PROGRESS |
+| Active implementer/owner | Codex |
+| Branch/worktree/change context | codex/p08-inter-warehouse-transfers; isolated attached worktree |
+| Execution/evidence | Strict Transfer create/replacement/detail/row/query and receipt contracts added; model indexes attach to the collection schema. Draft services and consumers remain to implement. Qualification remains P14-S09. |
 | Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
 | Qualification owner | [P14-S09-T003](../Phase_14_Verification_Testing_and_Reconciliation/P14-S09_P08_Qualification.md#p14-s09-t003) |
 

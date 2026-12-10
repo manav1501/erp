@@ -485,3 +485,12 @@ This log now includes DEC-022 for the requested 2026-12-09 reconciliation. Earli
 **Consumers:** Root/Cursor instructions, protocol/templates, master/schedule/indexes, all source phase/sprint records, numbered specification scheduling references, progress tooling/views, D37 routing and release checklist. Legacy qualification dependencies no longer gate source implementation. Initial combined estimates are historical; a separate implementation/qualification reforecast is pending.
 
 **Verification:** Migration coverage, link/anchor consistency, tracker regression checks and progress-sync are required for this change. Actual command outcomes are recorded in HANDOFF at delivery. No application qualification, data operation or deployment is performed by this migration; runtime results retain their prior scopes.
+
+
+## DEC-024 — Transfer dispatch binds the saved source plan and current transactional stock
+
+**Disposition:** SPECIFIED, 2026-12-10 (Asia/Calcutta). **Authority:** User-approved Phase 8 implementation plan; P08-S01-T002 and D29/D30/D31 exact storage, wire and consistency ownership.
+
+D21 section 6.1 previously promised a caller-reviewed balance-revision stale check that the Expected-only D30 request and D29 saved transfer fields cannot represent. Follow the existing exact contracts: dispatch binds the original transfer expectedRevision and its full saved source-bin plan. Current balance availability/revision/control are read and conditionally updated inside the D31 transaction. Source changes conflict; current shortages reject the entire dispatch. Stock changes alone do not cause a client-review freshness rejection. No preview endpoint, token, extra request member, persisted balance review, stock hold or automatic source/bin substitution is introduced.
+
+D21 and D28 wording now match this guarantee. This is contract reconciliation, not runtime qualification or evidence. Rollback/contention/replay and review behavior remain with P14-S09.
