@@ -1,36 +1,19 @@
 # Stockroom Session Handoff
 
 > Updated: 2026-12-10 (Asia/Calcutta)
-> Branch: codex/p14-qualification-split
-> Active scope: DEC-023 implementation/qualification restructuring
-> Release: OPEN
+> Scope: P00–P03 integration and P04 implementation
+> Release: OPEN; qualification belongs to P14
 
-## Resume here
+## Current integration
 
-P00–P13 now own implementation only. P14 owns test authoring/execution, evidence, browser/visual/accessibility/AT qualification, formal reconciliation and release acceptance. Complete buildable implementation and affected consumers, keep brief task/progress/handoff updates, and continue dependency-ready development without asking to include qualification.
+DEC-023 is merged into main by 84f0368; completed source through 223edd6 is merged by d9de288. Main is checked out in C:/Users/PC/.codex/worktrees/phase-integration/ERP. The original D:/POC/ERP checkout remains on codex/p14-qualification-split with unrelated staged P08/P09 plans and a local helper, and the untracked P10 plan preserved.
 
-P00 implementation is DONE from its existing 14 completed baseline tasks; its legacy qualification exits remain open in P14-S01. Other source task statuses were preserved, not bulk-promoted. Source implementation totals and qualification totals are generated in PROGRESS and Checklists.
+## Implementation assessment
 
-## Completed work
+P00, P01 and P02 active implementation tasks are complete and buildable. P03 master CRUD, controls, forms, archive review and address books are implemented. P03-S01-T009 and P03-S03-T011 retain shared inventory/movement contract gaps (SourceRef type, filters, coherent populated reads and workspace-local dates) assigned to P04-S01-T002/T011. Keep those two tasks IN PROGRESS until corrected.
 
-- Retained 230 implementation tasks and converted 173 pure qualification tasks into stable source routing anchors.
-- Created P14-S01–S14 for all 403 original task qualifications and 44 sprint/phase procedure registers, plus P14-S15 final reconciliation: 448 qualification tasks.
-- Preserved original check/criterion IDs, results, timestamps and evidence ownership. MIGRATION_INDEX.md/MIGRATION_MAP.json supply source/task/spec/file context and exact receiving owners.
-- Reconciled root/Cursor rules, protocol/templates, source plans, master/schedule/indexes, specification scheduling references, D37 routing and release ownership.
-- Reworked progress tooling to separate implementation DONE from qualification PASS and validate missing/duplicate migrations, ownership, evidence and headers.
-
-## Verification of this change
-
-Read-only tracker consistency: `node ops/progress/progress-sync.mjs --check` reports `Errors: 0` on 2026-12-10. The read-only migration preservation audit reports `Errors: 0`, preserving 403 source tasks and all 2,973 original procedure/result rows. Test suites, including tracker regression execution, remain deferred under the current request. No application qualification suite, browser/AT lane, database/data operation, backup/restore or deployment is run. Historical application observations remain in Evidence/P00–P03 with original limitations.
-
-## Repository context and preserved work
-
-Started from main at 5e6f5a3; created codex/p14-qualification-split. Pre-existing staged additions P08/P09 Cursor plans and ops/local/close-phase-records.mjs, plus untracked P10 Cursor plan, are preserved and excluded from this change's commit. Their legacy cadence cannot override AGENTS §3 or current canonical task records. The legacy close-out helper is not canonical and must not be used to fabricate qualification PASS.
-
-Existing local toolchain pins are Node 24.22.1 / pnpm 10.34.5. Prior source was merged to main; inspect actual repository and consumed interfaces before claiming implementation completion. No new deployment or runtime readiness is established here.
+Source at 223edd6 passed lint, typecheck and production build in the prior session; reuse those observations for unchanged code. No new suite or evidence is implied. The DEC-023 read-only preservation audit retained 403 source tasks and 2,973 procedure/result rows with Errors: 0. Progress-sync reports Errors: 0 after this assessment.
 
 ## Exact next action
 
-Integrate this migration and the four completion commits through `223edd6` from `codex/p00-p03-completion` into main using a separate worktree. Assess active P01–P03 source tasks against that integrated code; retain completed behavior and fix only concrete gaps. Mark assessed complete/buildable source tasks DONE with brief records; do not return to evidence binding or P00/AT exits as a prerequisite. Continue dependency-ready development through P13. P12 resolves known hardening gaps without filler; P13 prepares deployment/recovery tooling and drafts.
-
-After all P00–P13 implementation is DONE, start P14 qualification through its linked source context. Explicit earlier targeted qualification remains possible when requested. Keep host/AT/recovery/REL gaps open until actual proof and any required external-action authorization exist. Reforecast development and qualification separately; the old combined estimate is historical.
+Create codex/p04-inventory-core from integrated main in its own worktree. Begin P04-S01-T001 and complete the 21 active implementation tasks using existing models, runner and master controls. Tests, stock fixtures, evidence and formal acceptance stay with P14-S05. Commit coherent slices with brief progress/handoff updates. Do not run schema apply, seed/reset, stock posting, deployment or remote publication.

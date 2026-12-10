@@ -12,42 +12,42 @@ Completion scope: **implementation and buildability; qualification is separate i
 
 ### P03-S01-T001
 
-- [ ] [Verify the actual P02/P01 product execution handoff](../Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S01_Products_Categories_Units_and_Pricing.md#p03-s01-t001) — NOT STARTED
+- [x] [Verify the actual P02/P01 product execution handoff](../Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S01_Products_Categories_Units_and_Pricing.md#p03-s01-t001) — DONE
   - Qualification: [P14-S04-T001](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t001) (does not block implementation DONE)
 
 ### P03-S01-T002
 
-- [ ] [Implement exact product contracts, normalization and canonical persistence mapping](../Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S01_Products_Categories_Units_and_Pricing.md#p03-s01-t002) — IN PROGRESS
+- [x] [Implement exact product contracts, normalization and canonical persistence mapping](../Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S01_Products_Categories_Units_and_Pricing.md#p03-s01-t002) — DONE
   - Qualification: [P14-S04-T002](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t002) (does not block implementation DONE)
 
 ### P03-S01-T003
 
-- [ ] [Implement scoped product lists, details and active selection reads](../Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S01_Products_Categories_Units_and_Pricing.md#p03-s01-t003) — IN PROGRESS
+- [x] [Implement scoped product lists, details and active selection reads](../Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S01_Products_Categories_Units_and_Pricing.md#p03-s01-t003) — DONE
   - Qualification: [P14-S04-T003](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t003) (does not block implementation DONE)
 
 ### P03-S01-T004
 
-- [ ] [Implement transactional product creation and current-currency admission](../Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S01_Products_Categories_Units_and_Pricing.md#p03-s01-t004) — IN PROGRESS
+- [x] [Implement transactional product creation and current-currency admission](../Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S01_Products_Categories_Units_and_Pricing.md#p03-s01-t004) — DONE
   - Qualification: [P14-S04-T004](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t004) (does not block implementation DONE)
 
 ### P03-S01-T005
 
-- [ ] [Implement canonical product selection, unit-use and snapshot collaborators](../Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S01_Products_Categories_Units_and_Pricing.md#p03-s01-t005) — IN PROGRESS
+- [x] [Implement canonical product selection, unit-use and snapshot collaborators](../Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S01_Products_Categories_Units_and_Pricing.md#p03-s01-t005) — DONE
   - Qualification: [P14-S04-T005](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t005) (does not block implementation DONE)
 
 ### P03-S01-T006
 
-- [ ] [Implement atomic product edits with unit, currency and revision guards](../Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S01_Products_Categories_Units_and_Pricing.md#p03-s01-t006) — IN PROGRESS
+- [x] [Implement atomic product edits with unit, currency and revision guards](../Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S01_Products_Categories_Units_and_Pricing.md#p03-s01-t006) — DONE
   - Qualification: [P14-S04-T006](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t006) (does not block implementation DONE)
 
 ### P03-S01-T007
 
-- [ ] [Implement full canonical archive predicates and read-only preview](../Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S01_Products_Categories_Units_and_Pricing.md#p03-s01-t007) — IN PROGRESS
+- [x] [Implement full canonical archive predicates and read-only preview](../Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S01_Products_Categories_Units_and_Pricing.md#p03-s01-t007) — DONE
   - Qualification: [P14-S04-T007](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t007) (does not block implementation DONE)
 
 ### P03-S01-T008
 
-- [ ] [Implement transactional archive, repeated archive and retained identity](../Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S01_Products_Categories_Units_and_Pricing.md#p03-s01-t008) — IN PROGRESS
+- [x] [Implement transactional archive, repeated archive and retained identity](../Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S01_Products_Categories_Units_and_Pricing.md#p03-s01-t008) — DONE
   - Qualification: [P14-S04-T008](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t008) (does not block implementation DONE)
 
 ### P03-S01-T009
@@ -57,71 +57,71 @@ Completion scope: **implementation and buildability; qualification is separate i
 
 ### P03-S01-T010
 
-- [ ] [Implement real product list, detail and create/edit screens](../Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S01_Products_Categories_Units_and_Pricing.md#p03-s01-t010) — IN PROGRESS
+- [x] [Implement real product list, detail and create/edit screens](../Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S01_Products_Categories_Units_and_Pricing.md#p03-s01-t010) — DONE
   - Qualification: [P14-S04-T010](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t010) (does not block implementation DONE)
 
 ### P03-S01-T011
 
-- [ ] [Implement archive confirmation, blocker resolution and honest CRUD outcomes](../Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S01_Products_Categories_Units_and_Pricing.md#p03-s01-t011) — IN PROGRESS
+- [x] [Implement archive confirmation, blocker resolution and honest CRUD outcomes](../Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S01_Products_Categories_Units_and_Pricing.md#p03-s01-t011) — DONE
   - Qualification: [P14-S04-T011](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t011) (does not block implementation DONE)
 
 ## P03-S02
 
-- [ ] P03-S02 IN PROGRESS
+- [x] P03-S02 DONE
 
 ### P03-S02-T001
 
-- [ ] [Verify the actual contact sprint prerequisites and safe execution context](../Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S02_Suppliers_Customers_and_Addresses.md#p03-s02-t001) — NOT STARTED
+- [x] [Verify the actual contact sprint prerequisites and safe execution context](../Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S02_Suppliers_Customers_and_Addresses.md#p03-s02-t001) — DONE
   - Qualification: [P14-S04-T015](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t015) (does not block implementation DONE)
 
 ### P03-S02-T002
 
-- [ ] [Implement exact separate contact, address and persistence contracts](../Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S02_Suppliers_Customers_and_Addresses.md#p03-s02-t002) — IN PROGRESS
+- [x] [Implement exact separate contact, address and persistence contracts](../Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S02_Suppliers_Customers_and_Addresses.md#p03-s02-t002) — DONE
   - Qualification: [P14-S04-T016](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t016) (does not block implementation DONE)
 
 ### P03-S02-T003
 
-- [ ] [Implement scoped supplier/customer lists, details and active reads](../Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S02_Suppliers_Customers_and_Addresses.md#p03-s02-t003) — IN PROGRESS
+- [x] [Implement scoped supplier/customer lists, details and active reads](../Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S02_Suppliers_Customers_and_Addresses.md#p03-s02-t003) — DONE
   - Qualification: [P14-S04-T017](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t017) (does not block implementation DONE)
 
 ### P03-S02-T004
 
-- [ ] [Implement atomic supplier/customer creation and address assignments](../Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S02_Suppliers_Customers_and_Addresses.md#p03-s02-t004) — IN PROGRESS
+- [x] [Implement atomic supplier/customer creation and address assignments](../Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S02_Suppliers_Customers_and_Addresses.md#p03-s02-t004) — DONE
   - Qualification: [P14-S04-T018](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t018) (does not block implementation DONE)
 
 ### P03-S02-T005
 
-- [ ] [Implement atomic contact edits and complete address-book replacement](../Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S02_Suppliers_Customers_and_Addresses.md#p03-s02-t005) — IN PROGRESS
+- [x] [Implement atomic contact edits and complete address-book replacement](../Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S02_Suppliers_Customers_and_Addresses.md#p03-s02-t005) — DONE
   - Qualification: [P14-S04-T019](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t019) (does not block implementation DONE)
 
 ### P03-S02-T006
 
-- [ ] [Implement canonical party selection, retain and snapshot collaborators](../Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S02_Suppliers_Customers_and_Addresses.md#p03-s02-t006) — IN PROGRESS
+- [x] [Implement canonical party selection, retain and snapshot collaborators](../Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S02_Suppliers_Customers_and_Addresses.md#p03-s02-t006) — DONE
   - Qualification: [P14-S04-T020](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t020) (does not block implementation DONE)
 
 ### P03-S02-T007
 
-- [ ] [Implement complete family-specific archive predicates and read-only previews](../Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S02_Suppliers_Customers_and_Addresses.md#p03-s02-t007) — IN PROGRESS
+- [x] [Implement complete family-specific archive predicates and read-only previews](../Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S02_Suppliers_Customers_and_Addresses.md#p03-s02-t007) — DONE
   - Qualification: [P14-S04-T021](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t021) (does not block implementation DONE)
 
 ### P03-S02-T008
 
-- [ ] [Implement final contact archive, current-writer races and retained history](../Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S02_Suppliers_Customers_and_Addresses.md#p03-s02-t008) — IN PROGRESS
+- [x] [Implement final contact archive, current-writer races and retained history](../Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S02_Suppliers_Customers_and_Addresses.md#p03-s02-t008) — DONE
   - Qualification: [P14-S04-T022](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t022) (does not block implementation DONE)
 
 ### P03-S02-T009
 
-- [ ] [Implement actual canonical contact-related order and shipment reads](../Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S02_Suppliers_Customers_and_Addresses.md#p03-s02-t009) — IN PROGRESS
+- [x] [Implement actual canonical contact-related order and shipment reads](../Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S02_Suppliers_Customers_and_Addresses.md#p03-s02-t009) — DONE
   - Qualification: [P14-S04-T023](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t023) (does not block implementation DONE)
 
 ### P03-S02-T010
 
-- [ ] [Build real contact list/detail and identity-safe address forms](../Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S02_Suppliers_Customers_and_Addresses.md#p03-s02-t010) — IN PROGRESS
+- [x] [Build real contact list/detail and identity-safe address forms](../Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S02_Suppliers_Customers_and_Addresses.md#p03-s02-t010) — DONE
   - Qualification: [P14-S04-T024](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t024) (does not block implementation DONE)
 
 ### P03-S02-T011
 
-- [ ] [Build contact archive dialogs and honest nonunique save recovery](../Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S02_Suppliers_Customers_and_Addresses.md#p03-s02-t011) — IN PROGRESS
+- [x] [Build contact archive dialogs and honest nonunique save recovery](../Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S02_Suppliers_Customers_and_Addresses.md#p03-s02-t011) — DONE
   - Qualification: [P14-S04-T025](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t025) (does not block implementation DONE)
 
 ## P03-S03
@@ -130,52 +130,52 @@ Completion scope: **implementation and buildability; qualification is separate i
 
 ### P03-S03-T001
 
-- [ ] [Verify actual location, plan-service and safe test prerequisites](../Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S03_Warehouses_Bins_and_Archive_Constraints.md#p03-s03-t001) — NOT STARTED
+- [x] [Verify actual location, plan-service and safe test prerequisites](../Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S03_Warehouses_Bins_and_Archive_Constraints.md#p03-s03-t001) — DONE
   - Qualification: [P14-S04-T029](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t029) (does not block implementation DONE)
 
 ### P03-S03-T002
 
-- [ ] [Implement exact location contracts, canonical models and retained uniqueness](../Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S03_Warehouses_Bins_and_Archive_Constraints.md#p03-s03-t002) — IN PROGRESS
+- [x] [Implement exact location contracts, canonical models and retained uniqueness](../Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S03_Warehouses_Bins_and_Archive_Constraints.md#p03-s03-t002) — DONE
   - Qualification: [P14-S04-T030](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t030) (does not block implementation DONE)
 
 ### P03-S03-T003
 
-- [ ] [Implement scoped warehouse/bin reads and canonical usage summaries](../Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S03_Warehouses_Bins_and_Archive_Constraints.md#p03-s03-t003) — IN PROGRESS
+- [x] [Implement scoped warehouse/bin reads and canonical usage summaries](../Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S03_Warehouses_Bins_and_Archive_Constraints.md#p03-s03-t003) — DONE
   - Qualification: [P14-S04-T031](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t031) (does not block implementation DONE)
 
 ### P03-S03-T004
 
-- [ ] [Implement atomic warehouse creation and server-enforced active capacity](../Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S03_Warehouses_Bins_and_Archive_Constraints.md#p03-s03-t004) — IN PROGRESS
+- [x] [Implement atomic warehouse creation and server-enforced active capacity](../Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S03_Warehouses_Bins_and_Archive_Constraints.md#p03-s03-t004) — DONE
   - Qualification: [P14-S04-T032](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t032) (does not block implementation DONE)
 
 ### P03-S03-T005
 
-- [ ] [Implement nested bin creation with genuine active-parent admission](../Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S03_Warehouses_Bins_and_Archive_Constraints.md#p03-s03-t005) — IN PROGRESS
+- [x] [Implement nested bin creation with genuine active-parent admission](../Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S03_Warehouses_Bins_and_Archive_Constraints.md#p03-s03-t005) — DONE
   - Qualification: [P14-S04-T033](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t033) (does not block implementation DONE)
 
 ### P03-S03-T006
 
-- [ ] [Implement atomic warehouse/bin metadata edits and snapshot preservation](../Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S03_Warehouses_Bins_and_Archive_Constraints.md#p03-s03-t006) — IN PROGRESS
+- [x] [Implement atomic warehouse/bin metadata edits and snapshot preservation](../Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S03_Warehouses_Bins_and_Archive_Constraints.md#p03-s03-t006) — DONE
   - Qualification: [P14-S04-T034](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t034) (does not block implementation DONE)
 
 ### P03-S03-T007
 
-- [ ] [Implement canonical location select/retain and dependency controls](../Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S03_Warehouses_Bins_and_Archive_Constraints.md#p03-s03-t007) — IN PROGRESS
+- [x] [Implement canonical location select/retain and dependency controls](../Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S03_Warehouses_Bins_and_Archive_Constraints.md#p03-s03-t007) — DONE
   - Qualification: [P14-S04-T035](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t035) (does not block implementation DONE)
 
 ### P03-S03-T008
 
-- [ ] [Implement distinct complete bin/warehouse predicates and read-only previews](../Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S03_Warehouses_Bins_and_Archive_Constraints.md#p03-s03-t008) — IN PROGRESS
+- [x] [Implement distinct complete bin/warehouse predicates and read-only previews](../Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S03_Warehouses_Bins_and_Archive_Constraints.md#p03-s03-t008) — DONE
   - Qualification: [P14-S04-T036](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t036) (does not block implementation DONE)
 
 ### P03-S03-T009
 
-- [ ] [Implement atomic bin archive and retained parent-scoped history](../Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S03_Warehouses_Bins_and_Archive_Constraints.md#p03-s03-t009) — IN PROGRESS
+- [x] [Implement atomic bin archive and retained parent-scoped history](../Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S03_Warehouses_Bins_and_Archive_Constraints.md#p03-s03-t009) — DONE
   - Qualification: [P14-S04-T037](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t037) (does not block implementation DONE)
 
 ### P03-S03-T010
 
-- [ ] [Implement atomic warehouse archive with plan/usage coordination](../Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S03_Warehouses_Bins_and_Archive_Constraints.md#p03-s03-t010) — IN PROGRESS
+- [x] [Implement atomic warehouse archive with plan/usage coordination](../Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S03_Warehouses_Bins_and_Archive_Constraints.md#p03-s03-t010) — DONE
   - Qualification: [P14-S04-T038](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t038) (does not block implementation DONE)
 
 ### P03-S03-T011
@@ -185,11 +185,11 @@ Completion scope: **implementation and buildability; qualification is separate i
 
 ### P03-S03-T012
 
-- [ ] [Build real warehouse/bin routes, forms, usage and stock context](../Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S03_Warehouses_Bins_and_Archive_Constraints.md#p03-s03-t012) — IN PROGRESS
+- [x] [Build real warehouse/bin routes, forms, usage and stock context](../Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S03_Warehouses_Bins_and_Archive_Constraints.md#p03-s03-t012) — DONE
   - Qualification: [P14-S04-T040](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t040) (does not block implementation DONE)
 
 ### P03-S03-T013
 
-- [ ] [Build distinct archive dialogs and honest location outcome recovery](../Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S03_Warehouses_Bins_and_Archive_Constraints.md#p03-s03-t013) — IN PROGRESS
+- [x] [Build distinct archive dialogs and honest location outcome recovery](../Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S03_Warehouses_Bins_and_Archive_Constraints.md#p03-s03-t013) — DONE
   - Qualification: [P14-S04-T041](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t041) (does not block implementation DONE)
 

@@ -4,11 +4,11 @@
 
 Completion scope: **implementation and buildability; qualification is separate in P14**.
 
-- [ ] P02 IN PROGRESS
+- [x] P02 DONE
 
 ## P02-S01
 
-- [ ] P02-S01 IN PROGRESS
+- [x] P02-S01 DONE
 
 ### P02-S01-T001
 
@@ -22,100 +22,100 @@ Completion scope: **implementation and buildability; qualification is separate i
 
 ### P02-S01-T003
 
-- [ ] [Implement guarded atomic owner provisioning and unchanged reruns](../Phase_02_Authentication_and_Application_Shell/P02-S01_Owner_Provisioning_Sessions_and_Workspace_Isolation.md#p02-s01-t003) — IN PROGRESS
+- [x] [Implement guarded atomic owner provisioning and unchanged reruns](../Phase_02_Authentication_and_Application_Shell/P02-S01_Owner_Provisioning_Sessions_and_Workspace_Isolation.md#p02-s01-t003) — DONE
   - Qualification: [P14-S03-T003](../Phase_14_Verification_Testing_and_Reconciliation/P14-S03_P02_Qualification.md#p14-s03-t003) (does not block implementation DONE)
 
 ### P02-S01-T004
 
-- [ ] [Implement absolute session security bootstrap and CSRF enforcement](../Phase_02_Authentication_and_Application_Shell/P02-S01_Owner_Provisioning_Sessions_and_Workspace_Isolation.md#p02-s01-t004) — IN PROGRESS
+- [x] [Implement absolute session security bootstrap and CSRF enforcement](../Phase_02_Authentication_and_Application_Shell/P02-S01_Owner_Provisioning_Sessions_and_Workspace_Isolation.md#p02-s01-t004) — DONE
   - Qualification: [P14-S03-T004](../Phase_14_Verification_Testing_and_Reconciliation/P14-S03_P02_Qualification.md#p14-s03-t004) (does not block implementation DONE)
 
 ### P02-S01-T005
 
-- [ ] [Implement current-owner resolution and genuine mutation admission controls](../Phase_02_Authentication_and_Application_Shell/P02-S01_Owner_Provisioning_Sessions_and_Workspace_Isolation.md#p02-s01-t005) — IN PROGRESS
+- [x] [Implement current-owner resolution and genuine mutation admission controls](../Phase_02_Authentication_and_Application_Shell/P02-S01_Owner_Provisioning_Sessions_and_Workspace_Isolation.md#p02-s01-t005) — DONE
   - Qualification: [P14-S03-T005](../Phase_14_Verification_Testing_and_Reconciliation/P14-S03_P02_Qualification.md#p14-s03-t005) (does not block implementation DONE)
 
 ### P02-S01-T006
 
-- [ ] [Implement native credential login, throttles and current-access API](../Phase_02_Authentication_and_Application_Shell/P02-S01_Owner_Provisioning_Sessions_and_Workspace_Isolation.md#p02-s01-t006) — IN PROGRESS
+- [x] [Implement native credential login, throttles and current-access API](../Phase_02_Authentication_and_Application_Shell/P02-S01_Owner_Provisioning_Sessions_and_Workspace_Isolation.md#p02-s01-t006) — DONE
   - Qualification: [P14-S03-T006](../Phase_14_Verification_Testing_and_Reconciliation/P14-S03_P02_Qualification.md#p14-s03-t006) (does not block implementation DONE)
 
 ### P02-S01-T007
 
-- [ ] [Implement confirmed logout, absolute expiry and session race safety](../Phase_02_Authentication_and_Application_Shell/P02-S01_Owner_Provisioning_Sessions_and_Workspace_Isolation.md#p02-s01-t007) — IN PROGRESS
+- [x] [Implement confirmed logout, absolute expiry and session race safety](../Phase_02_Authentication_and_Application_Shell/P02-S01_Owner_Provisioning_Sessions_and_Workspace_Isolation.md#p02-s01-t007) — DONE
   - Qualification: [P14-S03-T007](../Phase_14_Verification_Testing_and_Reconciliation/P14-S03_P02_Qualification.md#p14-s03-t007) (does not block implementation DONE)
 
 ### P02-S01-T008
 
-- [ ] [Implement explicit credential recovery and controlled eligibility invalidation](../Phase_02_Authentication_and_Application_Shell/P02-S01_Owner_Provisioning_Sessions_and_Workspace_Isolation.md#p02-s01-t008) — IN PROGRESS
+- [x] [Implement explicit credential recovery and controlled eligibility invalidation](../Phase_02_Authentication_and_Application_Shell/P02-S01_Owner_Provisioning_Sessions_and_Workspace_Isolation.md#p02-s01-t008) — DONE
   - Qualification: [P14-S03-T008](../Phase_14_Verification_Testing_and_Reconciliation/P14-S03_P02_Qualification.md#p14-s03-t008) (does not block implementation DONE)
 
 ### P02-S01-T009
 
-- [ ] [Implement the authoritative catalog, scoped usage queries and billing read](../Phase_02_Authentication_and_Application_Shell/P02-S01_Owner_Provisioning_Sessions_and_Workspace_Isolation.md#p02-s01-t009) — IN PROGRESS
+- [x] [Implement the authoritative catalog, scoped usage queries and billing read](../Phase_02_Authentication_and_Application_Shell/P02-S01_Owner_Provisioning_Sessions_and_Workspace_Isolation.md#p02-s01-t009) — DONE
   - Qualification: [P14-S03-T009](../Phase_14_Verification_Testing_and_Reconciliation/P14-S03_P02_Qualification.md#p14-s03-t009) (does not block implementation DONE)
 
 ### P02-S01-T010
 
-- [ ] [Implement guarded simulated plan changes and transactional consumer ports](../Phase_02_Authentication_and_Application_Shell/P02-S01_Owner_Provisioning_Sessions_and_Workspace_Isolation.md#p02-s01-t010) — IN PROGRESS
+- [x] [Implement guarded simulated plan changes and transactional consumer ports](../Phase_02_Authentication_and_Application_Shell/P02-S01_Owner_Provisioning_Sessions_and_Workspace_Isolation.md#p02-s01-t010) — DONE
   - Qualification: [P14-S03-T010](../Phase_14_Verification_Testing_and_Reconciliation/P14-S03_P02_Qualification.md#p14-s03-t010) (does not block implementation DONE)
 
 ## P02-S02
 
-- [ ] P02-S02 IN PROGRESS
+- [x] P02-S02 DONE
 
 ### P02-S02-T001
 
-- [ ] [Verify the actual S01 handoff and UI/settings execution context](../Phase_02_Authentication_and_Application_Shell/P02-S02_Design_System_Navigation_and_Workspace_Settings.md#p02-s02-t001) — IN PROGRESS
+- [x] [Verify the actual S01 handoff and UI/settings execution context](../Phase_02_Authentication_and_Application_Shell/P02-S02_Design_System_Navigation_and_Workspace_Settings.md#p02-s02-t001) — DONE
   - Qualification: [P14-S03-T015](../Phase_14_Verification_Testing_and_Reconciliation/P14-S03_P02_Qualification.md#p14-s03-t015) (does not block implementation DONE)
 
 ### P02-S02-T002
 
-- [ ] [Implement the canonical semantic token and style integration](../Phase_02_Authentication_and_Application_Shell/P02-S02_Design_System_Navigation_and_Workspace_Settings.md#p02-s02-t002) — IN PROGRESS
+- [x] [Implement the canonical semantic token and style integration](../Phase_02_Authentication_and_Application_Shell/P02-S02_Design_System_Navigation_and_Workspace_Settings.md#p02-s02-t002) — DONE
   - Qualification: [P14-S03-T016](../Phase_14_Verification_Testing_and_Reconciliation/P14-S03_P02_Qualification.md#p14-s03-t016) (does not block implementation DONE)
 
 ### P02-S02-T003
 
-- [ ] [Implement typed HTTP transport and scoped query/mutation policies](../Phase_02_Authentication_and_Application_Shell/P02-S02_Design_System_Navigation_and_Workspace_Settings.md#p02-s02-t003) — IN PROGRESS
+- [x] [Implement typed HTTP transport and scoped query/mutation policies](../Phase_02_Authentication_and_Application_Shell/P02-S02_Design_System_Navigation_and_Workspace_Settings.md#p02-s02-t003) — DONE
   - Qualification: [P14-S03-T017](../Phase_14_Verification_Testing_and_Reconciliation/P14-S03_P02_Qualification.md#p14-s03-t017) (does not block implementation DONE)
 
 ### P02-S02-T004
 
-- [ ] [Implement server-resolved access epochs, query boundaries and auth transitions](../Phase_02_Authentication_and_Application_Shell/P02-S02_Design_System_Navigation_and_Workspace_Settings.md#p02-s02-t004) — IN PROGRESS
+- [x] [Implement server-resolved access epochs, query boundaries and auth transitions](../Phase_02_Authentication_and_Application_Shell/P02-S02_Design_System_Navigation_and_Workspace_Settings.md#p02-s02-t004) — DONE
   - Qualification: [P14-S03-T018](../Phase_14_Verification_Testing_and_Reconciliation/P14-S03_P02_Qualification.md#p14-s03-t018) (does not block implementation DONE)
 
 ### P02-S02-T005
 
-- [ ] [Implement accessible shared controls, overlays and read feedback](../Phase_02_Authentication_and_Application_Shell/P02-S02_Design_System_Navigation_and_Workspace_Settings.md#p02-s02-t005) — IN PROGRESS
+- [x] [Implement accessible shared controls, overlays and read feedback](../Phase_02_Authentication_and_Application_Shell/P02-S02_Design_System_Navigation_and_Workspace_Settings.md#p02-s02-t005) — DONE
   - Qualification: [P14-S03-T019](../Phase_14_Verification_Testing_and_Reconciliation/P14-S03_P02_Qualification.md#p14-s03-t019) (does not block implementation DONE)
 
 ### P02-S02-T006
 
-- [ ] [Implement the real login flow, private shell and safe route navigation](../Phase_02_Authentication_and_Application_Shell/P02-S02_Design_System_Navigation_and_Workspace_Settings.md#p02-s02-t006) — IN PROGRESS
+- [x] [Implement the real login flow, private shell and safe route navigation](../Phase_02_Authentication_and_Application_Shell/P02-S02_Design_System_Navigation_and_Workspace_Settings.md#p02-s02-t006) — DONE
   - Qualification: [P14-S03-T020](../Phase_14_Verification_Testing_and_Reconciliation/P14-S03_P02_Qualification.md#p14-s03-t020) (does not block implementation DONE)
 
 ### P02-S02-T007
 
-- [ ] [Implement reusable validated form fields and stable dirty baselines](../Phase_02_Authentication_and_Application_Shell/P02-S02_Design_System_Navigation_and_Workspace_Settings.md#p02-s02-t007) — IN PROGRESS
+- [x] [Implement reusable validated form fields and stable dirty baselines](../Phase_02_Authentication_and_Application_Shell/P02-S02_Design_System_Navigation_and_Workspace_Settings.md#p02-s02-t007) — DONE
   - Qualification: [P14-S03-T021](../Phase_14_Verification_Testing_and_Reconciliation/P14-S03_P02_Qualification.md#p14-s03-t021) (does not block implementation DONE)
 
 ### P02-S02-T008
 
-- [ ] [Implement server-driven tables, selectors and canonical URL adapters](../Phase_02_Authentication_and_Application_Shell/P02-S02_Design_System_Navigation_and_Workspace_Settings.md#p02-s02-t008) — IN PROGRESS
+- [x] [Implement server-driven tables, selectors and canonical URL adapters](../Phase_02_Authentication_and_Application_Shell/P02-S02_Design_System_Navigation_and_Workspace_Settings.md#p02-s02-t008) — DONE
   - Qualification: [P14-S03-T022](../Phase_14_Verification_Testing_and_Reconciliation/P14-S03_P02_Qualification.md#p14-s03-t022) (does not block implementation DONE)
 
 ### P02-S02-T009
 
-- [ ] [Implement transactional profile and workspace settings APIs with currency guards](../Phase_02_Authentication_and_Application_Shell/P02-S02_Design_System_Navigation_and_Workspace_Settings.md#p02-s02-t009) — IN PROGRESS
+- [x] [Implement transactional profile and workspace settings APIs with currency guards](../Phase_02_Authentication_and_Application_Shell/P02-S02_Design_System_Navigation_and_Workspace_Settings.md#p02-s02-t009) — DONE
   - Qualification: [P14-S03-T023](../Phase_14_Verification_Testing_and_Reconciliation/P14-S03_P02_Qualification.md#p14-s03-t023) (does not block implementation DONE)
 
 ### P02-S02-T010
 
-- [ ] [Implement route-lived review, dirty navigation and nonphysical outcomes](../Phase_02_Authentication_and_Application_Shell/P02-S02_Design_System_Navigation_and_Workspace_Settings.md#p02-s02-t010) — IN PROGRESS
+- [x] [Implement route-lived review, dirty navigation and nonphysical outcomes](../Phase_02_Authentication_and_Application_Shell/P02-S02_Design_System_Navigation_and_Workspace_Settings.md#p02-s02-t010) — DONE
   - Qualification: [P14-S03-T024](../Phase_14_Verification_Testing_and_Reconciliation/P14-S03_P02_Qualification.md#p14-s03-t024) (does not block implementation DONE)
 
 ### P02-S02-T011
 
-- [ ] [Implement usable profile and workspace settings with truthful currency feedback](../Phase_02_Authentication_and_Application_Shell/P02-S02_Design_System_Navigation_and_Workspace_Settings.md#p02-s02-t011) — IN PROGRESS
+- [x] [Implement usable profile and workspace settings with truthful currency feedback](../Phase_02_Authentication_and_Application_Shell/P02-S02_Design_System_Navigation_and_Workspace_Settings.md#p02-s02-t011) — DONE
   - Qualification: [P14-S03-T025](../Phase_14_Verification_Testing_and_Reconciliation/P14-S03_P02_Qualification.md#p14-s03-t025) (does not block implementation DONE)
 

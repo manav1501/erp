@@ -1,8 +1,8 @@
 # P01-S02 - Database replica set and test infrastructure
 
-> Implementation status: IN PROGRESS
+> Implementation status: DONE
 > Work mode: IMPLEMENTATION; qualification belongs to P14-S02
-> Updated: 2026-12-09 (Asia/Calcutta)
+> Updated: 2026-12-10 (Asia/Calcutta)
 
 ## 1. Sprint objective, outcomes and scope
 
@@ -19,19 +19,21 @@ Read [AGENTS](../../../AGENTS.md), [protocol](../AGENT_PROTOCOL.md), [phase](00_
 | Task | Implementation outcome | Status / kind | P14 qualification owner |
 | --- | --- | --- | --- |
 | [P01-S02-T001](#p01-s02-t001) | Verify the consumed S01 handoff and define the owned local/test profile | DONE | [P14-S02-T010](../Phase_14_Verification_Testing_and_Reconciliation/P14-S02_P01_Qualification.md#p14-s02-t010) |
-| [P01-S02-T002](#p01-s02-t002) | Implement the run supervisor the owned real replica set | IN PROGRESS | [P14-S02-T011](../Phase_14_Verification_Testing_and_Reconciliation/P14-S02_P01_Qualification.md#p14-s02-t011) |
-| [P01-S02-T003](#p01-s02-t003) | Implement compatible bounded database clients and explicit session context | IN PROGRESS | [P14-S02-T012](../Phase_14_Verification_Testing_and_Reconciliation/P14-S02_P01_Qualification.md#p14-s02-t012) |
-| [P01-S02-T004](#p01-s02-t004) | Implement canonical models and explicit non-destructive schema setup | IN PROGRESS | [P14-S02-T013](../Phase_14_Verification_Testing_and_Reconciliation/P14-S02_P01_Qualification.md#p14-s02-t013) |
+| [P01-S02-T002](#p01-s02-t002) | Implement the run supervisor the owned real replica set | DONE | [P14-S02-T011](../Phase_14_Verification_Testing_and_Reconciliation/P14-S02_P01_Qualification.md#p14-s02-t011) |
+| [P01-S02-T003](#p01-s02-t003) | Implement compatible bounded database clients and explicit session context | DONE | [P14-S02-T012](../Phase_14_Verification_Testing_and_Reconciliation/P14-S02_P01_Qualification.md#p14-s02-t012) |
+| [P01-S02-T004](#p01-s02-t004) | Implement canonical models and explicit non-destructive schema setup | DONE | [P14-S02-T013](../Phase_14_Verification_Testing_and_Reconciliation/P14-S02_P01_Qualification.md#p14-s02-t013) |
 | [P01-S02-T005](#p01-s02-t005) | Qualify raw BSON, validators and installed identity constraints | MIGRATED | [P14-S02-T014](../Phase_14_Verification_Testing_and_Reconciliation/P14-S02_P01_Qualification.md#p14-s02-t014) |
-| [P01-S02-T006](#p01-s02-t006) | Implement persistent session adapter and connected maintenance lifecycle | IN PROGRESS | [P14-S02-T015](../Phase_14_Verification_Testing_and_Reconciliation/P14-S02_P01_Qualification.md#p14-s02-t015) |
-| [P01-S02-T007](#p01-s02-t007) | Implement the bounded Core transaction runner | IN PROGRESS | [P14-S02-T016](../Phase_14_Verification_Testing_and_Reconciliation/P14-S02_P01_Qualification.md#p14-s02-t016) |
-| [P01-S02-T008](#p01-s02-t008) | Implement checked persistence, genuine controls and coherent read primitives | IN PROGRESS | [P14-S02-T017](../Phase_14_Verification_Testing_and_Reconciliation/P14-S02_P01_Qualification.md#p14-s02-t017) |
+| [P01-S02-T006](#p01-s02-t006) | Implement persistent session adapter and connected maintenance lifecycle | DONE | [P14-S02-T015](../Phase_14_Verification_Testing_and_Reconciliation/P14-S02_P01_Qualification.md#p14-s02-t015) |
+| [P01-S02-T007](#p01-s02-t007) | Implement the bounded Core transaction runner | DONE | [P14-S02-T016](../Phase_14_Verification_Testing_and_Reconciliation/P14-S02_P01_Qualification.md#p14-s02-t016) |
+| [P01-S02-T008](#p01-s02-t008) | Implement checked persistence, genuine controls and coherent read primitives | DONE | [P14-S02-T017](../Phase_14_Verification_Testing_and_Reconciliation/P14-S02_P01_Qualification.md#p14-s02-t017) |
 | [P01-S02-T009](#p01-s02-t009) | Complete isolated integration fixtures, fault seams and safe teardown | MIGRATED | [P14-S02-T018](../Phase_14_Verification_Testing_and_Reconciliation/P14-S02_P01_Qualification.md#p14-s02-t018) |
 | [P01-S02-T010](#p01-s02-t010) | Qualify integrated foundation and record the exact P02 handoff | MIGRATED | [P14-S02-T019](../Phase_14_Verification_Testing_and_Reconciliation/P14-S02_P01_Qualification.md#p14-s02-t019) |
 
 ## 6. Atomic tasks
 
 ### P01-S02-T001
+
+Implementation update (2026-12-10): Scoped implementation reviewed against existing source and completion commits through 223edd6, integrated by d9de288; prior lint/typecheck/build results retained. Qualification remains with the linked P14 owner.
 
 **Verify the consumed S01 handoff and define the owned local/test profile**
 
@@ -114,14 +116,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 ### P01-S02-T002
 
+Implementation update (2026-12-10): Scoped implementation reviewed against existing source and completion commits through 223edd6, integrated by d9de288; prior lint/typecheck/build results retained. Qualification remains with the linked P14 owner.
+
 **Implement the run supervisor the owned real replica set**
 
-- [ ] P01-S02-T002 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P01-S02-T002 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | IN PROGRESS |
+| Task status | DONE |
 | Active implementer/owner | Unassigned for remaining work; historical implementer and scope retained in existing evidence/history |
 | Branch/worktree/change context | `codex/p02-auth-shell` local close-out |
 | Execution/evidence | Evidence/P01 + P02-S01-T001 hardening |
@@ -198,14 +202,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 ### P01-S02-T003
 
+Implementation update (2026-12-10): Scoped implementation reviewed against existing source and completion commits through 223edd6, integrated by d9de288; prior lint/typecheck/build results retained. Qualification remains with the linked P14 owner.
+
 **Implement compatible bounded database clients and explicit session context**
 
-- [ ] P01-S02-T003 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P01-S02-T003 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | IN PROGRESS |
+| Task status | DONE |
 | Active implementer/owner | Unassigned for remaining work; historical implementer and scope retained in existing evidence/history |
 | Branch/worktree/change context | `codex/p02-auth-shell` local close-out |
 | Execution/evidence | Evidence/P01 + P02-S01-T001 hardening |
@@ -285,14 +291,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 ### P01-S02-T004
 
+Implementation update (2026-12-10): Scoped implementation reviewed against existing source and completion commits through 223edd6, integrated by d9de288; prior lint/typecheck/build results retained. Qualification remains with the linked P14 owner.
+
 **Implement canonical models and explicit non-destructive schema setup**
 
-- [ ] P01-S02-T004 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P01-S02-T004 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | IN PROGRESS |
+| Task status | DONE |
 | Active implementer/owner | Unassigned for remaining work; historical implementer and scope retained in existing evidence/history |
 | Branch/worktree/change context | `codex/p02-auth-shell` local close-out |
 | Execution/evidence | Evidence/P01 + P02-S01-T001 hardening |
@@ -388,14 +396,16 @@ This legacy anchor preserves links and history. It is excluded from implementati
 
 ### P01-S02-T006
 
+Implementation update (2026-12-10): Scoped implementation reviewed against existing source and completion commits through 223edd6, integrated by d9de288; prior lint/typecheck/build results retained. Qualification remains with the linked P14 owner.
+
 **Implement persistent session adapter and connected maintenance lifecycle**
 
-- [ ] P01-S02-T006 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P01-S02-T006 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | IN PROGRESS |
+| Task status | DONE |
 | Active implementer/owner | Unassigned for remaining work; historical implementer and scope retained in existing evidence/history |
 | Branch/worktree/change context | `codex/p02-auth-shell` local close-out |
 | Execution/evidence | Evidence/P01 + P02-S01-T001 hardening |
@@ -477,14 +487,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 ### P01-S02-T007
 
+Implementation update (2026-12-10): Scoped implementation reviewed against existing source and completion commits through 223edd6, integrated by d9de288; prior lint/typecheck/build results retained. Qualification remains with the linked P14 owner.
+
 **Implement the bounded Core transaction runner**
 
-- [ ] P01-S02-T007 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P01-S02-T007 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | IN PROGRESS |
+| Task status | DONE |
 | Active implementer/owner | Unassigned for remaining work; historical implementer and scope retained in existing evidence/history |
 | Branch/worktree/change context | `codex/p02-auth-shell` local close-out |
 | Execution/evidence | Evidence/P01 + P02-S01-T001 hardening |
@@ -572,14 +584,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 ### P01-S02-T008
 
+Implementation update (2026-12-10): Scoped implementation reviewed against existing source and completion commits through 223edd6, integrated by d9de288; prior lint/typecheck/build results retained. Qualification remains with the linked P14 owner.
+
 **Implement checked persistence, genuine controls and coherent read primitives**
 
-- [ ] P01-S02-T008 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P01-S02-T008 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | IN PROGRESS |
+| Task status | DONE |
 | Active implementer/owner | Unassigned for remaining work; historical implementer and scope retained in existing evidence/history |
 | Branch/worktree/change context | `codex/p02-auth-shell` local close-out |
 | Execution/evidence | Evidence/P01 + P02-S01-T001 hardening |

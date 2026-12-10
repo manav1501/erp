@@ -1,8 +1,8 @@
 # P02-S02 - Design system, navigation and workspace settings
 
-> Implementation status: IN PROGRESS
+> Implementation status: DONE
 > Work mode: IMPLEMENTATION; qualification belongs to P14-S03
-> Updated: 2026-12-09 (Asia/Calcutta)
+> Updated: 2026-12-10 (Asia/Calcutta)
 
 ## 1. Sprint objective, outcomes and scope
 
@@ -18,17 +18,17 @@ Read [AGENTS](../../../AGENTS.md), [protocol](../AGENT_PROTOCOL.md), [phase](00_
 
 | Task | Implementation outcome | Status / kind | P14 qualification owner |
 | --- | --- | --- | --- |
-| [P02-S02-T001](#p02-s02-t001) | Verify the actual S01 handoff and UI/settings execution context | IN PROGRESS | [P14-S03-T015](../Phase_14_Verification_Testing_and_Reconciliation/P14-S03_P02_Qualification.md#p14-s03-t015) |
-| [P02-S02-T002](#p02-s02-t002) | Implement the canonical semantic token and style integration | IN PROGRESS | [P14-S03-T016](../Phase_14_Verification_Testing_and_Reconciliation/P14-S03_P02_Qualification.md#p14-s03-t016) |
-| [P02-S02-T003](#p02-s02-t003) | Implement typed HTTP transport and scoped query/mutation policies | IN PROGRESS | [P14-S03-T017](../Phase_14_Verification_Testing_and_Reconciliation/P14-S03_P02_Qualification.md#p14-s03-t017) |
-| [P02-S02-T004](#p02-s02-t004) | Implement server-resolved access epochs, query boundaries and auth transitions | IN PROGRESS | [P14-S03-T018](../Phase_14_Verification_Testing_and_Reconciliation/P14-S03_P02_Qualification.md#p14-s03-t018) |
-| [P02-S02-T005](#p02-s02-t005) | Implement accessible shared controls, overlays and read feedback | IN PROGRESS | [P14-S03-T019](../Phase_14_Verification_Testing_and_Reconciliation/P14-S03_P02_Qualification.md#p14-s03-t019) |
-| [P02-S02-T006](#p02-s02-t006) | Implement the real login flow, private shell and safe route navigation | IN PROGRESS | [P14-S03-T020](../Phase_14_Verification_Testing_and_Reconciliation/P14-S03_P02_Qualification.md#p14-s03-t020) |
-| [P02-S02-T007](#p02-s02-t007) | Implement reusable validated form fields and stable dirty baselines | IN PROGRESS | [P14-S03-T021](../Phase_14_Verification_Testing_and_Reconciliation/P14-S03_P02_Qualification.md#p14-s03-t021) |
-| [P02-S02-T008](#p02-s02-t008) | Implement server-driven tables, selectors and canonical URL adapters | IN PROGRESS | [P14-S03-T022](../Phase_14_Verification_Testing_and_Reconciliation/P14-S03_P02_Qualification.md#p14-s03-t022) |
-| [P02-S02-T009](#p02-s02-t009) | Implement transactional profile and workspace settings APIs with currency guards | IN PROGRESS | [P14-S03-T023](../Phase_14_Verification_Testing_and_Reconciliation/P14-S03_P02_Qualification.md#p14-s03-t023) |
-| [P02-S02-T010](#p02-s02-t010) | Implement route-lived review, dirty navigation and nonphysical outcomes | IN PROGRESS | [P14-S03-T024](../Phase_14_Verification_Testing_and_Reconciliation/P14-S03_P02_Qualification.md#p14-s03-t024) |
-| [P02-S02-T011](#p02-s02-t011) | Implement usable profile and workspace settings with truthful currency feedback | IN PROGRESS | [P14-S03-T025](../Phase_14_Verification_Testing_and_Reconciliation/P14-S03_P02_Qualification.md#p14-s03-t025) |
+| [P02-S02-T001](#p02-s02-t001) | Verify the actual S01 handoff and UI/settings execution context | DONE | [P14-S03-T015](../Phase_14_Verification_Testing_and_Reconciliation/P14-S03_P02_Qualification.md#p14-s03-t015) |
+| [P02-S02-T002](#p02-s02-t002) | Implement the canonical semantic token and style integration | DONE | [P14-S03-T016](../Phase_14_Verification_Testing_and_Reconciliation/P14-S03_P02_Qualification.md#p14-s03-t016) |
+| [P02-S02-T003](#p02-s02-t003) | Implement typed HTTP transport and scoped query/mutation policies | DONE | [P14-S03-T017](../Phase_14_Verification_Testing_and_Reconciliation/P14-S03_P02_Qualification.md#p14-s03-t017) |
+| [P02-S02-T004](#p02-s02-t004) | Implement server-resolved access epochs, query boundaries and auth transitions | DONE | [P14-S03-T018](../Phase_14_Verification_Testing_and_Reconciliation/P14-S03_P02_Qualification.md#p14-s03-t018) |
+| [P02-S02-T005](#p02-s02-t005) | Implement accessible shared controls, overlays and read feedback | DONE | [P14-S03-T019](../Phase_14_Verification_Testing_and_Reconciliation/P14-S03_P02_Qualification.md#p14-s03-t019) |
+| [P02-S02-T006](#p02-s02-t006) | Implement the real login flow, private shell and safe route navigation | DONE | [P14-S03-T020](../Phase_14_Verification_Testing_and_Reconciliation/P14-S03_P02_Qualification.md#p14-s03-t020) |
+| [P02-S02-T007](#p02-s02-t007) | Implement reusable validated form fields and stable dirty baselines | DONE | [P14-S03-T021](../Phase_14_Verification_Testing_and_Reconciliation/P14-S03_P02_Qualification.md#p14-s03-t021) |
+| [P02-S02-T008](#p02-s02-t008) | Implement server-driven tables, selectors and canonical URL adapters | DONE | [P14-S03-T022](../Phase_14_Verification_Testing_and_Reconciliation/P14-S03_P02_Qualification.md#p14-s03-t022) |
+| [P02-S02-T009](#p02-s02-t009) | Implement transactional profile and workspace settings APIs with currency guards | DONE | [P14-S03-T023](../Phase_14_Verification_Testing_and_Reconciliation/P14-S03_P02_Qualification.md#p14-s03-t023) |
+| [P02-S02-T010](#p02-s02-t010) | Implement route-lived review, dirty navigation and nonphysical outcomes | DONE | [P14-S03-T024](../Phase_14_Verification_Testing_and_Reconciliation/P14-S03_P02_Qualification.md#p14-s03-t024) |
+| [P02-S02-T011](#p02-s02-t011) | Implement usable profile and workspace settings with truthful currency feedback | DONE | [P14-S03-T025](../Phase_14_Verification_Testing_and_Reconciliation/P14-S03_P02_Qualification.md#p14-s03-t025) |
 | [P02-S02-T012](#p02-s02-t012) | Qualify actual access transitions, dirty navigation and route-lived outcomes | MIGRATED | [P14-S03-T026](../Phase_14_Verification_Testing_and_Reconciliation/P14-S03_P02_Qualification.md#p14-s03-t026) |
 | [P02-S02-T013](#p02-s02-t013) | Qualify composed UI, settings concurrency and accessibility on the required matrix | MIGRATED | [P14-S03-T027](../Phase_14_Verification_Testing_and_Reconciliation/P14-S03_P02_Qualification.md#p14-s03-t027) |
 | [P02-S02-T014](#p02-s02-t014) | Reconcile S02 and P02 acceptance with precise feature handoffs | MIGRATED | [P14-S03-T028](../Phase_14_Verification_Testing_and_Reconciliation/P14-S03_P02_Qualification.md#p14-s03-t028) |
@@ -37,14 +37,16 @@ Read [AGENTS](../../../AGENTS.md), [protocol](../AGENT_PROTOCOL.md), [phase](00_
 
 ### P02-S02-T001
 
+Implementation update (2026-12-10): Scoped implementation reviewed against existing source and completion commits through 223edd6, integrated by d9de288; prior lint/typecheck/build results retained. Qualification remains with the linked P14 owner.
+
 **Verify the actual S01 handoff and UI/settings execution context**
 
-- [ ] P02-S02-T001 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P02-S02-T001 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | IN PROGRESS |
+| Task status | DONE |
 | Active implementer/owner | Unassigned for remaining work; historical implementer and scope retained in existing evidence/history |
 | Branch/worktree/change context | `codex/p02-auth-shell` local close-out |
 | Execution/evidence | Evidence/P02/P02-S02-T013/20261208T063624Z-r01; desktop Firefox/NVDA NOT RUN |
@@ -113,14 +115,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 ### P02-S02-T002
 
+Implementation update (2026-12-10): Scoped implementation reviewed against existing source and completion commits through 223edd6, integrated by d9de288; prior lint/typecheck/build results retained. Qualification remains with the linked P14 owner.
+
 **Implement the canonical semantic token and style integration**
 
-- [ ] P02-S02-T002 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P02-S02-T002 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | IN PROGRESS |
+| Task status | DONE |
 | Active implementer/owner | Unassigned for remaining work; historical implementer and scope retained in existing evidence/history |
 | Branch/worktree/change context | `codex/p02-auth-shell` local close-out |
 | Execution/evidence | Evidence/P02/P02-S02-T013/20261208T063624Z-r01; desktop Firefox/NVDA NOT RUN |
@@ -189,14 +193,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 ### P02-S02-T003
 
+Implementation update (2026-12-10): Scoped implementation reviewed against existing source and completion commits through 223edd6, integrated by d9de288; prior lint/typecheck/build results retained. Qualification remains with the linked P14 owner.
+
 **Implement typed HTTP transport and scoped query/mutation policies**
 
-- [ ] P02-S02-T003 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P02-S02-T003 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | IN PROGRESS |
+| Task status | DONE |
 | Active implementer/owner | Unassigned for remaining work; historical implementer and scope retained in existing evidence/history |
 | Branch/worktree/change context | `codex/p02-auth-shell` local close-out |
 | Execution/evidence | Evidence/P02/P02-S02-T013/20261208T063624Z-r01; desktop Firefox/NVDA NOT RUN |
@@ -267,14 +273,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 ### P02-S02-T004
 
+Implementation update (2026-12-10): Scoped implementation reviewed against existing source and completion commits through 223edd6, integrated by d9de288; prior lint/typecheck/build results retained. Qualification remains with the linked P14 owner.
+
 **Implement server-resolved access epochs, query boundaries and auth transitions**
 
-- [ ] P02-S02-T004 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P02-S02-T004 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | IN PROGRESS |
+| Task status | DONE |
 | Active implementer/owner | Unassigned for remaining work; historical implementer and scope retained in existing evidence/history |
 | Branch/worktree/change context | `codex/p02-auth-shell` local close-out |
 | Execution/evidence | Evidence/P02/P02-S02-T013/20261208T063624Z-r01; desktop Firefox/NVDA NOT RUN |
@@ -345,14 +353,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 ### P02-S02-T005
 
+Implementation update (2026-12-10): Scoped implementation reviewed against existing source and completion commits through 223edd6, integrated by d9de288; prior lint/typecheck/build results retained. Qualification remains with the linked P14 owner.
+
 **Implement accessible shared controls, overlays and read feedback**
 
-- [ ] P02-S02-T005 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P02-S02-T005 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | IN PROGRESS |
+| Task status | DONE |
 | Active implementer/owner | Unassigned for remaining work; historical implementer and scope retained in existing evidence/history |
 | Branch/worktree/change context | `codex/p02-auth-shell` local close-out |
 | Execution/evidence | Evidence/P02/P02-S02-T013/20261208T063624Z-r01; desktop Firefox/NVDA NOT RUN |
@@ -419,14 +429,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 ### P02-S02-T006
 
+Implementation update (2026-12-10): Scoped implementation reviewed against existing source and completion commits through 223edd6, integrated by d9de288; prior lint/typecheck/build results retained. Qualification remains with the linked P14 owner.
+
 **Implement the real login flow, private shell and safe route navigation**
 
-- [ ] P02-S02-T006 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P02-S02-T006 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | IN PROGRESS |
+| Task status | DONE |
 | Active implementer/owner | Unassigned for remaining work; historical implementer and scope retained in existing evidence/history |
 | Branch/worktree/change context | `codex/p02-auth-shell` local close-out |
 | Execution/evidence | Evidence/P02/P02-S02-T013/20261208T063624Z-r01; desktop Firefox/NVDA NOT RUN |
@@ -496,14 +508,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 ### P02-S02-T007
 
+Implementation update (2026-12-10): Scoped implementation reviewed against existing source and completion commits through 223edd6, integrated by d9de288; prior lint/typecheck/build results retained. Qualification remains with the linked P14 owner.
+
 **Implement reusable validated form fields and stable dirty baselines**
 
-- [ ] P02-S02-T007 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P02-S02-T007 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | IN PROGRESS |
+| Task status | DONE |
 | Active implementer/owner | Unassigned for remaining work; historical implementer and scope retained in existing evidence/history |
 | Branch/worktree/change context | `codex/p02-auth-shell` local close-out |
 | Execution/evidence | Evidence/P02/P02-S02-T013/20261208T063624Z-r01; desktop Firefox/NVDA NOT RUN |
@@ -573,14 +587,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 ### P02-S02-T008
 
+Implementation update (2026-12-10): Scoped implementation reviewed against existing source and completion commits through 223edd6, integrated by d9de288; prior lint/typecheck/build results retained. Qualification remains with the linked P14 owner.
+
 **Implement server-driven tables, selectors and canonical URL adapters**
 
-- [ ] P02-S02-T008 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P02-S02-T008 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | IN PROGRESS |
+| Task status | DONE |
 | Active implementer/owner | Unassigned for remaining work; historical implementer and scope retained in existing evidence/history |
 | Branch/worktree/change context | `codex/p02-auth-shell` local close-out |
 | Execution/evidence | Evidence/P02/P02-S02-T013/20261208T063624Z-r01; desktop Firefox/NVDA NOT RUN |
@@ -652,14 +668,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 ### P02-S02-T009
 
+Implementation update (2026-12-10): Scoped implementation reviewed against existing source and completion commits through 223edd6, integrated by d9de288; prior lint/typecheck/build results retained. Qualification remains with the linked P14 owner.
+
 **Implement transactional profile and workspace settings APIs with currency guards**
 
-- [ ] P02-S02-T009 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P02-S02-T009 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | IN PROGRESS |
+| Task status | DONE |
 | Active implementer/owner | Unassigned for remaining work; historical implementer and scope retained in existing evidence/history |
 | Branch/worktree/change context | `codex/p02-auth-shell` local close-out |
 | Execution/evidence | Evidence/P02/P02-S02-T013/20261208T063624Z-r01; desktop Firefox/NVDA NOT RUN |
@@ -733,14 +751,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 ### P02-S02-T010
 
+Implementation update (2026-12-10): Scoped implementation reviewed against existing source and completion commits through 223edd6, integrated by d9de288; prior lint/typecheck/build results retained. Qualification remains with the linked P14 owner.
+
 **Implement route-lived review, dirty navigation and nonphysical outcomes**
 
-- [ ] P02-S02-T010 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P02-S02-T010 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | IN PROGRESS |
+| Task status | DONE |
 | Active implementer/owner | Unassigned for remaining work; historical implementer and scope retained in existing evidence/history |
 | Branch/worktree/change context | `codex/p02-auth-shell` local close-out |
 | Execution/evidence | Evidence/P02/P02-S02-T013/20261208T063624Z-r01; desktop Firefox/NVDA NOT RUN |
@@ -812,14 +832,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 ### P02-S02-T011
 
+Implementation update (2026-12-10): Scoped implementation reviewed against existing source and completion commits through 223edd6, integrated by d9de288; prior lint/typecheck/build results retained. Qualification remains with the linked P14 owner.
+
 **Implement usable profile and workspace settings with truthful currency feedback**
 
-- [ ] P02-S02-T011 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P02-S02-T011 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | IN PROGRESS |
+| Task status | DONE |
 | Active implementer/owner | Unassigned for remaining work; historical implementer and scope retained in existing evidence/history |
 | Branch/worktree/change context | `codex/p02-auth-shell` local close-out |
 | Execution/evidence | Evidence/P02/P02-S02-T013/20261208T063624Z-r01; desktop Firefox/NVDA NOT RUN |

@@ -1,8 +1,8 @@
 # P03-S02 - Suppliers, customers and addresses
 
-> Implementation status: IN PROGRESS
+> Implementation status: DONE
 > Work mode: IMPLEMENTATION; qualification belongs to P14-S04
-> Updated: 2026-12-09 (Asia/Calcutta)
+> Updated: 2026-12-10 (Asia/Calcutta)
 
 ## 1. Sprint objective, outcomes and scope
 
@@ -18,17 +18,17 @@ Read [AGENTS](../../../AGENTS.md), [protocol](../AGENT_PROTOCOL.md), [phase](00_
 
 | Task | Implementation outcome | Status / kind | P14 qualification owner |
 | --- | --- | --- | --- |
-| [P03-S02-T001](#p03-s02-t001) | Verify the actual contact sprint prerequisites and safe execution context | NOT STARTED | [P14-S04-T015](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t015) |
-| [P03-S02-T002](#p03-s02-t002) | Implement exact separate contact, address and persistence contracts | IN PROGRESS | [P14-S04-T016](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t016) |
-| [P03-S02-T003](#p03-s02-t003) | Implement scoped supplier/customer lists, details and active reads | IN PROGRESS | [P14-S04-T017](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t017) |
-| [P03-S02-T004](#p03-s02-t004) | Implement atomic supplier/customer creation and address assignments | IN PROGRESS | [P14-S04-T018](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t018) |
-| [P03-S02-T005](#p03-s02-t005) | Implement atomic contact edits and complete address-book replacement | IN PROGRESS | [P14-S04-T019](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t019) |
-| [P03-S02-T006](#p03-s02-t006) | Implement canonical party selection, retain and snapshot collaborators | IN PROGRESS | [P14-S04-T020](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t020) |
-| [P03-S02-T007](#p03-s02-t007) | Implement complete family-specific archive predicates and read-only previews | IN PROGRESS | [P14-S04-T021](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t021) |
-| [P03-S02-T008](#p03-s02-t008) | Implement final contact archive, current-writer races and retained history | IN PROGRESS | [P14-S04-T022](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t022) |
-| [P03-S02-T009](#p03-s02-t009) | Implement actual canonical contact-related order and shipment reads | IN PROGRESS | [P14-S04-T023](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t023) |
-| [P03-S02-T010](#p03-s02-t010) | Build real contact list/detail and identity-safe address forms | IN PROGRESS | [P14-S04-T024](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t024) |
-| [P03-S02-T011](#p03-s02-t011) | Build contact archive dialogs and honest nonunique save recovery | IN PROGRESS | [P14-S04-T025](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t025) |
+| [P03-S02-T001](#p03-s02-t001) | Verify the actual contact sprint prerequisites and safe execution context | DONE | [P14-S04-T015](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t015) |
+| [P03-S02-T002](#p03-s02-t002) | Implement exact separate contact, address and persistence contracts | DONE | [P14-S04-T016](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t016) |
+| [P03-S02-T003](#p03-s02-t003) | Implement scoped supplier/customer lists, details and active reads | DONE | [P14-S04-T017](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t017) |
+| [P03-S02-T004](#p03-s02-t004) | Implement atomic supplier/customer creation and address assignments | DONE | [P14-S04-T018](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t018) |
+| [P03-S02-T005](#p03-s02-t005) | Implement atomic contact edits and complete address-book replacement | DONE | [P14-S04-T019](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t019) |
+| [P03-S02-T006](#p03-s02-t006) | Implement canonical party selection, retain and snapshot collaborators | DONE | [P14-S04-T020](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t020) |
+| [P03-S02-T007](#p03-s02-t007) | Implement complete family-specific archive predicates and read-only previews | DONE | [P14-S04-T021](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t021) |
+| [P03-S02-T008](#p03-s02-t008) | Implement final contact archive, current-writer races and retained history | DONE | [P14-S04-T022](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t022) |
+| [P03-S02-T009](#p03-s02-t009) | Implement actual canonical contact-related order and shipment reads | DONE | [P14-S04-T023](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t023) |
+| [P03-S02-T010](#p03-s02-t010) | Build real contact list/detail and identity-safe address forms | DONE | [P14-S04-T024](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t024) |
+| [P03-S02-T011](#p03-s02-t011) | Build contact archive dialogs and honest nonunique save recovery | DONE | [P14-S04-T025](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t025) |
 | [P03-S02-T012](#p03-s02-t012) | Qualify real contact, address, control, read and accessible UI invariants | MIGRATED | [P14-S04-T026](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t026) |
 | [P03-S02-T013](#p03-s02-t013) | Reconcile evidence, traceability and exact order-consumer handoff | MIGRATED | [P14-S04-T027](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t027) |
 
@@ -36,14 +36,16 @@ Read [AGENTS](../../../AGENTS.md), [protocol](../AGENT_PROTOCOL.md), [phase](00_
 
 ### P03-S02-T001
 
+Implementation update (2026-12-10): Scoped implementation reviewed against existing source and completion commits through 223edd6, integrated by d9de288; prior lint/typecheck/build results retained. Qualification remains with the linked P14 owner.
+
 **Verify the actual contact sprint prerequisites and safe execution context**
 
-- [ ] P03-S02-T001 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P03-S02-T001 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
+| Task status | DONE |
 | Active implementer/owner | Unassigned; claim through this record/protocol before execution |
 | Branch/worktree/change context | NONE RECORDED |
 | Execution/evidence | NONE RECORDED |
@@ -116,14 +118,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 ### P03-S02-T002
 
+Implementation update (2026-12-10): Scoped implementation reviewed against existing source and completion commits through 223edd6, integrated by d9de288; prior lint/typecheck/build results retained. Qualification remains with the linked P14 owner.
+
 **Implement exact separate contact, address and persistence contracts**
 
-- [ ] P03-S02-T002 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P03-S02-T002 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | IN PROGRESS |
+| Task status | DONE |
 | Active implementer/owner | Unassigned; claim through this record/protocol before execution |
 | Branch/worktree/change context | `codex/p03-catalog-contacts-locations` at `206a881`; existing P03 source commits; documentation reconciliation 2026-12-09 |
 | Execution/evidence | NONE RECORDED |
@@ -198,14 +202,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 ### P03-S02-T003
 
+Implementation update (2026-12-10): Scoped implementation reviewed against existing source and completion commits through 223edd6, integrated by d9de288; prior lint/typecheck/build results retained. Qualification remains with the linked P14 owner.
+
 **Implement scoped supplier/customer lists, details and active reads**
 
-- [ ] P03-S02-T003 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P03-S02-T003 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | IN PROGRESS |
+| Task status | DONE |
 | Active implementer/owner | Unassigned; claim through this record/protocol before execution |
 | Branch/worktree/change context | `codex/p03-catalog-contacts-locations` at `206a881`; existing P03 source commits; documentation reconciliation 2026-12-09 |
 | Execution/evidence | NONE RECORDED |
@@ -279,14 +285,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 ### P03-S02-T004
 
+Implementation update (2026-12-10): Scoped implementation reviewed against existing source and completion commits through 223edd6, integrated by d9de288; prior lint/typecheck/build results retained. Qualification remains with the linked P14 owner.
+
 **Implement atomic supplier/customer creation and address assignments**
 
-- [ ] P03-S02-T004 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P03-S02-T004 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | IN PROGRESS |
+| Task status | DONE |
 | Active implementer/owner | Unassigned; claim through this record/protocol before execution |
 | Branch/worktree/change context | `codex/p03-catalog-contacts-locations` at `206a881`; existing P03 source commits; documentation reconciliation 2026-12-09 |
 | Execution/evidence | NONE RECORDED |
@@ -362,14 +370,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 ### P03-S02-T005
 
+Implementation update (2026-12-10): Scoped implementation reviewed against existing source and completion commits through 223edd6, integrated by d9de288; prior lint/typecheck/build results retained. Qualification remains with the linked P14 owner.
+
 **Implement atomic contact edits and complete address-book replacement**
 
-- [ ] P03-S02-T005 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P03-S02-T005 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | IN PROGRESS |
+| Task status | DONE |
 | Active implementer/owner | Unassigned; claim through this record/protocol before execution |
 | Branch/worktree/change context | `codex/p03-catalog-contacts-locations` at `206a881`; existing P03 source commits; documentation reconciliation 2026-12-09 |
 | Execution/evidence | NONE RECORDED |
@@ -447,14 +457,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 ### P03-S02-T006
 
+Implementation update (2026-12-10): Scoped implementation reviewed against existing source and completion commits through 223edd6, integrated by d9de288; prior lint/typecheck/build results retained. Qualification remains with the linked P14 owner.
+
 **Implement canonical party selection, retain and snapshot collaborators**
 
-- [ ] P03-S02-T006 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P03-S02-T006 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | IN PROGRESS |
+| Task status | DONE |
 | Active implementer/owner | Unassigned; claim through this record/protocol before execution |
 | Branch/worktree/change context | `codex/p03-catalog-contacts-locations` at `206a881`; existing P03 source commits; documentation reconciliation 2026-12-09 |
 | Execution/evidence | NONE RECORDED |
@@ -532,14 +544,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 ### P03-S02-T007
 
+Implementation update (2026-12-10): Scoped implementation reviewed against existing source and completion commits through 223edd6, integrated by d9de288; prior lint/typecheck/build results retained. Qualification remains with the linked P14 owner.
+
 **Implement complete family-specific archive predicates and read-only previews**
 
-- [ ] P03-S02-T007 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P03-S02-T007 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | IN PROGRESS |
+| Task status | DONE |
 | Active implementer/owner | Unassigned; claim through this record/protocol before execution |
 | Branch/worktree/change context | `codex/p03-catalog-contacts-locations` at `206a881`; existing P03 source commits; documentation reconciliation 2026-12-09 |
 | Execution/evidence | NONE RECORDED |
@@ -616,14 +630,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 ### P03-S02-T008
 
+Implementation update (2026-12-10): Scoped implementation reviewed against existing source and completion commits through 223edd6, integrated by d9de288; prior lint/typecheck/build results retained. Qualification remains with the linked P14 owner.
+
 **Implement final contact archive, current-writer races and retained history**
 
-- [ ] P03-S02-T008 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P03-S02-T008 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | IN PROGRESS |
+| Task status | DONE |
 | Active implementer/owner | Unassigned; claim through this record/protocol before execution |
 | Branch/worktree/change context | `codex/p03-catalog-contacts-locations` at `206a881`; existing P03 source commits; documentation reconciliation 2026-12-09 |
 | Execution/evidence | NONE RECORDED |
@@ -698,14 +714,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 ### P03-S02-T009
 
+Implementation update (2026-12-10): Scoped implementation reviewed against existing source and completion commits through 223edd6, integrated by d9de288; prior lint/typecheck/build results retained. Qualification remains with the linked P14 owner.
+
 **Implement actual canonical contact-related order and shipment reads**
 
-- [ ] P03-S02-T009 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P03-S02-T009 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | IN PROGRESS |
+| Task status | DONE |
 | Active implementer/owner | Unassigned; claim through this record/protocol before execution |
 | Branch/worktree/change context | `codex/p03-catalog-contacts-locations`; canonical read implementation `f5f95a2` (defect fixes `0ab1c69`, tests/UI `5a8ed6f`); merged to `main` at `fca208d` |
 | Execution/evidence | Implementation commit `f5f95a2`; aggregate automated run `Evidence/P03/P03-EXIT/20261209T072000Z-r01` (not bound to these VERIFY rows) |
@@ -782,14 +800,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 ### P03-S02-T010
 
+Implementation update (2026-12-10): Scoped implementation reviewed against existing source and completion commits through 223edd6, integrated by d9de288; prior lint/typecheck/build results retained. Qualification remains with the linked P14 owner.
+
 **Build real contact list/detail and identity-safe address forms**
 
-- [ ] P03-S02-T010 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P03-S02-T010 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | IN PROGRESS |
+| Task status | DONE |
 | Active implementer/owner | Unassigned; claim through this record/protocol before execution |
 | Branch/worktree/change context | `codex/p03-catalog-contacts-locations`; canonical read implementation `f5f95a2` (defect fixes `0ab1c69`, tests/UI `5a8ed6f`); merged to `main` at `fca208d` |
 | Execution/evidence | Implementation commit `f5f95a2`; aggregate automated run `Evidence/P03/P03-EXIT/20261209T072000Z-r01` (not bound to these VERIFY rows) |
@@ -870,14 +890,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 ### P03-S02-T011
 
+Implementation update (2026-12-10): Scoped implementation reviewed against existing source and completion commits through 223edd6, integrated by d9de288; prior lint/typecheck/build results retained. Qualification remains with the linked P14 owner.
+
 **Build contact archive dialogs and honest nonunique save recovery**
 
-- [ ] P03-S02-T011 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P03-S02-T011 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | IN PROGRESS |
+| Task status | DONE |
 | Active implementer/owner | Unassigned; claim through this record/protocol before execution |
 | Branch/worktree/change context | `codex/p03-catalog-contacts-locations` at `206a881`; existing P03 source commits; documentation reconciliation 2026-12-09 |
 | Execution/evidence | NONE RECORDED |

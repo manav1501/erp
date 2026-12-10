@@ -2,7 +2,7 @@
 
 > Implementation status: IN PROGRESS
 > Work mode: IMPLEMENTATION; qualification belongs to P14-S04
-> Updated: 2026-12-09 (Asia/Calcutta)
+> Updated: 2026-12-10 (Asia/Calcutta)
 
 ## 1. Sprint objective, outcomes and scope
 
@@ -18,19 +18,19 @@ Read [AGENTS](../../../AGENTS.md), [protocol](../AGENT_PROTOCOL.md), [phase](00_
 
 | Task | Implementation outcome | Status / kind | P14 qualification owner |
 | --- | --- | --- | --- |
-| [P03-S03-T001](#p03-s03-t001) | Verify actual location, plan-service and safe test prerequisites | NOT STARTED | [P14-S04-T029](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t029) |
-| [P03-S03-T002](#p03-s03-t002) | Implement exact location contracts, canonical models and retained uniqueness | IN PROGRESS | [P14-S04-T030](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t030) |
-| [P03-S03-T003](#p03-s03-t003) | Implement scoped warehouse/bin reads and canonical usage summaries | IN PROGRESS | [P14-S04-T031](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t031) |
-| [P03-S03-T004](#p03-s03-t004) | Implement atomic warehouse creation and server-enforced active capacity | IN PROGRESS | [P14-S04-T032](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t032) |
-| [P03-S03-T005](#p03-s03-t005) | Implement nested bin creation with genuine active-parent admission | IN PROGRESS | [P14-S04-T033](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t033) |
-| [P03-S03-T006](#p03-s03-t006) | Implement atomic warehouse/bin metadata edits and snapshot preservation | IN PROGRESS | [P14-S04-T034](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t034) |
-| [P03-S03-T007](#p03-s03-t007) | Implement canonical location select/retain and dependency controls | IN PROGRESS | [P14-S04-T035](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t035) |
-| [P03-S03-T008](#p03-s03-t008) | Implement distinct complete bin/warehouse predicates and read-only previews | IN PROGRESS | [P14-S04-T036](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t036) |
-| [P03-S03-T009](#p03-s03-t009) | Implement atomic bin archive and retained parent-scoped history | IN PROGRESS | [P14-S04-T037](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t037) |
-| [P03-S03-T010](#p03-s03-t010) | Implement atomic warehouse archive with plan/usage coordination | IN PROGRESS | [P14-S04-T038](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t038) |
+| [P03-S03-T001](#p03-s03-t001) | Verify actual location, plan-service and safe test prerequisites | DONE | [P14-S04-T029](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t029) |
+| [P03-S03-T002](#p03-s03-t002) | Implement exact location contracts, canonical models and retained uniqueness | DONE | [P14-S04-T030](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t030) |
+| [P03-S03-T003](#p03-s03-t003) | Implement scoped warehouse/bin reads and canonical usage summaries | DONE | [P14-S04-T031](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t031) |
+| [P03-S03-T004](#p03-s03-t004) | Implement atomic warehouse creation and server-enforced active capacity | DONE | [P14-S04-T032](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t032) |
+| [P03-S03-T005](#p03-s03-t005) | Implement nested bin creation with genuine active-parent admission | DONE | [P14-S04-T033](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t033) |
+| [P03-S03-T006](#p03-s03-t006) | Implement atomic warehouse/bin metadata edits and snapshot preservation | DONE | [P14-S04-T034](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t034) |
+| [P03-S03-T007](#p03-s03-t007) | Implement canonical location select/retain and dependency controls | DONE | [P14-S04-T035](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t035) |
+| [P03-S03-T008](#p03-s03-t008) | Implement distinct complete bin/warehouse predicates and read-only previews | DONE | [P14-S04-T036](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t036) |
+| [P03-S03-T009](#p03-s03-t009) | Implement atomic bin archive and retained parent-scoped history | DONE | [P14-S04-T037](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t037) |
+| [P03-S03-T010](#p03-s03-t010) | Implement atomic warehouse archive with plan/usage coordination | DONE | [P14-S04-T038](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t038) |
 | [P03-S03-T011](#p03-s03-t011) | Implement canonical warehouse/bin stock and movement read composition | IN PROGRESS | [P14-S04-T039](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t039) |
-| [P03-S03-T012](#p03-s03-t012) | Build real warehouse/bin routes, forms, usage and stock context | IN PROGRESS | [P14-S04-T040](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t040) |
-| [P03-S03-T013](#p03-s03-t013) | Build distinct archive dialogs and honest location outcome recovery | IN PROGRESS | [P14-S04-T041](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t041) |
+| [P03-S03-T012](#p03-s03-t012) | Build real warehouse/bin routes, forms, usage and stock context | DONE | [P14-S04-T040](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t040) |
+| [P03-S03-T013](#p03-s03-t013) | Build distinct archive dialogs and honest location outcome recovery | DONE | [P14-S04-T041](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t041) |
 | [P03-S03-T014](#p03-s03-t014) | Qualify real capacity, hierarchy, archive, read and accessible UI invariants | MIGRATED | [P14-S04-T042](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t042) |
 | [P03-S03-T015](#p03-s03-t015) | Reconcile location sprint evidence, phase scope and stock/transfer handoff | MIGRATED | [P14-S04-T043](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t043) |
 
@@ -38,14 +38,16 @@ Read [AGENTS](../../../AGENTS.md), [protocol](../AGENT_PROTOCOL.md), [phase](00_
 
 ### P03-S03-T001
 
+Implementation update (2026-12-10): Scoped implementation reviewed against existing source and completion commits through 223edd6, integrated by d9de288; prior lint/typecheck/build results retained. Qualification remains with the linked P14 owner.
+
 **Verify actual location, plan-service and safe test prerequisites**
 
-- [ ] P03-S03-T001 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P03-S03-T001 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
+| Task status | DONE |
 | Active implementer/owner | Unassigned; claim through this record/protocol before execution |
 | Branch/worktree/change context | NONE RECORDED |
 | Execution/evidence | NONE RECORDED |
@@ -119,14 +121,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 ### P03-S03-T002
 
+Implementation update (2026-12-10): Scoped implementation reviewed against existing source and completion commits through 223edd6, integrated by d9de288; prior lint/typecheck/build results retained. Qualification remains with the linked P14 owner.
+
 **Implement exact location contracts, canonical models and retained uniqueness**
 
-- [ ] P03-S03-T002 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P03-S03-T002 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | IN PROGRESS |
+| Task status | DONE |
 | Active implementer/owner | Unassigned; claim through this record/protocol before execution |
 | Branch/worktree/change context | `codex/p03-catalog-contacts-locations` at `206a881`; existing P03 source commits; documentation reconciliation 2026-12-09 |
 | Execution/evidence | NONE RECORDED |
@@ -201,14 +205,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 ### P03-S03-T003
 
+Implementation update (2026-12-10): Scoped implementation reviewed against existing source and completion commits through 223edd6, integrated by d9de288; prior lint/typecheck/build results retained. Qualification remains with the linked P14 owner.
+
 **Implement scoped warehouse/bin reads and canonical usage summaries**
 
-- [ ] P03-S03-T003 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P03-S03-T003 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | IN PROGRESS |
+| Task status | DONE |
 | Active implementer/owner | Unassigned; claim through this record/protocol before execution |
 | Branch/worktree/change context | `codex/p03-catalog-contacts-locations` at `206a881`; existing P03 source commits; documentation reconciliation 2026-12-09 |
 | Execution/evidence | NONE RECORDED |
@@ -283,14 +289,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 ### P03-S03-T004
 
+Implementation update (2026-12-10): Scoped implementation reviewed against existing source and completion commits through 223edd6, integrated by d9de288; prior lint/typecheck/build results retained. Qualification remains with the linked P14 owner.
+
 **Implement atomic warehouse creation and server-enforced active capacity**
 
-- [ ] P03-S03-T004 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P03-S03-T004 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | IN PROGRESS |
+| Task status | DONE |
 | Active implementer/owner | Unassigned; claim through this record/protocol before execution |
 | Branch/worktree/change context | `codex/p03-catalog-contacts-locations` at `206a881`; existing P03 source commits; documentation reconciliation 2026-12-09 |
 | Execution/evidence | NONE RECORDED |
@@ -367,14 +375,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 ### P03-S03-T005
 
+Implementation update (2026-12-10): Scoped implementation reviewed against existing source and completion commits through 223edd6, integrated by d9de288; prior lint/typecheck/build results retained. Qualification remains with the linked P14 owner.
+
 **Implement nested bin creation with genuine active-parent admission**
 
-- [ ] P03-S03-T005 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P03-S03-T005 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | IN PROGRESS |
+| Task status | DONE |
 | Active implementer/owner | Unassigned; claim through this record/protocol before execution |
 | Branch/worktree/change context | `codex/p03-catalog-contacts-locations` at `206a881`; existing P03 source commits; documentation reconciliation 2026-12-09 |
 | Execution/evidence | NONE RECORDED |
@@ -449,14 +459,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 ### P03-S03-T006
 
+Implementation update (2026-12-10): Scoped implementation reviewed against existing source and completion commits through 223edd6, integrated by d9de288; prior lint/typecheck/build results retained. Qualification remains with the linked P14 owner.
+
 **Implement atomic warehouse/bin metadata edits and snapshot preservation**
 
-- [ ] P03-S03-T006 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P03-S03-T006 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | IN PROGRESS |
+| Task status | DONE |
 | Active implementer/owner | Unassigned; claim through this record/protocol before execution |
 | Branch/worktree/change context | `codex/p03-catalog-contacts-locations` at `206a881`; existing P03 source commits; documentation reconciliation 2026-12-09 |
 | Execution/evidence | NONE RECORDED |
@@ -533,14 +545,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 ### P03-S03-T007
 
+Implementation update (2026-12-10): Scoped implementation reviewed against existing source and completion commits through 223edd6, integrated by d9de288; prior lint/typecheck/build results retained. Qualification remains with the linked P14 owner.
+
 **Implement canonical location select/retain and dependency controls**
 
-- [ ] P03-S03-T007 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P03-S03-T007 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | IN PROGRESS |
+| Task status | DONE |
 | Active implementer/owner | Unassigned; claim through this record/protocol before execution |
 | Branch/worktree/change context | `codex/p03-catalog-contacts-locations` at `206a881`; existing P03 source commits; documentation reconciliation 2026-12-09 |
 | Execution/evidence | NONE RECORDED |
@@ -617,14 +631,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 ### P03-S03-T008
 
+Implementation update (2026-12-10): Scoped implementation reviewed against existing source and completion commits through 223edd6, integrated by d9de288; prior lint/typecheck/build results retained. Qualification remains with the linked P14 owner.
+
 **Implement distinct complete bin/warehouse predicates and read-only previews**
 
-- [ ] P03-S03-T008 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P03-S03-T008 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | IN PROGRESS |
+| Task status | DONE |
 | Active implementer/owner | Unassigned; claim through this record/protocol before execution |
 | Branch/worktree/change context | `codex/p03-catalog-contacts-locations` at `206a881`; existing P03 source commits; documentation reconciliation 2026-12-09 |
 | Execution/evidence | NONE RECORDED |
@@ -703,14 +719,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 ### P03-S03-T009
 
+Implementation update (2026-12-10): Scoped implementation reviewed against existing source and completion commits through 223edd6, integrated by d9de288; prior lint/typecheck/build results retained. Qualification remains with the linked P14 owner.
+
 **Implement atomic bin archive and retained parent-scoped history**
 
-- [ ] P03-S03-T009 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P03-S03-T009 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | IN PROGRESS |
+| Task status | DONE |
 | Active implementer/owner | Unassigned; claim through this record/protocol before execution |
 | Branch/worktree/change context | `codex/p03-catalog-contacts-locations` at `206a881`; existing P03 source commits; documentation reconciliation 2026-12-09 |
 | Execution/evidence | NONE RECORDED |
@@ -786,14 +804,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 ### P03-S03-T010
 
+Implementation update (2026-12-10): Scoped implementation reviewed against existing source and completion commits through 223edd6, integrated by d9de288; prior lint/typecheck/build results retained. Qualification remains with the linked P14 owner.
+
 **Implement atomic warehouse archive with plan/usage coordination**
 
-- [ ] P03-S03-T010 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P03-S03-T010 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | IN PROGRESS |
+| Task status | DONE |
 | Active implementer/owner | Unassigned; claim through this record/protocol before execution |
 | Branch/worktree/change context | `codex/p03-catalog-contacts-locations` at `206a881`; existing P03 source commits; documentation reconciliation 2026-12-09 |
 | Execution/evidence | NONE RECORDED |
@@ -872,6 +892,8 @@ Split independently necessary branches into distinct assertions. Positive/negati
 Complete the scoped production behavior and affected consumers; fix introduced compile/type/build failures. Update task status/checkbox, brief handoff and generated progress. Test authoring/execution, evidence, accessibility qualification, formal acceptance and traceability reconciliation belong to [P14-S04-T038](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t038). Pending qualification does not prevent implementation DONE or continuation to the next dependency-ready task. Production safeguards and accurate outcome handling remain required.
 
 ### P03-S03-T011
+
+Implementation update (2026-12-10): Shared populated inventory/movement contract corrections are assigned to P04-S01-T002/T011; master CRUD is implemented.
 
 **Implement canonical warehouse/bin stock and movement read composition**
 
@@ -958,14 +980,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 ### P03-S03-T012
 
+Implementation update (2026-12-10): Scoped implementation reviewed against existing source and completion commits through 223edd6, integrated by d9de288; prior lint/typecheck/build results retained. Qualification remains with the linked P14 owner.
+
 **Build real warehouse/bin routes, forms, usage and stock context**
 
-- [ ] P03-S03-T012 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P03-S03-T012 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | IN PROGRESS |
+| Task status | DONE |
 | Active implementer/owner | Unassigned; claim through this record/protocol before execution |
 | Branch/worktree/change context | `codex/p03-catalog-contacts-locations` at `206a881`; existing P03 source commits; documentation reconciliation 2026-12-09 |
 | Execution/evidence | NONE RECORDED |
@@ -1047,14 +1071,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 ### P03-S03-T013
 
+Implementation update (2026-12-10): Scoped implementation reviewed against existing source and completion commits through 223edd6, integrated by d9de288; prior lint/typecheck/build results retained. Qualification remains with the linked P14 owner.
+
 **Build distinct archive dialogs and honest location outcome recovery**
 
-- [ ] P03-S03-T013 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P03-S03-T013 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | IN PROGRESS |
+| Task status | DONE |
 | Active implementer/owner | Unassigned; claim through this record/protocol before execution |
 | Branch/worktree/change context | `codex/p03-catalog-contacts-locations` at `206a881`; existing P03 source commits; documentation reconciliation 2026-12-09 |
 | Execution/evidence | NONE RECORDED |

@@ -1,12 +1,12 @@
 # Stockroom Implementation Progress
 
 > Reconciled: 2026-12-10 (Asia/Calcutta)\
-> Stage: P00 implementation DONE; P01–P03 IN PROGRESS pending integration and source assessment. P04–P13 NOT STARTED.\
+> Stage: P00–P02 implementation DONE; P03 master CRUD complete with two shared read corrections retained IN PROGRESS for P04; P04 starts next.\
 > Release: OPEN; qualification is tracked separately in P14.
 
 ## 1. Purpose, authority and scope of this snapshot
 
-This consolidated record is generated from canonical source and P14 task records on `codex/p14-qualification-split`. P00–P13 DONE means implementation complete and buildable, independent of qualification. P14 DONE requires actual checks and evidence. MIGRATED source anchors preserve history and are excluded from active implementation counts. Existing observations retain their original revision/date/scope; migration creates no runtime PASS.
+This consolidated record is generated from canonical source and P14 task records on the integrated `main`. P00–P13 DONE means implementation complete and buildable, independent of qualification. P14 DONE requires actual checks and evidence. MIGRATED source anchors preserve history and are excluded from active implementation counts. Existing observations retain their original revision/date/scope; migration creates no runtime PASS.
 
 The 2026-12-09 user-approved split is recorded in DEC-023. The P14 migration index/map binds every original task, acceptance criterion and check register to its new qualification owner. Full acceptance and traceability reconciliation belongs to P14; brief development progress and handoff remain current.
 
@@ -14,21 +14,21 @@ The 2026-12-09 user-approved split is recorded in DEC-023. The P14 migration ind
 
 | Field | Current inspected value |
 | --- | --- |
-| Repository / branch | `D:\POC\ERP` / `codex/p14-qualification-split` (local migration) |
-| Integration base | `main` at `5e6f5a3`; completed code awaits integration from `codex/p00-p03-completion` at `223edd6` |
+| Repository / branch | Isolated phase-integration worktree / `main` |
+| Integration base | DEC-023 merged by `84f0368`; P00–P03 source merged by `d9de288` (completion tip `223edd6`) |
 | Phase source commits | P01/P02: merged via `3e9c827` (`codex/p01-foundation-tooling` at `4700413`, `codex/p02-auth-shell` at `1e06bdb`); P03: `99effc6`, `4f9e13a`, `68af443`, `bb3bd4f`, `206a881`, `0ab1c69` (defect fixes), `f5f95a2` (canonical reads and address-book editor), `5a8ed6f` (P03 tests), `8413388` (evidence); P03 merged via `fca208d` |
 | Toolchain | Node 24.22.1 / pnpm 10.34.5 under DEC-020; Docker MongoDB 8.0.38 replica set `stockroom-local` under DEC-021; actual Linux/provider qualification remains P13 |
-| Active task claim | Finalize DEC-023 routing, integrate completed P00–P03 source, then implement P04. Qualification remains separate. |
-| Next selection | Merge migration and completion branches in an isolated main worktree; assess active P00–P03 implementation records, then start P04-S01-T001. |
+| Active task claim | P04-S01-T001 prerequisite inspection; product/location producers are ready. |
+| Next selection | Complete P04-S01-T002/T011 shared read-contract corrections, then stock/posting/recovery implementation. P14 remains separate. |
 
 <!-- BEGIN:TOTALS -->
 | Inventory | Total | NOT STARTED | IN PROGRESS | BLOCKED | DONE |
 | --- | --- | --- | --- | --- | --- |
-| Implementation tasks (P00–P13) | 230 | 150 | 60 | 0 | 20 |
+| Implementation tasks (P00–P13) | 230 | 147 | 2 | 0 | 81 |
 | Qualification tasks (P14) | 448 | 421 | 6 | 0 | 21 |
-| Implementation phases (P00–P13) | 14 | 10 | 3 | 0 | 1 |
+| Implementation phases (P00–P13) | 14 | 10 | 1 | 0 | 3 |
 | Qualification phase (P14) | 1 | 0 | 1 | 0 | 0 |
-| Sprints | 45 | 33 | 10 | 0 | 2 |
+| Sprints | 45 | 33 | 5 | 0 | 7 |
 
 | Qualification checks | Total | PASS | NOT RUN | FAIL |
 | --- | --- | --- | --- | --- |
@@ -64,9 +64,9 @@ P00 completion now derives from its already-DONE documentation/contract tasks. I
 | Phase | Authored tasks | DONE / IN PROGRESS / NOT STARTED / BLOCKED | Completion scope | Current state |
 | --- | --- | --- | --- | --- |
 | [P00](Phase_00_Scope_and_Contract_Baseline/00_Phase_Plan.md) | 14 | 14 / 0 / 0 / 0 | Implementation and buildability | DONE |
-| [P01](Phase_01_Foundation_and_Tooling/00_Phase_Plan.md) | 13 | 4 / 9 / 0 / 0 | Implementation and buildability | IN PROGRESS |
-| [P02](Phase_02_Authentication_and_Application_Shell/00_Phase_Plan.md) | 21 | 2 / 19 / 0 / 0 | Implementation and buildability | IN PROGRESS |
-| [P03](Phase_03_Catalog_Contacts_and_Warehouse_Setup/00_Phase_Plan.md) | 35 | 0 / 32 / 3 / 0 | Implementation and buildability | IN PROGRESS |
+| [P01](Phase_01_Foundation_and_Tooling/00_Phase_Plan.md) | 13 | 13 / 0 / 0 / 0 | Implementation and buildability | DONE |
+| [P02](Phase_02_Authentication_and_Application_Shell/00_Phase_Plan.md) | 21 | 21 / 0 / 0 / 0 | Implementation and buildability | DONE |
+| [P03](Phase_03_Catalog_Contacts_and_Warehouse_Setup/00_Phase_Plan.md) | 35 | 33 / 2 / 0 / 0 | Implementation and buildability | IN PROGRESS |
 | [P04](Phase_04_Inventory_Core_and_Stock_Integrity/00_Phase_Plan.md) | 21 | 0 / 0 / 21 / 0 | Implementation and buildability | NOT STARTED |
 | [P05](Phase_05_Purchasing_and_Receiving/00_Phase_Plan.md) | 17 | 0 / 0 / 17 / 0 | Implementation and buildability | NOT STARTED |
 | [P06](Phase_06_Sales_Orders_and_Reservations/00_Phase_Plan.md) | 16 | 0 / 0 / 16 / 0 | Implementation and buildability | NOT STARTED |
@@ -87,13 +87,13 @@ P00 completion now derives from its already-DONE documentation/contract tasks. I
 | --- | --- | --- | --- | --- |
 | [P00-S01](Phase_00_Scope_and_Contract_Baseline/P00-S01_Requirements_Scope_and_Open_Decisions.md) | 6 | 6 / 0 / 0 / 0 | Implementation | DONE |
 | [P00-S02](Phase_00_Scope_and_Contract_Baseline/P00-S02_Domain_States_Data_and_API_Contracts.md) | 8 | 8 / 0 / 0 / 0 | Implementation | DONE |
-| [P01-S01](Phase_01_Foundation_and_Tooling/P01-S01_Repository_Tooling_and_Application_Scaffolds.md) | 6 | 3 / 3 / 0 / 0 | Implementation | IN PROGRESS |
-| [P01-S02](Phase_01_Foundation_and_Tooling/P01-S02_Database_Replica_Set_and_Test_Infrastructure.md) | 7 | 1 / 6 / 0 / 0 | Implementation | IN PROGRESS |
-| [P02-S01](Phase_02_Authentication_and_Application_Shell/P02-S01_Owner_Provisioning_Sessions_and_Workspace_Isolation.md) | 10 | 2 / 8 / 0 / 0 | Implementation | IN PROGRESS |
-| [P02-S02](Phase_02_Authentication_and_Application_Shell/P02-S02_Design_System_Navigation_and_Workspace_Settings.md) | 11 | 0 / 11 / 0 / 0 | Implementation | IN PROGRESS |
-| [P03-S01](Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S01_Products_Categories_Units_and_Pricing.md) | 11 | 0 / 10 / 1 / 0 | Implementation | IN PROGRESS |
-| [P03-S02](Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S02_Suppliers_Customers_and_Addresses.md) | 11 | 0 / 10 / 1 / 0 | Implementation | IN PROGRESS |
-| [P03-S03](Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S03_Warehouses_Bins_and_Archive_Constraints.md) | 13 | 0 / 12 / 1 / 0 | Implementation | IN PROGRESS |
+| [P01-S01](Phase_01_Foundation_and_Tooling/P01-S01_Repository_Tooling_and_Application_Scaffolds.md) | 6 | 6 / 0 / 0 / 0 | Implementation | DONE |
+| [P01-S02](Phase_01_Foundation_and_Tooling/P01-S02_Database_Replica_Set_and_Test_Infrastructure.md) | 7 | 7 / 0 / 0 / 0 | Implementation | DONE |
+| [P02-S01](Phase_02_Authentication_and_Application_Shell/P02-S01_Owner_Provisioning_Sessions_and_Workspace_Isolation.md) | 10 | 10 / 0 / 0 / 0 | Implementation | DONE |
+| [P02-S02](Phase_02_Authentication_and_Application_Shell/P02-S02_Design_System_Navigation_and_Workspace_Settings.md) | 11 | 11 / 0 / 0 / 0 | Implementation | DONE |
+| [P03-S01](Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S01_Products_Categories_Units_and_Pricing.md) | 11 | 10 / 1 / 0 / 0 | Implementation | IN PROGRESS |
+| [P03-S02](Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S02_Suppliers_Customers_and_Addresses.md) | 11 | 11 / 0 / 0 / 0 | Implementation | DONE |
+| [P03-S03](Phase_03_Catalog_Contacts_and_Warehouse_Setup/P03-S03_Warehouses_Bins_and_Archive_Constraints.md) | 13 | 12 / 1 / 0 / 0 | Implementation | IN PROGRESS |
 | [P04-S01](Phase_04_Inventory_Core_and_Stock_Integrity/P04-S01_Balances_Movements_and_Opening_Stock.md) | 11 | 0 / 0 / 11 / 0 | Implementation | NOT STARTED |
 | [P04-S02](Phase_04_Inventory_Core_and_Stock_Integrity/P04-S02_Atomic_Posting_Idempotency_and_Concurrency.md) | 10 | 0 / 0 / 10 / 0 | Implementation | NOT STARTED |
 | [P05-S01](Phase_05_Purchasing_and_Receiving/P05-S01_Purchase_Order_Drafts_Issue_and_Cancellation.md) | 8 | 0 / 0 / 8 / 0 | Implementation | NOT STARTED |
@@ -134,7 +134,7 @@ P00 completion now derives from its already-DONE documentation/contract tasks. I
 
 ## 7. Active work, readiness and next action
 
-Completed the authorized P14 planning/tooling migration on `codex/p14-qualification-split`. Source phases contain implementation tasks and compatibility routes; every deferred test/evidence/qualification item has a P14 owner. Tracker checks distinguish implementation DONE from qualification PASS.
+Completed the authorized P14 planning/tooling migration on the integrated `main`. Source phases contain implementation tasks and compatibility routes; every deferred test/evidence/qualification item has a P14 owner. Tracker checks distinguish implementation DONE from qualification PASS.
 
 Next development action: inspect actual remaining P01–P03 implementation against the active source task records and existing consumers, then claim one genuine implementation gap. Preserve current IN PROGRESS records until their scoped source is assessed. Do not resume evidence binding, P00 exit checks or browser/AT qualification merely to permit development. When a source task is complete/buildable, mark implementation DONE and continue dependency-ready work with brief progress/handoff updates.
 
@@ -193,9 +193,9 @@ Generated from canonical records. Source phases show implementation; P14 shows q
 | Phase | Checklist | Tasks DONE | Scope |
 | --- | --- | --- | --- |
 | P00 | [P00_Checklist.md](Checklists/P00_Checklist.md) | 14 / 14 | Implementation |
-| P01 | [P01_Checklist.md](Checklists/P01_Checklist.md) | 4 / 13 | Implementation |
-| P02 | [P02_Checklist.md](Checklists/P02_Checklist.md) | 2 / 21 | Implementation |
-| P03 | [P03_Checklist.md](Checklists/P03_Checklist.md) | 0 / 35 | Implementation |
+| P01 | [P01_Checklist.md](Checklists/P01_Checklist.md) | 13 / 13 | Implementation |
+| P02 | [P02_Checklist.md](Checklists/P02_Checklist.md) | 21 / 21 | Implementation |
+| P03 | [P03_Checklist.md](Checklists/P03_Checklist.md) | 33 / 35 | Implementation |
 | P04 | [P04_Checklist.md](Checklists/P04_Checklist.md) | 0 / 21 | Implementation |
 | P05 | [P05_Checklist.md](Checklists/P05_Checklist.md) | 0 / 17 | Implementation |
 | P06 | [P06_Checklist.md](Checklists/P06_Checklist.md) | 0 / 16 | Implementation |

@@ -1,8 +1,8 @@
 # P01-S01 - Repository tooling and application scaffolds
 
-> Implementation status: IN PROGRESS
+> Implementation status: DONE
 > Work mode: IMPLEMENTATION; qualification belongs to P14-S02
-> Updated: 2026-12-09 (Asia/Calcutta)
+> Updated: 2026-12-10 (Asia/Calcutta)
 
 ## 1. Sprint objective, outcomes and scope
 
@@ -20,9 +20,9 @@ Read [AGENTS](../../../AGENTS.md), [protocol](../AGENT_PROTOCOL.md), [phase](00_
 | --- | --- | --- | --- |
 | [P01-S01-T001](#p01-s01-t001) | Qualify the actual P00 foundation handoff and tool/bootstrap context | DONE | [P14-S02-T001](../Phase_14_Verification_Testing_and_Reconciliation/P14-S02_P01_Qualification.md#p14-s02-t001) |
 | [P01-S01-T002](#p01-s01-t002) | Create the pinned private pnpm workspace and strict tooling graph | DONE | [P14-S02-T002](../Phase_14_Verification_Testing_and_Reconciliation/P14-S02_P01_Qualification.md#p14-s02-t002) |
-| [P01-S01-T003](#p01-s01-t003) | Implement meaningful browser-safe shared runtime contracts and exports | IN PROGRESS | [P14-S02-T003](../Phase_14_Verification_Testing_and_Reconciliation/P14-S02_P01_Qualification.md#p14-s02-t003) |
-| [P01-S01-T004](#p01-s01-t004) | Implement strict API configuration and injectable fail-closed composition | IN PROGRESS | [P14-S02-T004](../Phase_14_Verification_Testing_and_Reconciliation/P14-S02_P01_Qualification.md#p14-s02-t004) |
-| [P01-S01-T005](#p01-s01-t005) | Implement the web bootstrap, runtime contract consumer and public-safe assets | IN PROGRESS | [P14-S02-T005](../Phase_14_Verification_Testing_and_Reconciliation/P14-S02_P01_Qualification.md#p14-s02-t005) |
+| [P01-S01-T003](#p01-s01-t003) | Implement meaningful browser-safe shared runtime contracts and exports | DONE | [P14-S02-T003](../Phase_14_Verification_Testing_and_Reconciliation/P14-S02_P01_Qualification.md#p14-s02-t003) |
+| [P01-S01-T004](#p01-s01-t004) | Implement strict API configuration and injectable fail-closed composition | DONE | [P14-S02-T004](../Phase_14_Verification_Testing_and_Reconciliation/P14-S02_P01_Qualification.md#p14-s02-t004) |
+| [P01-S01-T005](#p01-s01-t005) | Implement the web bootstrap, runtime contract consumer and public-safe assets | DONE | [P14-S02-T005](../Phase_14_Verification_Testing_and_Reconciliation/P14-S02_P01_Qualification.md#p14-s02-t005) |
 | [P01-S01-T006](#p01-s01-t006) | Implement meaningful foundation tests, matched browser smoke and native checks | MIGRATED | [P14-S02-T006](../Phase_14_Verification_Testing_and_Reconciliation/P14-S02_P01_Qualification.md#p14-s02-t006) |
 | [P01-S01-T007](#p01-s01-t007) | Implement reproducible release-build interfaces and developer instructions | DONE | [P14-S02-T007](../Phase_14_Verification_Testing_and_Reconciliation/P14-S02_P01_Qualification.md#p14-s02-t007) |
 | [P01-S01-T008](#p01-s01-t008) | Reconcile sprint evidence and the exact S02 implementation handoff | MIGRATED | [P14-S02-T008](../Phase_14_Verification_Testing_and_Reconciliation/P14-S02_P01_Qualification.md#p14-s02-t008) |
@@ -30,6 +30,8 @@ Read [AGENTS](../../../AGENTS.md), [protocol](../AGENT_PROTOCOL.md), [phase](00_
 ## 6. Atomic tasks
 
 ### P01-S01-T001
+
+Implementation update (2026-12-10): Scoped implementation reviewed against existing source and completion commits through 223edd6, integrated by d9de288; prior lint/typecheck/build results retained. Qualification remains with the linked P14 owner.
 
 **Qualify the actual P00 foundation handoff and tool/bootstrap context**
 
@@ -102,6 +104,8 @@ Split independently necessary branches into distinct assertions. Positive/negati
 Complete the scoped production behavior and affected consumers; fix introduced compile/type/build failures. Update task status/checkbox, brief handoff and generated progress. Test authoring/execution, evidence, accessibility qualification, formal acceptance and traceability reconciliation belong to [P14-S02-T001](../Phase_14_Verification_Testing_and_Reconciliation/P14-S02_P01_Qualification.md#p14-s02-t001). Pending qualification does not prevent implementation DONE or continuation to the next dependency-ready task. Production safeguards and accurate outcome handling remain required.
 
 ### P01-S01-T002
+
+Implementation update (2026-12-10): Scoped implementation reviewed against existing source and completion commits through 223edd6, integrated by d9de288; prior lint/typecheck/build results retained. Qualification remains with the linked P14 owner.
 
 **Create the pinned private pnpm workspace and strict tooling graph**
 
@@ -177,14 +181,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 ### P01-S01-T003
 
+Implementation update (2026-12-10): Scoped implementation reviewed against existing source and completion commits through 223edd6, integrated by d9de288; prior lint/typecheck/build results retained. Qualification remains with the linked P14 owner.
+
 **Implement meaningful browser-safe shared runtime contracts and exports**
 
-- [ ] P01-S01-T003 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P01-S01-T003 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | IN PROGRESS |
+| Task status | DONE |
 | Active implementer/owner | Unassigned for remaining work; historical implementer and scope retained in existing evidence/history |
 | Branch/worktree/change context | `codex/p01-foundation-tooling`; contracts dist built |
 | Execution/evidence | `Evidence/P01/P01-S01-T003/20261207T062200Z-r01/` |
@@ -252,14 +258,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 ### P01-S01-T004
 
+Implementation update (2026-12-10): Scoped implementation reviewed against existing source and completion commits through 223edd6, integrated by d9de288; prior lint/typecheck/build results retained. Qualification remains with the linked P14 owner.
+
 **Implement strict API configuration and injectable fail-closed composition**
 
-- [ ] P01-S01-T004 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P01-S01-T004 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | IN PROGRESS |
+| Task status | DONE |
 | Active implementer/owner | Unassigned for remaining work; historical implementer and scope retained in existing evidence/history |
 | Branch/worktree/change context | `codex/p01-foundation-tooling`; backend/dist built |
 | Execution/evidence | `Evidence/P01/P01-S01-T004/20261207T062500Z-r01/` |
@@ -328,14 +336,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 ### P01-S01-T005
 
+Implementation update (2026-12-10): Scoped implementation reviewed against existing source and completion commits through 223edd6, integrated by d9de288; prior lint/typecheck/build results retained. Qualification remains with the linked P14 owner.
+
 **Implement the web bootstrap, runtime contract consumer and public-safe assets**
 
-- [ ] P01-S01-T005 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P01-S01-T005 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | IN PROGRESS |
+| Task status | DONE |
 | Active implementer/owner | Unassigned for remaining work; historical implementer and scope retained in existing evidence/history |
 | Branch/worktree/change context | `codex/p01-foundation-tooling`; frontend/dist built |
 | Execution/evidence | `Evidence/P01/P01-S01-T005/20261207T062800Z-r01/` |
@@ -413,6 +423,8 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 This legacy anchor preserves links and history. It is excluded from implementation task counts and cannot block development. Execute its test/evidence/reconciliation work only through the linked P14 task.
 
 ### P01-S01-T007
+
+Implementation update (2026-12-10): Scoped implementation reviewed against existing source and completion commits through 223edd6, integrated by d9de288; prior lint/typecheck/build results retained. Qualification remains with the linked P14 owner.
 
 **Implement reproducible release-build interfaces and developer instructions**
 

@@ -4,11 +4,11 @@
 
 Completion scope: **implementation and buildability; qualification is separate in P14**.
 
-- [ ] P01 IN PROGRESS
+- [x] P01 DONE
 
 ## P01-S01
 
-- [ ] P01-S01 IN PROGRESS
+- [x] P01-S01 DONE
 
 ### P01-S01-T001
 
@@ -22,17 +22,17 @@ Completion scope: **implementation and buildability; qualification is separate i
 
 ### P01-S01-T003
 
-- [ ] [Implement meaningful browser-safe shared runtime contracts and exports](../Phase_01_Foundation_and_Tooling/P01-S01_Repository_Tooling_and_Application_Scaffolds.md#p01-s01-t003) — IN PROGRESS
+- [x] [Implement meaningful browser-safe shared runtime contracts and exports](../Phase_01_Foundation_and_Tooling/P01-S01_Repository_Tooling_and_Application_Scaffolds.md#p01-s01-t003) — DONE
   - Qualification: [P14-S02-T003](../Phase_14_Verification_Testing_and_Reconciliation/P14-S02_P01_Qualification.md#p14-s02-t003) (does not block implementation DONE)
 
 ### P01-S01-T004
 
-- [ ] [Implement strict API configuration and injectable fail-closed composition](../Phase_01_Foundation_and_Tooling/P01-S01_Repository_Tooling_and_Application_Scaffolds.md#p01-s01-t004) — IN PROGRESS
+- [x] [Implement strict API configuration and injectable fail-closed composition](../Phase_01_Foundation_and_Tooling/P01-S01_Repository_Tooling_and_Application_Scaffolds.md#p01-s01-t004) — DONE
   - Qualification: [P14-S02-T004](../Phase_14_Verification_Testing_and_Reconciliation/P14-S02_P01_Qualification.md#p14-s02-t004) (does not block implementation DONE)
 
 ### P01-S01-T005
 
-- [ ] [Implement the web bootstrap, runtime contract consumer and public-safe assets](../Phase_01_Foundation_and_Tooling/P01-S01_Repository_Tooling_and_Application_Scaffolds.md#p01-s01-t005) — IN PROGRESS
+- [x] [Implement the web bootstrap, runtime contract consumer and public-safe assets](../Phase_01_Foundation_and_Tooling/P01-S01_Repository_Tooling_and_Application_Scaffolds.md#p01-s01-t005) — DONE
   - Qualification: [P14-S02-T005](../Phase_14_Verification_Testing_and_Reconciliation/P14-S02_P01_Qualification.md#p14-s02-t005) (does not block implementation DONE)
 
 ### P01-S01-T007
@@ -42,7 +42,7 @@ Completion scope: **implementation and buildability; qualification is separate i
 
 ## P01-S02
 
-- [ ] P01-S02 IN PROGRESS
+- [x] P01-S02 DONE
 
 ### P01-S02-T001
 
@@ -51,31 +51,31 @@ Completion scope: **implementation and buildability; qualification is separate i
 
 ### P01-S02-T002
 
-- [ ] [Implement the run supervisor the owned real replica set](../Phase_01_Foundation_and_Tooling/P01-S02_Database_Replica_Set_and_Test_Infrastructure.md#p01-s02-t002) — IN PROGRESS
+- [x] [Implement the run supervisor the owned real replica set](../Phase_01_Foundation_and_Tooling/P01-S02_Database_Replica_Set_and_Test_Infrastructure.md#p01-s02-t002) — DONE
   - Qualification: [P14-S02-T011](../Phase_14_Verification_Testing_and_Reconciliation/P14-S02_P01_Qualification.md#p14-s02-t011) (does not block implementation DONE)
 
 ### P01-S02-T003
 
-- [ ] [Implement compatible bounded database clients and explicit session context](../Phase_01_Foundation_and_Tooling/P01-S02_Database_Replica_Set_and_Test_Infrastructure.md#p01-s02-t003) — IN PROGRESS
+- [x] [Implement compatible bounded database clients and explicit session context](../Phase_01_Foundation_and_Tooling/P01-S02_Database_Replica_Set_and_Test_Infrastructure.md#p01-s02-t003) — DONE
   - Qualification: [P14-S02-T012](../Phase_14_Verification_Testing_and_Reconciliation/P14-S02_P01_Qualification.md#p14-s02-t012) (does not block implementation DONE)
 
 ### P01-S02-T004
 
-- [ ] [Implement canonical models and explicit non-destructive schema setup](../Phase_01_Foundation_and_Tooling/P01-S02_Database_Replica_Set_and_Test_Infrastructure.md#p01-s02-t004) — IN PROGRESS
+- [x] [Implement canonical models and explicit non-destructive schema setup](../Phase_01_Foundation_and_Tooling/P01-S02_Database_Replica_Set_and_Test_Infrastructure.md#p01-s02-t004) — DONE
   - Qualification: [P14-S02-T013](../Phase_14_Verification_Testing_and_Reconciliation/P14-S02_P01_Qualification.md#p14-s02-t013) (does not block implementation DONE)
 
 ### P01-S02-T006
 
-- [ ] [Implement persistent session adapter and connected maintenance lifecycle](../Phase_01_Foundation_and_Tooling/P01-S02_Database_Replica_Set_and_Test_Infrastructure.md#p01-s02-t006) — IN PROGRESS
+- [x] [Implement persistent session adapter and connected maintenance lifecycle](../Phase_01_Foundation_and_Tooling/P01-S02_Database_Replica_Set_and_Test_Infrastructure.md#p01-s02-t006) — DONE
   - Qualification: [P14-S02-T015](../Phase_14_Verification_Testing_and_Reconciliation/P14-S02_P01_Qualification.md#p14-s02-t015) (does not block implementation DONE)
 
 ### P01-S02-T007
 
-- [ ] [Implement the bounded Core transaction runner](../Phase_01_Foundation_and_Tooling/P01-S02_Database_Replica_Set_and_Test_Infrastructure.md#p01-s02-t007) — IN PROGRESS
+- [x] [Implement the bounded Core transaction runner](../Phase_01_Foundation_and_Tooling/P01-S02_Database_Replica_Set_and_Test_Infrastructure.md#p01-s02-t007) — DONE
   - Qualification: [P14-S02-T016](../Phase_14_Verification_Testing_and_Reconciliation/P14-S02_P01_Qualification.md#p14-s02-t016) (does not block implementation DONE)
 
 ### P01-S02-T008
 
-- [ ] [Implement checked persistence, genuine controls and coherent read primitives](../Phase_01_Foundation_and_Tooling/P01-S02_Database_Replica_Set_and_Test_Infrastructure.md#p01-s02-t008) — IN PROGRESS
+- [x] [Implement checked persistence, genuine controls and coherent read primitives](../Phase_01_Foundation_and_Tooling/P01-S02_Database_Replica_Set_and_Test_Infrastructure.md#p01-s02-t008) — DONE
   - Qualification: [P14-S02-T017](../Phase_14_Verification_Testing_and_Reconciliation/P14-S02_P01_Qualification.md#p14-s02-t017) (does not block implementation DONE)
 

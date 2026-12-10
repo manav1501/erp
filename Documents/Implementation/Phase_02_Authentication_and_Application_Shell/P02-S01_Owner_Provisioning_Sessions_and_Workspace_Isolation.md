@@ -1,8 +1,8 @@
 # P02-S01 - Owner provisioning, sessions and workspace isolation
 
-> Implementation status: IN PROGRESS
+> Implementation status: DONE
 > Work mode: IMPLEMENTATION; qualification belongs to P14-S03
-> Updated: 2026-12-09 (Asia/Calcutta)
+> Updated: 2026-12-10 (Asia/Calcutta)
 
 ## 1. Sprint objective, outcomes and scope
 
@@ -20,14 +20,14 @@ Read [AGENTS](../../../AGENTS.md), [protocol](../AGENT_PROTOCOL.md), [phase](00_
 | --- | --- | --- | --- |
 | [P02-S01-T001](#p02-s01-t001) | Verify the real P01 producer, contracts and safe execution inputs | DONE | [P14-S03-T001](../Phase_14_Verification_Testing_and_Reconciliation/P14-S03_P02_Qualification.md#p14-s03-t001) |
 | [P02-S01-T002](#p02-s01-t002) | Implement exact shared security DTOs and HTTP boundary composition | DONE | [P14-S03-T002](../Phase_14_Verification_Testing_and_Reconciliation/P14-S03_P02_Qualification.md#p14-s03-t002) |
-| [P02-S01-T003](#p02-s01-t003) | Implement guarded atomic owner provisioning and unchanged reruns | IN PROGRESS | [P14-S03-T003](../Phase_14_Verification_Testing_and_Reconciliation/P14-S03_P02_Qualification.md#p14-s03-t003) |
-| [P02-S01-T004](#p02-s01-t004) | Implement absolute session security bootstrap and CSRF enforcement | IN PROGRESS | [P14-S03-T004](../Phase_14_Verification_Testing_and_Reconciliation/P14-S03_P02_Qualification.md#p14-s03-t004) |
-| [P02-S01-T005](#p02-s01-t005) | Implement current-owner resolution and genuine mutation admission controls | IN PROGRESS | [P14-S03-T005](../Phase_14_Verification_Testing_and_Reconciliation/P14-S03_P02_Qualification.md#p14-s03-t005) |
-| [P02-S01-T006](#p02-s01-t006) | Implement native credential login, throttles and current-access API | IN PROGRESS | [P14-S03-T006](../Phase_14_Verification_Testing_and_Reconciliation/P14-S03_P02_Qualification.md#p14-s03-t006) |
-| [P02-S01-T007](#p02-s01-t007) | Implement confirmed logout, absolute expiry and session race safety | IN PROGRESS | [P14-S03-T007](../Phase_14_Verification_Testing_and_Reconciliation/P14-S03_P02_Qualification.md#p14-s03-t007) |
-| [P02-S01-T008](#p02-s01-t008) | Implement explicit credential recovery and controlled eligibility invalidation | IN PROGRESS | [P14-S03-T008](../Phase_14_Verification_Testing_and_Reconciliation/P14-S03_P02_Qualification.md#p14-s03-t008) |
-| [P02-S01-T009](#p02-s01-t009) | Implement the authoritative catalog, scoped usage queries and billing read | IN PROGRESS | [P14-S03-T009](../Phase_14_Verification_Testing_and_Reconciliation/P14-S03_P02_Qualification.md#p14-s03-t009) |
-| [P02-S01-T010](#p02-s01-t010) | Implement guarded simulated plan changes and transactional consumer ports | IN PROGRESS | [P14-S03-T010](../Phase_14_Verification_Testing_and_Reconciliation/P14-S03_P02_Qualification.md#p14-s03-t010) |
+| [P02-S01-T003](#p02-s01-t003) | Implement guarded atomic owner provisioning and unchanged reruns | DONE | [P14-S03-T003](../Phase_14_Verification_Testing_and_Reconciliation/P14-S03_P02_Qualification.md#p14-s03-t003) |
+| [P02-S01-T004](#p02-s01-t004) | Implement absolute session security bootstrap and CSRF enforcement | DONE | [P14-S03-T004](../Phase_14_Verification_Testing_and_Reconciliation/P14-S03_P02_Qualification.md#p14-s03-t004) |
+| [P02-S01-T005](#p02-s01-t005) | Implement current-owner resolution and genuine mutation admission controls | DONE | [P14-S03-T005](../Phase_14_Verification_Testing_and_Reconciliation/P14-S03_P02_Qualification.md#p14-s03-t005) |
+| [P02-S01-T006](#p02-s01-t006) | Implement native credential login, throttles and current-access API | DONE | [P14-S03-T006](../Phase_14_Verification_Testing_and_Reconciliation/P14-S03_P02_Qualification.md#p14-s03-t006) |
+| [P02-S01-T007](#p02-s01-t007) | Implement confirmed logout, absolute expiry and session race safety | DONE | [P14-S03-T007](../Phase_14_Verification_Testing_and_Reconciliation/P14-S03_P02_Qualification.md#p14-s03-t007) |
+| [P02-S01-T008](#p02-s01-t008) | Implement explicit credential recovery and controlled eligibility invalidation | DONE | [P14-S03-T008](../Phase_14_Verification_Testing_and_Reconciliation/P14-S03_P02_Qualification.md#p14-s03-t008) |
+| [P02-S01-T009](#p02-s01-t009) | Implement the authoritative catalog, scoped usage queries and billing read | DONE | [P14-S03-T009](../Phase_14_Verification_Testing_and_Reconciliation/P14-S03_P02_Qualification.md#p14-s03-t009) |
+| [P02-S01-T010](#p02-s01-t010) | Implement guarded simulated plan changes and transactional consumer ports | DONE | [P14-S03-T010](../Phase_14_Verification_Testing_and_Reconciliation/P14-S03_P02_Qualification.md#p14-s03-t010) |
 | [P02-S01-T011](#p02-s01-t011) | Qualify private workspace isolation and demo denial boundaries | MIGRATED | [P14-S03-T011](../Phase_14_Verification_Testing_and_Reconciliation/P14-S03_P02_Qualification.md#p14-s03-t011) |
 | [P02-S01-T012](#p02-s01-t012) | Qualify the integrated authentication, control and plan API foundation | MIGRATED | [P14-S03-T012](../Phase_14_Verification_Testing_and_Reconciliation/P14-S03_P02_Qualification.md#p14-s03-t012) |
 | [P02-S01-T013](#p02-s01-t013) | Reconcile sprint evidence and the exact S02 and feature handoffs | MIGRATED | [P14-S03-T013](../Phase_14_Verification_Testing_and_Reconciliation/P14-S03_P02_Qualification.md#p14-s03-t013) |
@@ -35,6 +35,8 @@ Read [AGENTS](../../../AGENTS.md), [protocol](../AGENT_PROTOCOL.md), [phase](00_
 ## 6. Atomic tasks
 
 ### P02-S01-T001
+
+Implementation update (2026-12-10): Scoped implementation reviewed against existing source and completion commits through 223edd6, integrated by d9de288; prior lint/typecheck/build results retained. Qualification remains with the linked P14 owner.
 
 **Verify the real P01 producer, contracts and safe execution inputs**
 
@@ -103,6 +105,8 @@ Split independently necessary branches into distinct assertions. Positive/negati
 Complete the scoped production behavior and affected consumers; fix introduced compile/type/build failures. Update task status/checkbox, brief handoff and generated progress. Test authoring/execution, evidence, accessibility qualification, formal acceptance and traceability reconciliation belong to [P14-S03-T001](../Phase_14_Verification_Testing_and_Reconciliation/P14-S03_P02_Qualification.md#p14-s03-t001). Pending qualification does not prevent implementation DONE or continuation to the next dependency-ready task. Production safeguards and accurate outcome handling remain required.
 
 ### P02-S01-T002
+
+Implementation update (2026-12-10): Scoped implementation reviewed against existing source and completion commits through 223edd6, integrated by d9de288; prior lint/typecheck/build results retained. Qualification remains with the linked P14 owner.
 
 **Implement exact shared security DTOs and HTTP boundary composition**
 
@@ -178,14 +182,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 ### P02-S01-T003
 
+Implementation update (2026-12-10): Scoped implementation reviewed against existing source and completion commits through 223edd6, integrated by d9de288; prior lint/typecheck/build results retained. Qualification remains with the linked P14 owner.
+
 **Implement guarded atomic owner provisioning and unchanged reruns**
 
-- [ ] P02-S01-T003 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P02-S01-T003 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | IN PROGRESS |
+| Task status | DONE |
 | Active implementer/owner | Unassigned for remaining work; historical implementer and scope retained in existing evidence/history |
 | Branch/worktree/change context | `codex/p02-auth-shell` @ `4700413` (uncommitted) |
 | Execution/evidence | [Integrated run](../Evidence/P02/P02-S01-T012/20261208T070400Z-r01/README.md): concurrent `created`/`unchanged`, one workspace, and changed-name rerun returned unchanged. |
@@ -257,14 +263,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 ### P02-S01-T004
 
+Implementation update (2026-12-10): Scoped implementation reviewed against existing source and completion commits through 223edd6, integrated by d9de288; prior lint/typecheck/build results retained. Qualification remains with the linked P14 owner.
+
 **Implement absolute session security bootstrap and CSRF enforcement**
 
-- [ ] P02-S01-T004 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P02-S01-T004 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | IN PROGRESS |
+| Task status | DONE |
 | Active implementer/owner | Unassigned for remaining work; historical implementer and scope retained in existing evidence/history |
 | Branch/worktree/change context | `codex/p02-auth-shell` @ `4700413` (uncommitted) |
 | Execution/evidence | [Integrated run](../Evidence/P02/P02-S01-T012/20261208T070400Z-r01/README.md): HEAD/OPTIONS and origin/fetch denials, old-token rejection, and fixed stored expiry after touch. |
@@ -336,14 +344,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 ### P02-S01-T005
 
+Implementation update (2026-12-10): Scoped implementation reviewed against existing source and completion commits through 223edd6, integrated by d9de288; prior lint/typecheck/build results retained. Qualification remains with the linked P14 owner.
+
 **Implement current-owner resolution and genuine mutation admission controls**
 
-- [ ] P02-S01-T005 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P02-S01-T005 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | IN PROGRESS |
+| Task status | DONE |
 | Active implementer/owner | Unassigned for remaining work; historical implementer and scope retained in existing evidence/history |
 | Branch/worktree/change context | `codex/p02-auth-shell` @ `4700413` (uncommitted) |
 | Execution/evidence | [Integrated run](../Evidence/P02/P02-S01-T012/20261208T070400Z-r01/README.md): owner-scoped access, retirement after disable and ordered workspace/plan/currency mutation paths. |
@@ -413,14 +423,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 ### P02-S01-T006
 
+Implementation update (2026-12-10): Scoped implementation reviewed against existing source and completion commits through 223edd6, integrated by d9de288; prior lint/typecheck/build results retained. Qualification remains with the linked P14 owner.
+
 **Implement native credential login, throttles and current-access API**
 
-- [ ] P02-S01-T006 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P02-S01-T006 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | IN PROGRESS |
+| Task status | DONE |
 | Active implementer/owner | Unassigned for remaining work; historical implementer and scope retained in existing evidence/history |
 | Branch/worktree/change context | `codex/p02-auth-shell` @ `4700413` (uncommitted) |
 | Execution/evidence | [Integrated run](../Evidence/P02/P02-S01-T012/20261208T070400Z-r01/README.md): native login/`me`, rotated CSRF, safe owner keys, malformed media/body denials and selected ineligible credentials. |
@@ -494,14 +506,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 ### P02-S01-T007
 
+Implementation update (2026-12-10): Scoped implementation reviewed against existing source and completion commits through 223edd6, integrated by d9de288; prior lint/typecheck/build results retained. Qualification remains with the linked P14 owner.
+
 **Implement confirmed logout, absolute expiry and session race safety**
 
-- [ ] P02-S01-T007 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P02-S01-T007 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | IN PROGRESS |
+| Task status | DONE |
 | Active implementer/owner | Unassigned for remaining work; historical implementer and scope retained in existing evidence/history |
 | Branch/worktree/change context | `codex/p02-auth-shell` @ `4700413` (uncommitted) |
 | Execution/evidence | [Integrated run](../Evidence/P02/P02-S01-T012/20261208T070400Z-r01/README.md); [historical compiled restart](../Evidence/P02/P02-S01-T012/20261208T062707Z-r01/README.md). |
@@ -572,14 +586,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 ### P02-S01-T008
 
+Implementation update (2026-12-10): Scoped implementation reviewed against existing source and completion commits through 223edd6, integrated by d9de288; prior lint/typecheck/build results retained. Qualification remains with the linked P14 owner.
+
 **Implement explicit credential recovery and controlled eligibility invalidation**
 
-- [ ] P02-S01-T008 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P02-S01-T008 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | IN PROGRESS |
+| Task status | DONE |
 | Active implementer/owner | Unassigned for remaining work; historical implementer and scope retained in existing evidence/history |
 | Branch/worktree/change context | `codex/p02-auth-shell` @ `4700413` (uncommitted) |
 | Execution/evidence | [Integrated run](../Evidence/P02/P02-S01-T012/20261208T070400Z-r01/README.md): `authVersion` advance, old session/password denied, replacement login, and disable/reactivate through the service. |
@@ -652,14 +668,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 ### P02-S01-T009
 
+Implementation update (2026-12-10): Scoped implementation reviewed against existing source and completion commits through 223edd6, integrated by d9de288; prior lint/typecheck/build results retained. Qualification remains with the linked P14 owner.
+
 **Implement the authoritative catalog, scoped usage queries and billing read**
 
-- [ ] P02-S01-T009 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P02-S01-T009 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | IN PROGRESS |
+| Task status | DONE |
 | Active implementer/owner | Unassigned for remaining work; historical implementer and scope retained in existing evidence/history |
 | Branch/worktree/change context | `codex/p02-auth-shell` @ `4700413` (uncommitted) |
 | Execution/evidence | [Integrated run](../Evidence/P02/P02-S01-T012/20261208T070400Z-r01/README.md); [catalog contract evidence](../Evidence/P02/P02-S01-T002/20261208T070500Z-r01/README.md). |
@@ -732,14 +750,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 ### P02-S01-T010
 
+Implementation update (2026-12-10): Scoped implementation reviewed against existing source and completion commits through 223edd6, integrated by d9de288; prior lint/typecheck/build results retained. Qualification remains with the linked P14 owner.
+
 **Implement guarded simulated plan changes and transactional consumer ports**
 
-- [ ] P02-S01-T010 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P02-S01-T010 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | IN PROGRESS |
+| Task status | DONE |
 | Active implementer/owner | Unassigned for remaining work; historical implementer and scope retained in existing evidence/history |
 | Branch/worktree/change context | `codex/p02-auth-shell` @ `4700413` (uncommitted) |
 | Execution/evidence | [Integrated run](../Evidence/P02/P02-S01-T012/20261208T070400Z-r01/README.md): live plan transitions and zero-warehouse denial; unfinished transfers modeled only by pure policy vectors. |

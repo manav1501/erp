@@ -2,7 +2,7 @@
 
 > Implementation status: IN PROGRESS
 > Work mode: IMPLEMENTATION; qualification belongs to P14-S04
-> Updated: 2026-12-09 (Asia/Calcutta)
+> Updated: 2026-12-10 (Asia/Calcutta)
 
 ## 1. Sprint objective, outcomes and scope
 
@@ -18,17 +18,17 @@ Read [AGENTS](../../../AGENTS.md), [protocol](../AGENT_PROTOCOL.md), [phase](00_
 
 | Task | Implementation outcome | Status / kind | P14 qualification owner |
 | --- | --- | --- | --- |
-| [P03-S01-T001](#p03-s01-t001) | Verify the actual P02/P01 product execution handoff | NOT STARTED | [P14-S04-T001](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t001) |
-| [P03-S01-T002](#p03-s01-t002) | Implement exact product contracts, normalization and canonical persistence mapping | IN PROGRESS | [P14-S04-T002](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t002) |
-| [P03-S01-T003](#p03-s01-t003) | Implement scoped product lists, details and active selection reads | IN PROGRESS | [P14-S04-T003](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t003) |
-| [P03-S01-T004](#p03-s01-t004) | Implement transactional product creation and current-currency admission | IN PROGRESS | [P14-S04-T004](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t004) |
-| [P03-S01-T005](#p03-s01-t005) | Implement canonical product selection, unit-use and snapshot collaborators | IN PROGRESS | [P14-S04-T005](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t005) |
-| [P03-S01-T006](#p03-s01-t006) | Implement atomic product edits with unit, currency and revision guards | IN PROGRESS | [P14-S04-T006](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t006) |
-| [P03-S01-T007](#p03-s01-t007) | Implement full canonical archive predicates and read-only preview | IN PROGRESS | [P14-S04-T007](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t007) |
-| [P03-S01-T008](#p03-s01-t008) | Implement transactional archive, repeated archive and retained identity | IN PROGRESS | [P14-S04-T008](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t008) |
+| [P03-S01-T001](#p03-s01-t001) | Verify the actual P02/P01 product execution handoff | DONE | [P14-S04-T001](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t001) |
+| [P03-S01-T002](#p03-s01-t002) | Implement exact product contracts, normalization and canonical persistence mapping | DONE | [P14-S04-T002](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t002) |
+| [P03-S01-T003](#p03-s01-t003) | Implement scoped product lists, details and active selection reads | DONE | [P14-S04-T003](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t003) |
+| [P03-S01-T004](#p03-s01-t004) | Implement transactional product creation and current-currency admission | DONE | [P14-S04-T004](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t004) |
+| [P03-S01-T005](#p03-s01-t005) | Implement canonical product selection, unit-use and snapshot collaborators | DONE | [P14-S04-T005](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t005) |
+| [P03-S01-T006](#p03-s01-t006) | Implement atomic product edits with unit, currency and revision guards | DONE | [P14-S04-T006](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t006) |
+| [P03-S01-T007](#p03-s01-t007) | Implement full canonical archive predicates and read-only preview | DONE | [P14-S04-T007](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t007) |
+| [P03-S01-T008](#p03-s01-t008) | Implement transactional archive, repeated archive and retained identity | DONE | [P14-S04-T008](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t008) |
 | [P03-S01-T009](#p03-s01-t009) | Implement canonical product stock and movement read composition | IN PROGRESS | [P14-S04-T009](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t009) |
-| [P03-S01-T010](#p03-s01-t010) | Implement real product list, detail and create/edit screens | IN PROGRESS | [P14-S04-T010](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t010) |
-| [P03-S01-T011](#p03-s01-t011) | Implement archive confirmation, blocker resolution and honest CRUD outcomes | IN PROGRESS | [P14-S04-T011](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t011) |
+| [P03-S01-T010](#p03-s01-t010) | Implement real product list, detail and create/edit screens | DONE | [P14-S04-T010](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t010) |
+| [P03-S01-T011](#p03-s01-t011) | Implement archive confirmation, blocker resolution and honest CRUD outcomes | DONE | [P14-S04-T011](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t011) |
 | [P03-S01-T012](#p03-s01-t012) | Qualify real product currency, unit, archive, read and UI invariants | MIGRATED | [P14-S04-T012](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t012) |
 | [P03-S01-T013](#p03-s01-t013) | Reconcile product sprint evidence and exact master/stock consumer handoff | MIGRATED | [P14-S04-T013](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t013) |
 
@@ -36,14 +36,16 @@ Read [AGENTS](../../../AGENTS.md), [protocol](../AGENT_PROTOCOL.md), [phase](00_
 
 ### P03-S01-T001
 
+Implementation update (2026-12-10): Scoped implementation reviewed against existing source and completion commits through 223edd6, integrated by d9de288; prior lint/typecheck/build results retained. Qualification remains with the linked P14 owner.
+
 **Verify the actual P02/P01 product execution handoff**
 
-- [ ] P03-S01-T001 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P03-S01-T001 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
+| Task status | DONE |
 | Active implementer/owner | Unassigned; claim through this record/protocol before execution |
 | Branch/worktree/change context | NONE RECORDED |
 | Execution/evidence | NONE RECORDED |
@@ -110,14 +112,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 ### P03-S01-T002
 
+Implementation update (2026-12-10): Scoped implementation reviewed against existing source and completion commits through 223edd6, integrated by d9de288; prior lint/typecheck/build results retained. Qualification remains with the linked P14 owner.
+
 **Implement exact product contracts, normalization and canonical persistence mapping**
 
-- [ ] P03-S01-T002 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P03-S01-T002 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | IN PROGRESS |
+| Task status | DONE |
 | Active implementer/owner | Unassigned; claim through this record/protocol before execution |
 | Branch/worktree/change context | `codex/p03-catalog-contacts-locations` at `206a881`; existing P03 source commits; documentation reconciliation 2026-12-09 |
 | Execution/evidence | NONE RECORDED |
@@ -185,14 +189,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 ### P03-S01-T003
 
+Implementation update (2026-12-10): Scoped implementation reviewed against existing source and completion commits through 223edd6, integrated by d9de288; prior lint/typecheck/build results retained. Qualification remains with the linked P14 owner.
+
 **Implement scoped product lists, details and active selection reads**
 
-- [ ] P03-S01-T003 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P03-S01-T003 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | IN PROGRESS |
+| Task status | DONE |
 | Active implementer/owner | Unassigned; claim through this record/protocol before execution |
 | Branch/worktree/change context | `codex/p03-catalog-contacts-locations` at `206a881`; existing P03 source commits; documentation reconciliation 2026-12-09 |
 | Execution/evidence | NONE RECORDED |
@@ -258,14 +264,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 ### P03-S01-T004
 
+Implementation update (2026-12-10): Scoped implementation reviewed against existing source and completion commits through 223edd6, integrated by d9de288; prior lint/typecheck/build results retained. Qualification remains with the linked P14 owner.
+
 **Implement transactional product creation and current-currency admission**
 
-- [ ] P03-S01-T004 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P03-S01-T004 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | IN PROGRESS |
+| Task status | DONE |
 | Active implementer/owner | Unassigned; claim through this record/protocol before execution |
 | Branch/worktree/change context | `codex/p03-catalog-contacts-locations` at `206a881`; existing P03 source commits; documentation reconciliation 2026-12-09 |
 | Execution/evidence | NONE RECORDED |
@@ -333,14 +341,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 ### P03-S01-T005
 
+Implementation update (2026-12-10): Scoped implementation reviewed against existing source and completion commits through 223edd6, integrated by d9de288; prior lint/typecheck/build results retained. Qualification remains with the linked P14 owner.
+
 **Implement canonical product selection, unit-use and snapshot collaborators**
 
-- [ ] P03-S01-T005 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P03-S01-T005 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | IN PROGRESS |
+| Task status | DONE |
 | Active implementer/owner | Unassigned; claim through this record/protocol before execution |
 | Branch/worktree/change context | `codex/p03-catalog-contacts-locations` at `206a881`; existing P03 source commits; documentation reconciliation 2026-12-09 |
 | Execution/evidence | NONE RECORDED |
@@ -410,14 +420,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 ### P03-S01-T006
 
+Implementation update (2026-12-10): Scoped implementation reviewed against existing source and completion commits through 223edd6, integrated by d9de288; prior lint/typecheck/build results retained. Qualification remains with the linked P14 owner.
+
 **Implement atomic product edits with unit, currency and revision guards**
 
-- [ ] P03-S01-T006 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P03-S01-T006 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | IN PROGRESS |
+| Task status | DONE |
 | Active implementer/owner | Unassigned; claim through this record/protocol before execution |
 | Branch/worktree/change context | `codex/p03-catalog-contacts-locations` at `206a881`; existing P03 source commits; documentation reconciliation 2026-12-09 |
 | Execution/evidence | NONE RECORDED |
@@ -487,14 +499,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 ### P03-S01-T007
 
+Implementation update (2026-12-10): Scoped implementation reviewed against existing source and completion commits through 223edd6, integrated by d9de288; prior lint/typecheck/build results retained. Qualification remains with the linked P14 owner.
+
 **Implement full canonical archive predicates and read-only preview**
 
-- [ ] P03-S01-T007 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P03-S01-T007 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | IN PROGRESS |
+| Task status | DONE |
 | Active implementer/owner | Unassigned; claim through this record/protocol before execution |
 | Branch/worktree/change context | `codex/p03-catalog-contacts-locations` at `206a881`; existing P03 source commits; documentation reconciliation 2026-12-09 |
 | Execution/evidence | NONE RECORDED |
@@ -563,14 +577,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 ### P03-S01-T008
 
+Implementation update (2026-12-10): Scoped implementation reviewed against existing source and completion commits through 223edd6, integrated by d9de288; prior lint/typecheck/build results retained. Qualification remains with the linked P14 owner.
+
 **Implement transactional archive, repeated archive and retained identity**
 
-- [ ] P03-S01-T008 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P03-S01-T008 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | IN PROGRESS |
+| Task status | DONE |
 | Active implementer/owner | Unassigned; claim through this record/protocol before execution |
 | Branch/worktree/change context | `codex/p03-catalog-contacts-locations` at `206a881`; existing P03 source commits; documentation reconciliation 2026-12-09 |
 | Execution/evidence | NONE RECORDED |
@@ -639,6 +655,8 @@ Split independently necessary branches into distinct assertions. Positive/negati
 Complete the scoped production behavior and affected consumers; fix introduced compile/type/build failures. Update task status/checkbox, brief handoff and generated progress. Test authoring/execution, evidence, accessibility qualification, formal acceptance and traceability reconciliation belong to [P14-S04-T008](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t008). Pending qualification does not prevent implementation DONE or continuation to the next dependency-ready task. Production safeguards and accurate outcome handling remain required.
 
 ### P03-S01-T009
+
+Implementation update (2026-12-10): Shared populated inventory/movement contract corrections are assigned to P04-S01-T002/T011; master CRUD is implemented.
 
 **Implement canonical product stock and movement read composition**
 
@@ -717,14 +735,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 ### P03-S01-T010
 
+Implementation update (2026-12-10): Scoped implementation reviewed against existing source and completion commits through 223edd6, integrated by d9de288; prior lint/typecheck/build results retained. Qualification remains with the linked P14 owner.
+
 **Implement real product list, detail and create/edit screens**
 
-- [ ] P03-S01-T010 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P03-S01-T010 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | IN PROGRESS |
+| Task status | DONE |
 | Active implementer/owner | Unassigned; claim through this record/protocol before execution |
 | Branch/worktree/change context | `codex/p03-catalog-contacts-locations` at `206a881`; existing P03 source commits; documentation reconciliation 2026-12-09 |
 | Execution/evidence | NONE RECORDED |
@@ -796,14 +816,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 ### P03-S01-T011
 
+Implementation update (2026-12-10): Scoped implementation reviewed against existing source and completion commits through 223edd6, integrated by d9de288; prior lint/typecheck/build results retained. Qualification remains with the linked P14 owner.
+
 **Implement archive confirmation, blocker resolution and honest CRUD outcomes**
 
-- [ ] P03-S01-T011 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P03-S01-T011 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | IN PROGRESS |
+| Task status | DONE |
 | Active implementer/owner | Unassigned; claim through this record/protocol before execution |
 | Branch/worktree/change context | `codex/p03-catalog-contacts-locations` at `206a881`; existing P03 source commits; documentation reconciliation 2026-12-09 |
 | Execution/evidence | NONE RECORDED |
