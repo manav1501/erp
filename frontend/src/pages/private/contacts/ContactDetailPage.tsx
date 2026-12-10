@@ -247,7 +247,9 @@ export function ContactDetailPage({ family }: { family: Family }) {
                   <tbody>
                     {salesOrders.data.data.map((so) => (
                       <tr key={so.id}>
-                        <td>{so.reference}</td>
+                        <td>
+                          <Link to={`/app/sales-orders/${so.id}`}>{so.reference}</Link>
+                        </td>
                         <td>{so.status}</td>
                         <td>{so.warehouse.code}</td>
                         <td>{so.shipDate}</td>

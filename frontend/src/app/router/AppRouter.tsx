@@ -26,10 +26,13 @@ import { ReceivePurchasePage } from '../../pages/private/purchasing/ReceivePurch
 import { ReceiptDetailPage } from '../../pages/private/purchasing/ReceiptDetailPage';
 import { privateHome, settingsSegment } from './privateReadRoutes';
 
+import { SalesListPage } from '../../pages/private/sales/SalesListPage';
+import { SalesFormPage } from '../../pages/private/sales/SalesFormPage';
+import { SalesDetailPage } from '../../pages/private/sales/SalesDetailPage';
+import { SalesActionPage } from '../../pages/private/sales/SalesActionPage';
 const plannedRoutes = [
   ['transfers', 'Transfers'],
   ['counts', 'Counts'],
-  ['sales-orders', 'Sales orders'],
   ['shipments', 'Shipments'],
   ['reports', 'Reports'],
   ['settings/billing', 'Plan details'],
@@ -85,6 +88,18 @@ function AccessRoutes() {
           <Route path="inventory" element={<InventoryPage />} />
           <Route path="movements" element={<MovementsPage />} />
           <Route path="movements/:movementId" element={<MovementDetailPage />} />
+          <Route path="sales-orders" element={<SalesListPage />} />
+          <Route path="sales-orders/new" element={<SalesFormPage mode="create" />} />
+          <Route path="sales-orders/:salesOrderId" element={<SalesDetailPage />} />
+          <Route path="sales-orders/:salesOrderId/edit" element={<SalesFormPage mode="edit" />} />
+          <Route
+            path="sales-orders/:salesOrderId/confirm"
+            element={<SalesActionPage action="confirm" />}
+          />
+          <Route
+            path="sales-orders/:salesOrderId/cancel"
+            element={<SalesActionPage action="cancel" />}
+          />
           <Route path="purchase-orders" element={<PurchaseListPage />} />
           <Route path="purchase-orders/new" element={<PurchaseFormPage mode="create" />} />
           <Route path="purchase-orders/:purchaseOrderId" element={<PurchaseDetailPage />} />

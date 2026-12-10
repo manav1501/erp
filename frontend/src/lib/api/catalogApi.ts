@@ -16,6 +16,10 @@ import {
   POAppliedQuerySchema,
   POListRowSchema,
   POSchema,
+  SOSchema,
+  ConfirmationPreviewSchema,
+  SalesEventSchema,
+  SalesEventAppliedQuerySchema,
   ReceiptSchema,
   ReceivableAppliedQuerySchema,
   PostedReceiptRowSchema,
@@ -281,6 +285,27 @@ export function catalogApi(scope: PrivateAccess) {
         '/receipts' + queryString(params),
         PostedReceiptRowSchema,
         ReceiptHistoryAppliedQuerySchema,
+        z.null(),
+        scope,
+        signal,
+      ),
+    getSalesOrder: (id: string, signal?: AbortSignal) =>
+      fetchCatalog(`/sales-orders/${id}`, SOSchema, readOptions(scope, signal)),
+    createSalesOrder: (body: unknown, token: string) =>
+      fetchCatalog('/sales-orders', SOSchema, { ...write('POST', body, token), created: true }),
+    replaceSalesOrder: (id: string, body: unknown, token: string) =>
+      fetchCatalog(`/sales-orders/${id}`, SOSchema, write('PATCH', body, token)),
+    getConfirmationPreview: (id: string, signal?: AbortSignal) =>
+      fetchCatalog(
+        `/sales-orders/${id}/confirmation-preview`,
+        ConfirmationPreviewSchema,
+        readOptions(scope, signal),
+      ),
+    listSalesEvents: (id: string, params: URLSearchParams, signal?: AbortSignal) =>
+      fetchList(
+        `/sales-orders/${id}/events` + queryString(params),
+        SalesEventSchema,
+        SalesEventAppliedQuerySchema,
         z.null(),
         scope,
         signal,

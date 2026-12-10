@@ -7,7 +7,7 @@ import { IdentitySelect } from './IdentitySelect';
 import { FieldError } from './FormErrors';
 
 export type PickedMaster = Bin | Contact | Product | Warehouse;
-type Family = 'supplier' | 'product' | 'warehouse' | 'bin';
+type Family = 'customer' | 'supplier' | 'product' | 'warehouse' | 'bin';
 /** Shared paged selection. A background result never replaces the user's captured selection. */
 export function MasterPicker({
   family,
@@ -62,8 +62,10 @@ export function MasterPicker({
         page: String(pageParam),
         ...(search ? { q: search } : {}),
       });
-      if (family === 'supplier') {
-        const response = await api.listSuppliers(params, signal);
+      if (family === 'supplier' || family === 'customer') {
+        const response = await (family === 'supplier'
+          ? api.listSuppliers(params, signal)
+          : api.listCustomers(params, signal));
         return {
           rows: response.data.map((row) => ({
             id: row.id,
@@ -120,7 +122,12 @@ export function MasterPicker({
     onPendingChange?.(true);
     setFailure(null);
     try {
-      const record = family === 'supplier' ? (await api.getSupplier(row.id)).data : row.record;
+      const record =
+        family === 'supplier'
+          ? (await api.getSupplier(row.id)).data
+          : family === 'customer'
+            ? (await api.getCustomer(row.id)).data
+            : row.record;
       if (!record || request !== sequence.current || !access.current(access.epoch)) return;
       if (record.revision !== row.revision) {
         void query.refetch();

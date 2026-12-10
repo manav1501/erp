@@ -1,8 +1,8 @@
 # P06-S01 - Sales order Drafts and confirmation entry
 
-> Implementation status: IN PROGRESS
+> Implementation status: DONE
 > Work mode: IMPLEMENTATION; qualification belongs to P14-S07
-> Updated: 2026-12-09 (Asia/Calcutta)
+> Updated: 2026-12-10 (Asia/Calcutta)
 
 ## 1. Sprint objective, outcomes and scope
 
@@ -24,9 +24,9 @@ Read [AGENTS](../../../AGENTS.md), [protocol](../AGENT_PROTOCOL.md), [phase](00_
 | [P06-S01-T004](#p06-s01-t004) | Implement complete Draft replacement, retained snapshots and no-op events | DONE | [P14-S07-T004](../Phase_14_Verification_Testing_and_Reconciliation/P14-S07_P06_Qualification.md#p14-s07-t004) |
 | [P06-S01-T005](#p06-s01-t005) | Implement scoped SO lists, recorded detail, finite timeline and public source readers | DONE | [P14-S07-T005](../Phase_14_Verification_Testing_and_Reconciliation/P14-S07_P06_Qualification.md#p14-s07-t005) |
 | [P06-S01-T006](#p06-s01-t006) | Qualify actual ordinary Draft API, source-event atomicity and current control races | MIGRATED | [P14-S07-T006](../Phase_14_Verification_Testing_and_Reconciliation/P14-S07_P06_Qualification.md#p14-s07-t006) |
-| [P06-S01-T007](#p06-s01-t007) | Deliver actual sales list, recorded detail and finite Draft timeline UI | NOT STARTED | [P14-S07-T007](../Phase_14_Verification_Testing_and_Reconciliation/P14-S07_P06_Qualification.md#p14-s07-t007) |
-| [P06-S01-T008](#p06-s01-t008) | Deliver complete create/edit forms with deliberate customer and shipping snapshots | NOT STARTED | [P14-S07-T008](../Phase_14_Verification_Testing_and_Reconciliation/P14-S07_P06_Qualification.md#p14-s07-t008) |
-| [P06-S01-T009](#p06-s01-t009) | Deliver saved-source confirmation entry and exact reviewed-plan integration contract | NOT STARTED | [P14-S07-T009](../Phase_14_Verification_Testing_and_Reconciliation/P14-S07_P06_Qualification.md#p14-s07-t009) |
+| [P06-S01-T007](#p06-s01-t007) | Deliver actual sales list, recorded detail and finite Draft timeline UI | DONE | [P14-S07-T007](../Phase_14_Verification_Testing_and_Reconciliation/P14-S07_P06_Qualification.md#p14-s07-t007) |
+| [P06-S01-T008](#p06-s01-t008) | Deliver complete create/edit forms with deliberate customer and shipping snapshots | DONE | [P14-S07-T008](../Phase_14_Verification_Testing_and_Reconciliation/P14-S07_P06_Qualification.md#p14-s07-t008) |
+| [P06-S01-T009](#p06-s01-t009) | Deliver saved-source confirmation entry and exact reviewed-plan integration contract | DONE | [P14-S07-T009](../Phase_14_Verification_Testing_and_Reconciliation/P14-S07_P06_Qualification.md#p14-s07-t009) |
 | [P06-S01-T010](#p06-s01-t010) | Qualify current sales Draft/read/entry screens and accessibility lifetimes | MIGRATED | [P14-S07-T010](../Phase_14_Verification_Testing_and_Reconciliation/P14-S07_P06_Qualification.md#p14-s07-t010) |
 | [P06-S01-T011](#p06-s01-t011) | Run affected Draft/entry integration checks and audit actual S02 readiness | MIGRATED | [P14-S07-T011](../Phase_14_Verification_Testing_and_Reconciliation/P14-S07_P06_Qualification.md#p14-s07-t011) |
 | [P06-S01-T012](#p06-s01-t012) | Reconcile sprint records and exact S02 confirmation handoff | MIGRATED | [P14-S07-T012](../Phase_14_Verification_Testing_and_Reconciliation/P14-S07_P06_Qualification.md#p14-s07-t012) |
@@ -439,16 +439,16 @@ This legacy anchor preserves links and history. It is excluded from implementati
 
 **Deliver actual sales list, recorded detail and finite Draft timeline UI**
 
-- [ ] P06-S01-T007 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P06-S01-T007 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Codex |
+| Branch/worktree/change context | codex/p06-sales-reservations; isolated p06-sales-reservations/ERP worktree |
+| Execution/evidence | Sales list/detail and finite paginated timeline implemented, with scoped filters and recorded facts. Workspace typecheck, production build and targeted lint PASS. Qualification/evidence remain P14-S07. |
+| Blocking condition | No implementation blocker; qualification remains P14-S07 |
 | Qualification owner | [P14-S07-T007](../Phase_14_Verification_Testing_and_Reconciliation/P14-S07_P06_Qualification.md#p14-s07-t007) |
 
 #### 1. Objective and scope
@@ -520,16 +520,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 **Deliver complete create/edit forms with deliberate customer and shipping snapshots**
 
-- [ ] P06-S01-T008 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P06-S01-T008 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Codex |
+| Branch/worktree/change context | codex/p06-sales-reservations; isolated p06-sales-reservations/ERP worktree |
+| Execution/evidence | Draft create/edit reuses shared form/save lifetimes; preserves dirty values, reviewed revisions, line identities, exact money and deliberate shipping/master snapshots. Workspace typecheck, production build and targeted lint PASS. Qualification/evidence remain P14-S07. |
+| Blocking condition | No implementation blocker; qualification remains P14-S07 |
 | Qualification owner | [P14-S07-T008](../Phase_14_Verification_Testing_and_Reconciliation/P14-S07_P06_Qualification.md#p14-s07-t008) |
 
 #### 1. Objective and scope
@@ -606,16 +606,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 **Deliver saved-source confirmation entry and exact reviewed-plan integration contract**
 
-- [ ] P06-S01-T009 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P06-S01-T009 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Codex |
+| Branch/worktree/change context | codex/p06-sales-reservations; isolated p06-sales-reservations/ERP worktree |
+| Execution/evidence | Saved-source confirmation route and exact reviewed-plan contracts are connected to the real server preview and posting provider. Workspace typecheck, production build and targeted lint PASS. Qualification/evidence remain P14-S07. |
+| Blocking condition | No implementation blocker; qualification remains P14-S07 |
 | Qualification owner | [P14-S07-T009](../Phase_14_Verification_Testing_and_Reconciliation/P14-S07_P06_Qualification.md#p14-s07-t009) |
 
 #### 1. Objective and scope
