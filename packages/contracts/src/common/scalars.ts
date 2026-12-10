@@ -22,6 +22,7 @@ export const InQtySchema = z
   .string()
   .regex(/^(0|[1-9][0-9]*)$/, 'InQty must be a canonical unsigned decimal string')
   .refine((value) => {
+    if (!/^[0-9]{1,10}$/.test(value)) return false;
     const n = BigInt(value);
     return n >= 0n && n <= 1_000_000_000n;
   }, 'InQty out of range');
@@ -31,6 +32,7 @@ export const InPositiveQtySchema = z
   .string()
   .regex(/^[1-9][0-9]*$/, 'InPositiveQty must be a canonical positive decimal string')
   .refine((value) => {
+    if (!/^[0-9]{1,10}$/.test(value)) return false;
     const n = BigInt(value);
     return n >= 1n && n <= 1_000_000_000n;
   }, 'InPositiveQty out of range');
@@ -40,6 +42,7 @@ export const InMinorSchema = z
   .string()
   .regex(/^(0|[1-9][0-9]*)$/, 'InMinor must be a canonical unsigned decimal string')
   .refine((value) => {
+    if (!/^[0-9]{1,13}$/.test(value)) return false;
     const n = BigInt(value);
     return n >= 0n && n <= 9_000_000_000_000n;
   }, 'InMinor out of range');

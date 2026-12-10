@@ -261,6 +261,7 @@ export function PrivateLayout() {
         <SettingsOperationsProvider key={access.epoch} me={access.me}>
           <MasterOperationsProvider>
             <SettingsOutcomesAway />
+            <PostingOutcomes />
             {dataRouter && <RouteLeaveGuard dirty={() => dirtyCards.current.size > 0} />}
             <Outlet key={location.pathname} context={{ setDirty } satisfies PrivateOutlet} />
           </MasterOperationsProvider>
@@ -283,3 +284,4 @@ function SettingsOutcomesAway() {
     />
   ));
 }
+import { PostingOutcomes } from '../../components/feedback/PostingOutcomes';

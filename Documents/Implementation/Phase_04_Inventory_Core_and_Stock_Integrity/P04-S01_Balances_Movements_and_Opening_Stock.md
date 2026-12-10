@@ -1,6 +1,6 @@
 # P04-S01 - Balances, movements and opening stock
 
-> Implementation status: IN PROGRESS
+> Implementation status: DONE
 > Work mode: IMPLEMENTATION; qualification belongs to P14-S05
 > Updated: 2026-12-10 (Asia/Calcutta)
 
@@ -29,7 +29,7 @@ Read [AGENTS](../../../AGENTS.md), [protocol](../AGENT_PROTOCOL.md), [phase](00_
 | [P04-S01-T009](#p04-s01-t009) | Qualify real opening rollback, replay, contention and uncertain outcomes | MIGRATED | [P14-S05-T009](../Phase_14_Verification_Testing_and_Reconciliation/P14-S05_P04_Qualification.md#p14-s05-t009) |
 | [P04-S01-T010](#p04-s01-t010) | Implement safe own-opening history and independent read-only reconciliation | DONE | [P14-S05-T010](../Phase_14_Verification_Testing_and_Reconciliation/P14-S05_P04_Qualification.md#p14-s05-t010) |
 | [P04-S01-T011](#p04-s01-t011) | Complete real inventory and movement read contracts over auditable stock | DONE | [P14-S05-T011](../Phase_14_Verification_Testing_and_Reconciliation/P14-S05_P04_Qualification.md#p14-s05-t011) |
-| [P04-S01-T012](#p04-s01-t012) | Build actual inventory, movement list and movement-detail screens | NOT STARTED | [P14-S05-T012](../Phase_14_Verification_Testing_and_Reconciliation/P14-S05_P04_Qualification.md#p14-s05-t012) |
+| [P04-S01-T012](#p04-s01-t012) | Build actual inventory, movement list and movement-detail screens | DONE | [P14-S05-T012](../Phase_14_Verification_Testing_and_Reconciliation/P14-S05_P04_Qualification.md#p14-s05-t012) |
 | [P04-S01-T013](#p04-s01-t013) | Qualify complete current sprint contracts, APIs, UI and safe fixture evidence | MIGRATED | [P14-S05-T013](../Phase_14_Verification_Testing_and_Reconciliation/P14-S05_P04_Qualification.md#p14-s05-t013) |
 | [P04-S01-T014](#p04-s01-t014) | Reconcile S01 evidence and hand the safe mechanism to S02 | MIGRATED | [P14-S05-T014](../Phase_14_Verification_Testing_and_Reconciliation/P14-S05_P04_Qualification.md#p14-s05-t014) |
 
@@ -46,9 +46,9 @@ Read [AGENTS](../../../AGENTS.md), [protocol](../AGENT_PROTOCOL.md), [phase](00_
 | Work type | IMPLEMENTATION |
 | Task status | DONE |
 | Active implementer/owner | Codex |
-| Branch/worktree/change context | codex/p04-inventory-core; isolated p04-inventory-core/ERP checkout |
-| Execution/evidence | 2026-12-10: implementation complete; contracts/API typecheck PASS. Existing manifest and primitives reused. No stock posting or suite run; qualification remains with the linked P14 owner. |
-| Blocking condition | No implementation blocker; qualification remains pending in P14. |
+| Branch/worktree/change context | codex/p04-inventory-core; isolated p04-inventory-core/ERP checkout; backend slice 52577a0 and completion slice |
+| Execution/evidence | 2026-12-10: implementation complete. Workspace typecheck, production build and changed-source lint PASS; final runner classification API typecheck/build/lint PASS. No database apply, opening/stock execution, suite, browser or evidence run; qualification remains with the linked P14 owner. |
+| Blocking condition | No implementation blocker. Deferred qualification and source-workflow integration remain with P14 and P05–P09 respectively. |
 | Qualification owner | [P14-S05-T001](../Phase_14_Verification_Testing_and_Reconciliation/P14-S05_P04_Qualification.md#p14-s05-t001) |
 
 #### 1. Objective and scope
@@ -127,9 +127,9 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 | Work type | IMPLEMENTATION |
 | Task status | DONE |
 | Active implementer/owner | Codex |
-| Branch/worktree/change context | codex/p04-inventory-core; isolated p04-inventory-core/ERP checkout |
-| Execution/evidence | 2026-12-10: implementation complete; contracts/API typecheck PASS. Existing manifest and primitives reused. No stock posting or suite run; qualification remains with the linked P14 owner. |
-| Blocking condition | No implementation blocker; qualification remains pending in P14. |
+| Branch/worktree/change context | codex/p04-inventory-core; isolated p04-inventory-core/ERP checkout; backend slice 52577a0 and completion slice |
+| Execution/evidence | 2026-12-10: implementation complete. Workspace typecheck, production build and changed-source lint PASS; final runner classification API typecheck/build/lint PASS. No database apply, opening/stock execution, suite, browser or evidence run; qualification remains with the linked P14 owner. |
+| Blocking condition | No implementation blocker. Deferred qualification and source-workflow integration remain with P14 and P05–P09 respectively. |
 | Qualification owner | [P14-S05-T002](../Phase_14_Verification_Testing_and_Reconciliation/P14-S05_P04_Qualification.md#p14-s05-t002) |
 
 #### 1. Objective and scope
@@ -210,9 +210,9 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 | Work type | IMPLEMENTATION |
 | Task status | DONE |
 | Active implementer/owner | Codex |
-| Branch/worktree/change context | codex/p04-inventory-core; isolated p04-inventory-core/ERP checkout |
-| Execution/evidence | 2026-12-10: implementation complete; contracts/API typecheck PASS. Existing manifest and primitives reused. No stock posting or suite run; qualification remains with the linked P14 owner. |
-| Blocking condition | No implementation blocker; qualification remains pending in P14. |
+| Branch/worktree/change context | codex/p04-inventory-core; isolated p04-inventory-core/ERP checkout; backend slice 52577a0 and completion slice |
+| Execution/evidence | 2026-12-10: implementation complete. Workspace typecheck, production build and changed-source lint PASS; final runner classification API typecheck/build/lint PASS. No database apply, opening/stock execution, suite, browser or evidence run; qualification remains with the linked P14 owner. |
+| Blocking condition | No implementation blocker. Deferred qualification and source-workflow integration remain with P14 and P05–P09 respectively. |
 | Qualification owner | [P14-S05-T003](../Phase_14_Verification_Testing_and_Reconciliation/P14-S05_P04_Qualification.md#p14-s05-t003) |
 
 #### 1. Objective and scope
@@ -293,9 +293,9 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 | Work type | IMPLEMENTATION |
 | Task status | DONE |
 | Active implementer/owner | Codex |
-| Branch/worktree/change context | codex/p04-inventory-core; isolated p04-inventory-core/ERP checkout |
-| Execution/evidence | 2026-12-10: implementation complete; contracts/API typecheck PASS. Existing manifest and primitives reused. No stock posting or suite run; qualification remains with the linked P14 owner. |
-| Blocking condition | No implementation blocker; qualification remains pending in P14. |
+| Branch/worktree/change context | codex/p04-inventory-core; isolated p04-inventory-core/ERP checkout; backend slice 52577a0 and completion slice |
+| Execution/evidence | 2026-12-10: implementation complete. Workspace typecheck, production build and changed-source lint PASS; final runner classification API typecheck/build/lint PASS. No database apply, opening/stock execution, suite, browser or evidence run; qualification remains with the linked P14 owner. |
+| Blocking condition | No implementation blocker. Deferred qualification and source-workflow integration remain with P14 and P05–P09 respectively. |
 | Qualification owner | [P14-S05-T004](../Phase_14_Verification_Testing_and_Reconciliation/P14-S05_P04_Qualification.md#p14-s05-t004) |
 
 #### 1. Objective and scope
@@ -379,9 +379,9 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 | Work type | IMPLEMENTATION |
 | Task status | DONE |
 | Active implementer/owner | Codex |
-| Branch/worktree/change context | codex/p04-inventory-core; isolated p04-inventory-core/ERP checkout |
-| Execution/evidence | 2026-12-10: implementation complete; contracts/API typecheck PASS. Existing manifest and primitives reused. No stock posting or suite run; qualification remains with the linked P14 owner. |
-| Blocking condition | No implementation blocker; qualification remains pending in P14. |
+| Branch/worktree/change context | codex/p04-inventory-core; isolated p04-inventory-core/ERP checkout; backend slice 52577a0 and completion slice |
+| Execution/evidence | 2026-12-10: implementation complete. Workspace typecheck, production build and changed-source lint PASS; final runner classification API typecheck/build/lint PASS. No database apply, opening/stock execution, suite, browser or evidence run; qualification remains with the linked P14 owner. |
+| Blocking condition | No implementation blocker. Deferred qualification and source-workflow integration remain with P14 and P05–P09 respectively. |
 | Qualification owner | [P14-S05-T005](../Phase_14_Verification_Testing_and_Reconciliation/P14-S05_P04_Qualification.md#p14-s05-t005) |
 
 #### 1. Objective and scope
@@ -465,9 +465,9 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 | Work type | IMPLEMENTATION |
 | Task status | DONE |
 | Active implementer/owner | Codex |
-| Branch/worktree/change context | codex/p04-inventory-core; isolated p04-inventory-core/ERP checkout |
-| Execution/evidence | 2026-12-10: implementation complete; contracts/API typecheck PASS. Existing manifest and primitives reused. No stock posting or suite run; qualification remains with the linked P14 owner. |
-| Blocking condition | No implementation blocker; qualification remains pending in P14. |
+| Branch/worktree/change context | codex/p04-inventory-core; isolated p04-inventory-core/ERP checkout; backend slice 52577a0 and completion slice |
+| Execution/evidence | 2026-12-10: implementation complete. Workspace typecheck, production build and changed-source lint PASS; final runner classification API typecheck/build/lint PASS. No database apply, opening/stock execution, suite, browser or evidence run; qualification remains with the linked P14 owner. |
+| Blocking condition | No implementation blocker. Deferred qualification and source-workflow integration remain with P14 and P05–P09 respectively. |
 | Qualification owner | [P14-S05-T006](../Phase_14_Verification_Testing_and_Reconciliation/P14-S05_P04_Qualification.md#p14-s05-t006) |
 
 #### 1. Objective and scope
@@ -553,9 +553,9 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 | Work type | IMPLEMENTATION |
 | Task status | DONE |
 | Active implementer/owner | Codex |
-| Branch/worktree/change context | codex/p04-inventory-core; isolated p04-inventory-core/ERP checkout |
-| Execution/evidence | 2026-12-10: implementation complete; contracts/API typecheck PASS. Existing manifest and primitives reused. No stock posting or suite run; qualification remains with the linked P14 owner. |
-| Blocking condition | No implementation blocker; qualification remains pending in P14. |
+| Branch/worktree/change context | codex/p04-inventory-core; isolated p04-inventory-core/ERP checkout; backend slice 52577a0 and completion slice |
+| Execution/evidence | 2026-12-10: implementation complete. Workspace typecheck, production build and changed-source lint PASS; final runner classification API typecheck/build/lint PASS. No database apply, opening/stock execution, suite, browser or evidence run; qualification remains with the linked P14 owner. |
+| Blocking condition | No implementation blocker. Deferred qualification and source-workflow integration remain with P14 and P05–P09 respectively. |
 | Qualification owner | [P14-S05-T007](../Phase_14_Verification_Testing_and_Reconciliation/P14-S05_P04_Qualification.md#p14-s05-t007) |
 
 #### 1. Objective and scope
@@ -639,9 +639,9 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 | Work type | IMPLEMENTATION |
 | Task status | DONE |
 | Active implementer/owner | Codex |
-| Branch/worktree/change context | codex/p04-inventory-core; isolated p04-inventory-core/ERP checkout |
-| Execution/evidence | 2026-12-10: implementation complete; contracts/API typecheck PASS. Existing manifest and primitives reused. No stock posting or suite run; qualification remains with the linked P14 owner. |
-| Blocking condition | No implementation blocker; qualification remains pending in P14. |
+| Branch/worktree/change context | codex/p04-inventory-core; isolated p04-inventory-core/ERP checkout; backend slice 52577a0 and completion slice |
+| Execution/evidence | 2026-12-10: implementation complete. Workspace typecheck, production build and changed-source lint PASS; final runner classification API typecheck/build/lint PASS. No database apply, opening/stock execution, suite, browser or evidence run; qualification remains with the linked P14 owner. |
+| Blocking condition | No implementation blocker. Deferred qualification and source-workflow integration remain with P14 and P05–P09 respectively. |
 | Qualification owner | [P14-S05-T008](../Phase_14_Verification_Testing_and_Reconciliation/P14-S05_P04_Qualification.md#p14-s05-t008) |
 
 #### 1. Objective and scope
@@ -739,9 +739,9 @@ This legacy anchor preserves links and history. It is excluded from implementati
 | Work type | IMPLEMENTATION |
 | Task status | DONE |
 | Active implementer/owner | Codex |
-| Branch/worktree/change context | codex/p04-inventory-core; isolated p04-inventory-core/ERP checkout |
-| Execution/evidence | 2026-12-10: implementation complete; contracts/API typecheck PASS. Existing manifest and primitives reused. No stock posting or suite run; qualification remains with the linked P14 owner. |
-| Blocking condition | No implementation blocker; qualification remains pending in P14. |
+| Branch/worktree/change context | codex/p04-inventory-core; isolated p04-inventory-core/ERP checkout; backend slice 52577a0 and completion slice |
+| Execution/evidence | 2026-12-10: implementation complete. Workspace typecheck, production build and changed-source lint PASS; final runner classification API typecheck/build/lint PASS. No database apply, opening/stock execution, suite, browser or evidence run; qualification remains with the linked P14 owner. |
+| Blocking condition | No implementation blocker. Deferred qualification and source-workflow integration remain with P14 and P05–P09 respectively. |
 | Qualification owner | [P14-S05-T010](../Phase_14_Verification_Testing_and_Reconciliation/P14-S05_P04_Qualification.md#p14-s05-t010) |
 
 #### 1. Objective and scope
@@ -825,9 +825,9 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 | Work type | IMPLEMENTATION |
 | Task status | DONE |
 | Active implementer/owner | Codex |
-| Branch/worktree/change context | codex/p04-inventory-core; isolated p04-inventory-core/ERP checkout |
-| Execution/evidence | 2026-12-10: implementation complete; contracts/API typecheck PASS. Existing manifest and primitives reused. No stock posting or suite run; qualification remains with the linked P14 owner. |
-| Blocking condition | No implementation blocker; qualification remains pending in P14. |
+| Branch/worktree/change context | codex/p04-inventory-core; isolated p04-inventory-core/ERP checkout; backend slice 52577a0 and completion slice |
+| Execution/evidence | 2026-12-10: implementation complete. Workspace typecheck, production build and changed-source lint PASS; final runner classification API typecheck/build/lint PASS. No database apply, opening/stock execution, suite, browser or evidence run; qualification remains with the linked P14 owner. |
+| Blocking condition | No implementation blocker. Deferred qualification and source-workflow integration remain with P14 and P05–P09 respectively. |
 | Qualification owner | [P14-S05-T011](../Phase_14_Verification_Testing_and_Reconciliation/P14-S05_P04_Qualification.md#p14-s05-t011) |
 
 #### 1. Objective and scope
@@ -907,16 +907,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 **Build actual inventory, movement list and movement-detail screens**
 
-- [ ] P04-S01-T012 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P04-S01-T012 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Codex |
+| Branch/worktree/change context | codex/p04-inventory-core; isolated p04-inventory-core/ERP checkout; backend slice 52577a0 and completion slice |
+| Execution/evidence | 2026-12-10: implementation complete. Workspace typecheck, production build and changed-source lint PASS; final runner classification API typecheck/build/lint PASS. No database apply, opening/stock execution, suite, browser or evidence run; qualification remains with the linked P14 owner. |
+| Blocking condition | No implementation blocker. Deferred qualification and source-workflow integration remain with P14 and P05–P09 respectively. |
 | Qualification owner | [P14-S05-T012](../Phase_14_Verification_Testing_and_Reconciliation/P14-S05_P04_Qualification.md#p14-s05-t012) |
 
 #### 1. Objective and scope

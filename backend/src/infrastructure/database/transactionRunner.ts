@@ -6,6 +6,7 @@ import {
   MongoNetworkError,
   MongoOperationTimeoutError,
   MongoServerSelectionError,
+  MongoServerError,
   MongoWriteConcernError,
   type ClientSession,
   type MongoClient,
@@ -52,14 +53,17 @@ export async function drainCoreTransactions(client: MongoClient): Promise<void> 
 }
 
 function retryBody(error: unknown): boolean {
-  return error instanceof CoreRetryableConflict || (error instanceof MongoError && error.hasErrorLabel('TransientTransactionError'));
+  return (
+    error instanceof CoreRetryableConflict ||
+    (error instanceof MongoError && error.hasErrorLabel('TransientTransactionError'))
+  );
 }
 
 function ambiguousCommit(error: unknown): boolean {
   // The locked driver labels ambiguous commit and transport responses. An
   // unexpected exception after dispatch cannot establish a definite abort.
   return (
-    !(error instanceof MongoError) ||
+    !(error instanceof MongoServerError) ||
     error.hasErrorLabel('UnknownTransactionCommitResult') ||
     error instanceof MongoNetworkError ||
     error instanceof MongoOperationTimeoutError ||
@@ -89,7 +93,10 @@ export async function runCoreTransaction<T>(
   const start = options.admittedAt ?? performance.now();
   const readsOnly = options.kind === 'read';
   const budget = CORE_TRANSACTION_BUDGETS;
-  const responseDeadline = Math.min(options.deadlineAt ?? Infinity, start + (readsOnly ? options.readBudgetMs ?? budget.readBudgetMs : budget.responseMs));
+  const responseDeadline = Math.min(
+    options.deadlineAt ?? Infinity,
+    start + (readsOnly ? (options.readBudgetMs ?? budget.readBudgetMs) : budget.responseMs),
+  );
   const bodyDeadline = readsOnly ? responseDeadline : start + budget.bodyMs;
   const commitReserve = readsOnly ? 0 : budget.minCommitRemainingMs;
   let attempts = 0;

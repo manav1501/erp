@@ -72,26 +72,30 @@ function sendProblem(
 
 export const handleApiError: ErrorRequestHandler = (error: unknown, req, res, next) => {
   if (res.headersSent) return next(error);
-  if (error instanceof ApiProblem) return writeProblem(res, error, req.method);
+  const method =
+    req.method === 'POST' && req.originalUrl.split('?')[0] === '/api/v1/operations/lookup'
+      ? 'GET'
+      : req.method;
+  if (error instanceof ApiProblem) return writeProblem(res, error, method);
   const parserError = error as { type?: string };
   if (parserError.type === 'entity.too.large') {
     return writeProblem(
       res,
       new ApiProblem(413, 'REQUEST_TOO_LARGE', 'The request body is too large.'),
-      req.method,
+      method,
     );
   }
   if (parserError.type === 'entity.parse.failed') {
     return writeProblem(
       res,
       new ApiProblem(400, 'MALFORMED_JSON', 'The request body is malformed.'),
-      req.method,
+      method,
     );
   }
   return writeProblem(
     res,
     new ApiProblem(503, 'SERVICE_UNAVAILABLE', 'The service is temporarily unavailable.'),
-    req.method,
+    method,
   );
 };
 
@@ -141,17 +145,27 @@ export function success<T extends z.ZodType>(
 }
 
 /** Finite K response adapter for the later domain-owned action handlers. */
-export function postingSuccess(res: Response, value: z.input<typeof AcceptedOperationSchema>, replayed: boolean): void {
+export function postingSuccess(
+  res: Response,
+  value: z.input<typeof AcceptedOperationSchema>,
+  replayed: boolean,
+): void {
   const data = AcceptedOperationSchema.parse(value);
   const createdId = data.result.receiptId ?? data.result.shipmentId;
-  if (createdId) res.set('Location', `/api/v1/${data.result.receiptId ? 'receipts' : 'shipments'}/${createdId}`);
+  if (createdId)
+    res.set('Location', `/api/v1/${data.result.receiptId ? 'receipts' : 'shipments'}/${createdId}`);
   res.set('Idempotency-Replayed', String(replayed));
-  sendEnvelope(res, createdId && !replayed ? 201 : 200, detailEnvelope(res, AcceptedOperationSchema, data, { replayed }));
+  sendEnvelope(
+    res,
+    createdId && !replayed ? 201 : 200,
+    detailEnvelope(res, AcceptedOperationSchema, data, { replayed }),
+  );
 }
 
 export function operationKey(req: Request): string {
   const parsed = KeySchema.safeParse(req.headers['idempotency-key']);
-  if (!parsed.success) throw new ApiProblem(422, 'INPUT_INVALID', 'Provide one canonical operation key.');
+  if (!parsed.success)
+    throw new ApiProblem(422, 'INPUT_INVALID', 'Provide one canonical operation key.');
   return parsed.data;
 }
 
@@ -204,7 +218,11 @@ type ListOptions<S extends z.ZodType> = SuccessOptions & {
   summary?: { schema: S; value: z.input<S> };
 };
 
-export function listSuccess<T extends z.ZodType, Q extends z.ZodType, S extends z.ZodType = z.ZodNull>(
+export function listSuccess<
+  T extends z.ZodType,
+  Q extends z.ZodType,
+  S extends z.ZodType = z.ZodNull,
+>(
   res: Response,
   rowSchema: T,
   appliedSchema: Q,
