@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { ProductLabelSchema } from './common/master.js';
 import { CurrencySchema, CountryCodeSchema } from './common/currency.js';
 import { ObservationSchema } from './common/pagination.js';
 import { ProblemDetailsSchema } from './common/errors.js';
@@ -175,6 +176,21 @@ const blockerGroups = z
 export const AccessProblemSchema = ProblemDetailsSchema.extend({
   context: z
     .discriminatedUnion('kind', [
+      z.strictObject({
+        kind: z.literal('shortages'),
+        lines: z
+          .array(
+            z.strictObject({
+              lineId: IdSchema,
+              product: ProductLabelSchema,
+              requested: QtySchema,
+              available: QtySchema,
+              shortage: QtySchema,
+            }),
+          )
+          .min(1)
+          .max(100),
+      }),
       z.strictObject({
         kind: z.literal('receipt'),
         purchaseOrderId: IdSchema,

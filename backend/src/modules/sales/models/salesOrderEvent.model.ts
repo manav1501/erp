@@ -49,7 +49,7 @@ const SalesOrderEventSchema = new Schema(
   { ...stockroomSchemaOptions, collection: 'sales_order_events' },
 );
 
-applyModelDefinition(EventAllocationSchema, salesEventDefinition);
+applyModelDefinition(SalesOrderEventSchema, salesEventDefinition);
 
 export type SalesOrderEventDocument = { _id: Schema.Types.ObjectId };
 

@@ -4,93 +4,93 @@
 
 Completion scope: **implementation and buildability; qualification is separate in P14**.
 
-- [ ] P06 NOT STARTED
+- [x] P06 DONE
 
 ## P06-S01
 
-- [ ] P06-S01 NOT STARTED
+- [x] P06-S01 DONE
 
 ### P06-S01-T001
 
-- [ ] [Verify actual producer readiness and owned sales execution context](../Phase_06_Sales_Orders_and_Reservations/P06-S01_Sales_Order_Drafts_and_Confirmation.md#p06-s01-t001) — NOT STARTED
+- [x] [Verify actual producer readiness and owned sales execution context](../Phase_06_Sales_Orders_and_Reservations/P06-S01_Sales_Order_Drafts_and_Confirmation.md#p06-s01-t001) — DONE
   - Qualification: [P14-S07-T001](../Phase_14_Verification_Testing_and_Reconciliation/P14-S07_P06_Qualification.md#p14-s07-t001) (does not block implementation DONE)
 
 ### P06-S01-T002
 
-- [ ] [Implement exact SO, Draft event and confirmation-entry contracts](../Phase_06_Sales_Orders_and_Reservations/P06-S01_Sales_Order_Drafts_and_Confirmation.md#p06-s01-t002) — NOT STARTED
+- [x] [Implement exact SO, Draft event and confirmation-entry contracts](../Phase_06_Sales_Orders_and_Reservations/P06-S01_Sales_Order_Drafts_and_Confirmation.md#p06-s01-t002) — DONE
   - Qualification: [P14-S07-T002](../Phase_14_Verification_Testing_and_Reconciliation/P14-S07_P06_Qualification.md#p14-s07-t002) (does not block implementation DONE)
 
 ### P06-S01-T003
 
-- [ ] [Implement atomic valid SO Draft creation with material source event](../Phase_06_Sales_Orders_and_Reservations/P06-S01_Sales_Order_Drafts_and_Confirmation.md#p06-s01-t003) — NOT STARTED
+- [x] [Implement atomic valid SO Draft creation with material source event](../Phase_06_Sales_Orders_and_Reservations/P06-S01_Sales_Order_Drafts_and_Confirmation.md#p06-s01-t003) — DONE
   - Qualification: [P14-S07-T003](../Phase_14_Verification_Testing_and_Reconciliation/P14-S07_P06_Qualification.md#p14-s07-t003) (does not block implementation DONE)
 
 ### P06-S01-T004
 
-- [ ] [Implement complete Draft replacement, retained snapshots and no-op events](../Phase_06_Sales_Orders_and_Reservations/P06-S01_Sales_Order_Drafts_and_Confirmation.md#p06-s01-t004) — NOT STARTED
+- [x] [Implement complete Draft replacement, retained snapshots and no-op events](../Phase_06_Sales_Orders_and_Reservations/P06-S01_Sales_Order_Drafts_and_Confirmation.md#p06-s01-t004) — DONE
   - Qualification: [P14-S07-T004](../Phase_14_Verification_Testing_and_Reconciliation/P14-S07_P06_Qualification.md#p14-s07-t004) (does not block implementation DONE)
 
 ### P06-S01-T005
 
-- [ ] [Implement scoped SO lists, recorded detail, finite timeline and public source readers](../Phase_06_Sales_Orders_and_Reservations/P06-S01_Sales_Order_Drafts_and_Confirmation.md#p06-s01-t005) — NOT STARTED
+- [x] [Implement scoped SO lists, recorded detail, finite timeline and public source readers](../Phase_06_Sales_Orders_and_Reservations/P06-S01_Sales_Order_Drafts_and_Confirmation.md#p06-s01-t005) — DONE
   - Qualification: [P14-S07-T005](../Phase_14_Verification_Testing_and_Reconciliation/P14-S07_P06_Qualification.md#p14-s07-t005) (does not block implementation DONE)
 
 ### P06-S01-T007
 
-- [ ] [Deliver actual sales list, recorded detail and finite Draft timeline UI](../Phase_06_Sales_Orders_and_Reservations/P06-S01_Sales_Order_Drafts_and_Confirmation.md#p06-s01-t007) — NOT STARTED
+- [x] [Deliver actual sales list, recorded detail and finite Draft timeline UI](../Phase_06_Sales_Orders_and_Reservations/P06-S01_Sales_Order_Drafts_and_Confirmation.md#p06-s01-t007) — DONE
   - Qualification: [P14-S07-T007](../Phase_14_Verification_Testing_and_Reconciliation/P14-S07_P06_Qualification.md#p14-s07-t007) (does not block implementation DONE)
 
 ### P06-S01-T008
 
-- [ ] [Deliver complete create/edit forms with deliberate customer and shipping snapshots](../Phase_06_Sales_Orders_and_Reservations/P06-S01_Sales_Order_Drafts_and_Confirmation.md#p06-s01-t008) — NOT STARTED
+- [x] [Deliver complete create/edit forms with deliberate customer and shipping snapshots](../Phase_06_Sales_Orders_and_Reservations/P06-S01_Sales_Order_Drafts_and_Confirmation.md#p06-s01-t008) — DONE
   - Qualification: [P14-S07-T008](../Phase_14_Verification_Testing_and_Reconciliation/P14-S07_P06_Qualification.md#p14-s07-t008) (does not block implementation DONE)
 
 ### P06-S01-T009
 
-- [ ] [Deliver saved-source confirmation entry and exact reviewed-plan integration contract](../Phase_06_Sales_Orders_and_Reservations/P06-S01_Sales_Order_Drafts_and_Confirmation.md#p06-s01-t009) — NOT STARTED
+- [x] [Deliver saved-source confirmation entry and exact reviewed-plan integration contract](../Phase_06_Sales_Orders_and_Reservations/P06-S01_Sales_Order_Drafts_and_Confirmation.md#p06-s01-t009) — DONE
   - Qualification: [P14-S07-T009](../Phase_14_Verification_Testing_and_Reconciliation/P14-S07_P06_Qualification.md#p14-s07-t009) (does not block implementation DONE)
 
 ## P06-S02
 
-- [ ] P06-S02 NOT STARTED
+- [x] P06-S02 DONE
 
 ### P06-S02-T001
 
-- [ ] [Verify actual S01 source and safe stock/coordinator readiness](../Phase_06_Sales_Orders_and_Reservations/P06-S02_Bin_Reservations_Shortages_and_Cancellation.md#p06-s02-t001) — NOT STARTED
+- [x] [Verify actual S01 source and safe stock/coordinator readiness](../Phase_06_Sales_Orders_and_Reservations/P06-S02_Bin_Reservations_Shortages_and_Cancellation.md#p06-s02-t001) — DONE
   - Qualification: [P14-S07-T014](../Phase_14_Verification_Testing_and_Reconciliation/P14-S07_P06_Qualification.md#p14-s07-t014) (does not block implementation DONE)
 
 ### P06-S02-T002
 
-- [ ] [Complete exact allocation, reservation, confirm/cancel and event contracts](../Phase_06_Sales_Orders_and_Reservations/P06-S02_Bin_Reservations_Shortages_and_Cancellation.md#p06-s02-t002) — NOT STARTED
+- [x] [Complete exact allocation, reservation, confirm/cancel and event contracts](../Phase_06_Sales_Orders_and_Reservations/P06-S02_Bin_Reservations_Shortages_and_Cancellation.md#p06-s02-t002) — DONE
   - Qualification: [P14-S07-T015](../Phase_14_Verification_Testing_and_Reconciliation/P14-S07_P06_Qualification.md#p14-s07-t015) (does not block implementation DONE)
 
 ### P06-S02-T003
 
-- [ ] [Implement complete candidate discovery and real read-only greedy preview](../Phase_06_Sales_Orders_and_Reservations/P06-S02_Bin_Reservations_Shortages_and_Cancellation.md#p06-s02-t003) — NOT STARTED
+- [x] [Implement complete candidate discovery and real read-only greedy preview](../Phase_06_Sales_Orders_and_Reservations/P06-S02_Bin_Reservations_Shortages_and_Cancellation.md#p06-s02-t003) — DONE
   - Qualification: [P14-S07-T016](../Phase_14_Verification_Testing_and_Reconciliation/P14-S07_P06_Qualification.md#p14-s07-t016) (does not block implementation DONE)
 
 ### P06-S02-T004
 
-- [ ] [Implement complete atomic reviewed confirmation and active own reservations](../Phase_06_Sales_Orders_and_Reservations/P06-S02_Bin_Reservations_Shortages_and_Cancellation.md#p06-s02-t004) — NOT STARTED
+- [x] [Implement complete atomic reviewed confirmation and active own reservations](../Phase_06_Sales_Orders_and_Reservations/P06-S02_Bin_Reservations_Shortages_and_Cancellation.md#p06-s02-t004) — DONE
   - Qualification: [P14-S07-T017](../Phase_14_Verification_Testing_and_Reconciliation/P14-S07_P06_Qualification.md#p14-s07-t017) (does not block implementation DONE)
 
 ### P06-S02-T005
 
-- [ ] [Implement Draft/Confirmed whole cancellation and exact own release](../Phase_06_Sales_Orders_and_Reservations/P06-S02_Bin_Reservations_Shortages_and_Cancellation.md#p06-s02-t005) — NOT STARTED
+- [x] [Implement Draft/Confirmed whole cancellation and exact own release](../Phase_06_Sales_Orders_and_Reservations/P06-S02_Bin_Reservations_Shortages_and_Cancellation.md#p06-s02-t005) — DONE
   - Qualification: [P14-S07-T018](../Phase_14_Verification_Testing_and_Reconciliation/P14-S07_P06_Qualification.md#p14-s07-t018) (does not block implementation DONE)
 
 ### P06-S02-T006
 
-- [ ] [Integrate populated commitments, timeline, lookup and no-repair reconciliation](../Phase_06_Sales_Orders_and_Reservations/P06-S02_Bin_Reservations_Shortages_and_Cancellation.md#p06-s02-t006) — NOT STARTED
+- [x] [Integrate populated commitments, timeline, lookup and no-repair reconciliation](../Phase_06_Sales_Orders_and_Reservations/P06-S02_Bin_Reservations_Shortages_and_Cancellation.md#p06-s02-t006) — DONE
   - Qualification: [P14-S07-T019](../Phase_14_Verification_Testing_and_Reconciliation/P14-S07_P06_Qualification.md#p14-s07-t019) (does not block implementation DONE)
 
 ### P06-S02-T008
 
-- [ ] [Wire actual full server confirmation review before dispatch](../Phase_06_Sales_Orders_and_Reservations/P06-S02_Bin_Reservations_Shortages_and_Cancellation.md#p06-s02-t008) — NOT STARTED
+- [x] [Wire actual full server confirmation review before dispatch](../Phase_06_Sales_Orders_and_Reservations/P06-S02_Bin_Reservations_Shortages_and_Cancellation.md#p06-s02-t008) — DONE
   - Qualification: [P14-S07-T021](../Phase_14_Verification_Testing_and_Reconciliation/P14-S07_P06_Qualification.md#p14-s07-t021) (does not block implementation DONE)
 
 ### P06-S02-T009
 
-- [ ] [Deliver actual Draft/Confirmed cancellation review and guarded P07 return interface](../Phase_06_Sales_Orders_and_Reservations/P06-S02_Bin_Reservations_Shortages_and_Cancellation.md#p06-s02-t009) — NOT STARTED
+- [x] [Deliver actual Draft/Confirmed cancellation review and guarded P07 return interface](../Phase_06_Sales_Orders_and_Reservations/P06-S02_Bin_Reservations_Shortages_and_Cancellation.md#p06-s02-t009) — DONE
   - Qualification: [P14-S07-T022](../Phase_14_Verification_Testing_and_Reconciliation/P14-S07_P06_Qualification.md#p14-s07-t022) (does not block implementation DONE)
 
