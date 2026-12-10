@@ -1,6 +1,6 @@
 # P04 - Inventory Core and Stock Integrity
 
-> Implementation status: NOT STARTED
+> Implementation status: IN PROGRESS
 > Completion scope: IMPLEMENTATION
 > Updated: 2026-12-09 (Asia/Calcutta)
 
@@ -20,8 +20,8 @@ Inspect actual upstream implementation and consumed interfaces before selecting 
 
 | Sprint | Active implementation tasks | Implementation status |
 | --- | --- | --- |
-| [P04-S01](P04-S01_Balances_Movements_and_Opening_Stock.md) | 11 | NOT STARTED |
-| [P04-S02](P04-S02_Atomic_Posting_Idempotency_and_Concurrency.md) | 10 | NOT STARTED |
+| [P04-S01](P04-S01_Balances_Movements_and_Opening_Stock.md) | 11 | IN PROGRESS |
+| [P04-S02](P04-S02_Atomic_Posting_Idempotency_and_Concurrency.md) | 10 | IN PROGRESS |
 
 ## 9. Phase implementation completion
 

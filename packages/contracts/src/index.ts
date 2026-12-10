@@ -11,3 +11,5 @@ export * from './contacts.js';
 export * from './locations.js';
 export * from './inventory.js';
 export * from './orders.js';
+
+export * from './operations.js';

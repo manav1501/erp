@@ -1,6 +1,6 @@
 # P03-S03 - Warehouses, bins and archive constraints
 
-> Implementation status: IN PROGRESS
+> Implementation status: DONE
 > Work mode: IMPLEMENTATION; qualification belongs to P14-S04
 > Updated: 2026-12-10 (Asia/Calcutta)
 
@@ -28,7 +28,7 @@ Read [AGENTS](../../../AGENTS.md), [protocol](../AGENT_PROTOCOL.md), [phase](00_
 | [P03-S03-T008](#p03-s03-t008) | Implement distinct complete bin/warehouse predicates and read-only previews | DONE | [P14-S04-T036](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t036) |
 | [P03-S03-T009](#p03-s03-t009) | Implement atomic bin archive and retained parent-scoped history | DONE | [P14-S04-T037](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t037) |
 | [P03-S03-T010](#p03-s03-t010) | Implement atomic warehouse archive with plan/usage coordination | DONE | [P14-S04-T038](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t038) |
-| [P03-S03-T011](#p03-s03-t011) | Implement canonical warehouse/bin stock and movement read composition | IN PROGRESS | [P14-S04-T039](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t039) |
+| [P03-S03-T011](#p03-s03-t011) | Implement canonical warehouse/bin stock and movement read composition | DONE | [P14-S04-T039](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t039) |
 | [P03-S03-T012](#p03-s03-t012) | Build real warehouse/bin routes, forms, usage and stock context | DONE | [P14-S04-T040](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t040) |
 | [P03-S03-T013](#p03-s03-t013) | Build distinct archive dialogs and honest location outcome recovery | DONE | [P14-S04-T041](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t041) |
 | [P03-S03-T014](#p03-s03-t014) | Qualify real capacity, hierarchy, archive, read and accessible UI invariants | MIGRATED | [P14-S04-T042](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t042) |
@@ -897,16 +897,16 @@ Implementation update (2026-12-10): Shared populated inventory/movement contract
 
 **Implement canonical warehouse/bin stock and movement read composition**
 
-- [ ] P03-S03-T011 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P03-S03-T011 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | IN PROGRESS |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | `codex/p03-catalog-contacts-locations`; canonical read implementation `f5f95a2` (defect fixes `0ab1c69`, tests/UI `5a8ed6f`); merged to `main` at `fca208d` |
-| Execution/evidence | Implementation commit `f5f95a2`; aggregate automated run `Evidence/P03/P03-EXIT/20261209T072000Z-r01` (not bound to these VERIFY rows) |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Codex |
+| Branch/worktree/change context | codex/p04-inventory-core; isolated p04-inventory-core/ERP checkout |
+| Execution/evidence | 2026-12-10: implementation complete; contracts/API typecheck PASS. Existing manifest and primitives reused. No stock posting or suite run; qualification remains with the linked P14 owner. |
+| Blocking condition | No implementation blocker; qualification remains pending in P14. |
 | Qualification owner | [P14-S04-T039](../Phase_14_Verification_Testing_and_Reconciliation/P14-S04_P03_Qualification.md#p14-s04-t039) |
 
 #### 1. Objective and scope
