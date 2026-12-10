@@ -156,6 +156,9 @@ export function MovementDetailPage() {
               <dt>Source</dt>
               <dd>
                 {movement.source.reference} ({movement.source.type})
+                {movement.source.type === 'shipment' && (
+                  <Link to={`/app/shipments/${movement.source.id}`}>Recorded shipment</Link>
+                )}
                 {movement.source.type === 'receipt' && (
                   <>
                     {' '}

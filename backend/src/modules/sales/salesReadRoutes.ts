@@ -11,6 +11,7 @@ import {
   SalesEventQuerySchema,
   SalesEventAppliedQuerySchema,
   ConfirmationPreviewSchema,
+  PickListSchema,
 } from '@stockroom/contracts';
 import type { Router, RequestHandler } from 'express';
 import { ObjectId } from 'mongodb';
@@ -34,6 +35,7 @@ import { privatePostingAuthority, observePosting } from '../inventory/postingAut
 import { freezePosting } from '../inventory/postingIntent.js';
 import { salesAllocation } from './salesAllocation.js';
 import { postSalesAction } from './salesPostingService.js';
+import { readPickList } from './fulfillmentReads.js';
 import { mountShipmentHistoryRoutes } from './shipmentHistoryRoutes.js';
 const salesId = (raw: unknown) => {
   const p = IdSchema.safeParse(raw);
@@ -140,9 +142,20 @@ export function mountSalesReadRoutes(
     success(res, ConfirmationPreviewSchema, result);
   };
   methods(router, '/sales-orders/:id/confirmation-preview', { GET: preview, HEAD: preview });
+  const pickList: RequestHandler = async (req, res) => {
+    await access.privateRequest(req, res);
+    success(
+      res,
+      PickListSchema,
+      await readPickList(privatePostingAuthority(deps, req), salesId(req.params.id)),
+    );
+  };
+  methods(router, '/sales-orders/:id/pick-list', { GET: pickList, HEAD: pickList });
   for (const [suffix, action] of [
     ['confirm', 'sales.confirm'],
     ['cancel', 'sales.cancel'],
+    ['pick', 'sales.pick'],
+    ['shipments', 'sales.ship'],
   ] as const)
     methods(
       router,

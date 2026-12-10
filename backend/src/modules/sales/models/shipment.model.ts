@@ -60,7 +60,7 @@ ShipmentSchema.index(
   { unique: true, name: 'uq_shipments_order' },
 );
 
-applyModelDefinition(ShippedAllocationSchema, shipmentDefinition);
+applyModelDefinition(ShipmentSchema, shipmentDefinition);
 
 export type ShipmentDocument = { _id: Schema.Types.ObjectId };
 

@@ -1,8 +1,8 @@
 # P07-S02 - Shipment posting, tracking and history
 
-> Implementation status: NOT STARTED
+> Implementation status: DONE
 > Work mode: IMPLEMENTATION; qualification belongs to P14-S08
-> Updated: 2026-12-09 (Asia/Calcutta)
+> Updated: 2026-12-10 (Asia/Calcutta)
 
 ## 1. Sprint objective, outcomes and scope
 
@@ -18,12 +18,12 @@ Read [AGENTS](../../../AGENTS.md), [protocol](../AGENT_PROTOCOL.md), [phase](00_
 
 | Task | Implementation outcome | Status / kind | P14 qualification owner |
 | --- | --- | --- | --- |
-| [P07-S02-T001](#p07-s02-t001) | Establish actual Picked-source and posting-platform readiness | NOT STARTED | [P14-S08-T016](../Phase_14_Verification_Testing_and_Reconciliation/P14-S08_P07_Qualification.md#p14-s08-t016) |
-| [P07-S02-T002](#p07-s02-t002) | Integrate exact shipment, tracking and history contracts | NOT STARTED | [P14-S08-T017](../Phase_14_Verification_Testing_and_Reconciliation/P14-S08_P07_Qualification.md#p14-s08-t017) |
-| [P07-S02-T003](#p07-s02-t003) | Implement atomic full own-reservation shipment posting | NOT STARTED | [P14-S08-T018](../Phase_14_Verification_Testing_and_Reconciliation/P14-S08_P07_Qualification.md#p14-s08-t018) |
-| [P07-S02-T004](#p07-s02-t004) | Deliver immutable shipment history and linked record screens | NOT STARTED | [P14-S08-T019](../Phase_14_Verification_Testing_and_Reconciliation/P14-S08_P07_Qualification.md#p14-s08-t019) |
-| [P07-S02-T005](#p07-s02-t005) | Deliver full shipment review, tracking and safe dispatch consumer | NOT STARTED | [P14-S08-T020](../Phase_14_Verification_Testing_and_Reconciliation/P14-S08_P07_Qualification.md#p14-s08-t020) |
-| [P07-S02-T006](#p07-s02-t006) | Integrate consumed commitments and historical source consumers | NOT STARTED | [P14-S08-T021](../Phase_14_Verification_Testing_and_Reconciliation/P14-S08_P07_Qualification.md#p14-s08-t021) |
+| [P07-S02-T001](#p07-s02-t001) | Establish actual Picked-source and posting-platform readiness | DONE | [P14-S08-T016](../Phase_14_Verification_Testing_and_Reconciliation/P14-S08_P07_Qualification.md#p14-s08-t016) |
+| [P07-S02-T002](#p07-s02-t002) | Integrate exact shipment, tracking and history contracts | DONE | [P14-S08-T017](../Phase_14_Verification_Testing_and_Reconciliation/P14-S08_P07_Qualification.md#p14-s08-t017) |
+| [P07-S02-T003](#p07-s02-t003) | Implement atomic full own-reservation shipment posting | DONE | [P14-S08-T018](../Phase_14_Verification_Testing_and_Reconciliation/P14-S08_P07_Qualification.md#p14-s08-t018) |
+| [P07-S02-T004](#p07-s02-t004) | Deliver immutable shipment history and linked record screens | DONE | [P14-S08-T019](../Phase_14_Verification_Testing_and_Reconciliation/P14-S08_P07_Qualification.md#p14-s08-t019) |
+| [P07-S02-T005](#p07-s02-t005) | Deliver full shipment review, tracking and safe dispatch consumer | DONE | [P14-S08-T020](../Phase_14_Verification_Testing_and_Reconciliation/P14-S08_P07_Qualification.md#p14-s08-t020) |
+| [P07-S02-T006](#p07-s02-t006) | Integrate consumed commitments and historical source consumers | DONE | [P14-S08-T021](../Phase_14_Verification_Testing_and_Reconciliation/P14-S08_P07_Qualification.md#p14-s08-t021) |
 | [P07-S02-T007](#p07-s02-t007) | Prove atomic shipment faults and terminal race outcomes | MIGRATED | [P14-S08-T022](../Phase_14_Verification_Testing_and_Reconciliation/P14-S08_P07_Qualification.md#p14-s08-t022) |
 | [P07-S02-T008](#p07-s02-t008) | Qualify shipment accepted identity and uncertain-outcome recovery | MIGRATED | [P14-S08-T023](../Phase_14_Verification_Testing_and_Reconciliation/P14-S08_P07_Qualification.md#p14-s08-t023) |
 | [P07-S02-T009](#p07-s02-t009) | Qualify shipment scope, current eligibility and historical access | MIGRATED | [P14-S08-T024](../Phase_14_Verification_Testing_and_Reconciliation/P14-S08_P07_Qualification.md#p14-s08-t024) |
@@ -39,16 +39,16 @@ Read [AGENTS](../../../AGENTS.md), [protocol](../AGENT_PROTOCOL.md), [phase](00_
 
 **Establish actual Picked-source and posting-platform readiness**
 
-- [ ] P07-S02-T001 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P07-S02-T001 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Codex |
+| Branch/worktree/change context | codex/p07-picking-shipments; isolated attached worktree |
+| Execution/evidence | Complete strict fulfillment contracts and shared sales posting owners with same-session commitment validation, scoped reads and immutable effects. Workspace typecheck, production build and targeted lint PASS; runtime qualification remains P14-S08. |
+| Blocking condition | No implementation blocker; qualification remains P14-S08 |
 | Qualification owner | [P14-S08-T016](../Phase_14_Verification_Testing_and_Reconciliation/P14-S08_P07_Qualification.md#p14-s08-t016) |
 
 #### 1. Objective and scope
@@ -117,16 +117,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 **Integrate exact shipment, tracking and history contracts**
 
-- [ ] P07-S02-T002 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P07-S02-T002 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Codex |
+| Branch/worktree/change context | codex/p07-picking-shipments; isolated attached worktree |
+| Execution/evidence | Complete strict fulfillment contracts and shared sales posting owners with same-session commitment validation, scoped reads and immutable effects. Workspace typecheck, production build and targeted lint PASS; runtime qualification remains P14-S08. |
+| Blocking condition | No implementation blocker; qualification remains P14-S08 |
 | Qualification owner | [P14-S08-T017](../Phase_14_Verification_Testing_and_Reconciliation/P14-S08_P07_Qualification.md#p14-s08-t017) |
 
 #### 1. Objective and scope
@@ -198,16 +198,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 **Implement atomic full own-reservation shipment posting**
 
-- [ ] P07-S02-T003 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P07-S02-T003 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Codex |
+| Branch/worktree/change context | codex/p07-picking-shipments; isolated attached worktree |
+| Execution/evidence | Complete strict fulfillment contracts and shared sales posting owners with same-session commitment validation, scoped reads and immutable effects. Workspace typecheck, production build and targeted lint PASS; runtime qualification remains P14-S08. |
+| Blocking condition | No implementation blocker; qualification remains P14-S08 |
 | Qualification owner | [P14-S08-T018](../Phase_14_Verification_Testing_and_Reconciliation/P14-S08_P07_Qualification.md#p14-s08-t018) |
 
 #### 1. Objective and scope
@@ -283,16 +283,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 **Deliver immutable shipment history and linked record screens**
 
-- [ ] P07-S02-T004 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P07-S02-T004 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Codex |
+| Branch/worktree/change context | codex/p07-picking-shipments; isolated attached worktree |
+| Execution/evidence | Immutable posted history and shipment detail show recorded commercial/destination/tracking facts, scoped source/context/movement links and stale/error states. Workspace typecheck, production build and targeted lint PASS; qualification/evidence remain P14-S08. |
+| Blocking condition | No implementation blocker; qualification remains P14-S08 |
 | Qualification owner | [P14-S08-T019](../Phase_14_Verification_Testing_and_Reconciliation/P14-S08_P07_Qualification.md#p14-s08-t019) |
 
 #### 1. Objective and scope
@@ -363,16 +363,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 **Deliver full shipment review, tracking and safe dispatch consumer**
 
-- [ ] P07-S02-T005 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P07-S02-T005 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Codex |
+| Branch/worktree/change context | codex/p07-picking-shipments; isolated attached worktree |
+| Execution/evidence | Full shipment review keeps tracking/checklists private in memory, freezes submitted intent, retains unresolved outcomes and settles late acceptance before another dispatch. Workspace typecheck, production build and targeted lint PASS; qualification/evidence remain P14-S08. |
+| Blocking condition | No implementation blocker; qualification remains P14-S08 |
 | Qualification owner | [P14-S08-T020](../Phase_14_Verification_Testing_and_Reconciliation/P14-S08_P07_Qualification.md#p14-s08-t020) |
 
 #### 1. Objective and scope
@@ -444,16 +444,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 **Integrate consumed commitments and historical source consumers**
 
-- [ ] P07-S02-T006 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P07-S02-T006 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Codex |
+| Branch/worktree/change context | codex/p07-picking-shipments; isolated attached worktree |
+| Execution/evidence | Consumed commitment history, SO shipment/preparation facts, historical pick lists, queue transitions and affected cache/context consumers are connected. Workspace typecheck, production build and targeted lint PASS; qualification/evidence remain P14-S08. |
+| Blocking condition | No implementation blocker; qualification remains P14-S08 |
 | Qualification owner | [P14-S08-T021](../Phase_14_Verification_Testing_and_Reconciliation/P14-S08_P07_Qualification.md#p14-s08-t021) |
 
 #### 1. Objective and scope

@@ -65,9 +65,24 @@ export function SalesDetailPage() {
           <Link to={`/app/sales-orders/${row.id}/confirm`}>Review confirmation</Link>
         </p>
       )}
-      {['draft', 'confirmed'].includes(row.status) && (
+      {['draft', 'confirmed', 'picked'].includes(row.status) && (
         <Link to={`/app/sales-orders/${row.id}/cancel`}>Review whole-order cancellation</Link>
       )}
+      {row.confirmed && (
+        <Link to={`/app/sales-orders/${row.id}/pick-list`}>Recorded pick list / preparation</Link>
+      )}
+      {row.picked && (
+        <p>
+          Picked {row.picked.at} by {row.picked.actor.displayName}.
+        </p>
+      )}
+      {row.status === 'picked' && (
+        <Link to={`/app/sales-orders/${row.id}/ship`}>Review full shipment</Link>
+      )}
+      {row.shipmentId && <Link to={`/app/shipments/${row.shipmentId}`}>Recorded shipment</Link>}
+      <Link to={`/app/shipments?view=history&salesOrderId=${row.id}`}>
+        Shipment history for this order
+      </Link>
       <section className="stack">
         <h2>Recorded timeline</h2>
         {events.isPending && <p role="status">Loading timeline…</p>}

@@ -94,7 +94,7 @@ export function SalesFormPage({ mode }: { mode: 'create' | 'edit' }) {
   }));
   const draft = useMasterDraft(existing.data?.data, empty, fieldsOf);
   const fields = draft.fields;
-  const selectedAddressId=fields.customer?.mode==='select'?fields.customer.addressId:null;
+  const selectedAddressId = fields.customer?.mode === 'select' ? fields.customer.addressId : null;
   const shipping =
     fields.customer?.mode === 'select'
       ? fields.addresses.find((a) => a.addressId === selectedAddressId)

@@ -47,6 +47,11 @@ export function OperationHistoryPanel({ operationId }: { operationId: string }) 
             <>
               <h3>Opening manifest</h3>
               <p>Reason: {query.data.data.opening.reason}</p>
+              {query.data.data.accepted.result.shipmentId && (
+                <Link to={`/app/shipments/${query.data.data.accepted.result.shipmentId}`}>
+                  Recorded shipment
+                </Link>
+              )}
               <ul>
                 {query.data.data.opening.lines.map((line) => (
                   <li key={line.lineId}>

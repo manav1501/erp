@@ -17,6 +17,9 @@ import {
   POListRowSchema,
   POSchema,
   SOSchema,
+  PickListSchema,
+  ShipmentSchema,
+  FulfillmentAppliedQuerySchema,
   ConfirmationPreviewSchema,
   SalesEventSchema,
   SalesEventAppliedQuerySchema,
@@ -285,6 +288,19 @@ export function catalogApi(scope: PrivateAccess) {
         '/receipts' + queryString(params),
         PostedReceiptRowSchema,
         ReceiptHistoryAppliedQuerySchema,
+        z.null(),
+        scope,
+        signal,
+      ),
+    getPickList: (id: string, signal?: AbortSignal) =>
+      fetchCatalog(`/sales-orders/${id}/pick-list`, PickListSchema, readOptions(scope, signal)),
+    getShipment: (id: string, signal?: AbortSignal) =>
+      fetchCatalog(`/shipments/${id}`, ShipmentSchema, readOptions(scope, signal)),
+    listFulfillment: (params: URLSearchParams, signal?: AbortSignal) =>
+      fetchList(
+        '/shipments' + queryString(params),
+        SOListRowSchema,
+        FulfillmentAppliedQuerySchema,
         z.null(),
         scope,
         signal,

@@ -92,6 +92,11 @@ export function PostingOutcomes() {
                   Inspect current purchase order
                 </Link>
               )}
+              {entry.accepted?.result.shipmentId && (
+                <Link to={`/app/shipments/${entry.accepted.result.shipmentId}`}>
+                  Inspect accepted shipment
+                </Link>
+              )}
               {entry.accepted?.result.receiptId && (
                 <Link to={`/app/receipts/${entry.accepted.result.receiptId}`}>
                   Inspect accepted receipt
