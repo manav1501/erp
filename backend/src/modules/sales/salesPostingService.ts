@@ -4,10 +4,15 @@ import { ApiProblem } from '../../http/apiResponse.js';
 import { postSourceAction, type SalesPostingOwner } from '../inventory/sourcePosting.js';
 import type { PostingAttempt, PostingAuthority } from '../inventory/postingAuthority.js';
 import type { FrozenPosting } from '../inventory/postingIntent.js';
-import { reservationRecords, type StoredResult } from '../inventory/postingModels.js';
+import {
+  balanceRecords,
+  reservationRecords,
+  type StoredResult,
+} from '../inventory/postingModels.js';
 import {
   createStockReservations,
   finishOwnReservations,
+  changeStockBalance,
   stockLong,
   stockIntegrity,
 } from '../inventory/inventoryKernel.js';
@@ -71,9 +76,10 @@ async function event(
   c: PostingAttempt,
   row: SalesOrderRecord,
   f: FrozenPosting,
-  eventType: 'confirmed' | 'cancelled',
+  eventType: 'confirmed' | 'cancelled' | 'picked',
   effect: 'reserve' | 'release' | 'none',
   allocations: SOAllocation[],
+  acknowledgements: { allocationId: ObjectId; quantity: Long }[] = [],
 ) {
   const record: SalesEventRecord = {
     _id: f.identities.salesOrderEventId,
@@ -95,14 +101,14 @@ async function event(
       binId: a.bin.binId,
       quantity: a.quantity,
     })),
-    acknowledgements: [],
+    acknowledgements,
     shipmentId: null,
   };
   await salesEvents(c.db).insertOne(record, { session: c.session, timeoutMS: c.remaining() });
 }
 function result(
   row: SalesOrderRecord,
-  status: 'confirmed' | 'cancelled',
+  status: 'confirmed' | 'cancelled' | 'picked',
   f: FrozenPosting,
   allocations: SOAllocation[],
 ): StoredResult {
@@ -207,12 +213,166 @@ const confirm: SalesPostingOwner<'sales.confirm', { order: SalesOrderRecord; pla
       };
     },
   };
+function exactAcknowledgements(
+  row: SalesOrderRecord,
+  acks: readonly { allocationId: string; quantity: string }[],
+) {
+  if (
+    acks.length !== row.allocations.length ||
+    new Set(acks.map((a) => a.allocationId)).size !== acks.length ||
+    !acks.every((a) =>
+      row.allocations.some(
+        (r) =>
+          r.allocationId.toHexString() === a.allocationId &&
+          stockLong(r.quantity) === BigInt(a.quantity),
+      ),
+    )
+  )
+    throw new ApiProblem(
+      422,
+      'INPUT_INVALID',
+      'Acknowledge every original allocation with its full quantity.',
+    );
+}
+async function ownSet(c: PostingAttempt, row: SalesOrderRecord) {
+  const rows = await reservationRecords(c.db)
+    .find(
+      { workspaceId: c.workspaceId, salesOrderId: row._id, status: 'active' },
+      { session: c.session, timeoutMS: c.remaining() },
+    )
+    .limit(201)
+    .toArray();
+  if (rows.length !== row.allocations.length || !row.confirmed || !row.allocations.length)
+    stockIntegrity('The complete committed set is unavailable.');
+  for (const a of row.allocations) {
+    const r = rows.find((r) => r._id.equals(a.reservationId));
+    if (
+      !r ||
+      !r.allocationId.equals(a.allocationId) ||
+      !r.salesOrderLineId.equals(a.salesOrderLineId) ||
+      !r.productId.equals(a.productId) ||
+      !r.binId.equals(a.bin.binId) ||
+      !r.warehouseId.equals(row.warehouse.warehouseId) ||
+      !r.balanceId.equals(a.balanceId) ||
+      stockLong(r.quantity) !== stockLong(a.quantity) ||
+      !r.confirmationOperationId.equals(row.confirmed.operationId)
+    )
+      stockIntegrity('A commitment differs from its recorded allocation.');
+  }
+  return rows;
+}
+async function eligiblePick(c: PostingAttempt, row: SalesOrderRecord) {
+  const options = () => ({ session: c.session, timeoutMS: c.remaining() });
+  if (!row.shippingAddress) stockIntegrity('The confirmed shipping snapshot is missing.');
+  for (const line of row.lines) {
+    if (
+      !(await c.db
+        .collection('products')
+        .findOne(
+          {
+            _id: line.product.productId,
+            workspaceId: c.workspaceId,
+            status: 'active',
+            sku: line.product.sku,
+            unit: line.product.unit,
+          },
+          options(),
+        ))
+    )
+      throw new ApiProblem(409, 'MASTER_CHANGED', 'An assigned product is unavailable or changed.');
+  }
+  if (
+    !(await c.db
+      .collection('customers')
+      .findOne(
+        { _id: row.customer.partyId, workspaceId: c.workspaceId, status: 'active' },
+        options(),
+      )) ||
+    !(await c.db
+      .collection('warehouses')
+      .findOne(
+        { _id: row.warehouse.warehouseId, workspaceId: c.workspaceId, status: 'active' },
+        options(),
+      ))
+  )
+    throw new ApiProblem(409, 'MASTER_CHANGED', 'The customer or warehouse is unavailable.');
+  const ids = [
+    ...new Map(row.allocations.map((a) => [a.bin.binId.toHexString(), a.bin.binId])).values(),
+  ];
+  if (
+    (await c.db
+      .collection('bins')
+      .countDocuments(
+        {
+          _id: { $in: ids },
+          workspaceId: c.workspaceId,
+          warehouseId: row.warehouse.warehouseId,
+          status: 'active',
+        },
+        options(),
+      )) !== ids.length
+  )
+    throw new ApiProblem(409, 'MASTER_CHANGED', 'An assigned bin is unavailable.');
+}
+const pick: SalesPostingOwner<'sales.pick', SalesOrderRecord> = {
+  action: 'sales.pick',
+  allowedStates: ['confirmed'],
+  prepare: async (c, input, f) => {
+    const row = await source(c, f.sourceId, input.expectedRevision, ['confirmed']);
+    exactAcknowledgements(row, input.acknowledgements);
+    await controls(c, row);
+    await binControls(
+      c,
+      row,
+      row.allocations.map((a) => a.bin.binId),
+    );
+    await eligiblePick(c, row);
+    await ownSet(c, row);
+    return row;
+  },
+  apply: async (c, input, row, f) => {
+    for (const id of [
+      ...new Map(row.allocations.map((a) => [a.balanceId.toHexString(), a.balanceId])).values(),
+    ].sort((a, b) => a.toHexString().localeCompare(b.toHexString()))) {
+      const balance = await balanceRecords(c.db).findOne(
+        { _id: id, workspaceId: c.workspaceId },
+        { session: c.session, timeoutMS: c.remaining() },
+      );
+      if (!balance) stockIntegrity('The commitment balance is missing.');
+      await changeStockBalance(c, balance, { kind: 'control' });
+    }
+    await event(
+      c,
+      row,
+      f,
+      'picked',
+      'none',
+      row.allocations,
+      input.acknowledgements.map((a) => ({
+        allocationId: new ObjectId(a.allocationId),
+        quantity: Long.fromString(a.quantity),
+      })),
+    );
+    return {
+      changes: {
+        status: 'picked',
+        picked: { operationId: f.operationId, at: c.now, actor: c.actor },
+      },
+      result: result(row, 'picked', f, row.allocations),
+    };
+  },
+};
 const cancel: SalesPostingOwner<'sales.cancel', SalesOrderRecord> = {
   action: 'sales.cancel',
-  allowedStates: ['draft', 'confirmed'],
+  allowedStates: ['draft', 'confirmed', 'picked'],
   prepare: async (c, input, f) => {
-    const row = await source(c, f.sourceId, input.expectedRevision, ['draft', 'confirmed']);
-    if (input.returnAcknowledgements.length)
+    const row = await source(c, f.sourceId, input.expectedRevision, [
+      'draft',
+      'confirmed',
+      'picked',
+    ]);
+    if (row.status === 'picked') exactAcknowledgements(row, input.returnAcknowledgements);
+    else if (input.returnAcknowledgements.length)
       throw new ApiProblem(
         422,
         'INPUT_INVALID',
@@ -226,7 +386,7 @@ const cancel: SalesPostingOwner<'sales.cancel', SalesOrderRecord> = {
     );
     return row;
   },
-  apply: async (c, _input, row, f) => {
+  apply: async (c, input, row, f) => {
     const reservations = await reservationRecords(c.db)
       .find(
         { workspaceId: c.workspaceId, salesOrderId: row._id, status: 'active' },
@@ -258,28 +418,36 @@ const cancel: SalesPostingOwner<'sales.cancel', SalesOrderRecord> = {
       row,
       f,
       'cancelled',
-      row.status === 'confirmed' ? 'release' : 'none',
+      row.status !== 'draft' ? 'release' : 'none',
       row.allocations,
+      input.returnAcknowledgements.map((a) => ({
+        allocationId: new ObjectId(a.allocationId),
+        quantity: Long.fromString(a.quantity),
+      })),
     );
     return {
       changes: {
         status: 'cancelled',
         cancellation: {
           action: { operationId: f.operationId, at: c.now, actor: c.actor },
-          returns: [],
+          returns: input.returnAcknowledgements.map((a) => ({
+            allocationId: new ObjectId(a.allocationId),
+            quantity: Long.fromString(a.quantity),
+          })),
         },
       },
       result: result(row, 'cancelled', f, row.allocations),
     };
   },
 };
-export function postSalesAction<A extends Extract<PublicAction, 'sales.confirm' | 'sales.cancel'>>(
-  authority: PostingAuthority,
-  f: FrozenPosting<A>,
-) {
+export function postSalesAction<
+  A extends Extract<PublicAction, 'sales.confirm' | 'sales.cancel' | 'sales.pick'>,
+>(authority: PostingAuthority, f: FrozenPosting<A>) {
   switch (f.action) {
     case 'sales.confirm':
       return postSourceAction(authority, f as FrozenPosting<'sales.confirm'>, confirm);
+    case 'sales.pick':
+      return postSourceAction(authority, f as FrozenPosting<'sales.pick'>, pick);
     case 'sales.cancel':
       return postSourceAction(authority, f as FrozenPosting<'sales.cancel'>, cancel);
     default:

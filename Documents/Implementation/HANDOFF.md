@@ -1,3 +1,15 @@
+# Phase 7 active checkpoint
+
+Updated 2026-12-10 (Asia/Calcutta). Branch codex/p07-picking-shipments, attached worktree C:/Users/PC/.codex/worktrees/p07-picking-shipments/ERP, based on main bf82c5a. Active task P07-S01-T002 remains IN PROGRESS. No Phase 7 completion or merge is claimed.
+
+Added the strict pick-list DTO and shared pick action input export. Extended the same sales posting owner with exact full acknowledgement validation, own commitment provenance checks, active-master checks, control-only balance participation and picked event/stamp groundwork. Extended its cancellation path with exact Picked-return acknowledgements retained in source/event; existing Draft/Confirmed behavior remains. No pick endpoint or screen has been enabled; the complete return checklist must precede that promotion.
+
+Checks for this slice: workspace typecheck PASS, full production build PASS, targeted lint PASS, progress --check Errors: 0. Vite retains its nonblocking bundle-size warning. No test suites or evidence work ran.
+
+Remaining: finish pick-list/queue readers and contracts, UI checklists/recovery integration, shipment contracts/posting/history/detail/screens, source/context/cache links and all remaining active tasks. Next: finish P07-S01-T002 and its scoped read consumer. Tests, evidence and formal runtime qualification remain P14-S08. No schema apply, seed/reset, actual posting, deployment, remote push or PR occurred. Original checkout changes are preserved.
+
+---
+
 # Stockroom Session Handoff
 
 > Updated: 2026-12-10 (Asia/Calcutta)

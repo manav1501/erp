@@ -1,7 +1,7 @@
 # Stockroom Implementation Progress
 
 > Reconciled: 2026-12-10 (Asia/Calcutta)\
-> Stage: P00–P06 implementation DONE; locally integrated into main; next implementation owner P07.\
+> Stage: P00–P06 implementation DONE on main; Phase 7 implementation IN PROGRESS in its isolated worktree.\
 > Release: OPEN; qualification is tracked separately in P14.
 
 ## 1. Purpose, authority and scope of this snapshot
@@ -14,21 +14,21 @@ The 2026-12-09 user-approved split is recorded in DEC-023. The P14 migration ind
 
 | Field | Current inspected value |
 | --- | --- |
-| Repository / branch | Isolated phase-integration worktree / `main` |
+| Repository / branch | Isolated p07-picking-shipments worktree / `codex/p07-picking-shipments` |
 | Integration base | DEC-023 merged by `84f0368`; P00–P03 source merged by `d9de288` (completion tip `223edd6`); P04 completion tip `4817dde` merged by `e36ec65`; P05 completion tip `4765f6c` integrated by the current merge |
 | Phase source commits | P01/P02: merged via `3e9c827` (`codex/p01-foundation-tooling` at `4700413`, `codex/p02-auth-shell` at `1e06bdb`); P03: `99effc6`, `4f9e13a`, `68af443`, `bb3bd4f`, `206a881`, `0ab1c69` (defect fixes), `f5f95a2` (canonical reads and address-book editor), `5a8ed6f` (P03 tests), `8413388` (evidence); P03 merged via `fca208d` |
 | Toolchain | Node 24.22.1 / pnpm 10.34.5 under DEC-020; Docker MongoDB 8.0.38 replica set `stockroom-local` under DEC-021; actual Linux/provider qualification remains P13 |
-| Active task claim | P06 implementation complete: all 16 active tasks DONE; qualification remains P14-S07. |
-| Next selection | P07-S01-T001 is the next implementation task; qualification remains P14. |
+| Active task claim | P07-S01-T002 IN PROGRESS; Phase 7 remains incomplete and unmerged. |
+| Next selection | Complete P07-S01-T002 contracts/read consumers, then finish pick/return UI and shipment work; qualification remains P14. |
 
 <!-- BEGIN:TOTALS -->
 | Inventory | Total | NOT STARTED | IN PROGRESS | BLOCKED | DONE |
 | --- | --- | --- | --- | --- | --- |
-| Implementation tasks (P00–P13) | 230 | 93 | 0 | 0 | 137 |
+| Implementation tasks (P00–P13) | 230 | 92 | 1 | 0 | 137 |
 | Qualification tasks (P14) | 448 | 421 | 6 | 0 | 21 |
-| Implementation phases (P00–P13) | 14 | 7 | 0 | 0 | 7 |
+| Implementation phases (P00–P13) | 14 | 6 | 1 | 0 | 7 |
 | Qualification phase (P14) | 1 | 0 | 1 | 0 | 0 |
-| Sprints | 45 | 27 | 3 | 0 | 15 |
+| Sprints | 45 | 26 | 4 | 0 | 15 |
 
 | Qualification checks | Total | PASS | NOT RUN | FAIL |
 | --- | --- | --- | --- | --- |
@@ -70,7 +70,7 @@ P00 completion now derives from its already-DONE documentation/contract tasks. I
 | [P04](Phase_04_Inventory_Core_and_Stock_Integrity/00_Phase_Plan.md) | 21 | 21 / 0 / 0 / 0 | Implementation and buildability | DONE |
 | [P05](Phase_05_Purchasing_and_Receiving/00_Phase_Plan.md) | 17 | 17 / 0 / 0 / 0 | Implementation and buildability | DONE |
 | [P06](Phase_06_Sales_Orders_and_Reservations/00_Phase_Plan.md) | 16 | 16 / 0 / 0 / 0 | Implementation and buildability | DONE |
-| [P07](Phase_07_Picking_and_Shipments/00_Phase_Plan.md) | 13 | 0 / 0 / 13 / 0 | Implementation and buildability | NOT STARTED |
+| [P07](Phase_07_Picking_and_Shipments/00_Phase_Plan.md) | 13 | 0 / 1 / 12 / 0 | Implementation and buildability | IN PROGRESS |
 | [P08](Phase_08_Inter_Warehouse_Transfers/00_Phase_Plan.md) | 13 | 0 / 0 / 13 / 0 | Implementation and buildability | NOT STARTED |
 | [P09](Phase_09_Stock_Counts_and_Adjustments/00_Phase_Plan.md) | 14 | 0 / 0 / 14 / 0 | Implementation and buildability | NOT STARTED |
 | [P10](Phase_10_Dashboard_Inventory_and_Reports/00_Phase_Plan.md) | 15 | 0 / 0 / 15 / 0 | Implementation and buildability | NOT STARTED |
@@ -100,7 +100,7 @@ P00 completion now derives from its already-DONE documentation/contract tasks. I
 | [P05-S02](Phase_05_Purchasing_and_Receiving/P05-S02_Partial_Receipts_Bin_Placement_and_Remainder_Closure.md) | 9 | 9 / 0 / 0 / 0 | Implementation | DONE |
 | [P06-S01](Phase_06_Sales_Orders_and_Reservations/P06-S01_Sales_Order_Drafts_and_Confirmation.md) | 8 | 8 / 0 / 0 / 0 | Implementation | DONE |
 | [P06-S02](Phase_06_Sales_Orders_and_Reservations/P06-S02_Bin_Reservations_Shortages_and_Cancellation.md) | 8 | 8 / 0 / 0 / 0 | Implementation | DONE |
-| [P07-S01](Phase_07_Picking_and_Shipments/P07-S01_Pick_Queue_Pick_Lists_and_Picked_Order_Cancellation.md) | 7 | 0 / 0 / 7 / 0 | Implementation | NOT STARTED |
+| [P07-S01](Phase_07_Picking_and_Shipments/P07-S01_Pick_Queue_Pick_Lists_and_Picked_Order_Cancellation.md) | 7 | 0 / 1 / 6 / 0 | Implementation | IN PROGRESS |
 | [P07-S02](Phase_07_Picking_and_Shipments/P07-S02_Shipment_Posting_Tracking_and_History.md) | 6 | 0 / 0 / 6 / 0 | Implementation | NOT STARTED |
 | [P08-S01](Phase_08_Inter_Warehouse_Transfers/P08-S01_Transfer_Drafts_Source_Allocation_and_Dispatch.md) | 7 | 0 / 0 / 7 / 0 | Implementation | NOT STARTED |
 | [P08-S02](Phase_08_Inter_Warehouse_Transfers/P08-S02_In_Transit_Stock_and_Destination_Receiving.md) | 6 | 0 / 0 / 6 / 0 | Implementation | NOT STARTED |

@@ -4,11 +4,11 @@
 
 Completion scope: **implementation and buildability; qualification is separate in P14**.
 
-- [ ] P07 NOT STARTED
+- [ ] P07 IN PROGRESS
 
 ## P07-S01
 
-- [ ] P07-S01 NOT STARTED
+- [ ] P07-S01 IN PROGRESS
 
 ### P07-S01-T001
 
@@ -17,7 +17,7 @@ Completion scope: **implementation and buildability; qualification is separate i
 
 ### P07-S01-T002
 
-- [ ] [Integrate exact pick and return contracts in canonical owners](../Phase_07_Picking_and_Shipments/P07-S01_Pick_Queue_Pick_Lists_and_Picked_Order_Cancellation.md#p07-s01-t002) — NOT STARTED
+- [ ] [Integrate exact pick and return contracts in canonical owners](../Phase_07_Picking_and_Shipments/P07-S01_Pick_Queue_Pick_Lists_and_Picked_Order_Cancellation.md#p07-s01-t002) — IN PROGRESS
   - Qualification: [P14-S08-T002](../Phase_14_Verification_Testing_and_Reconciliation/P14-S08_P07_Qualification.md#p14-s08-t002) (does not block implementation DONE)
 
 ### P07-S01-T003

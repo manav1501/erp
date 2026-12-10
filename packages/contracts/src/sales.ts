@@ -330,3 +330,30 @@ export const SalesEventAppliedQuerySchema = z.strictObject({
 });
 export type ConfirmationPreview = z.infer<typeof ConfirmationPreviewSchema>;
 export type SalesEvent = z.infer<typeof SalesEventSchema>;
+
+export const PickListSchema = z.strictObject({
+  salesOrderId: IdSchema,
+  reference: textSchema(27),
+  status: z.enum(SO_STATUSES),
+  revision: RevSchema,
+  warehouse: WarehouseLabelSchema,
+  customer: PartySnapshotSchema,
+  shippingAddress: AddressSnapshotSchema,
+  shipDate: DaySchema,
+  allocations: z
+    .array(
+      z.strictObject({
+        allocationId: IdSchema,
+        reservationId: IdSchema,
+        salesOrderLineId: IdSchema,
+        product: ProductLabelSchema,
+        bin: BinLabelSchema,
+        quantity: QtySchema.min(1),
+      }),
+    )
+    .min(1)
+    .max(200),
+  picked: ActionStampSchema.nullable(),
+});
+export type PickList = z.infer<typeof PickListSchema>;
+export const PickInputSchema = ActionInputSchemas['sales.pick'];

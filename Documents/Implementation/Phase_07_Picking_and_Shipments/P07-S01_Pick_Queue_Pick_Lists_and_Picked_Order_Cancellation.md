@@ -1,6 +1,6 @@
 # P07-S01 - Pick queue, pick lists and Picked-order cancellation
 
-> Implementation status: NOT STARTED
+> Implementation status: IN PROGRESS
 > Work mode: IMPLEMENTATION; qualification belongs to P14-S08
 > Updated: 2026-12-09 (Asia/Calcutta)
 
@@ -19,7 +19,7 @@ Read [AGENTS](../../../AGENTS.md), [protocol](../AGENT_PROTOCOL.md), [phase](00_
 | Task | Implementation outcome | Status / kind | P14 qualification owner |
 | --- | --- | --- | --- |
 | [P07-S01-T001](#p07-s01-t001) | Establish actual P06 and stock-platform readiness | NOT STARTED | [P14-S08-T001](../Phase_14_Verification_Testing_and_Reconciliation/P14-S08_P07_Qualification.md#p14-s08-t001) |
-| [P07-S01-T002](#p07-s01-t002) | Integrate exact pick and return contracts in canonical owners | NOT STARTED | [P14-S08-T002](../Phase_14_Verification_Testing_and_Reconciliation/P14-S08_P07_Qualification.md#p14-s08-t002) |
+| [P07-S01-T002](#p07-s01-t002) | Integrate exact pick and return contracts in canonical owners | IN PROGRESS | [P14-S08-T002](../Phase_14_Verification_Testing_and_Reconciliation/P14-S08_P07_Qualification.md#p14-s08-t002) |
 | [P07-S01-T003](#p07-s01-t003) | Deliver scoped fulfillment queues and complete pick-list reads | NOT STARTED | [P14-S08-T003](../Phase_14_Verification_Testing_and_Reconciliation/P14-S08_P07_Qualification.md#p14-s08-t003) |
 | [P07-S01-T004](#p07-s01-t004) | Implement atomic full preparation on the existing sales coordinator | NOT STARTED | [P14-S08-T004](../Phase_14_Verification_Testing_and_Reconciliation/P14-S08_P07_Qualification.md#p14-s08-t004) |
 | [P07-S01-T005](#p07-s01-t005) | Complete same-owner Picked return cancellation and real review UI | NOT STARTED | [P14-S08-T005](../Phase_14_Verification_Testing_and_Reconciliation/P14-S08_P07_Qualification.md#p14-s08-t005) |
@@ -108,10 +108,10 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
+| Task status | IN PROGRESS |
+| Active implementer/owner | Codex |
+| Branch/worktree/change context | codex/p07-picking-shipments; C:/Users/PC/.codex/worktrees/p07-picking-shipments/ERP |
+| Execution/evidence | Added PickList contract and internal pick/return-cancel owner groundwork. Pick endpoint remains disabled pending complete read/UI and return checklist. Task remains open; qualification P14-S08. |
 | Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
 | Qualification owner | [P14-S08-T002](../Phase_14_Verification_Testing_and_Reconciliation/P14-S08_P07_Qualification.md#p14-s08-t002) |
 
