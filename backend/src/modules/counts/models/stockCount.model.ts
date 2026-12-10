@@ -68,7 +68,7 @@ const StockCountSchema = new Schema(
   { ...stockroomSchemaOptions, collection: 'stock_counts' },
 );
 
-applyModelDefinition(ReviewStampSchema, stockCountDefinition);
+applyModelDefinition(StockCountSchema, stockCountDefinition);
 
 export type StockCountDocument = { _id: Schema.Types.ObjectId };
 
