@@ -6,6 +6,7 @@ export type ReadUrl = {
   filters: Record<string, string>;
 };
 export type ReadRoutePolicy = {
+  multiFilters?: readonly string[];
   defaultSort: string;
   sorts: readonly string[];
   filters: Record<string, (value: string) => boolean>;
@@ -15,6 +16,11 @@ export function readUrl(params: URLSearchParams, policy: ReadRoutePolicy): ReadU
   const values = new Map<string, string>();
   const filters: Record<string, string> = {};
   for (const [key, value] of params) {
+    if (policy.multiFilters?.includes(key)) {
+      if (!policy.filters[key]?.(value) || filters[key]?.split(',').includes(value)) return null;
+      filters[key] = filters[key] ? `${filters[key]},${value}` : value;
+      continue;
+    }
     if (values.has(key)) return null;
     values.set(key, value);
     if (['page', 'pageSize', 'q', 'sort'].includes(key)) continue;
@@ -43,7 +49,11 @@ export function writeReadUrl(value: ReadUrl, policy: ReadRoutePolicy): URLSearch
   if (value.sort !== policy.defaultSort) params.set('sort', value.sort);
   for (const key of Object.keys(value.filters).sort()) {
     const filter = value.filters[key];
-    if (filter !== undefined) params.set(key, filter);
+    if (filter !== undefined) {
+      if (policy.multiFilters?.includes(key))
+        for (const entry of filter.split(',')) params.append(key, entry);
+      else params.set(key, filter);
+    }
   }
   return params;
 }

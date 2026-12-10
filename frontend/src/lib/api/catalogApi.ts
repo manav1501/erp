@@ -15,6 +15,9 @@ import {
   MovementSummarySchema,
   POAppliedQuerySchema,
   POListRowSchema,
+  POSchema,
+  ReceiptSchema,
+  ReceivableAppliedQuerySchema,
   PostedReceiptRowSchema,
   PostedShipmentRowSchema,
   ProductAppliedQuerySchema,
@@ -256,6 +259,23 @@ export function catalogApi(scope: PrivateAccess) {
         scope,
         signal,
       ),
+    getPurchaseOrder: (id: string, signal?: AbortSignal) =>
+      fetchCatalog(`/purchase-orders/${id}`, POSchema, readOptions(scope, signal)),
+    createPurchaseOrder: (body: unknown, token: string) =>
+      fetchCatalog('/purchase-orders', POSchema, { ...write('POST', body, token), created: true }),
+    replacePurchaseOrder: (id: string, body: unknown, token: string) =>
+      fetchCatalog(`/purchase-orders/${id}`, POSchema, write('PATCH', body, token)),
+    listReceivableOrders: (params: URLSearchParams, signal?: AbortSignal) =>
+      fetchList(
+        '/receipts' + queryString(params),
+        POListRowSchema,
+        ReceivableAppliedQuerySchema,
+        z.null(),
+        scope,
+        signal,
+      ),
+    getReceipt: (id: string, signal?: AbortSignal) =>
+      fetchCatalog(`/receipts/${id}`, ReceiptSchema, readOptions(scope, signal)),
     listReceipts: (params: URLSearchParams, signal?: AbortSignal) =>
       fetchList(
         '/receipts' + queryString(params),

@@ -19,13 +19,16 @@ import { BinFormPage } from '../../pages/private/warehouses/BinFormPage';
 import { InventoryPage } from '../../pages/private/inventory/InventoryPage';
 import { MovementsPage } from '../../pages/private/inventory/MovementsPage';
 import { MovementDetailPage } from '../../pages/private/inventory/MovementDetailPage';
+import { PurchaseListPage } from '../../pages/private/purchasing/PurchaseListPage';
+import { PurchaseFormPage } from '../../pages/private/purchasing/PurchaseFormPage';
+import { PurchaseDetailPage } from '../../pages/private/purchasing/PurchaseDetailPage';
+import { ReceivePurchasePage } from '../../pages/private/purchasing/ReceivePurchasePage';
+import { ReceiptDetailPage } from '../../pages/private/purchasing/ReceiptDetailPage';
 import { privateHome, settingsSegment } from './privateReadRoutes';
 
 const plannedRoutes = [
   ['transfers', 'Transfers'],
   ['counts', 'Counts'],
-  ['purchase-orders', 'Purchase orders'],
-  ['receipts', 'Receipts'],
   ['sales-orders', 'Sales orders'],
   ['shipments', 'Shipments'],
   ['reports', 'Reports'],
@@ -82,6 +85,19 @@ function AccessRoutes() {
           <Route path="inventory" element={<InventoryPage />} />
           <Route path="movements" element={<MovementsPage />} />
           <Route path="movements/:movementId" element={<MovementDetailPage />} />
+          <Route path="purchase-orders" element={<PurchaseListPage />} />
+          <Route path="purchase-orders/new" element={<PurchaseFormPage mode="create" />} />
+          <Route path="purchase-orders/:purchaseOrderId" element={<PurchaseDetailPage />} />
+          <Route
+            path="purchase-orders/:purchaseOrderId/edit"
+            element={<PurchaseFormPage mode="edit" />}
+          />
+          <Route
+            path="purchase-orders/:purchaseOrderId/receive"
+            element={<ReceivePurchasePage />}
+          />
+          <Route path="receipts" element={<PurchaseListPage receipts />} />
+          <Route path="receipts/:receiptId" element={<ReceiptDetailPage />} />
           <Route path="products" element={<ProductsListPage />} />
           <Route path="products/new" element={<ProductFormPage mode="create" />} />
           <Route path="products/:productId" element={<ProductDetailPage />} />

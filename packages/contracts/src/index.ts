@@ -13,3 +13,4 @@ export * from './inventory.js';
 export * from './orders.js';
 
 export * from './operations.js';
+export * from './purchasing.js';

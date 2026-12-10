@@ -1,8 +1,8 @@
 # P05-S02 - Partial receipts, bin placement and remainder closure
 
-> Implementation status: NOT STARTED
+> Implementation status: DONE
 > Work mode: IMPLEMENTATION; qualification belongs to P14-S06
-> Updated: 2026-12-09 (Asia/Calcutta)
+> Updated: 2026-12-10 (Asia/Calcutta)
 
 ## 1. Sprint objective, outcomes and scope
 
@@ -18,16 +18,16 @@ Read [AGENTS](../../../AGENTS.md), [protocol](../AGENT_PROTOCOL.md), [phase](00_
 
 | Task | Implementation outcome | Status / kind | P14 qualification owner |
 | --- | --- | --- | --- |
-| [P05-S02-T001](#p05-s02-t001) | Verify the actual S01 issued-source and safe receiving context | NOT STARTED | [P14-S06-T014](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t014) |
-| [P05-S02-T002](#p05-s02-t002) | Implement exact receipt, placement, closure and immutable result contracts | NOT STARTED | [P14-S06-T015](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t015) |
-| [P05-S02-T003](#p05-s02-t003) | Implement exact receiving queue, receipt history and source-bound read interfaces | NOT STARTED | [P14-S06-T016](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t016) |
-| [P05-S02-T004](#p05-s02-t004) | Implement one complete atomic partial or final receipt with explicit bin placements | NOT STARTED | [P14-S06-T017](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t017) |
-| [P05-S02-T005](#p05-s02-t005) | Implement keyed whole remainder closure on a genuinely partially received PO | NOT STARTED | [P14-S06-T018](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t018) |
+| [P05-S02-T001](#p05-s02-t001) | Verify the actual S01 issued-source and safe receiving context | DONE | [P14-S06-T014](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t014) |
+| [P05-S02-T002](#p05-s02-t002) | Implement exact receipt, placement, closure and immutable result contracts | DONE | [P14-S06-T015](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t015) |
+| [P05-S02-T003](#p05-s02-t003) | Implement exact receiving queue, receipt history and source-bound read interfaces | DONE | [P14-S06-T016](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t016) |
+| [P05-S02-T004](#p05-s02-t004) | Implement one complete atomic partial or final receipt with explicit bin placements | DONE | [P14-S06-T017](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t017) |
+| [P05-S02-T005](#p05-s02-t005) | Implement keyed whole remainder closure on a genuinely partially received PO | DONE | [P14-S06-T018](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t018) |
 | [P05-S02-T006](#p05-s02-t006) | Qualify real receipt and terminal races, atomic rollback and accepted identity | MIGRATED | [P14-S06-T019](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t019) |
-| [P05-S02-T007](#p05-s02-t007) | Integrate populated progress/history, immutable evidence and current read consumers | NOT STARTED | [P14-S06-T020](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t020) |
-| [P05-S02-T008](#p05-s02-t008) | Deliver real receiving queue, receipt history and immutable detail UI | NOT STARTED | [P14-S06-T021](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t021) |
-| [P05-S02-T009](#p05-s02-t009) | Deliver deliberate arriving-now placement form and receipt review | NOT STARTED | [P14-S06-T022](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t022) |
-| [P05-S02-T010](#p05-s02-t010) | Deliver complete reasoned remainder-closure review | NOT STARTED | [P14-S06-T023](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t023) |
+| [P05-S02-T007](#p05-s02-t007) | Integrate populated progress/history, immutable evidence and current read consumers | DONE | [P14-S06-T020](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t020) |
+| [P05-S02-T008](#p05-s02-t008) | Deliver real receiving queue, receipt history and immutable detail UI | DONE | [P14-S06-T021](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t021) |
+| [P05-S02-T009](#p05-s02-t009) | Deliver deliberate arriving-now placement form and receipt review | DONE | [P14-S06-T022](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t022) |
+| [P05-S02-T010](#p05-s02-t010) | Deliver complete reasoned remainder-closure review | DONE | [P14-S06-T023](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t023) |
 | [P05-S02-T011](#p05-s02-t011) | Qualify real receipt and closure recovery, storage and access-lifetime faults | MIGRATED | [P14-S06-T024](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t024) |
 | [P05-S02-T012](#p05-s02-t012) | Qualify all current purchasing/receiving screens and accessibility states | MIGRATED | [P14-S06-T025](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t025) |
 | [P05-S02-T013](#p05-s02-t013) | Run affected full P05 integration checks and audit actual receiving handoff | MIGRATED | [P14-S06-T026](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t026) |
@@ -39,16 +39,16 @@ Read [AGENTS](../../../AGENTS.md), [protocol](../AGENT_PROTOCOL.md), [phase](00_
 
 **Verify the actual S01 issued-source and safe receiving context**
 
-- [ ] P05-S02-T001 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P05-S02-T001 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Codex |
+| Branch/worktree/change context | codex/p05-purchasing-receiving from main e36ec65; backend slice 2637a72 and purchasing UI completion slice |
+| Execution/evidence | 2026-12-10: implementation complete and affected consumers integrated. Existing storage, master controls, posting runner/kernel/provider and shared UI reused. Workspace typecheck, production build and changed-source lint PASS; final frontend cache-consumer adjustments also built/linted. No unit/integration/Playwright, browser/AT, evidence or stock execution; qualification remains with the linked P14-S06 owner. |
+| Blocking condition | No implementation blocker. P14-S06 owns deferred qualification; later source workflows remain in their phases. |
 | Qualification owner | [P14-S06-T014](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t014) |
 
 #### 1. Objective and scope
@@ -110,16 +110,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 **Implement exact receipt, placement, closure and immutable result contracts**
 
-- [ ] P05-S02-T002 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P05-S02-T002 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Codex |
+| Branch/worktree/change context | codex/p05-purchasing-receiving from main e36ec65; backend slice 2637a72 and purchasing UI completion slice |
+| Execution/evidence | 2026-12-10: implementation complete and affected consumers integrated. Existing storage, master controls, posting runner/kernel/provider and shared UI reused. Workspace typecheck, production build and changed-source lint PASS; final frontend cache-consumer adjustments also built/linted. No unit/integration/Playwright, browser/AT, evidence or stock execution; qualification remains with the linked P14-S06 owner. |
+| Blocking condition | No implementation blocker. P14-S06 owns deferred qualification; later source workflows remain in their phases. |
 | Qualification owner | [P14-S06-T015](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t015) |
 
 #### 1. Objective and scope
@@ -191,16 +191,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 **Implement exact receiving queue, receipt history and source-bound read interfaces**
 
-- [ ] P05-S02-T003 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P05-S02-T003 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Codex |
+| Branch/worktree/change context | codex/p05-purchasing-receiving from main e36ec65; backend slice 2637a72 and purchasing UI completion slice |
+| Execution/evidence | 2026-12-10: implementation complete and affected consumers integrated. Existing storage, master controls, posting runner/kernel/provider and shared UI reused. Workspace typecheck, production build and changed-source lint PASS; final frontend cache-consumer adjustments also built/linted. No unit/integration/Playwright, browser/AT, evidence or stock execution; qualification remains with the linked P14-S06 owner. |
+| Blocking condition | No implementation blocker. P14-S06 owns deferred qualification; later source workflows remain in their phases. |
 | Qualification owner | [P14-S06-T016](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t016) |
 
 #### 1. Objective and scope
@@ -271,16 +271,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 **Implement one complete atomic partial or final receipt with explicit bin placements**
 
-- [ ] P05-S02-T004 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P05-S02-T004 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Codex |
+| Branch/worktree/change context | codex/p05-purchasing-receiving from main e36ec65; backend slice 2637a72 and purchasing UI completion slice |
+| Execution/evidence | 2026-12-10: implementation complete and affected consumers integrated. Existing storage, master controls, posting runner/kernel/provider and shared UI reused. Workspace typecheck, production build and changed-source lint PASS; final frontend cache-consumer adjustments also built/linted. No unit/integration/Playwright, browser/AT, evidence or stock execution; qualification remains with the linked P14-S06 owner. |
+| Blocking condition | No implementation blocker. P14-S06 owns deferred qualification; later source workflows remain in their phases. |
 | Qualification owner | [P14-S06-T017](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t017) |
 
 #### 1. Objective and scope
@@ -356,16 +356,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 **Implement keyed whole remainder closure on a genuinely partially received PO**
 
-- [ ] P05-S02-T005 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P05-S02-T005 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Codex |
+| Branch/worktree/change context | codex/p05-purchasing-receiving from main e36ec65; backend slice 2637a72 and purchasing UI completion slice |
+| Execution/evidence | 2026-12-10: implementation complete and affected consumers integrated. Existing storage, master controls, posting runner/kernel/provider and shared UI reused. Workspace typecheck, production build and changed-source lint PASS; final frontend cache-consumer adjustments also built/linted. No unit/integration/Playwright, browser/AT, evidence or stock execution; qualification remains with the linked P14-S06 owner. |
+| Blocking condition | No implementation blocker. P14-S06 owns deferred qualification; later source workflows remain in their phases. |
 | Qualification owner | [P14-S06-T018](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t018) |
 
 #### 1. Objective and scope
@@ -449,16 +449,16 @@ This legacy anchor preserves links and history. It is excluded from implementati
 
 **Integrate populated progress/history, immutable evidence and current read consumers**
 
-- [ ] P05-S02-T007 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P05-S02-T007 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Codex |
+| Branch/worktree/change context | codex/p05-purchasing-receiving from main e36ec65; backend slice 2637a72 and purchasing UI completion slice |
+| Execution/evidence | 2026-12-10: implementation complete and affected consumers integrated. Existing storage, master controls, posting runner/kernel/provider and shared UI reused. Workspace typecheck, production build and changed-source lint PASS; final frontend cache-consumer adjustments also built/linted. No unit/integration/Playwright, browser/AT, evidence or stock execution; qualification remains with the linked P14-S06 owner. |
+| Blocking condition | No implementation blocker. P14-S06 owns deferred qualification; later source workflows remain in their phases. |
 | Qualification owner | [P14-S06-T020](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t020) |
 
 #### 1. Objective and scope
@@ -533,16 +533,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 **Deliver real receiving queue, receipt history and immutable detail UI**
 
-- [ ] P05-S02-T008 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P05-S02-T008 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Codex |
+| Branch/worktree/change context | codex/p05-purchasing-receiving from main e36ec65; backend slice 2637a72 and purchasing UI completion slice |
+| Execution/evidence | 2026-12-10: implementation complete and affected consumers integrated. Existing storage, master controls, posting runner/kernel/provider and shared UI reused. Workspace typecheck, production build and changed-source lint PASS; final frontend cache-consumer adjustments also built/linted. No unit/integration/Playwright, browser/AT, evidence or stock execution; qualification remains with the linked P14-S06 owner. |
+| Blocking condition | No implementation blocker. P14-S06 owns deferred qualification; later source workflows remain in their phases. |
 | Qualification owner | [P14-S06-T021](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t021) |
 
 #### 1. Objective and scope
@@ -615,16 +615,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 **Deliver deliberate arriving-now placement form and receipt review**
 
-- [ ] P05-S02-T009 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P05-S02-T009 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Codex |
+| Branch/worktree/change context | codex/p05-purchasing-receiving from main e36ec65; backend slice 2637a72 and purchasing UI completion slice |
+| Execution/evidence | 2026-12-10: implementation complete and affected consumers integrated. Existing storage, master controls, posting runner/kernel/provider and shared UI reused. Workspace typecheck, production build and changed-source lint PASS; final frontend cache-consumer adjustments also built/linted. No unit/integration/Playwright, browser/AT, evidence or stock execution; qualification remains with the linked P14-S06 owner. |
+| Blocking condition | No implementation blocker. P14-S06 owns deferred qualification; later source workflows remain in their phases. |
 | Qualification owner | [P14-S06-T022](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t022) |
 
 #### 1. Objective and scope
@@ -702,16 +702,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 **Deliver complete reasoned remainder-closure review**
 
-- [ ] P05-S02-T010 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P05-S02-T010 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Codex |
+| Branch/worktree/change context | codex/p05-purchasing-receiving from main e36ec65; backend slice 2637a72 and purchasing UI completion slice |
+| Execution/evidence | 2026-12-10: implementation complete and affected consumers integrated. Existing storage, master controls, posting runner/kernel/provider and shared UI reused. Workspace typecheck, production build and changed-source lint PASS; final frontend cache-consumer adjustments also built/linted. No unit/integration/Playwright, browser/AT, evidence or stock execution; qualification remains with the linked P14-S06 owner. |
+| Blocking condition | No implementation blocker. P14-S06 owns deferred qualification; later source workflows remain in their phases. |
 | Qualification owner | [P14-S06-T023](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t023) |
 
 #### 1. Objective and scope

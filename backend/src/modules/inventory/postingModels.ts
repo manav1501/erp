@@ -23,7 +23,7 @@ export type StoredMutable = {
   updatedAt: Date;
   updatedBy: StoredActor;
   revision: Long;
-  seed: { datasetKey: string; entityKey: string; version: Long } | null;
+  seed: { datasetKey: string; entityKey: string; version: number } | null;
 };
 export type BalanceRecord = StoredMutable & {
   productId: ObjectId;
@@ -73,7 +73,7 @@ export type AcceptedRecord = {
   workspaceId: ObjectId;
   createdAt: Date;
   createdBy: StoredActor;
-  seed: { datasetKey: string; entityKey: string; version: Long } | null;
+  seed: { datasetKey: string; entityKey: string; version: number } | null;
   operationKey: string;
   action: Action;
   status: 'accepted';

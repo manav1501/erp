@@ -150,7 +150,21 @@ export function ContactDetailPage({ family }: { family: Family }) {
         <section aria-label="Related purchase orders">
           <h2>Purchase orders (recorded snapshots)</h2>
           {purchaseOrders.isPending && <p role="status">Loading purchase orders…</p>}
-          {purchaseOrders.isError && <p role="alert">Purchase orders could not be loaded.</p>}
+          {purchaseOrders.isError && (
+            <p role="alert">
+              {purchaseOrders.data
+                ? 'Purchase refresh failed; showing the last read page.'
+                : 'Purchase orders could not be loaded.'}{' '}
+              <button
+                type="button"
+                onClick={() => {
+                  void purchaseOrders.refetch();
+                }}
+              >
+                Retry purchase orders
+              </button>
+            </p>
+          )}
           {purchaseOrders.data && purchaseOrders.data.data.length === 0 && (
             <p>No purchase orders recorded for this supplier yet.</p>
           )}
@@ -163,20 +177,20 @@ export function ContactDetailPage({ family }: { family: Family }) {
                     <th>Status</th>
                     <th>Warehouse</th>
                     <th>Expected date</th>
-                    <th>Ordered / Received</th>
+                    <th>Product lines</th>
                     <th>Total</th>
                   </tr>
                 </thead>
                 <tbody>
                   {purchaseOrders.data.data.map((po) => (
                     <tr key={po.id}>
-                      <td>{po.reference}</td>
+                      <td>
+                        <Link to={`/app/purchase-orders/${po.id}`}>{po.reference}</Link>
+                      </td>
                       <td>{po.status}</td>
                       <td>{po.warehouse.code}</td>
                       <td>{po.expectedDate}</td>
-                      <td>
-                        {po.orderedTotal} / {po.receivedTotal}
-                      </td>
+                      <td>{po.lineCount}</td>
                       <td>{formatMoney(po.totalAmountMinor, po.currency)}</td>
                     </tr>
                   ))}

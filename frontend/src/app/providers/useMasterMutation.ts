@@ -12,6 +12,7 @@ export function useMasterMutation<T extends Result>(options: {
   mutationFn: (token: string) => Promise<T>;
   onSuccess?: (result: T) => void;
   onError?: (error: unknown) => void;
+  invalidateKeys?: readonly string[];
 }) {
   const operations = useContext(MasterOperationsContext);
   if (!operations) throw new Error('Master operations provider is required');
@@ -31,7 +32,7 @@ export function useMasterMutation<T extends Result>(options: {
   const current = () => access.current(access.epoch);
   const attempt = operations.attempts.get(options.key);
   const blocked = attempt?.kind === 'unknown' && !attempt.reviewed;
-  async function mutate() {
+  async function mutate(command?: (token: string) => Promise<T>) {
     const previous = operations!.current.get(options.key);
     if (
       !current() ||
@@ -48,7 +49,7 @@ export function useMasterMutation<T extends Result>(options: {
       const token = await access.token();
       if (!current()) return;
       dispatched = true;
-      const result = await options.mutationFn(token);
+      const result = await (command ?? options.mutationFn)(token);
       if (!current()) return;
       record({
         kind: 'accepted',
@@ -63,6 +64,7 @@ export function useMasterMutation<T extends Result>(options: {
         const family = options.key.split(':')[0]!;
         const singular = family.endsWith('s') ? family.slice(0, -1) : family;
         const related = new Set([
+          ...(options.invalidateKeys ?? []),
           family,
           singular,
           singular + 's',

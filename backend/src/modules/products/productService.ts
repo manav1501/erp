@@ -89,7 +89,7 @@ function lockProjection(lock: Workspace['currencyLock']) {
 }
 
 /** Reviewed money context must match the workspace currency under currency control. */
-function requireWorkspaceCurrency(workspace: Workspace, reviewed: Currency) {
+export function requireWorkspaceCurrency(workspace: Workspace, reviewed: Currency) {
   if (!sameCurrency(workspace.currency, reviewed)) {
     throw new ApiProblem(
       409,
@@ -197,12 +197,17 @@ export async function patchProduct(
         throw new ApiProblem(503, 'DATA_INTEGRITY', 'Stored product currency is inconsistent.');
     }
     if (patch.unit !== undefined && patch.unit !== product.unit && product.unitLocked) {
-      throw new ApiProblem(409, 'UNIT_LOCKED', 'The unit cannot change after the product is used.', {
-        kind: 'state',
-        target: productRef(product),
-        currentStatus: product.status,
-        allowedActions: ['edit', 'archive'],
-      });
+      throw new ApiProblem(
+        409,
+        'UNIT_LOCKED',
+        'The unit cannot change after the product is used.',
+        {
+          kind: 'state',
+          target: productRef(product),
+          currentStatus: product.status,
+          allowedActions: ['edit', 'archive'],
+        },
+      );
     }
     const long = (value: string | undefined, current: Long) =>
       value === undefined ? current : Long.fromString(value);
@@ -211,7 +216,10 @@ export async function patchProduct(
       category: patch.category !== undefined ? patch.category : product.category,
       unit: patch.unit ?? product.unit,
       lowStockThreshold: long(patch.lowStockThreshold, product.lowStockThreshold),
-      defaultPurchaseCostMinor: long(patch.defaultPurchaseCostMinor, product.defaultPurchaseCostMinor),
+      defaultPurchaseCostMinor: long(
+        patch.defaultPurchaseCostMinor,
+        product.defaultPurchaseCostMinor,
+      ),
       defaultSalesPriceMinor: long(patch.defaultSalesPriceMinor, product.defaultSalesPriceMinor),
     };
     const changed =
@@ -230,7 +238,12 @@ export async function patchProduct(
       updatedBy: actor,
     };
     const result = await productCollection(deps.db).updateOne(
-      { _id: product._id, workspaceId: workspace._id, revision: product.revision, status: 'active' },
+      {
+        _id: product._id,
+        workspaceId: workspace._id,
+        revision: product.revision,
+        status: 'active',
+      },
       { $set: update },
       { session, timeoutMS: remaining() },
     );
@@ -267,7 +280,12 @@ export async function archiveProduct(
       updatedBy: actor,
     };
     const result = await productCollection(deps.db).updateOne(
-      { _id: product._id, workspaceId: workspace._id, revision: product.revision, status: 'active' },
+      {
+        _id: product._id,
+        workspaceId: workspace._id,
+        revision: product.revision,
+        status: 'active',
+      },
       { $set: update },
       { session, timeoutMS: remaining() },
     );
@@ -347,12 +365,17 @@ export async function admitProductReference(
     throw new ApiProblem(422, 'RELATIONSHIP_INVALID', 'Select an available product.');
   }
   if (selection.mode === 'select' && product.revision.toString() !== selection.expectedRevision) {
-    throw new ApiProblem(409, 'MASTER_CHANGED', 'The product changed. Review it and select again.', {
-      kind: 'revision',
-      target: productRef(product),
-      expectedRevision: selection.expectedRevision,
-      currentRevision: product.revision.toString(),
-    });
+    throw new ApiProblem(
+      409,
+      'MASTER_CHANGED',
+      'The product changed. Review it and select again.',
+      {
+        kind: 'revision',
+        target: productRef(product),
+        expectedRevision: selection.expectedRevision,
+        currentRevision: product.revision.toString(),
+      },
+    );
   }
   if (product.status !== 'active') throw archivedState(product);
   return { product, snapshot: productSnapshot(product) };

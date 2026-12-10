@@ -19,12 +19,13 @@ export type PostingView = {
 export type PostingContextValue = {
   entries: PostingView[];
   storageFailure: string | null;
+  recheckStorage: () => void;
   submit: <A extends PublicAction>(
     action: A,
     sourceId: string,
     input: ActionInput<A>,
     refresh: () => Promise<unknown>,
-  ) => Promise<void>;
+  ) => Promise<PostingView | undefined>;
   inspect: (marker: OperationMarker) => Promise<void>;
   replay: (marker: OperationMarker) => Promise<void>;
 };
