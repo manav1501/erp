@@ -21,7 +21,7 @@ Inspect actual upstream implementation and consumed interfaces before selecting 
 | Sprint | Active implementation tasks | Implementation status |
 | --- | --- | --- |
 | [P07-S01](P07-S01_Pick_Queue_Pick_Lists_and_Picked_Order_Cancellation.md) | 7 | IN PROGRESS |
-| [P07-S02](P07-S02_Shipment_Posting_Tracking_and_History.md) | 6 | NOT STARTED |
+| [P07-S02](P07-S02_Shipment_Posting_Tracking_and_History.md) | 6 | IN PROGRESS |
 
 ## 9. Phase implementation completion
 

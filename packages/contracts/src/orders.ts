@@ -223,7 +223,11 @@ export const ShipmentHistoryQuerySchema = listQueryBase(['posted-at'] as const)
     from: DaySchema.optional(),
     to: DaySchema.optional(),
   })
-  .strict();
+  .strict()
+  .refine(
+    (v) => (!v.from || !v.to || v.from <= v.to) && (!v.order || v.order === 'desc'),
+    'Check the posted dates and descending history order',
+  );
 
 export const ShipmentHistoryAppliedQuerySchema = z.strictObject({
   view: z.literal('history'),

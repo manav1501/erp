@@ -334,7 +334,7 @@ export type SalesEvent = z.infer<typeof SalesEventSchema>;
 export const PickListSchema = z.strictObject({
   salesOrderId: IdSchema,
   reference: textSchema(27),
-  status: z.enum(SO_STATUSES),
+  status: z.enum(['confirmed', 'picked', 'shipped', 'cancelled']),
   revision: RevSchema,
   warehouse: WarehouseLabelSchema,
   customer: PartySnapshotSchema,
@@ -357,3 +357,78 @@ export const PickListSchema = z.strictObject({
 });
 export type PickList = z.infer<typeof PickListSchema>;
 export const PickInputSchema = ActionInputSchemas['sales.pick'];
+
+export const ShipmentSchema = z
+  .strictObject({
+    id: IdSchema,
+    createdAt: InstantSchema,
+    createdBy: ActorSchema,
+    reference: textSchema(27),
+    operationId: IdSchema,
+    salesOrderId: IdSchema,
+    salesOrderReference: textSchema(27),
+    customer: PartySnapshotSchema,
+    shippingAddress: AddressSnapshotSchema,
+    warehouse: WarehouseLabelSchema,
+    currency: CurrencySchema,
+    trackingReference: textSchema(120).nullable(),
+    postedAt: InstantSchema,
+    lines: z
+      .array(
+        z.strictObject({
+          lineId: IdSchema,
+          salesOrderLineId: IdSchema,
+          product: ProductLabelSchema,
+          quantity: QtySchema.min(1),
+          unitPriceMinor: MinorSchema,
+          allocations: z
+            .array(
+              z.strictObject({
+                allocationId: IdSchema,
+                reservationId: IdSchema,
+                bin: BinLabelSchema,
+                balanceId: IdSchema,
+                quantity: QtySchema.min(1),
+              }),
+            )
+            .min(1)
+            .max(200),
+        }),
+      )
+      .min(1)
+      .max(100),
+  })
+  .refine(
+    (s) =>
+      s.lines.reduce((n, l) => n + l.allocations.length, 0) <= 200 &&
+      s.lines.every((l) => l.allocations.reduce((n, a) => n + a.quantity, 0) === l.quantity),
+    'Shipment must contain the full bounded line allocations',
+  );
+export const ShipInputSchema = ActionInputSchemas['sales.ship'];
+export const FulfillmentQuerySchema = listQueryBase(['ship-date'] as const)
+  .extend({
+    view: z.enum(['to-pick', 'ready-to-ship']).optional(),
+    customerId: IdSchema.optional(),
+    warehouseId: IdSchema.optional(),
+    from: DaySchema.optional(),
+    to: DaySchema.optional(),
+  })
+  .strict()
+  .refine(
+    (v) => (!v.from || !v.to || v.from <= v.to) && (!v.order || v.order === 'asc'),
+    'Check the planned dates and queue ordering',
+  );
+export const FulfillmentAppliedQuerySchema = z.strictObject({
+  view: z.enum(['to-pick', 'ready-to-ship']),
+  page: CountSchema.min(1),
+  pageSize: z.union([z.literal(25), z.literal(50), z.literal(100)]),
+  q: textSchema(100).nullable(),
+  customerId: IdSchema.nullable(),
+  warehouseId: IdSchema.nullable(),
+  from: DaySchema.nullable(),
+  to: DaySchema.nullable(),
+  sort: z.literal('ship-date'),
+  order: z.literal('asc'),
+});
+export type Shipment = z.infer<typeof ShipmentSchema>;
+export type FulfillmentQuery = z.infer<typeof FulfillmentQuerySchema>;

@@ -12,12 +12,12 @@ Completion scope: **implementation and buildability; qualification is separate i
 
 ### P07-S01-T001
 
-- [ ] [Establish actual P06 and stock-platform readiness](../Phase_07_Picking_and_Shipments/P07-S01_Pick_Queue_Pick_Lists_and_Picked_Order_Cancellation.md#p07-s01-t001) — NOT STARTED
+- [x] [Establish actual P06 and stock-platform readiness](../Phase_07_Picking_and_Shipments/P07-S01_Pick_Queue_Pick_Lists_and_Picked_Order_Cancellation.md#p07-s01-t001) — DONE
   - Qualification: [P14-S08-T001](../Phase_14_Verification_Testing_and_Reconciliation/P14-S08_P07_Qualification.md#p14-s08-t001) (does not block implementation DONE)
 
 ### P07-S01-T002
 
-- [ ] [Integrate exact pick and return contracts in canonical owners](../Phase_07_Picking_and_Shipments/P07-S01_Pick_Queue_Pick_Lists_and_Picked_Order_Cancellation.md#p07-s01-t002) — IN PROGRESS
+- [x] [Integrate exact pick and return contracts in canonical owners](../Phase_07_Picking_and_Shipments/P07-S01_Pick_Queue_Pick_Lists_and_Picked_Order_Cancellation.md#p07-s01-t002) — DONE
   - Qualification: [P14-S08-T002](../Phase_14_Verification_Testing_and_Reconciliation/P14-S08_P07_Qualification.md#p14-s08-t002) (does not block implementation DONE)
 
 ### P07-S01-T003
@@ -27,7 +27,7 @@ Completion scope: **implementation and buildability; qualification is separate i
 
 ### P07-S01-T004
 
-- [ ] [Implement atomic full preparation on the existing sales coordinator](../Phase_07_Picking_and_Shipments/P07-S01_Pick_Queue_Pick_Lists_and_Picked_Order_Cancellation.md#p07-s01-t004) — NOT STARTED
+- [x] [Implement atomic full preparation on the existing sales coordinator](../Phase_07_Picking_and_Shipments/P07-S01_Pick_Queue_Pick_Lists_and_Picked_Order_Cancellation.md#p07-s01-t004) — DONE
   - Qualification: [P14-S08-T004](../Phase_14_Verification_Testing_and_Reconciliation/P14-S08_P07_Qualification.md#p14-s08-t004) (does not block implementation DONE)
 
 ### P07-S01-T005
@@ -47,21 +47,21 @@ Completion scope: **implementation and buildability; qualification is separate i
 
 ## P07-S02
 
-- [ ] P07-S02 NOT STARTED
+- [ ] P07-S02 IN PROGRESS
 
 ### P07-S02-T001
 
-- [ ] [Establish actual Picked-source and posting-platform readiness](../Phase_07_Picking_and_Shipments/P07-S02_Shipment_Posting_Tracking_and_History.md#p07-s02-t001) — NOT STARTED
+- [x] [Establish actual Picked-source and posting-platform readiness](../Phase_07_Picking_and_Shipments/P07-S02_Shipment_Posting_Tracking_and_History.md#p07-s02-t001) — DONE
   - Qualification: [P14-S08-T016](../Phase_14_Verification_Testing_and_Reconciliation/P14-S08_P07_Qualification.md#p14-s08-t016) (does not block implementation DONE)
 
 ### P07-S02-T002
 
-- [ ] [Integrate exact shipment, tracking and history contracts](../Phase_07_Picking_and_Shipments/P07-S02_Shipment_Posting_Tracking_and_History.md#p07-s02-t002) — NOT STARTED
+- [x] [Integrate exact shipment, tracking and history contracts](../Phase_07_Picking_and_Shipments/P07-S02_Shipment_Posting_Tracking_and_History.md#p07-s02-t002) — DONE
   - Qualification: [P14-S08-T017](../Phase_14_Verification_Testing_and_Reconciliation/P14-S08_P07_Qualification.md#p14-s08-t017) (does not block implementation DONE)
 
 ### P07-S02-T003
 
-- [ ] [Implement atomic full own-reservation shipment posting](../Phase_07_Picking_and_Shipments/P07-S02_Shipment_Posting_Tracking_and_History.md#p07-s02-t003) — NOT STARTED
+- [x] [Implement atomic full own-reservation shipment posting](../Phase_07_Picking_and_Shipments/P07-S02_Shipment_Posting_Tracking_and_History.md#p07-s02-t003) — DONE
   - Qualification: [P14-S08-T018](../Phase_14_Verification_Testing_and_Reconciliation/P14-S08_P07_Qualification.md#p14-s08-t018) (does not block implementation DONE)
 
 ### P07-S02-T004

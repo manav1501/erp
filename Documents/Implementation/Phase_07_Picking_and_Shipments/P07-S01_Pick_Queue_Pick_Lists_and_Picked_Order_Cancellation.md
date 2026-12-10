@@ -18,10 +18,10 @@ Read [AGENTS](../../../AGENTS.md), [protocol](../AGENT_PROTOCOL.md), [phase](00_
 
 | Task | Implementation outcome | Status / kind | P14 qualification owner |
 | --- | --- | --- | --- |
-| [P07-S01-T001](#p07-s01-t001) | Establish actual P06 and stock-platform readiness | NOT STARTED | [P14-S08-T001](../Phase_14_Verification_Testing_and_Reconciliation/P14-S08_P07_Qualification.md#p14-s08-t001) |
-| [P07-S01-T002](#p07-s01-t002) | Integrate exact pick and return contracts in canonical owners | IN PROGRESS | [P14-S08-T002](../Phase_14_Verification_Testing_and_Reconciliation/P14-S08_P07_Qualification.md#p14-s08-t002) |
+| [P07-S01-T001](#p07-s01-t001) | Establish actual P06 and stock-platform readiness | DONE | [P14-S08-T001](../Phase_14_Verification_Testing_and_Reconciliation/P14-S08_P07_Qualification.md#p14-s08-t001) |
+| [P07-S01-T002](#p07-s01-t002) | Integrate exact pick and return contracts in canonical owners | DONE | [P14-S08-T002](../Phase_14_Verification_Testing_and_Reconciliation/P14-S08_P07_Qualification.md#p14-s08-t002) |
 | [P07-S01-T003](#p07-s01-t003) | Deliver scoped fulfillment queues and complete pick-list reads | NOT STARTED | [P14-S08-T003](../Phase_14_Verification_Testing_and_Reconciliation/P14-S08_P07_Qualification.md#p14-s08-t003) |
-| [P07-S01-T004](#p07-s01-t004) | Implement atomic full preparation on the existing sales coordinator | NOT STARTED | [P14-S08-T004](../Phase_14_Verification_Testing_and_Reconciliation/P14-S08_P07_Qualification.md#p14-s08-t004) |
+| [P07-S01-T004](#p07-s01-t004) | Implement atomic full preparation on the existing sales coordinator | DONE | [P14-S08-T004](../Phase_14_Verification_Testing_and_Reconciliation/P14-S08_P07_Qualification.md#p14-s08-t004) |
 | [P07-S01-T005](#p07-s01-t005) | Complete same-owner Picked return cancellation and real review UI | NOT STARTED | [P14-S08-T005](../Phase_14_Verification_Testing_and_Reconciliation/P14-S08_P07_Qualification.md#p14-s08-t005) |
 | [P07-S01-T006](#p07-s01-t006) | Deliver full preparation review and safe Mark picked consumer | NOT STARTED | [P14-S08-T006](../Phase_14_Verification_Testing_and_Reconciliation/P14-S08_P07_Qualification.md#p14-s08-t006) |
 | [P07-S01-T007](#p07-s01-t007) | Integrate real Picked and returned source history consumers | NOT STARTED | [P14-S08-T007](../Phase_14_Verification_Testing_and_Reconciliation/P14-S08_P07_Qualification.md#p14-s08-t007) |
@@ -39,16 +39,16 @@ Read [AGENTS](../../../AGENTS.md), [protocol](../AGENT_PROTOCOL.md), [phase](00_
 
 **Establish actual P06 and stock-platform readiness**
 
-- [ ] P07-S01-T001 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P07-S01-T001 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Codex |
+| Branch/worktree/change context | codex/p07-picking-shipments; isolated attached worktree |
+| Execution/evidence | Complete strict fulfillment contracts and shared sales posting owners with same-session commitment validation, scoped reads and immutable effects. Workspace typecheck, production build and targeted lint PASS; runtime qualification remains P14-S08. |
+| Blocking condition | No implementation blocker; qualification remains P14-S08 |
 | Qualification owner | [P14-S08-T001](../Phase_14_Verification_Testing_and_Reconciliation/P14-S08_P07_Qualification.md#p14-s08-t001) |
 
 #### 1. Objective and scope
@@ -103,16 +103,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 **Integrate exact pick and return contracts in canonical owners**
 
-- [ ] P07-S01-T002 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P07-S01-T002 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | IN PROGRESS |
+| Task status | DONE |
 | Active implementer/owner | Codex |
-| Branch/worktree/change context | codex/p07-picking-shipments; C:/Users/PC/.codex/worktrees/p07-picking-shipments/ERP |
-| Execution/evidence | Added PickList contract and internal pick/return-cancel owner groundwork. Pick endpoint remains disabled pending complete read/UI and return checklist. Task remains open; qualification P14-S08. |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Branch/worktree/change context | codex/p07-picking-shipments; isolated attached worktree |
+| Execution/evidence | Complete strict fulfillment contracts and shared sales posting owners with same-session commitment validation, scoped reads and immutable effects. Workspace typecheck, production build and targeted lint PASS; runtime qualification remains P14-S08. |
+| Blocking condition | No implementation blocker; qualification remains P14-S08 |
 | Qualification owner | [P14-S08-T002](../Phase_14_Verification_Testing_and_Reconciliation/P14-S08_P07_Qualification.md#p14-s08-t002) |
 
 #### 1. Objective and scope
@@ -254,16 +254,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 **Implement atomic full preparation on the existing sales coordinator**
 
-- [ ] P07-S01-T004 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P07-S01-T004 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Codex |
+| Branch/worktree/change context | codex/p07-picking-shipments; isolated attached worktree |
+| Execution/evidence | Complete strict fulfillment contracts and shared sales posting owners with same-session commitment validation, scoped reads and immutable effects. Workspace typecheck, production build and targeted lint PASS; runtime qualification remains P14-S08. |
+| Blocking condition | No implementation blocker; qualification remains P14-S08 |
 | Qualification owner | [P14-S08-T004](../Phase_14_Verification_Testing_and_Reconciliation/P14-S08_P07_Qualification.md#p14-s08-t004) |
 
 #### 1. Objective and scope
