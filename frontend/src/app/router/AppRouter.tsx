@@ -39,10 +39,13 @@ import { TransferActionPage } from '../../pages/private/transfers/TransferAction
 import { CountListPage } from '../../pages/private/counts/CountListPage';
 import { CountFormPage } from '../../pages/private/counts/CountFormPage';
 import { CountDetailPage } from '../../pages/private/counts/CountDetailPage';
-const plannedRoutes = [
-  ['reports', 'Reports'],
-  ['settings/billing', 'Plan details'],
-] as const;
+import { DashboardPage } from '../../pages/private/reports/DashboardPage';
+import {
+  LowReportPage,
+  OutstandingReportPage,
+} from '../../pages/private/reports/OperationalReportPage';
+import { ReportsIndexPage } from '../../pages/private/reports/ReportsIndexPage';
+const plannedRoutes = [['settings/billing', 'Plan details']] as const;
 
 function Unavailable({ title }: { title: string }) {
   return (
@@ -81,16 +84,13 @@ function AccessRoutes() {
           />
         </Route>
         <Route path={privateHome} element={<PrivateLayout />}>
-          <Route
-            index
-            element={
-              <section className="surface">
-                <h1>Dashboard</h1>
-                <Link to="/app/settings">Open workspace settings</Link>
-              </section>
-            }
-          />
+          <Route index element={<DashboardPage />} />
           <Route path={settingsSegment} element={<SettingsPage />} />
+          <Route path="reports" element={<ReportsIndexPage />} />
+          <Route path="reports/current-inventory" element={<InventoryPage report />} />
+          <Route path="reports/low-stock" element={<LowReportPage />} />
+          <Route path="reports/outstanding-purchases" element={<OutstandingReportPage />} />
+          <Route path="reports/movements" element={<MovementsPage report />} />
           <Route path="inventory" element={<InventoryPage />} />
           <Route path="counts" element={<CountListPage />} />
           <Route path="counts/new" element={<CountFormPage mode="create" />} />

@@ -62,9 +62,15 @@ export function stockApiParams(applied: ReadUrl, movements: boolean): URLSearchP
   const values: Record<string, string | string[]> = {};
   for (const [key, value] of params)
     values[key] = key === 'movementType' ? params.getAll(key) : value;
-  return (movements ? MovementQuerySchema : InventoryQuerySchema).safeParse(values).success
-    ? params
-    : null;
+  const validated = (movements ? MovementQuerySchema : InventoryQuerySchema).safeParse(values);
+  if (!validated.success) return null;
+  if (validated.data.q) params.set('q', validated.data.q);
+  else params.delete('q');
+  if ('movementType' in validated.data && Array.isArray(validated.data.movementType)) {
+    params.delete('movementType');
+    for (const type of validated.data.movementType) params.append('movementType', type);
+  }
+  return params;
 }
 export function validStockDestination(params: URLSearchParams, movements: boolean): boolean {
   const parsed = readUrl(params, movements ? movementPolicy : inventoryPolicy);

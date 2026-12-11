@@ -1,0 +1,348 @@
+import { useQuery } from '@tanstack/react-query';
+import type { ColumnDef } from '@tanstack/react-table';
+import { Link } from 'react-router-dom';
+import type {
+  LowRow,
+  LowSummary,
+  OutstandingRow,
+  OutstandingSummary,
+  Page,
+  Observation,
+} from '@stockroom/contracts';
+import { useAccess } from '../../../app/providers/AccessContext';
+import { useCatalogApi } from '../../../lib/api/useCatalogApi';
+import { useReadList } from '../../../lib/query/useReadList';
+import { MasterPicker } from '../../../components/forms/MasterPicker';
+import { ServerTable } from '../../../components/tables/ServerTable';
+import { reportPolicies, reportApiParams, reportNames } from '../../../features/reports/readPolicy';
+import { ReportHeader } from '../../../features/reports/ReportHeader';
+type Kind = 'low-stock' | 'outstanding-purchases';
+type Result<T, S> = {
+  data: T[];
+  meta: { page: Page | null; summary: S | null; observation: Observation | null };
+};
+function ReportScreen<T, S>({
+  kind,
+  read,
+  columns,
+  rowId,
+  summary,
+}: {
+  kind: Kind;
+  read: (p: URLSearchParams, signal: AbortSignal) => Promise<Result<T, S>>;
+  columns: ColumnDef<T>[];
+  rowId: (r: T) => string;
+  summary: (s: S) => React.ReactNode;
+}) {
+  const access = useAccess(),
+    list = useReadList(reportPolicies[kind]),
+    params = list.applied ? reportApiParams(list.applied, kind) : null;
+  const query = useQuery({
+      queryKey: [
+        'reports',
+        access.epoch,
+        'private',
+        access.me?.workspace.id,
+        kind,
+        params?.toString(),
+      ],
+      enabled: access.phase === 'private' && params !== null,
+      queryFn: ({ signal }) => read(params!, signal),
+    }),
+    filters = list.applied?.filters ?? {};
+  const filter = (key: string, value: string | null) => {
+    const next = { ...filters };
+    if (value) next[key] = value;
+    else delete next[key];
+    if (key === 'warehouseId') delete next.warehouseScope;
+    if (key === 'warehouseScope') delete next.warehouseId;
+    list.apply({ filters: next });
+  };
+  return (
+    <section className="surface stack">
+      <h1>{reportNames[kind]}</h1>
+      <ReportHeader kind={kind} params={params} />
+      <p>
+        {kind === 'low-stock'
+          ? 'Active product/warehouse pairs at or below threshold, based on full warehouse available stock. Expected purchases and transit remain separate.'
+          : 'Positive receivable lines from Issued or Partially Received purchase orders, using recorded commercial snapshots. Expected dates are calendar days, not posting instants.'}
+      </p>
+      {query.data?.meta.observation && (
+        <p>
+          Observed {query.data.meta.observation.observedAt}; timezone{' '}
+          {query.data.meta.observation.timezone}. One response snapshot.
+        </p>
+      )}
+      <label>
+        Search {kind === 'low-stock' ? 'product SKU/name' : 'recorded PO reference or product'}
+        <input {...list.searchInput} disabled={!list.applied} />
+      </label>
+      {list.applied && (
+        <div className="list-toolbar">
+          <MasterPicker
+            family="warehouse"
+            inputId="report-warehouse"
+            label="Warehouse filter"
+            state={kind === 'low-stock' ? 'active' : 'all'}
+            selection={
+              filters.warehouseId ? { id: filters.warehouseId, label: filters.warehouseId } : null
+            }
+            onPick={(r) => filter('warehouseId', r.id)}
+            clear={() => filter('warehouseId', null)}
+          />
+          {kind === 'low-stock' && (
+            <label>
+              <input
+                type="checkbox"
+                checked={filters.warehouseScope === 'active'}
+                onChange={(e) => filter('warehouseScope', e.target.checked ? 'active' : null)}
+              />
+              Explicit All active warehouses
+            </label>
+          )}
+          <MasterPicker
+            family="product"
+            inputId="report-product"
+            label="Product filter"
+            state={kind === 'low-stock' ? 'active' : 'all'}
+            selection={
+              filters.productId ? { id: filters.productId, label: filters.productId } : null
+            }
+            onPick={(r) => filter('productId', r.id)}
+            clear={() => filter('productId', null)}
+          />
+          {kind === 'outstanding-purchases' && (
+            <>
+              <MasterPicker
+                family="supplier"
+                inputId="report-supplier"
+                label="Supplier filter"
+                state="all"
+                selection={
+                  filters.supplierId ? { id: filters.supplierId, label: filters.supplierId } : null
+                }
+                onPick={(r) => filter('supplierId', r.id)}
+                clear={() => filter('supplierId', null)}
+              />
+              {['from', 'to'].map((k) => (
+                <label key={k}>
+                  Expected delivery date {k}
+                  <input
+                    type="date"
+                    value={filters[k] ?? ''}
+                    onChange={(e) => filter(k, e.target.value || null)}
+                  />
+                </label>
+              ))}
+            </>
+          )}
+          <label>
+            Sort
+            <select
+              value={list.applied.sort}
+              onChange={(e) => list.apply({ sort: e.target.value })}
+            >
+              {reportPolicies[kind].sorts.map((s) => (
+                <option key={s} value={s}>
+                  {s.startsWith('-') ? `${s.slice(1)} descending` : `${s} ascending`}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+      )}
+      <Link to={`/app/reports/${kind}`}>Clear report filters</Link>
+      {!params && <p role="alert">The applied filters are invalid. Clear them to load results.</p>}
+      {query.data?.meta.summary && summary(query.data.meta.summary)}
+      <ServerTable
+        caption={reportNames[kind]}
+        columns={columns}
+        rows={query.data?.data ?? []}
+        rowId={rowId}
+        state={
+          !params
+            ? 'gated'
+            : query.isPaused
+              ? 'paused'
+              : query.isPending
+                ? 'loading'
+                : query.isError
+                  ? query.data
+                    ? 'stale'
+                    : 'failed'
+                  : query.isFetching
+                    ? 'refreshing'
+                    : 'ready'
+        }
+        page={list.applied?.page ?? 1}
+        pageSize={list.applied?.pageSize ?? 25}
+        totalRows={query.data?.meta.page?.totalRows ?? 0}
+        sorting={[]}
+        onPage={(page, pageSize) => list.apply({ page, pageSize: pageSize as 25 | 50 | 100 })}
+        onSort={() => {}}
+        retry={() => {
+          void query.refetch();
+        }}
+      />
+    </section>
+  );
+}
+const lowColumns: ColumnDef<LowRow>[] = [
+  {
+    id: 'sku',
+    header: 'SKU / current product',
+    enableSorting: false,
+    cell: ({ row }) => (
+      <Link to={`/app/products/${row.original.product.productId}`}>
+        {row.original.product.sku} — {row.original.product.name}
+      </Link>
+    ),
+  },
+  {
+    id: 'warehouse',
+    header: 'Warehouse',
+    enableSorting: false,
+    cell: ({ row }) => (
+      <Link to={`/app/warehouses/${row.original.warehouse.warehouseId}`}>
+        {row.original.warehouse.code}
+      </Link>
+    ),
+  },
+  {
+    id: 'unit',
+    header: 'Unit',
+    enableSorting: false,
+    cell: ({ row }) => row.original.product.unit,
+  },
+  ...(
+    [
+      'threshold',
+      'onHand',
+      'reserved',
+      'available',
+      'incomingPurchases',
+      'inboundTransit',
+      'outboundTransit',
+    ] as const
+  ).map((key) => ({
+    accessorKey: key,
+    header: {
+      threshold: 'Threshold',
+      onHand: 'On hand',
+      reserved: 'Reserved',
+      available: 'Available',
+      incomingPurchases: 'Expected purchases',
+      inboundTransit: 'Inbound transit',
+      outboundTransit: 'Outbound transit',
+    }[key],
+    enableSorting: false,
+  })),
+  {
+    id: 'stock',
+    header: 'Context',
+    enableSorting: false,
+    cell: ({ row }) => (
+      <Link
+        to={`/app/inventory?${new URLSearchParams({ warehouseId: row.original.warehouse.warehouseId, productId: row.original.product.productId })}`}
+      >
+        Current bin stock
+      </Link>
+    ),
+  },
+];
+const outstandingColumns: ColumnDef<OutstandingRow>[] = [
+  {
+    id: 'reference',
+    header: 'Recorded PO',
+    enableSorting: false,
+    cell: ({ row }) => (
+      <Link to={`/app/purchase-orders/${row.original.purchaseOrderId}`}>
+        {row.original.reference}
+      </Link>
+    ),
+  },
+  {
+    id: 'supplier',
+    header: 'Recorded supplier',
+    enableSorting: false,
+    cell: ({ row }) => (
+      <Link to={`/app/suppliers/${row.original.supplier.partyId}`}>
+        {row.original.supplier.businessName}
+      </Link>
+    ),
+  },
+  {
+    id: 'product',
+    header: 'Recorded product / unit',
+    enableSorting: false,
+    cell: ({ row }) =>
+      `${row.original.product.sku} — ${row.original.product.name} (${row.original.product.unit})`,
+  },
+  {
+    id: 'warehouse',
+    header: 'Recorded receiving warehouse',
+    enableSorting: false,
+    cell: ({ row }) => row.original.warehouse.code,
+  },
+  { accessorKey: 'expectedDate', header: 'Expected delivery day', enableSorting: false },
+  ...(['ordered', 'received', 'closedRemainder', 'openReceivable'] as const).map((key) => ({
+    accessorKey: key,
+    header: {
+      ordered: 'Ordered',
+      received: 'Received',
+      closedRemainder: 'Closed remainder',
+      openReceivable: 'Open receivable',
+    }[key],
+    enableSorting: false,
+  })),
+];
+export function LowReportPage() {
+  const api = useCatalogApi();
+  return (
+    <ReportScreen<LowRow, LowSummary>
+      kind="low-stock"
+      read={api.listLowStock}
+      columns={lowColumns}
+      rowId={(r) => `${r.product.productId}:${r.warehouse.warehouseId}`}
+      summary={(s) => (
+        <div>
+          <p>
+            {s.matchingPairs} matching product/warehouse pairs; {s.distinctProducts} distinct SKUs.
+          </p>
+          <p>
+            Totals for displayed groups across all matching results. Each row is one complete
+            warehouse group; expected supply is separate from available stock.
+          </p>
+        </div>
+      )}
+    />
+  );
+}
+export function OutstandingReportPage() {
+  const api = useCatalogApi();
+  return (
+    <ReportScreen<OutstandingRow, OutstandingSummary>
+      kind="outstanding-purchases"
+      read={api.listOutstanding}
+      columns={outstandingColumns}
+      rowId={(r) => `${r.purchaseOrderId}:${r.purchaseOrderLineId}`}
+      summary={(s) => (
+        <div>
+          <p>
+            {s.matchingLines} matching PO lines across {s.distinctPurchaseOrders} distinct orders.
+          </p>
+          <p>Totals for displayed groups across all matching results.</p>
+          <ul>
+            {s.groups.map((g) => (
+              <li key={`${g.key.productId}:${g.key.unit}:${g.key.warehouseId}`}>
+                Product {g.key.productId}, warehouse {g.key.warehouseId}: ordered {g.ordered},
+                received {g.received}, closed {g.closedRemainder}, open {g.openReceivable}{' '}
+                {g.key.unit}.
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    />
+  );
+}

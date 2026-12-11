@@ -44,9 +44,12 @@ export function reportApiParams(v: ReadUrl, kind: ReportKind) {
     sort: v.sort.replace(/^-/, ''),
     order: v.sort.startsWith('-') ? 'desc' : 'asc',
   };
-  return (kind === 'low-stock' ? LowQuerySchema : OutstandingQuerySchema).safeParse(raw).success
-    ? new URLSearchParams(raw)
-    : null;
+  const validated = (kind === 'low-stock' ? LowQuerySchema : OutstandingQuerySchema).safeParse(raw);
+  if (!validated.success) return null;
+  const params = new URLSearchParams(raw);
+  if (validated.data.q) params.set('q', validated.data.q);
+  else params.delete('q');
+  return params;
 }
 export function validReportDestination(params: URLSearchParams, kind: ReportKind) {
   const v = readUrl(params, reportPolicies[kind]);

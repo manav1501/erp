@@ -1,6 +1,6 @@
 # P10-S01 - Inventory search, dashboard metrics and drilldowns
 
-> Implementation status: IN PROGRESS
+> Implementation status: DONE
 > Work mode: IMPLEMENTATION; qualification belongs to P14-S11
 > Updated: 2026-12-11 (Asia/Calcutta)
 
@@ -20,12 +20,12 @@ Read [AGENTS](../../../AGENTS.md), [protocol](../AGENT_PROTOCOL.md), [phase](00_
 | --- | --- | --- | --- |
 | [P10-S01-T001](#p10-s01-t001) | Verify actual source, access and legal-oracle readiness | DONE | [P14-S11-T001](../Phase_14_Verification_Testing_and_Reconciliation/P14-S11_P10_Qualification.md#p14-s11-t001) |
 | [P10-S01-T002](#p10-s01-t002) | Integrate exact inventory, movement, dashboard and low-stock read contracts | DONE | [P14-S11-T002](../Phase_14_Verification_Testing_and_Reconciliation/P14-S11_P10_Qualification.md#p14-s11-t002) |
-| [P10-S01-T003](#p10-s01-t003) | Provide bounded scoped read observations and public collaborator interfaces | IN PROGRESS | [P14-S11-T003](../Phase_14_Verification_Testing_and_Reconciliation/P14-S11_P10_Qualification.md#p14-s11-t003) |
-| [P10-S01-T004](#p10-s01-t004) | Implement canonical inventory, low-stock and source-context reads | NOT STARTED | [P14-S11-T004](../Phase_14_Verification_Testing_and_Reconciliation/P14-S11_P10_Qualification.md#p14-s11-t004) |
-| [P10-S01-T005](#p10-s01-t005) | Implement immutable movement history with exact date and affected-location filters | NOT STARTED | [P14-S11-T005](../Phase_14_Verification_Testing_and_Reconciliation/P14-S11_P10_Qualification.md#p14-s11-t005) |
-| [P10-S01-T006](#p10-s01-t006) | Compose one-observation dashboard metrics with correct distinct counts | NOT STARTED | [P14-S11-T006](../Phase_14_Verification_Testing_and_Reconciliation/P14-S11_P10_Qualification.md#p14-s11-t006) |
-| [P10-S01-T007](#p10-s01-t007) | Deliver actual inventory and movement screens with applied URL state | NOT STARTED | [P14-S11-T007](../Phase_14_Verification_Testing_and_Reconciliation/P14-S11_P10_Qualification.md#p14-s11-t007) |
-| [P10-S01-T008](#p10-s01-t008) | Complete dashboard UI and real low-stock/receiving/sales/movement drilldowns | NOT STARTED | [P14-S11-T008](../Phase_14_Verification_Testing_and_Reconciliation/P14-S11_P10_Qualification.md#p14-s11-t008) |
+| [P10-S01-T003](#p10-s01-t003) | Provide bounded scoped read observations and public collaborator interfaces | DONE | [P14-S11-T003](../Phase_14_Verification_Testing_and_Reconciliation/P14-S11_P10_Qualification.md#p14-s11-t003) |
+| [P10-S01-T004](#p10-s01-t004) | Implement canonical inventory, low-stock and source-context reads | DONE | [P14-S11-T004](../Phase_14_Verification_Testing_and_Reconciliation/P14-S11_P10_Qualification.md#p14-s11-t004) |
+| [P10-S01-T005](#p10-s01-t005) | Implement immutable movement history with exact date and affected-location filters | DONE | [P14-S11-T005](../Phase_14_Verification_Testing_and_Reconciliation/P14-S11_P10_Qualification.md#p14-s11-t005) |
+| [P10-S01-T006](#p10-s01-t006) | Compose one-observation dashboard metrics with correct distinct counts | DONE | [P14-S11-T006](../Phase_14_Verification_Testing_and_Reconciliation/P14-S11_P10_Qualification.md#p14-s11-t006) |
+| [P10-S01-T007](#p10-s01-t007) | Deliver actual inventory and movement screens with applied URL state | DONE | [P14-S11-T007](../Phase_14_Verification_Testing_and_Reconciliation/P14-S11_P10_Qualification.md#p14-s11-t007) |
+| [P10-S01-T008](#p10-s01-t008) | Complete dashboard UI and real low-stock/receiving/sales/movement drilldowns | DONE | [P14-S11-T008](../Phase_14_Verification_Testing_and_Reconciliation/P14-S11_P10_Qualification.md#p14-s11-t008) |
 | [P10-S01-T009](#p10-s01-t009) | Qualify coherent snapshots, full-match groups, dates and read no-effect | MIGRATED | [P14-S11-T009](../Phase_14_Verification_Testing_and_Reconciliation/P14-S11_P10_Qualification.md#p14-s11-t009) |
 | [P10-S01-T010](#p10-s01-t010) | Verify both-plan scope, fixed-demo denial and current query lifetimes | MIGRATED | [P14-S11-T010](../Phase_14_Verification_Testing_and_Reconciliation/P14-S11_P10_Qualification.md#p14-s11-t010) |
 | [P10-S01-T011](#p10-s01-t011) | Measure actual query workload, numeric bounds and resource cleanup | MIGRATED | [P14-S11-T011](../Phase_14_Verification_Testing_and_Reconciliation/P14-S11_P10_Qualification.md#p14-s11-t011) |
@@ -48,8 +48,8 @@ Read [AGENTS](../../../AGENTS.md), [protocol](../AGENT_PROTOCOL.md), [phase](00_
 | Task status | DONE |
 | Active implementer/owner | Codex |
 | Branch/worktree/change context | codex/p10-dashboard-reports; attached isolated worktree from main c24d7c7 |
-| Execution/evidence | Inspected actual inventory/movement reads, canonical PO/SO/transfer/count producers and access/transaction/entitlement boundaries. Reuse existing owners; qualification remains P14-S11. |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Execution/evidence | Inspected integrated P04-P09 source producers, stock identity/commitment provenance, configured private access and both-plan read eligibility; reused canonical owners. Workspace typecheck, production build and changed-source lint PASS; qualification remains P14-S11. |
+| Blocking condition | None for implementation; P14 qualification remains pending. |
 | Qualification owner | [P14-S11-T001](../Phase_14_Verification_Testing_and_Reconciliation/P14-S11_P10_Qualification.md#p14-s11-t001) |
 
 #### 1. Objective and scope
@@ -124,8 +124,8 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 | Task status | DONE |
 | Active implementer/owner | Codex |
 | Branch/worktree/change context | codex/p10-dashboard-reports; attached isolated worktree from main c24d7c7 |
-| Execution/evidence | Closed D30 dashboard/report/query/export contracts and movement contribution/leg/repeated-type mapping integrated. Workspace typecheck PASS; qualification remains P14-S11. |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Execution/evidence | Closed inventory/movement/dashboard/low/report/export DTOs; repeated semantic movement types, contribution/leg fields, strict query bounds and derived-zero identities. Workspace typecheck, production build and changed-source lint PASS; qualification remains P14-S11. |
+| Blocking condition | None for implementation; P14 qualification remains pending. |
 | Qualification owner | [P14-S11-T002](../Phase_14_Verification_Testing_and_Reconciliation/P14-S11_P10_Qualification.md#p14-s11-t002) |
 
 #### 1. Objective and scope
@@ -192,16 +192,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 **Provide bounded scoped read observations and public collaborator interfaces**
 
-- [ ] P10-S01-T003 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P10-S01-T003 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | IN PROGRESS |
+| Task status | DONE |
 | Active implementer/owner | Codex |
-| Branch/worktree/change context | codex/p10-dashboard-reports; isolated attached worktree |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Branch/worktree/change context | codex/p10-dashboard-reports; attached isolated worktree from main c24d7c7 |
+| Execution/evidence | Exposed caller-owned mode/workspace/session/deadline read collaborators; coherent read-only primary snapshots and observation metadata with tracked actual runner settlement. Workspace typecheck, production build and changed-source lint PASS; qualification remains P14-S11. |
+| Blocking condition | None for implementation; P14 qualification remains pending. |
 | Qualification owner | [P14-S11-T003](../Phase_14_Verification_Testing_and_Reconciliation/P14-S11_P10_Qualification.md#p14-s11-t003) |
 
 #### 1. Objective and scope
@@ -270,16 +270,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 **Implement canonical inventory, low-stock and source-context reads**
 
-- [ ] P10-S01-T004 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P10-S01-T004 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Codex |
+| Branch/worktree/change context | codex/p10-dashboard-reports; attached isolated worktree from main c24d7c7 |
+| Execution/evidence | Canonical inventory and whole-warehouse low-stock projections retain zeros and archive semantics, separate purchase/transit context and full-match visible group totals. Workspace typecheck, production build and changed-source lint PASS; qualification remains P14-S11. |
+| Blocking condition | None for implementation; P14 qualification remains pending. |
 | Qualification owner | [P14-S11-T004](../Phase_14_Verification_Testing_and_Reconciliation/P14-S11_P10_Qualification.md#p14-s11-t004) |
 
 #### 1. Objective and scope
@@ -351,16 +351,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 **Implement immutable movement history with exact date and affected-location filters**
 
-- [ ] P10-S01-T005 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P10-S01-T005 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Codex |
+| Branch/worktree/change context | codex/p10-dashboard-reports; attached isolated worktree from main c24d7c7 |
+| Execution/evidence | Immutable movement projection now retains exact contribution/leg, repeated type filtering, stable identity order and workspace-local date boundaries. Workspace typecheck, production build and changed-source lint PASS; qualification remains P14-S11. |
+| Blocking condition | None for implementation; P14 qualification remains pending. |
 | Qualification owner | [P14-S11-T005](../Phase_14_Verification_Testing_and_Reconciliation/P14-S11_P10_Qualification.md#p14-s11-t005) |
 
 #### 1. Objective and scope
@@ -429,16 +429,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 **Compose one-observation dashboard metrics with correct distinct counts**
 
-- [ ] P10-S01-T006 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P10-S01-T006 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Codex |
+| Branch/worktree/change context | codex/p10-dashboard-reports; attached isolated worktree from main c24d7c7 |
+| Execution/evidence | One-observation dashboard counts distinct low SKUs, receivable PO documents and Confirmed/Picked orders, with latest ten physical contributions. Workspace typecheck, production build and changed-source lint PASS; qualification remains P14-S11. |
+| Blocking condition | None for implementation; P14 qualification remains pending. |
 | Qualification owner | [P14-S11-T006](../Phase_14_Verification_Testing_and_Reconciliation/P14-S11_P10_Qualification.md#p14-s11-t006) |
 
 #### 1. Objective and scope
@@ -510,16 +510,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 **Deliver actual inventory and movement screens with applied URL state**
 
-- [ ] P10-S01-T007 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P10-S01-T007 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Codex |
+| Branch/worktree/change context | codex/p10-dashboard-reports; attached isolated worktree from main c24d7c7 |
+| Execution/evidence | Reused inventory/movement screens with applied URL state, normalized filters, scope-correct keys, recorded effect metadata and response observations. Workspace typecheck, production build and changed-source lint PASS; qualification remains P14-S11. |
+| Blocking condition | None for implementation; P14 qualification remains pending. |
 | Qualification owner | [P14-S11-T007](../Phase_14_Verification_Testing_and_Reconciliation/P14-S11_P10_Qualification.md#p14-s11-t007) |
 
 #### 1. Objective and scope
@@ -590,16 +590,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 **Complete dashboard UI and real low-stock/receiving/sales/movement drilldowns**
 
-- [ ] P10-S01-T008 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P10-S01-T008 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Codex |
+| Branch/worktree/change context | codex/p10-dashboard-reports; attached isolated worktree from main c24d7c7 |
+| Execution/evidence | Delivered All active/single-active dashboard and real low-stock, receivable, status-union sales and movement drilldowns; empty/failed/stale states are distinct. Workspace typecheck, production build and changed-source lint PASS; qualification remains P14-S11. |
+| Blocking condition | None for implementation; P14 qualification remains pending. |
 | Qualification owner | [P14-S11-T008](../Phase_14_Verification_Testing_and_Reconciliation/P14-S11_P10_Qualification.md#p14-s11-t008) |
 
 #### 1. Objective and scope

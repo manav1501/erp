@@ -7,6 +7,7 @@ import { ServerTable } from '../../../components/tables/ServerTable';
 import { useCatalogApi } from '../../../lib/api/useCatalogApi';
 import { useReadList } from '../../../lib/query/useReadList';
 import { inventoryPolicy, stockApiParams } from '../../../features/inventory/readPolicy';
+import { ReportHeader } from '../../../features/reports/ReportHeader';
 import { StockFilters } from '../../../features/inventory/StockFilters';
 
 const columns: ColumnDef<InventoryRow>[] = [
@@ -66,15 +67,21 @@ const columns: ColumnDef<InventoryRow>[] = [
     ),
   },
 ];
-export function InventoryPage() {
+export function InventoryPage({ report = false }: { report?: boolean }) {
   const access = useAccess();
   const api = useCatalogApi();
   const list = useReadList(inventoryPolicy);
   const params = list.applied ? stockApiParams(list.applied, false) : null;
   const query = useQuery({
-    queryKey: ['inventory', access.epoch, params?.toString()],
+    queryKey: [
+      report ? 'reports' : 'inventory',
+      access.epoch,
+      report ? 'current-inventory' : 'stock',
+      params?.toString(),
+    ],
     enabled: access.phase === 'private' && params !== null,
-    queryFn: ({ signal }) => api.listInventory(params!, signal),
+    queryFn: ({ signal }) =>
+      report ? api.listInventoryReport(params!, signal) : api.listInventory(params!, signal),
   });
   const state = !params
     ? 'gated'
@@ -91,7 +98,14 @@ export function InventoryPage() {
             : 'ready';
   return (
     <section className="surface stack">
-      <h1>Inventory</h1>
+      <h1>{report ? 'Current inventory report' : 'Inventory'}</h1>
+      {report && <ReportHeader kind="current-inventory" params={params} />}
+      {query.data?.meta.observation && (
+        <p>
+          Observed {query.data.meta.observation.observedAt} ({query.data.meta.observation.timezone}
+          ); one response snapshot.
+        </p>
+      )}
       <p>
         Available = on hand − reserved. Incoming purchases and stock in transit are shown
         separately.
