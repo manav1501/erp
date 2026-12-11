@@ -1,6 +1,6 @@
 # P11-S02 - Seeded Pro demo, read-only access and data redaction
 
-> Implementation status: IN PROGRESS
+> Implementation status: DONE
 > Work mode: IMPLEMENTATION; qualification belongs to P14-S12
 > Updated: 2026-12-11 (Asia/Calcutta)
 
@@ -30,7 +30,7 @@ Read [AGENTS](../../../AGENTS.md), [protocol](../AGENT_PROTOCOL.md), [phase](00_
 | [P11-S02-T010](#p11-s02-t010) | Qualify rerun, interruption, preserved edits and seed contention | MIGRATED | [P14-S12-T025](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t025) |
 | [P11-S02-T011](#p11-s02-t011) | Implement finite recursive public projections and search policy | DONE | [P14-S12-T026](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t026) |
 | [P11-S02-T012](#p11-s02-t012) | Compose the fixed sample-only read router and direct denials | DONE | [P14-S12-T027](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t027) |
-| [P11-S02-T013](#p11-s02-t013) | Build the real read-only demo shell and operational views | IN PROGRESS | [P14-S12-T028](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t028) |
+| [P11-S02-T013](#p11-s02-t013) | Build the real read-only demo shell and operational views | DONE | [P14-S12-T028](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t028) |
 | [P11-S02-T014](#p11-s02-t014) | Qualify private-demo-private state and unknown-operation lifetimes | MIGRATED | [P14-S12-T029](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t029) |
 | [P11-S02-T015](#p11-s02-t015) | Qualify live isolation, bundle privacy and bounded public reads | MIGRATED | [P14-S12-T030](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t030) |
 | [P11-S02-T016](#p11-s02-t016) | Qualify real demo browsing across current UI and AT layers | MIGRATED | [P14-S12-T031](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t031) |
@@ -980,15 +980,15 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 **Build the real read-only demo shell and operational views**
 
-- [ ] P11-S02-T013 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P11-S02-T013 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | IN PROGRESS |
+| Task status | DONE |
 | Active implementer/owner | Unassigned; claim through this record/protocol before execution |
 | Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
+| Execution/evidence | Explicit read-only provider/shell covers master/location/stock/source/history/dashboard/report/workspace/plan views using finite public DTOs, shared tables/selectors/formatters and validated URL filters. Separate query/request lifetimes retire private drafts/tokens/callbacks while retaining the server session and required minimal posting markers. Includes loading/empty/unavailable/stale/archive states, recorded/current links, workspace-timezone dates and separate illustrative USD pricing. Typecheck/build/targeted lint PASS; browser/AT/screenshots remain P14-S12. |
 | Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
 | Qualification owner | [P14-S12-T028](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t028) |
 

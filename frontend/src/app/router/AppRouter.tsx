@@ -1,7 +1,15 @@
-﻿import { createBrowserRouter, RouterProvider, Link, Route, Routes } from 'react-router-dom';
+﻿import {
+  createBrowserRouter,
+  RouterProvider,
+  Link,
+  Route,
+  Routes,
+  useLocation,
+} from 'react-router-dom';
 import { PublicLayout } from '../layouts/PublicLayout';
 import { PrivateLayout } from '../layouts/PrivateLayout';
 import { AppProviders } from '../providers/AppProviders';
+import { DemoApp } from '../../features/demo/DemoViews';
 import { LandingPage } from '../../pages/public/LandingPage';
 import { LoginPage } from '../../pages/public/LoginPage';
 import { SettingsPage } from '../../pages/private/SettingsPage';
@@ -59,21 +67,19 @@ function Unavailable({ title }: { title: string }) {
 }
 
 function AccessRoutes() {
+  const location = useLocation();
+  if (/^\/demo(?:\/|$)/.test(location.pathname))
+    return (
+      <Routes>
+        <Route path="demo/*" element={<DemoApp />} />
+      </Routes>
+    );
   return (
     <AppProviders>
       <Routes>
         <Route element={<PublicLayout />}>
           <Route index element={<LandingPage />} />
           <Route path="login" element={<LoginPage />} />
-          <Route
-            path="demo/*"
-            element={
-              <section className="surface">
-                <h1>Demo unavailable</h1>
-                <Link to="/">Return to site</Link>
-              </section>
-            }
-          />
           <Route
             path="*"
             element={

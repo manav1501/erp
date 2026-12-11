@@ -4,7 +4,7 @@
 
 Completion scope: **implementation and buildability; qualification is separate in P14**.
 
-- [ ] P11 IN PROGRESS
+- [x] P11 DONE
 
 ## P11-S01
 
@@ -47,7 +47,7 @@ Completion scope: **implementation and buildability; qualification is separate i
 
 ## P11-S02
 
-- [ ] P11-S02 IN PROGRESS
+- [x] P11-S02 DONE
 
 ### P11-S02-T001
 
@@ -106,7 +106,7 @@ Completion scope: **implementation and buildability; qualification is separate i
 
 ### P11-S02-T013
 
-- [ ] [Build the real read-only demo shell and operational views](../Phase_11_Plans_Public_Demo_and_Landing_Page/P11-S02_Seeded_Pro_Demo_Read_Only_Access_and_Data_Redaction.md#p11-s02-t013) — IN PROGRESS
+- [x] [Build the real read-only demo shell and operational views](../Phase_11_Plans_Public_Demo_and_Landing_Page/P11-S02_Seeded_Pro_Demo_Read_Only_Access_and_Data_Redaction.md#p11-s02-t013) — DONE
   - Qualification: [P14-S12-T028](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t028) (does not block implementation DONE)
 
 ## P11-S03
