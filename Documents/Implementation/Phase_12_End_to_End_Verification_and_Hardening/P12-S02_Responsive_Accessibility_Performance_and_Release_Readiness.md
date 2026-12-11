@@ -1,8 +1,8 @@
 # P12-S02 - UI and resource implementation fixes
 
-> Implementation status: NOT STARTED
+> Implementation status: DONE
 > Work mode: IMPLEMENTATION; qualification belongs to P14-S13
-> Updated: 2026-12-09 (Asia/Calcutta)
+> Updated: 2026-12-11 (Asia/Calcutta)
 
 ## 1. Sprint objective, outcomes and scope
 
@@ -29,7 +29,7 @@ Read [AGENTS](../../../AGENTS.md), [protocol](../AGENT_PROTOCOL.md), [phase](00_
 | [P12-S02-T009](#p12-s02-t009) | Earn the declared current browser and manual AT matrix | MIGRATED | [P14-S13-T028](../Phase_14_Verification_Testing_and_Reconciliation/P14-S13_P12_Qualification.md#p14-s13-t028) |
 | [P12-S02-T010](#p12-s02-t010) | Build exact independent workload profiles through normal services | MIGRATED | [P14-S13-T029](../Phase_14_Verification_Testing_and_Reconciliation/P14-S13_P12_Qualification.md#p14-s13-t029) |
 | [P12-S02-T011](#p12-s02-t011) | Measure real workloads, limits, admission and resource cleanup | MIGRATED | [P14-S13-T030](../Phase_14_Verification_Testing_and_Reconciliation/P14-S13_P12_Qualification.md#p14-s13-t030) |
-| [P12-S02-T012](#p12-s02-t012) | Resolve known UI, accessibility and resource implementation defects | NOT STARTED | [P14-S13-T031](../Phase_14_Verification_Testing_and_Reconciliation/P14-S13_P12_Qualification.md#p14-s13-t031) |
+| [P12-S02-T012](#p12-s02-t012) | Resolve known UI, accessibility and resource implementation defects | DONE | [P14-S13-T031](../Phase_14_Verification_Testing_and_Reconciliation/P14-S13_P12_Qualification.md#p14-s13-t031) |
 | [P12-S02-T013](#p12-s02-t013) | Reconcile P12 exits and hand off exact P13 readiness obligations | MIGRATED | [P14-S13-T032](../Phase_14_Verification_Testing_and_Reconciliation/P14-S13_P12_Qualification.md#p14-s13-t032) |
 
 ## 6. Atomic tasks
@@ -159,12 +159,13 @@ This legacy anchor preserves links and history. It is excluded from implementati
 
 **Resolve known UI, accessibility and resource implementation defects**
 
-- [ ] P12-S02-T012 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P12-S02-T012 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
+| Task status | DONE |
+| Implementation summary | Restored view validation for receipt/shipment history and ready-to-ship URLs while retaining presentation-only hiding of view controls. Existing schemas, source filters, sorting, pagination and Back/Forward handling remain canonical. Demo main receives focus on pathname changes only, without background-refresh focus changes. Typecheck/build/targeted lint pass; browser/AT qualification remains P14-S13. |
 | Qualification owner | [P14-S13-T031](../Phase_14_Verification_Testing_and_Reconciliation/P14-S13_P12_Qualification.md#p14-s13-t031) |
 
 #### 1. Objective and scope

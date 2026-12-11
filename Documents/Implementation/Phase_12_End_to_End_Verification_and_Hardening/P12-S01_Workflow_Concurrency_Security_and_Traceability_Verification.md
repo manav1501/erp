@@ -1,8 +1,8 @@
 # P12-S01 - Cross-workflow implementation fixes
 
-> Implementation status: NOT STARTED
+> Implementation status: DONE
 > Work mode: IMPLEMENTATION; qualification belongs to P14-S13
-> Updated: 2026-12-09 (Asia/Calcutta)
+> Updated: 2026-12-11 (Asia/Calcutta)
 
 ## 1. Sprint objective, outcomes and scope
 
@@ -34,7 +34,7 @@ Read [AGENTS](../../../AGENTS.md), [protocol](../AGENT_PROTOCOL.md), [phase](00_
 | [P12-S01-T014](#p12-s01-t014) | Qualify report observations, filters and complete local CSV boundaries | MIGRATED | [P14-S13-T014](../Phase_14_Verification_Testing_and_Reconciliation/P14-S13_P12_Qualification.md#p14-s13-t014) |
 | [P12-S01-T015](#p12-s01-t015) | Qualify deterministic seed preservation and honest public captures | MIGRATED | [P14-S13-T015](../Phase_14_Verification_Testing_and_Reconciliation/P14-S13_P12_Qualification.md#p14-s13-t015) |
 | [P12-S01-T016](#p12-s01-t016) | Qualify current build boundaries, runtime limits and private diagnostics | MIGRATED | [P14-S13-T016](../Phase_14_Verification_Testing_and_Reconciliation/P14-S13_P12_Qualification.md#p14-s13-t016) |
-| [P12-S01-T017](#p12-s01-t017) | Resolve known cross-workflow implementation and integration defects | NOT STARTED | [P14-S13-T017](../Phase_14_Verification_Testing_and_Reconciliation/P14-S13_P12_Qualification.md#p14-s13-t017) |
+| [P12-S01-T017](#p12-s01-t017) | Resolve known cross-workflow implementation and integration defects | DONE | [P14-S13-T017](../Phase_14_Verification_Testing_and_Reconciliation/P14-S13_P12_Qualification.md#p14-s13-t017) |
 | [P12-S01-T018](#p12-s01-t018) | Bind forward and reverse traceability and hand off exact remaining scope | MIGRATED | [P14-S13-T018](../Phase_14_Verification_Testing_and_Reconciliation/P14-S13_P12_Qualification.md#p14-s13-t018) |
 
 ## 6. Atomic tasks
@@ -219,13 +219,14 @@ This legacy anchor preserves links and history. It is excluded from implementati
 
 **Resolve known cross-workflow implementation and integration defects**
 
-- [ ] P12-S01-T017 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P12-S01-T017 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
-| Branch/worktree/change context | NONE RECORDED for task execution |
+| Task status | DONE |
+| Implementation summary | Separated demo binding discovery from root/epoch-scoped operational caches. Binding replacement retires old requests/caches and callbacks; context refresh failure shows explicit retryable stale notice. Inspected canonical transaction/coordinator, seed and marker paths; retained working backend behavior without new posting/schema/API changes. Qualification remains P14-S13. |
+| Branch/worktree/change context | codex/p12-hardening-integration; isolated p12-hardening-integration/ERP |
 | Blocking condition | No executing task assessed; verify dependencies before action |
 | Qualification owner | [P14-S13-T017](../Phase_14_Verification_Testing_and_Reconciliation/P14-S13_P12_Qualification.md#p14-s13-t017) |
 

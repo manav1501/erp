@@ -4,23 +4,23 @@
 
 Completion scope: **implementation and buildability; qualification is separate in P14**.
 
-- [ ] P12 NOT STARTED
+- [x] P12 DONE
 
 ## P12-S01
 
-- [ ] P12-S01 NOT STARTED
+- [x] P12-S01 DONE
 
 ### P12-S01-T017
 
-- [ ] [Resolve known cross-workflow implementation and integration defects](../Phase_12_End_to_End_Verification_and_Hardening/P12-S01_Workflow_Concurrency_Security_and_Traceability_Verification.md#p12-s01-t017) — NOT STARTED
+- [x] [Resolve known cross-workflow implementation and integration defects](../Phase_12_End_to_End_Verification_and_Hardening/P12-S01_Workflow_Concurrency_Security_and_Traceability_Verification.md#p12-s01-t017) — DONE
   - Qualification: [P14-S13-T017](../Phase_14_Verification_Testing_and_Reconciliation/P14-S13_P12_Qualification.md#p14-s13-t017) (does not block implementation DONE)
 
 ## P12-S02
 
-- [ ] P12-S02 NOT STARTED
+- [x] P12-S02 DONE
 
 ### P12-S02-T012
 
-- [ ] [Resolve known UI, accessibility and resource implementation defects](../Phase_12_End_to_End_Verification_and_Hardening/P12-S02_Responsive_Accessibility_Performance_and_Release_Readiness.md#p12-s02-t012) — NOT STARTED
+- [x] [Resolve known UI, accessibility and resource implementation defects](../Phase_12_End_to_End_Verification_and_Hardening/P12-S02_Responsive_Accessibility_Performance_and_Release_Readiness.md#p12-s02-t012) — DONE
   - Qualification: [P14-S13-T031](../Phase_14_Verification_Testing_and_Reconciliation/P14-S13_P12_Qualification.md#p14-s13-t031) (does not block implementation DONE)
 
