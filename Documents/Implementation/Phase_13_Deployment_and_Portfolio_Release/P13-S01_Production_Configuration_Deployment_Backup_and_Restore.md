@@ -1,8 +1,8 @@
 # P13-S01 - Deployment and recovery tooling preparation
 
-> Implementation status: NOT STARTED
+> Implementation status: IN PROGRESS
 > Work mode: IMPLEMENTATION; qualification belongs to P14-S14
-> Updated: 2026-12-09 (Asia/Calcutta)
+> Updated: 2026-12-11 (Asia/Calcutta)
 
 ## 1. Sprint objective, outcomes and scope
 
@@ -18,12 +18,12 @@ Read [AGENTS](../../../AGENTS.md), [protocol](../AGENT_PROTOCOL.md), [phase](00_
 
 | Task | Implementation outcome | Status / kind | P14 qualification owner |
 | --- | --- | --- | --- |
-| [P13-S01-T001](#p13-s01-t001) | Establish deployment preparation scope and toolchain requirements | NOT STARTED | [P14-S14-T001](../Phase_14_Verification_Testing_and_Reconciliation/P14-S14_P13_Qualification.md#p14-s14-t001) |
-| [P13-S01-T002](#p13-s01-t002) | Prepare the compiled native release artifact and build commands | NOT STARTED | [P14-S14-T002](../Phase_14_Verification_Testing_and_Reconciliation/P14-S14_P13_Qualification.md#p14-s14-t002) |
-| [P13-S01-T003](#p13-s01-t003) | Implement closed configuration and independently guarded target profiles | NOT STARTED | [P14-S14-T003](../Phase_14_Verification_Testing_and_Reconciliation/P14-S14_P13_Qualification.md#p14-s14-t003) |
+| [P13-S01-T001](#p13-s01-t001) | Establish deployment preparation scope and toolchain requirements | DONE | [P14-S14-T001](../Phase_14_Verification_Testing_and_Reconciliation/P14-S14_P13_Qualification.md#p14-s14-t001) |
+| [P13-S01-T002](#p13-s01-t002) | Prepare the compiled native release artifact and build commands | DONE | [P14-S14-T002](../Phase_14_Verification_Testing_and_Reconciliation/P14-S14_P13_Qualification.md#p14-s14-t002) |
+| [P13-S01-T003](#p13-s01-t003) | Implement closed configuration and independently guarded target profiles | DONE | [P14-S14-T003](../Phase_14_Verification_Testing_and_Reconciliation/P14-S14_P13_Qualification.md#p14-s14-t003) |
 | [P13-S01-T004](#p13-s01-t004) | Qualify exact schema and configured-owner operator flows | MIGRATED | [P14-S14-T004](../Phase_14_Verification_Testing_and_Reconciliation/P14-S14_P13_Qualification.md#p14-s14-t004) |
 | [P13-S01-T005](#p13-s01-t005) | Qualify exact seed preservation and publication readiness | MIGRATED | [P14-S14-T005](../Phase_14_Verification_Testing_and_Reconciliation/P14-S14_P13_Qualification.md#p14-s14-t005) |
-| [P13-S01-T006](#p13-s01-t006) | Implement maintenance-aware startup, health and bounded drain | NOT STARTED | [P14-S14-T006](../Phase_14_Verification_Testing_and_Reconciliation/P14-S14_P13_Qualification.md#p14-s14-t006) |
+| [P13-S01-T006](#p13-s01-t006) | Implement maintenance-aware startup, health and bounded drain | DONE | [P14-S14-T006](../Phase_14_Verification_Testing_and_Reconciliation/P14-S14_P13_Qualification.md#p14-s14-t006) |
 | [P13-S01-T007](#p13-s01-t007) | Earn actual proxy, session and HTTP delivery qualification | MIGRATED | [P14-S14-T007](../Phase_14_Verification_Testing_and_Reconciliation/P14-S14_P13_Qualification.md#p14-s14-t007) |
 | [P13-S01-T008](#p13-s01-t008) | Qualify actual edge CSV, target workloads and resources | MIGRATED | [P14-S14-T008](../Phase_14_Verification_Testing_and_Reconciliation/P14-S14_P13_Qualification.md#p14-s14-t008) |
 | [P13-S01-T009](#p13-s01-t009) | Qualify the one-open-instance maintenance barrier | MIGRATED | [P14-S14-T009](../Phase_14_Verification_Testing_and_Reconciliation/P14-S14_P13_Qualification.md#p14-s14-t009) |
@@ -38,18 +38,20 @@ Read [AGENTS](../../../AGENTS.md), [protocol](../AGENT_PROTOCOL.md), [phase](00_
 | [P13-S01-T018](#p13-s01-t018) | Measure complete recovery and earn safe promotion readiness | MIGRATED | [P14-S14-T018](../Phase_14_Verification_Testing_and_Reconciliation/P14-S14_P13_Qualification.md#p14-s14-t018) |
 | [P13-S01-T019](#p13-s01-t019) | Reconcile the S01 operational candidate and exact S02 handoff | MIGRATED | [P14-S14-T019](../Phase_14_Verification_Testing_and_Reconciliation/P14-S14_P13_Qualification.md#p14-s14-t019) |
 
+Implementation note (2026-12-11): T001/T002/T003/T006 reuse existing build, schema, owner and lifecycle services. Added same-origin compiled web delivery, production artifact preflight, hosted operator connection guards and an unapplied maintenance-first native template. Workspace build/typecheck and targeted lint are recorded in HANDOFF; actual host/bootstrap/proxy/drain qualification remains P14-S14. Recovery implementation continues under T010–T012.
+
 ## 6. Atomic tasks
 
 ### P13-S01-T001
 
 **Establish deployment preparation scope and toolchain requirements**
 
-- [ ] P13-S01-T001 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P13-S01-T001 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
+| Task status | DONE |
 | Qualification owner | [P14-S14-T001](../Phase_14_Verification_Testing_and_Reconciliation/P14-S14_P13_Qualification.md#p14-s14-t001) |
 
 #### 1. Objective and scope
@@ -117,12 +119,12 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 **Prepare the compiled native release artifact and build commands**
 
-- [ ] P13-S01-T002 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P13-S01-T002 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
+| Task status | DONE |
 | Qualification owner | [P14-S14-T002](../Phase_14_Verification_Testing_and_Reconciliation/P14-S14_P13_Qualification.md#p14-s14-t002) |
 
 #### 1. Objective and scope
@@ -186,12 +188,12 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 **Implement closed configuration and independently guarded target profiles**
 
-- [ ] P13-S01-T003 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P13-S01-T003 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
+| Task status | DONE |
 | Qualification owner | [P14-S14-T003](../Phase_14_Verification_Testing_and_Reconciliation/P14-S14_P13_Qualification.md#p14-s14-t003) |
 
 #### 1. Objective and scope
@@ -283,12 +285,12 @@ This legacy anchor preserves links and history. It is excluded from implementati
 
 **Implement maintenance-aware startup, health and bounded drain**
 
-- [ ] P13-S01-T006 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P13-S01-T006 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
+| Task status | DONE |
 | Qualification owner | [P14-S14-T006](../Phase_14_Verification_Testing_and_Reconciliation/P14-S14_P13_Qualification.md#p14-s14-t006) |
 
 #### 1. Objective and scope

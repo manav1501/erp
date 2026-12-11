@@ -1,21 +1,12 @@
+import { operatorConnection } from '../operatorConnection.js';
 /**
  * Idempotent plan/apply/verify schema setup (D35).
  * Never auto-drops or repairs on drift — reports mismatch and exits non-zero.
  */
-import { readFile } from 'node:fs/promises';
-import { isAbsolute } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
-import { STOCKROOM_MONGO_CLIENT_OPTIONS } from '../../infrastructure/database/client.js';
-import {
-  InvalidDatabaseTarget,
-  LOCAL_REPLICA_URI,
-  parseLocalTarget,
-  verifyLocalConfiguration,
-  verifyLocalPrimary,
-  verifyTestRun,
-} from '../../infrastructure/database/target.js';
-import { MongoClient, MongoServerError, type Db, type Document } from 'mongodb';
+import { InvalidDatabaseTarget } from '../../infrastructure/database/target.js';
+import { MongoServerError, type Db, type Document } from 'mongodb';
 import {
   DATABASE_DEFINITIONS,
   DATABASE_DEFINITION_FINGERPRINT,
@@ -139,25 +130,13 @@ async function main(): Promise<void> {
     throw new InvalidDatabaseTarget('Invalid setup mode');
   }
   const expectTarget = requireArg('expect-target');
-  const descriptorPath = process.env.STOCKROOM_TARGET_DESCRIPTOR_FILE;
-  if (!descriptorPath || !isAbsolute(descriptorPath)) {
-    throw new InvalidDatabaseTarget('An absolute target descriptor path is required');
-  }
-  const target = parseLocalTarget(JSON.parse(await readFile(descriptorPath, 'utf8')) as unknown);
-  verifyLocalConfiguration(target, expectTarget, process.env);
-  const client = new MongoClient(LOCAL_REPLICA_URI, STOCKROOM_MONGO_CLIENT_OPTIONS);
+  const connection = await operatorConnection(mode, expectTarget);
+  const { db } = connection;
   try {
-    await client.connect();
-    const db = client.db(target.database);
-    if (target.environment === 'test') {
-      await verifyTestRun(db, target, process.env.STOCKROOM_TEST_RUN_CAPABILITY ?? '');
-    } else {
-      await verifyLocalPrimary(db, target);
-    }
     const counts = await setupVerifiedSchema(db, mode);
     console.log(JSON.stringify({ mode, target: expectTarget, result: 'PASS', ...counts }));
   } finally {
-    await client.close();
+    await connection.close();
   }
 }
 

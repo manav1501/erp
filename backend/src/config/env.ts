@@ -82,6 +82,52 @@ const EnvSchema = z
         message: 'Supply only the settings for the selected proxy mode',
       });
     }
+    const bindings = [
+      value.STOCKROOM_PRIVATE_WORKSPACE_ID,
+      value.STOCKROOM_OWNER_USER_ID,
+      value.STOCKROOM_DEMO_WORKSPACE_ID,
+    ].filter((v) => v !== undefined);
+    if (new Set(bindings).size !== bindings.length)
+      ctx.addIssue({
+        code: 'custom',
+        path: ['STOCKROOM_PRIVATE_WORKSPACE_ID'],
+        message: 'Configured identity bindings must be distinct',
+      });
+    if (['staging', 'production'].includes(value.STOCKROOM_ENVIRONMENT)) {
+      if (value.NODE_ENV !== 'production' || !value.STOCKROOM_ORIGIN.startsWith('https://'))
+        ctx.addIssue({
+          code: 'custom',
+          path: ['STOCKROOM_ORIGIN'],
+          message: 'Hosted runtime requires production mode and HTTPS origin',
+        });
+      if (value.STOCKROOM_MONGODB_URI) {
+        try {
+          const uri = new URL(value.STOCKROOM_MONGODB_URI);
+          if (
+            uri.protocol !== 'mongodb+srv:' ||
+            !uri.hostname.endsWith('.mongodb.net') ||
+            !uri.username ||
+            !uri.password
+          )
+            throw new Error();
+          for (const [k, v] of uri.searchParams) {
+            if (
+              ['tlsinsecure', 'tlsallowinvalidcertificates', 'tlsallowinvalidhostnames'].includes(
+                k.toLowerCase(),
+              ) ||
+              (['tls', 'ssl'].includes(k.toLowerCase()) && v !== 'true')
+            )
+              throw new Error();
+          }
+        } catch {
+          ctx.addIssue({
+            code: 'custom',
+            path: ['STOCKROOM_MONGODB_URI'],
+            message: 'Hosted runtime requires an authenticated validated TLS SRV profile',
+          });
+        }
+      }
+    }
     if (value.STOCKROOM_SERVE_MODE === 'open') {
       if (!value.STOCKROOM_MONGODB_URI) {
         ctx.addIssue({

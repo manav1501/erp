@@ -1,3 +1,4 @@
+import { requireReleaseAssets } from './http/releaseAssets.js';
 import type { AccessDependencies } from './modules/auth/accessRoutes.js';
 import { verifyDemoBinding } from './modules/demo/demoObservation.js';
 import { loadConfig } from './config/env.js';
@@ -27,6 +28,7 @@ async function main(): Promise<void> {
     }
   }
   const config = loadConfig(environment);
+  requireReleaseAssets(config);
   const logger = createLogger(config);
   const uri = config.STOCKROOM_MONGODB_URI;
   const dbName = config.STOCKROOM_DB_NAME;
@@ -75,9 +77,16 @@ async function main(): Promise<void> {
     }
   }
   const readiness = new RuntimeReadiness(liveDb?.db);
-  const app = createApp(
-    access ? { config, logger, access, readiness } : { config, logger, readiness },
-  );
+  let app: ReturnType<typeof createApp>;
+  try {
+    app = createApp(access ? { config, logger, access, readiness } : { config, logger, readiness });
+  } catch (error) {
+    if (liveDb) {
+      await drainCoreTransactions(liveDb.mongoClient);
+      await disconnectDatabase(liveDb);
+    }
+    throw error;
+  }
 
   const host =
     config.STOCKROOM_ENVIRONMENT === 'local' || config.STOCKROOM_ENVIRONMENT === 'test'

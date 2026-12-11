@@ -1,0 +1,38 @@
+# Preparation template only. No resources are created by this file.
+services:
+  - type: web
+    name: stockroom
+    runtime: node
+    plan: free
+    numInstances: 1
+    autoDeployTrigger: 'off'
+    buildCommand: bash scripts/buildRelease.sh
+    startCommand: node backend/dist/server.js
+    healthCheckPath: /health/ready
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 24.22.1
+      - key: STOCKROOM_ENVIRONMENT
+        value: production
+      - key: STOCKROOM_SERVE_MODE
+        value: maintenance
+      - key: STOCKROOM_DEMO_ENABLED
+        value: 'false'
+      - key: STOCKROOM_ORIGIN
+        sync: false
+      - key: STOCKROOM_MONGODB_URI
+        sync: false
+      - key: STOCKROOM_DB_NAME
+        sync: false
+      - key: STOCKROOM_PRIVATE_WORKSPACE_ID
+        sync: false
+      - key: STOCKROOM_OWNER_USER_ID
+        sync: false
+      - key: STOCKROOM_SESSION_SECRETS
+        sync: false
+      - key: STOCKROOM_RELEASE_ID
+        sync: false
+      - key: STOCKROOM_TRUST_PROXY_MODE
+        sync: false
