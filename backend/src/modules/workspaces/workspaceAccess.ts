@@ -130,6 +130,7 @@ export async function workspaceSnapshot<T>(
   deps: AccessDependencies,
   expected: CurrentOwner,
   work: (current: CurrentOwner, session: ClientSession, remaining: () => number) => Promise<T>,
+  options?: { deadlineAt?: number; onSettled?: () => void },
 ) {
   const result = await runCoreTransaction(
     deps.client,
@@ -143,7 +144,7 @@ export async function workspaceSnapshot<T>(
       }
       return work(current, session, remaining);
     },
-    { kind: 'read' },
+    { kind: 'read', ...options },
   );
   if (result.status === 'committed') return result.value;
   if (result.error instanceof ApiProblem) throw result.error;

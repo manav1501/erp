@@ -233,6 +233,11 @@ export const AccessProblemSchema = ProblemDetailsSchema.extend({
       }),
       z.strictObject({ kind: z.literal('retry'), retryAfterSeconds: CountSchema.min(1) }),
       z.strictObject({
+        kind: z.literal('limit'),
+        limit: z.union([z.literal(10000), z.literal(10485760)]),
+        unit: z.enum(['rows', 'bytes']),
+      }),
+      z.strictObject({
         kind: z.literal('blockers'),
         target: TargetRefSchema.nullable(),
         groups: blockerGroups,

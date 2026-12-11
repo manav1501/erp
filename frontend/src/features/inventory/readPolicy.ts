@@ -8,6 +8,15 @@ import {
 } from '@stockroom/contracts';
 import { readUrl, type ReadRoutePolicy, type ReadUrl } from '../../lib/query/readUrl';
 
+export const MOVEMENT_SLUGS = [
+  'opening',
+  'purchase-receipt',
+  'sales-shipment',
+  'transfer-dispatch',
+  'transfer-receipt',
+  'count-adjustment',
+] as const;
+const typeMap = Object.fromEntries(MOVEMENT_SLUGS.map((slug, i) => [slug, MOVEMENT_TYPES[i]!]));
 const id = (value: string) => IdSchema.safeParse(value).success;
 const common = {
   productId: id,
@@ -25,17 +34,18 @@ export const inventoryPolicy: ReadRoutePolicy = {
   },
 };
 export const movementPolicy: ReadRoutePolicy = {
+  multiFilters: ['movementType'],
   defaultSort: '-posted-at',
   sorts: ['posted-at', '-posted-at'],
   filters: {
     ...common,
-    movementType: (value) => MOVEMENT_TYPES.some((type) => type === value),
+    movementType: (value) => MOVEMENT_SLUGS.some((type) => type === value),
     from: (value) => DaySchema.safeParse(value).success,
     to: (value) => DaySchema.safeParse(value).success,
   },
 };
 export function stockApiParams(applied: ReadUrl, movements: boolean): URLSearchParams | null {
-  const entries = {
+  const entries: Record<string, string> = {
     page: String(applied.page),
     pageSize: String(applied.pageSize),
     ...(applied.search ? { q: applied.search } : {}),
@@ -43,8 +53,18 @@ export function stockApiParams(applied: ReadUrl, movements: boolean): URLSearchP
     order: applied.sort.startsWith('-') ? 'desc' : 'asc',
     ...applied.filters,
   };
-  const validated = (movements ? MovementQuerySchema : InventoryQuerySchema).safeParse(entries);
-  return validated.success ? new URLSearchParams(entries) : null;
+  const params = new URLSearchParams(entries);
+  if (movements && entries.movementType) {
+    params.delete('movementType');
+    for (const slug of entries.movementType.split(','))
+      params.append('movementType', typeMap[slug] ?? 'invalid');
+  }
+  const values: Record<string, string | string[]> = {};
+  for (const [key, value] of params)
+    values[key] = key === 'movementType' ? params.getAll(key) : value;
+  return (movements ? MovementQuerySchema : InventoryQuerySchema).safeParse(values).success
+    ? params
+    : null;
 }
 export function validStockDestination(params: URLSearchParams, movements: boolean): boolean {
   const parsed = readUrl(params, movements ? movementPolicy : inventoryPolicy);

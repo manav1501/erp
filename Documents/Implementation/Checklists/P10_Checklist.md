@@ -4,25 +4,25 @@
 
 Completion scope: **implementation and buildability; qualification is separate in P14**.
 
-- [ ] P10 NOT STARTED
+- [ ] P10 IN PROGRESS
 
 ## P10-S01
 
-- [ ] P10-S01 NOT STARTED
+- [ ] P10-S01 IN PROGRESS
 
 ### P10-S01-T001
 
-- [ ] [Verify actual source, access and legal-oracle readiness](../Phase_10_Dashboard_Inventory_and_Reports/P10-S01_Inventory_Search_Dashboard_Metrics_and_Drilldowns.md#p10-s01-t001) — NOT STARTED
+- [x] [Verify actual source, access and legal-oracle readiness](../Phase_10_Dashboard_Inventory_and_Reports/P10-S01_Inventory_Search_Dashboard_Metrics_and_Drilldowns.md#p10-s01-t001) — DONE
   - Qualification: [P14-S11-T001](../Phase_14_Verification_Testing_and_Reconciliation/P14-S11_P10_Qualification.md#p14-s11-t001) (does not block implementation DONE)
 
 ### P10-S01-T002
 
-- [ ] [Integrate exact inventory, movement, dashboard and low-stock read contracts](../Phase_10_Dashboard_Inventory_and_Reports/P10-S01_Inventory_Search_Dashboard_Metrics_and_Drilldowns.md#p10-s01-t002) — NOT STARTED
+- [x] [Integrate exact inventory, movement, dashboard and low-stock read contracts](../Phase_10_Dashboard_Inventory_and_Reports/P10-S01_Inventory_Search_Dashboard_Metrics_and_Drilldowns.md#p10-s01-t002) — DONE
   - Qualification: [P14-S11-T002](../Phase_14_Verification_Testing_and_Reconciliation/P14-S11_P10_Qualification.md#p14-s11-t002) (does not block implementation DONE)
 
 ### P10-S01-T003
 
-- [ ] [Provide bounded scoped read observations and public collaborator interfaces](../Phase_10_Dashboard_Inventory_and_Reports/P10-S01_Inventory_Search_Dashboard_Metrics_and_Drilldowns.md#p10-s01-t003) — NOT STARTED
+- [ ] [Provide bounded scoped read observations and public collaborator interfaces](../Phase_10_Dashboard_Inventory_and_Reports/P10-S01_Inventory_Search_Dashboard_Metrics_and_Drilldowns.md#p10-s01-t003) — IN PROGRESS
   - Qualification: [P14-S11-T003](../Phase_14_Verification_Testing_and_Reconciliation/P14-S11_P10_Qualification.md#p14-s11-t003) (does not block implementation DONE)
 
 ### P10-S01-T004

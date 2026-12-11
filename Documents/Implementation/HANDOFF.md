@@ -21,3 +21,9 @@ Static implementation review covered stale/away-and-back snapshots, no-op/materi
 The original dirty `D:/POC/ERP` migration checkout and its staged P08/P09 Cursor plans, staged local helper and untracked P10 plan are preserved. No schema apply, seed/reset, actual stock posting, deployment, push or PR occurred.
 
 Phase 9 is locally merged into main, with synchronized integration records and progress Errors: 0. The next implementation task is P10-S01-T001 in `Phase_10_Dashboard_Inventory_and_Reports/P10-S01_Inventory_Search_Dashboard_Metrics_and_Drilldowns.md`; inspect and reuse current inventory/source/count services before adding dashboard/report behavior. Do not begin P10 without its own user authorization.
+
+## Active Phase 10 implementation
+
+P10 is IN PROGRESS on `codex/p10-dashboard-reports` in attached `C:/Users/PC/.codex/worktrees/p10-dashboard-reports/ERP`, based on integrated main `c24d7c7`. P10-S01-T001 readiness assessed; current task P10-S01-T002. Reusing existing inventory/movement aggregations and public purchase/sales projections; completing finite report contracts, caller-owned snapshots and dashboard/report consumers. Tests/evidence remain P14-S11. Original dirty checkout preserved.
+
+P10 contracts and caller-owned stock/source read collaborators are implemented; workspace typecheck PASS. Current task P10-S01-T003; dashboard/report/CSV adapters and screens are being integrated. No suites/evidence executed.

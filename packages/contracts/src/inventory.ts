@@ -70,18 +70,36 @@ export const GroupKeySchema = z.strictObject({
   warehouseId: IdSchema.nullable(),
 });
 
-export const InventoryRowSchema = z.strictObject({
-  kind: z.enum(['balance', 'warehouseZero', 'binZero']),
-  displayKey: textSchema(100),
-  product: ProductLabelSchema,
-  warehouse: WarehouseLabelSchema,
-  bin: BinLabelSchema.nullable(),
-  balanceId: IdSchema.nullable(),
-  balanceRevision: RevSchema.nullable(),
-  onHand: QtySchema,
-  reserved: QtySchema,
-  available: QtySchema,
-});
+export const InventoryRowSchema = z
+  .strictObject({
+    kind: z.enum(['balance', 'warehouseZero', 'binZero']),
+    displayKey: textSchema(100),
+    product: ProductLabelSchema,
+    warehouse: WarehouseLabelSchema,
+    bin: BinLabelSchema.nullable(),
+    balanceId: IdSchema.nullable(),
+    balanceRevision: RevSchema.nullable(),
+    onHand: QtySchema,
+    reserved: QtySchema,
+    available: QtySchema,
+  })
+  .refine((v) => {
+    if (v.reserved > v.onHand || v.available !== v.onHand - v.reserved) return false;
+    if (v.bin && v.bin.warehouseId !== v.warehouse.warehouseId) return false;
+    if (v.kind === 'balance')
+      return (
+        v.balanceId !== null &&
+        v.balanceRevision !== null &&
+        v.bin !== null &&
+        v.displayKey === `balance:${v.balanceId}`
+      );
+    if (v.balanceId !== null || v.balanceRevision !== null || v.onHand !== 0 || v.reserved !== 0)
+      return false;
+    return v.kind === 'warehouseZero'
+      ? v.bin === null && v.displayKey === `zero:${v.product.productId}:${v.warehouse.warehouseId}`
+      : v.bin !== null &&
+          v.displayKey === `zero:${v.product.productId}:${v.warehouse.warehouseId}:${v.bin.binId}`;
+  }, 'Stock rows must preserve exact quantities and durable versus display-only identities.');
 
 export const InventoryGroupSchema = z.strictObject({
   key: GroupKeySchema,
@@ -136,23 +154,27 @@ export const InventoryAppliedQuerySchema = z.strictObject({
   order: z.enum(['asc', 'desc']),
 });
 
-export const MovementSchema = z.strictObject({
-  id: IdSchema,
-  operationId: IdSchema,
-  source: SourceRefSchema,
-  sourceLineId: IdSchema,
-  type: MovementTypeSchema,
-  product: ProductLabelSchema,
-  warehouse: WarehouseLabelSchema,
-  bin: BinLabelSchema,
-  balanceId: IdSchema,
-  quantityDelta: DeltaSchema,
-  reason: textSchema(500).nullable(),
-  counterpartWarehouse: WarehouseLabelSchema.nullable(),
-  postedAt: InstantSchema,
-  createdAt: InstantSchema,
-  createdBy: ActorSchema,
-});
+export const MovementSchema = z
+  .strictObject({
+    id: IdSchema,
+    operationId: IdSchema,
+    source: SourceRefSchema,
+    sourceLineId: IdSchema,
+    contributionId: IdSchema,
+    leg: z.enum(['opening', 'receipt', 'shipment', 'dispatch', 'transferReceipt', 'adjustment']),
+    type: MovementTypeSchema,
+    product: ProductLabelSchema,
+    warehouse: WarehouseLabelSchema,
+    bin: BinLabelSchema,
+    balanceId: IdSchema,
+    quantityDelta: DeltaSchema,
+    reason: textSchema(500).nullable(),
+    counterpartWarehouse: WarehouseLabelSchema.nullable(),
+    postedAt: InstantSchema,
+    createdAt: InstantSchema,
+    createdBy: ActorSchema,
+  })
+  .refine((v) => v.quantityDelta !== 0, 'A physical movement has a nonzero quantity delta.');
 
 const SignedAggregateSchema = z
   .number()
@@ -177,7 +199,17 @@ export const MovementQuerySchema = listQueryBase(['posted-at'] as const)
     warehouseScope: z.literal('active').optional(),
     binId: IdSchema.optional(),
     productId: IdSchema.optional(),
-    movementType: MovementTypeSchema.optional(),
+    movementType: z
+      .union([
+        MovementTypeSchema,
+        z
+          .array(MovementTypeSchema)
+          .min(1)
+          .max(6)
+          .refine((v) => new Set(v).size === v.length),
+      ])
+      .transform((v) => MOVEMENT_TYPES.filter((t) => (Array.isArray(v) ? v : [v]).includes(t)))
+      .optional(),
     from: DaySchema.optional(),
     to: DaySchema.optional(),
   })
@@ -198,7 +230,7 @@ export const MovementAppliedQuerySchema = z.strictObject({
   warehouseScope: z.literal('active').nullable(),
   binId: IdSchema.nullable(),
   productId: IdSchema.nullable(),
-  movementType: MovementTypeSchema.nullable(),
+  movementType: z.array(MovementTypeSchema).max(6).nullable(),
   from: DaySchema.nullable(),
   to: DaySchema.nullable(),
   sort: z.literal('posted-at'),

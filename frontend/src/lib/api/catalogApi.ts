@@ -1,5 +1,13 @@
 import {
   ArchivePreviewSchema,
+  ObservationSchema,
+  DashboardSchema,
+  LowRowSchema,
+  LowAppliedQuerySchema,
+  LowSummarySchema,
+  OutstandingRowSchema,
+  OutstandingAppliedQuerySchema,
+  OutstandingSummarySchema,
   StockCountSchema,
   CountRowSchema,
   CountAppliedQuerySchema,
@@ -71,7 +79,10 @@ async function fetchCatalog<T extends ZodType>(
 ) {
   const envelope = options.created
     ? z.strictObject({ data: schema, meta: createSuccessMetaSchema(z.strictObject({}), z.null()) })
-    : accessSuccessSchema(schema);
+    : accessSuccessSchema(schema).refine(
+        (v) => path !== '/dashboard' || v.meta.observation !== null,
+        'The dashboard observation is required.',
+      );
   return requestJson(path, envelope, { ...options, expected: options.created ? 201 : 200 });
 }
 
@@ -85,10 +96,24 @@ async function fetchList<T extends ZodType, Q extends ZodType, S extends ZodType
 ) {
   return requestJson(
     path,
-    z.strictObject({
-      data: z.array(rowSchema).max(100),
-      meta: createSuccessMetaSchema(appliedSchema, summarySchema),
-    }),
+    z
+      .strictObject({
+        data: z.array(rowSchema).max(100),
+        meta: createSuccessMetaSchema(appliedSchema, summarySchema),
+      })
+      .refine(
+        (v) =>
+          !path.startsWith('/reports/') ||
+          z
+            .object({
+              meta: z.object({
+                observation: ObservationSchema,
+                summary: z.unknown().refine((value) => value !== null && value !== undefined),
+              }),
+            })
+            .safeParse(v).success,
+        'Report observation and summary are required.',
+      ),
     { scope, signal },
   );
 }
@@ -104,6 +129,44 @@ export function catalogApi(scope: PrivateAccess) {
     write: { method, body, token } as Write,
   });
   return {
+    getDashboard: (params: URLSearchParams, signal?: AbortSignal) =>
+      fetchCatalog('/dashboard' + queryString(params), DashboardSchema, readOptions(scope, signal)),
+    listLowStock: (params: URLSearchParams, signal?: AbortSignal) =>
+      fetchList(
+        '/reports/low-stock' + queryString(params),
+        LowRowSchema,
+        LowAppliedQuerySchema,
+        LowSummarySchema,
+        scope,
+        signal,
+      ),
+    listOutstanding: (params: URLSearchParams, signal?: AbortSignal) =>
+      fetchList(
+        '/reports/outstanding-purchases' + queryString(params),
+        OutstandingRowSchema,
+        OutstandingAppliedQuerySchema,
+        OutstandingSummarySchema,
+        scope,
+        signal,
+      ),
+    listInventoryReport: (params: URLSearchParams, signal?: AbortSignal) =>
+      fetchList(
+        '/reports/current-inventory' + queryString(params),
+        InventoryRowSchema,
+        InventoryAppliedQuerySchema,
+        InventorySummarySchema,
+        scope,
+        signal,
+      ),
+    listMovementReport: (params: URLSearchParams, signal?: AbortSignal) =>
+      fetchList(
+        '/reports/movements' + queryString(params),
+        MovementSchema,
+        MovementAppliedQuerySchema,
+        MovementSummarySchema,
+        scope,
+        signal,
+      ),
     listProducts: (params: URLSearchParams, signal?: AbortSignal) =>
       fetchList(
         '/products' + queryString(params),

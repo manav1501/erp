@@ -208,11 +208,17 @@ export async function observePosting<T>(
   work: (context: PostingAttempt) => Promise<T>,
   budget: 2_000 | 5_000 = 5_000,
   deadlineAt?: number,
+  onSettled?: () => void,
 ): Promise<T> {
   const result = await runCoreTransaction(
     authority.client,
     async (session, remaining) => work(await postingAttempt(authority, session, remaining, false)),
-    { kind: 'read', readBudgetMs: budget, ...(deadlineAt === undefined ? {} : { deadlineAt }) },
+    {
+      kind: 'read',
+      readBudgetMs: budget,
+      ...(deadlineAt === undefined ? {} : { deadlineAt }),
+      ...(onSettled ? { onSettled } : {}),
+    },
   );
   if (result.status === 'committed') return result.value;
   if (result.error instanceof ApiProblem) throw result.error;
