@@ -101,11 +101,7 @@ export async function resolveAccess(
   try {
     current = await readCurrentOwner(deps.db, deps.binding);
   } catch {
-    throw new ApiProblem(
-      503,
-      'SERVICE_UNAVAILABLE',
-      'Current access could not be verified.',
-    );
+    throw new ApiProblem(503, 'SERVICE_UNAVAILABLE', 'Current access could not be verified.');
   }
   if (!current || current.owner.authVersion.toString() !== security.userAuthVersion)
     throw requiredAccess();
@@ -179,11 +175,7 @@ export function mountAccessRoutes(router: Router, deps: AccessDependencies): Acc
       if (security?.kind === 'authenticated') {
         try {
           await resolveAccess(deps, security);
-          throw new ApiProblem(
-            409,
-            'STATE_CONFLICT',
-            'Sign out before signing in again.',
-          );
+          throw new ApiProblem(409, 'STATE_CONFLICT', 'Sign out before signing in again.');
         } catch (error) {
           if (!(error instanceof ApiProblem) || error.status !== 401) throw error;
           await retireRequestSession(deps, req, res);
@@ -192,11 +184,7 @@ export function mountAccessRoutes(router: Router, deps: AccessDependencies): Acc
       }
       const anonymous = securityFor(req);
       if (anonymous?.kind !== 'anonymous') {
-        throw new ApiProblem(
-          403,
-          'CSRF_REJECTED',
-          'Refresh the page and try the request again.',
-        );
+        throw new ApiProblem(403, 'CSRF_REJECTED', 'Refresh the page and try the request again.');
       }
       requireCsrf(req, anonymous);
       const credentials = input(req, LoginInputSchema);
@@ -206,11 +194,7 @@ export function mountAccessRoutes(router: Router, deps: AccessDependencies): Acc
       try {
         current = await readCurrentOwner(deps.db, deps.binding);
       } catch {
-        throw new ApiProblem(
-          503,
-          'SERVICE_UNAVAILABLE',
-          'Sign-in is temporarily unavailable.',
-        );
+        throw new ApiProblem(503, 'SERVICE_UNAVAILABLE', 'Sign-in is temporarily unavailable.');
       }
       const eligible =
         current !== null && current.owner.emailKey === credentials.email ? current : null;
@@ -225,11 +209,7 @@ export function mountAccessRoutes(router: Router, deps: AccessDependencies): Acc
       try {
         fresh = await readCurrentOwner(deps.db, deps.binding);
       } catch {
-        throw new ApiProblem(
-          503,
-          'SERVICE_UNAVAILABLE',
-          'Sign-in is temporarily unavailable.',
-        );
+        throw new ApiProblem(503, 'SERVICE_UNAVAILABLE', 'Sign-in is temporarily unavailable.');
       }
       if (!fresh || !fresh.owner.authVersion.equals(eligible.owner.authVersion)) {
         throw new ApiProblem(401, 'INVALID_CREDENTIALS', 'Email or password is incorrect.');

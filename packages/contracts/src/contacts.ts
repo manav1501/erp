@@ -35,10 +35,7 @@ export const ContactEmailSchema = z
 export const ContactPhoneSchema = z.string().refine((value) => {
   const length = [...value].length;
   return (
-    length >= 3 &&
-    length <= 40 &&
-    !/[\p{Cc}\p{Cs}\u2028\u2029]/u.test(value) &&
-    /\d/.test(value)
+    length >= 3 && length <= 40 && !/[\p{Cc}\p{Cs}\u2028\u2029]/u.test(value) && /\d/.test(value)
   );
 }, 'Phone must be 3–40 code points, include a digit, and exclude control characters');
 

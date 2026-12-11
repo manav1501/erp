@@ -112,7 +112,12 @@ export function mountWarehouseRoutes(
     HEAD: readOne,
     PATCH: async (req, res) => {
       await write(req, res);
-      const saved = await patchWarehouse(deps, req, warehouseId(req), input(req, WarehousePatchSchema));
+      const saved = await patchWarehouse(
+        deps,
+        req,
+        warehouseId(req),
+        input(req, WarehousePatchSchema),
+      );
       success(res, WarehouseSchema, projectWarehouse(saved.record), { changed: saved.changed });
     },
   });
@@ -120,7 +125,11 @@ export function mountWarehouseRoutes(
   methods(router, '/warehouses/:id/archive-preview', {
     GET: async (req, res) => {
       const current = await access.privateRequest(req, res);
-      success(res, ArchivePreviewSchema, await previewWarehouseArchive(deps, current, warehouseId(req)));
+      success(
+        res,
+        ArchivePreviewSchema,
+        await previewWarehouseArchive(deps, current, warehouseId(req)),
+      );
     },
   });
 
@@ -158,12 +167,7 @@ export function mountWarehouseRoutes(
         const parent = warehouseId(req);
         const record = await createBin(deps, req, parent, input(req, BinCreateSchema));
         const bin = projectBin(record);
-        created(
-          res,
-          BinSchema,
-          bin,
-          `/api/v1/warehouses/${parent.toHexString()}/bins/${bin.id}`,
-        );
+        created(res, BinSchema, bin, `/api/v1/warehouses/${parent.toHexString()}/bins/${bin.id}`);
       },
     },
     { allowQuery: true },

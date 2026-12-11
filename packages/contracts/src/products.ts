@@ -7,12 +7,7 @@ import {
   MasterStateFilterSchema,
   listQueryBase,
 } from './common/master.js';
-import {
-  InMinorSchema,
-  InQtySchema,
-  MinorSchema,
-  QtySchema,
-} from './common/scalars.js';
+import { InMinorSchema, InQtySchema, MinorSchema, QtySchema } from './common/scalars.js';
 import { CodeSchema, normalizedText, nullableNormalizedText, textSchema } from './common/text.js';
 
 export const ProductSchema = CoreSchema.extend({

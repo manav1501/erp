@@ -51,12 +51,12 @@ Completion scope: **implementation and buildability; qualification is separate i
 
 ### P13-S02-T008
 
-- [ ] [Resolve known release-preparation implementation defects](../Phase_13_Deployment_and_Portfolio_Release/P13-S02_Release_Smoke_Checks_Demo_Walkthrough_and_Handoff.md#p13-s02-t008) — IN PROGRESS
+- [x] [Resolve known release-preparation implementation defects](../Phase_13_Deployment_and_Portfolio_Release/P13-S02_Release_Smoke_Checks_Demo_Walkthrough_and_Handoff.md#p13-s02-t008) — DONE
   - Qualification: [P14-S14-T028](../Phase_14_Verification_Testing_and_Reconciliation/P14-S14_P13_Qualification.md#p14-s14-t028) (does not block implementation DONE)
 
 ### P13-S02-T010
 
-- [ ] [Draft protected operator, custody and recovery instructions](../Phase_13_Deployment_and_Portfolio_Release/P13-S02_Release_Smoke_Checks_Demo_Walkthrough_and_Handoff.md#p13-s02-t010) — NOT STARTED
+- [ ] [Draft protected operator, custody and recovery instructions](../Phase_13_Deployment_and_Portfolio_Release/P13-S02_Release_Smoke_Checks_Demo_Walkthrough_and_Handoff.md#p13-s02-t010) — IN PROGRESS
   - Qualification: [P14-S14-T030](../Phase_14_Verification_Testing_and_Reconciliation/P14-S14_P13_Qualification.md#p14-s14-t030) (does not block implementation DONE)
 
 ### P13-S02-T011

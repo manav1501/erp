@@ -9,10 +9,7 @@ import {
   type Currency,
 } from '@stockroom/contracts';
 
-export type ParsedField<T> =
-  | { kind: 'blank' }
-  | { kind: 'invalid' }
-  | { kind: 'value'; value: T };
+export type ParsedField<T> = { kind: 'blank' } | { kind: 'invalid' } | { kind: 'value'; value: T };
 
 // Quantity and money parse to canonical wire strings, not floating-point numbers.
 export function parseQuantity(raw: string): ParsedField<string> {

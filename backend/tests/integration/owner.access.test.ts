@@ -436,9 +436,13 @@ describe('private owner, plan, and workspace routes', () => {
         .set(csrf, revivedBootstrap.body.data.csrfToken as string)
         .send({ email, password })
         .expect(200);
-      expect(evaluateDowngrade({ plan: 'pro', activeWarehouses: 0, unfinishedTransfers: { draft: 0, inTransit: 0, total: 0 } }).state).toBe(
-        'blocked',
-      );
+      expect(
+        evaluateDowngrade({
+          plan: 'pro',
+          activeWarehouses: 0,
+          unfinishedTransfers: { draft: 0, inTransit: 0, total: 0 },
+        }).state,
+      ).toBe('blocked');
       expect(
         evaluateDowngrade({
           plan: 'pro',

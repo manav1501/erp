@@ -127,18 +127,16 @@ export async function exportReport(
       check();
       const stamp = observation.observedAt.replace(/[-:]/g, '').replace(/\.[0-9]{3}Z$/, 'Z'),
         filename = `stockroom-${kind}-${stamp}.csv`;
-      res
-        .status(200)
-        .set({
-          'Content-Type': 'text/csv; charset=utf-8',
-          'Content-Length': String(buffer.length),
-          'Content-Disposition': `attachment; filename="${filename}"`,
-          'Cache-Control': 'no-store, no-transform',
-          'X-Report-Kind': kind,
-          'X-Report-Observed-At': observation.observedAt,
-          'X-Workspace-Timezone': observation.timezone,
-          'X-Report-Row-Count': String(rowCount),
-        });
+      res.status(200).set({
+        'Content-Type': 'text/csv; charset=utf-8',
+        'Content-Length': String(buffer.length),
+        'Content-Disposition': `attachment; filename="${filename}"`,
+        'Cache-Control': 'no-store, no-transform',
+        'X-Report-Kind': kind,
+        'X-Report-Observed-At': observation.observedAt,
+        'X-Workspace-Timezone': observation.timezone,
+        'X-Report-Row-Count': String(rowCount),
+      });
       // Keep only delivery ownership after preparation. Never keep a database snapshot through transfer.
       deliverySettled = new Promise<void>((resolve) => {
         res.once('finish', resolve);

@@ -122,12 +122,12 @@ describe('P03 catalog, contact, location, and read contracts', () => {
       MovementQuerySchema.parse({ warehouseId: OID1, movementType: 'opening', order: 'asc' }).order,
     ).toBe('asc');
     expect(POQuerySchema.parse({ supplierId: OID1, status: 'issued' }).status).toBe('issued');
-    expect(
-      ReceiptHistoryQuerySchema.parse({ view: 'history', purchaseOrderId: OID1 }).view,
-    ).toBe('history');
+    expect(ReceiptHistoryQuerySchema.parse({ view: 'history', purchaseOrderId: OID1 }).view).toBe(
+      'history',
+    );
     expect(SOQuerySchema.parse({ customerId: OID1, status: 'confirmed' }).status).toBe('confirmed');
-    expect(
-      ShipmentHistoryQuerySchema.parse({ view: 'history', customerId: OID1 }).view,
-    ).toBe('history');
+    expect(ShipmentHistoryQuerySchema.parse({ view: 'history', customerId: OID1 }).view).toBe(
+      'history',
+    );
   });
 });

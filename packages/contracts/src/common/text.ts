@@ -36,11 +36,7 @@ export function nullableNormalizedText(max: number, min = 1) {
  */
 export const CodeSchema = z
   .string()
-  .transform((value) =>
-    value
-      .trim()
-      .replace(/[a-z]/g, (char) => char.toUpperCase()),
-  )
+  .transform((value) => value.trim().replace(/[a-z]/g, (char) => char.toUpperCase()))
   .pipe(
     z
       .string()

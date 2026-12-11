@@ -16,7 +16,13 @@ vi.mock('../src/lib/api/catalogApi', () => ({
         {
           displayKey: 'p1:w1:zero',
           balanceId: null,
-          product: { productId: 'p1', sku: 'PEN-01', name: 'Gel Pen', unit: 'each', status: 'active' },
+          product: {
+            productId: 'p1',
+            sku: 'PEN-01',
+            name: 'Gel Pen',
+            unit: 'each',
+            status: 'active',
+          },
           warehouse: { warehouseId: 'w1', code: 'SUR', name: 'Surat', status: 'active' },
           bin: null,
           onHand: 0,
@@ -77,7 +83,11 @@ vi.mock('../src/lib/api/catalogApi', () => ({
 const mockAccess: Access = {
   phase: 'private',
   me: {
-    session: { authenticated: true, workspaceScope: 'private', expiresAt: '2026-12-10T00:00:00.000Z' },
+    session: {
+      authenticated: true,
+      workspaceScope: 'private',
+      expiresAt: '2026-12-10T00:00:00.000Z',
+    },
     user: {
       id: '507f1f77bcf86cd799439011',
       email: 'owner@example.test',
