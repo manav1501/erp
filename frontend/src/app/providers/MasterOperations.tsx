@@ -28,6 +28,12 @@ export function MasterOperationsProvider({ children }: { children: ReactNode }) 
             <p>
               {attempt.label}: {attempt.message}
             </p>
+            {attempt.planIntent && (
+              <p>
+                Original target: {attempt.planIntent.plan}; reviewed plan revision{' '}
+                {attempt.planIntent.expectedRevision}.
+              </p>
+            )}
             {(attempt.kind === 'unknown' || attempt.refreshFailed) && (
               <Link to={attempt.path}>Inspect current records</Link>
             )}

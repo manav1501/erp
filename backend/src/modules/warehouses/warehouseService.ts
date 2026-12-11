@@ -1,3 +1,5 @@
+import { domainId, creationSeed } from '../workspaces/domainIdentities.js';
+import type { DomainDependencies, DomainRequest } from '../workspaces/domainExecution.js';
 import type {
   BinCreate,
   BinPatch,
@@ -10,16 +12,17 @@ import type {
   WarehouseRetainSchema,
   WarehouseSelectSchema,
 } from '@stockroom/contracts';
-import type { Request } from 'express';
 import { Long, MongoServerError, ObjectId, type ClientSession } from 'mongodb';
 import type { z } from 'zod';
 import { ApiProblem } from '../../http/apiResponse.js';
-import type { AccessDependencies } from '../auth/accessRoutes.js';
 import { maxRevision, type StoredActor } from '../auth/ownerRepository.js';
 import { canAdmitWarehouse, planEntitlements } from '../billing/billingPolicy.js';
-import { masterMutation } from '../catalog/masterAccess.js';
+import { domainMutation as masterMutation } from '../workspaces/domainExecution.js';
 import { target, type Ref } from '../workspaces/scopeObservations.js';
-import { workspaceSnapshot } from '../workspaces/workspaceAccess.js';
+import {
+  domainSnapshot as workspaceSnapshot,
+  type ReadDependencies,
+} from '../workspaces/domainSnapshot.js';
 import { archivePreview, observeBinBlockers, observeWarehouseBlockers } from './locationArchive.js';
 import { projectBin } from './binMapper.js';
 import { projectWarehouse } from './warehouseMapper.js';
@@ -61,17 +64,27 @@ function warehouseRef(warehouse: WarehouseRecord): Ref {
 }
 
 function binRef(bin: BinRecord): Ref {
-  return { kind: 'bin', id: bin._id.toHexString(), reference: bin.code, parentId: bin.warehouseId.toHexString() };
+  return {
+    kind: 'bin',
+    id: bin._id.toHexString(),
+    reference: bin.code,
+    parentId: bin.warehouseId.toHexString(),
+  };
 }
 
 function reviewRevision(expectedRevision: string, current: Long, ref: Ref) {
   if (current.toString() !== expectedRevision) {
-    throw new ApiProblem(409, 'REVISION_CONFLICT', 'Reload and review the current values before saving.', {
-      kind: 'revision',
-      target: ref,
-      expectedRevision,
-      currentRevision: current.toString(),
-    });
+    throw new ApiProblem(
+      409,
+      'REVISION_CONFLICT',
+      'Reload and review the current values before saving.',
+      {
+        kind: 'revision',
+        target: ref,
+        expectedRevision,
+        currentRevision: current.toString(),
+      },
+    );
   }
 }
 
@@ -83,39 +96,54 @@ function isDuplicateKey(error: unknown): boolean {
   return error instanceof MongoServerError && error.code === 11000;
 }
 
-export async function createWarehouse(deps: AccessDependencies, req: Request, input: WarehouseCreate) {
+export async function createWarehouse(
+  deps: DomainDependencies,
+  req: DomainRequest,
+  input: WarehouseCreate,
+) {
+  const recordId = domainId('warehouses');
   return masterMutation(deps, req, 'plan', async ({ workspace, actor, session, remaining }) => {
     const active = await countActiveWarehouses(deps.db, workspace._id, {
       session,
       timeoutMS: remaining(),
     });
     if (!canAdmitWarehouse(workspace.plan, active)) {
-      throw new ApiProblem(403, 'PLAN_LIMIT', 'The active warehouse limit for this plan is reached.', {
-        kind: 'plan',
-        plan: workspace.plan,
-        activeWarehouses: active,
-        warehouseLimit: planEntitlements(workspace.plan).warehouseLimit,
-        requiredPlan: workspace.plan === 'starter' ? 'pro' : null,
-      });
+      throw new ApiProblem(
+        403,
+        'PLAN_LIMIT',
+        'The active warehouse limit for this plan is reached.',
+        {
+          kind: 'plan',
+          plan: workspace.plan,
+          activeWarehouses: active,
+          warehouseLimit: planEntitlements(workspace.plan).warehouseLimit,
+          requiredPlan: workspace.plan === 'starter' ? 'pro' : null,
+        },
+      );
     }
     const existing = await findWarehouseByCode(deps.db, workspace._id, input.code, {
       session,
       timeoutMS: remaining(),
     });
     if (existing) {
-      throw new ApiProblem(409, 'DUPLICATE_IDENTITY', 'A warehouse with this code already exists.', {
-        kind: 'duplicate',
-        target: warehouseRef(existing),
-      });
+      throw new ApiProblem(
+        409,
+        'DUPLICATE_IDENTITY',
+        'A warehouse with this code already exists.',
+        {
+          kind: 'duplicate',
+          target: warehouseRef(existing),
+        },
+      );
     }
     const now = new Date(deps.now());
     const record: WarehouseRecord = {
-      _id: new ObjectId(),
+      _id: recordId,
       schemaVersion: 1,
       workspaceId: workspace._id,
       createdAt: now,
       createdBy: actor,
-      seed: null,
+      seed: creationSeed(recordId),
       updatedAt: now,
       updatedBy: actor,
       revision: Long.ONE,
@@ -131,7 +159,11 @@ export async function createWarehouse(deps: AccessDependencies, req: Request, in
       await warehouseCollection(deps.db).insertOne(record, { session, timeoutMS: remaining() });
     } catch (error) {
       if (isDuplicateKey(error)) {
-        throw new ApiProblem(409, 'DUPLICATE_IDENTITY', 'A warehouse with this code already exists.');
+        throw new ApiProblem(
+          409,
+          'DUPLICATE_IDENTITY',
+          'A warehouse with this code already exists.',
+        );
       }
       throw error;
     }
@@ -140,11 +172,12 @@ export async function createWarehouse(deps: AccessDependencies, req: Request, in
 }
 
 export async function createBin(
-  deps: AccessDependencies,
-  req: Request,
+  deps: DomainDependencies,
+  req: DomainRequest,
   warehouseId: ObjectId,
   input: BinCreate,
 ) {
+  const recordId = domainId('bins');
   return masterMutation(deps, req, undefined, async ({ workspace, actor, session, remaining }) => {
     const warehouse = await acquireWarehouseControl(deps.db, workspace._id, warehouseId, {
       session,
@@ -152,32 +185,42 @@ export async function createBin(
     });
     if (!warehouse) throw notFound('warehouse');
     if (warehouse.status !== 'active') {
-      throw new ApiProblem(409, 'STATE_CONFLICT', 'Bins can only be created under an active warehouse.', {
-        kind: 'state',
-        target: warehouseRef(warehouse),
-        currentStatus: warehouse.status,
-        allowedActions: [],
-      });
+      throw new ApiProblem(
+        409,
+        'STATE_CONFLICT',
+        'Bins can only be created under an active warehouse.',
+        {
+          kind: 'state',
+          target: warehouseRef(warehouse),
+          currentStatus: warehouse.status,
+          allowedActions: [],
+        },
+      );
     }
     const existing = await findBinByCode(deps.db, workspace._id, warehouseId, input.code, {
       session,
       timeoutMS: remaining(),
     });
     if (existing) {
-      throw new ApiProblem(409, 'DUPLICATE_IDENTITY', 'A bin with this code already exists in the warehouse.', {
-        kind: 'duplicate',
-        target: binRef(existing),
-      });
+      throw new ApiProblem(
+        409,
+        'DUPLICATE_IDENTITY',
+        'A bin with this code already exists in the warehouse.',
+        {
+          kind: 'duplicate',
+          target: binRef(existing),
+        },
+      );
     }
     const now = new Date(deps.now());
     const record: BinRecord = {
-      _id: new ObjectId(),
+      _id: recordId,
       schemaVersion: 1,
       workspaceId: workspace._id,
       warehouseId,
       createdAt: now,
       createdBy: actor,
-      seed: null,
+      seed: creationSeed(recordId),
       updatedAt: now,
       updatedBy: actor,
       revision: Long.ONE,
@@ -193,7 +236,11 @@ export async function createBin(
       await binCollection(deps.db).insertOne(record, { session, timeoutMS: remaining() });
     } catch (error) {
       if (isDuplicateKey(error)) {
-        throw new ApiProblem(409, 'DUPLICATE_IDENTITY', 'A bin with this code already exists in the warehouse.');
+        throw new ApiProblem(
+          409,
+          'DUPLICATE_IDENTITY',
+          'A bin with this code already exists in the warehouse.',
+        );
       }
       throw error;
     }
@@ -202,8 +249,8 @@ export async function createBin(
 }
 
 export async function patchWarehouse(
-  deps: AccessDependencies,
-  req: Request,
+  deps: DomainDependencies,
+  req: DomainRequest,
   warehouseId: ObjectId,
   patch: WarehousePatch,
 ): Promise<SavedWarehouse> {
@@ -252,8 +299,8 @@ export async function patchWarehouse(
 }
 
 export async function patchBin(
-  deps: AccessDependencies,
-  req: Request,
+  deps: DomainDependencies,
+  req: DomainRequest,
   warehouseId: ObjectId,
   binId: ObjectId,
   patch: BinPatch,
@@ -264,10 +311,16 @@ export async function patchBin(
       timeoutMS: remaining(),
     });
     if (!warehouse || warehouse.status !== 'active') throw notFound('bin');
-    const bin = await acquireBinControl(deps.db, workspace._id, binId, {
-      session,
-      timeoutMS: remaining(),
-    }, warehouseId);
+    const bin = await acquireBinControl(
+      deps.db,
+      workspace._id,
+      binId,
+      {
+        session,
+        timeoutMS: remaining(),
+      },
+      warehouseId,
+    );
     if (!bin) throw notFound('bin');
     reviewRevision(patch.expectedRevision, bin.revision, binRef(bin));
     if (bin.status !== 'active') {
@@ -309,8 +362,8 @@ export async function patchBin(
 }
 
 export async function archiveWarehouse(
-  deps: AccessDependencies,
-  req: Request,
+  deps: DomainDependencies,
+  req: DomainRequest,
   warehouseId: ObjectId,
   expected: Expected,
 ): Promise<SavedWarehouse> {
@@ -355,8 +408,8 @@ export async function archiveWarehouse(
 }
 
 export async function archiveBin(
-  deps: AccessDependencies,
-  req: Request,
+  deps: DomainDependencies,
+  req: DomainRequest,
   warehouseId: ObjectId,
   binId: ObjectId,
   expected: Expected,
@@ -367,10 +420,16 @@ export async function archiveBin(
       timeoutMS: remaining(),
     });
     if (!warehouse) throw notFound('bin');
-    const bin = await acquireBinControl(deps.db, workspace._id, binId, {
-      session,
-      timeoutMS: remaining(),
-    }, warehouseId);
+    const bin = await acquireBinControl(
+      deps.db,
+      workspace._id,
+      binId,
+      {
+        session,
+        timeoutMS: remaining(),
+      },
+      warehouseId,
+    );
     if (!bin) throw notFound('bin');
     reviewRevision(expected.expectedRevision, bin.revision, binRef(bin));
     if (bin.status === 'archived') return { record: bin, changed: false };
@@ -407,7 +466,11 @@ export async function archiveBin(
   });
 }
 
-export async function readWarehouse(deps: AccessDependencies, current: Parameters<typeof workspaceSnapshot>[1], warehouseId: ObjectId) {
+export async function readWarehouse(
+  deps: ReadDependencies,
+  current: Parameters<typeof workspaceSnapshot>[1],
+  warehouseId: ObjectId,
+) {
   return workspaceSnapshot(deps, current, async (fresh, session, remaining) => {
     const warehouse = await findWarehouseById(deps.db, fresh.workspace._id, warehouseId, {
       session,
@@ -419,7 +482,7 @@ export async function readWarehouse(deps: AccessDependencies, current: Parameter
 }
 
 export async function readBin(
-  deps: AccessDependencies,
+  deps: ReadDependencies,
   current: Parameters<typeof workspaceSnapshot>[1],
   warehouseId: ObjectId,
   binId: ObjectId,
@@ -440,7 +503,7 @@ export async function readBin(
 }
 
 export async function listWarehousePage(
-  deps: AccessDependencies,
+  deps: ReadDependencies,
   current: Parameters<typeof workspaceSnapshot>[1],
   query: WarehouseAppliedQuery,
 ) {
@@ -464,7 +527,7 @@ export async function listWarehousePage(
 }
 
 export async function listBinPage(
-  deps: AccessDependencies,
+  deps: ReadDependencies,
   current: Parameters<typeof workspaceSnapshot>[1],
   warehouseId: ObjectId,
   query: BinAppliedQuery,
@@ -483,7 +546,7 @@ export async function listBinPage(
 }
 
 export async function previewWarehouseArchive(
-  deps: AccessDependencies,
+  deps: ReadDependencies,
   current: Parameters<typeof workspaceSnapshot>[1],
   warehouseId: ObjectId,
 ) {
@@ -502,7 +565,7 @@ export async function previewWarehouseArchive(
 }
 
 export async function previewBinArchive(
-  deps: AccessDependencies,
+  deps: ReadDependencies,
   current: Parameters<typeof workspaceSnapshot>[1],
   warehouseId: ObjectId,
   binId: ObjectId,

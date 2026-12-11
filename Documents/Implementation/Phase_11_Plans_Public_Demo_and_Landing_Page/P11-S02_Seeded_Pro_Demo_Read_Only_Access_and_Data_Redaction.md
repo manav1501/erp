@@ -1,8 +1,8 @@
 # P11-S02 - Seeded Pro demo, read-only access and data redaction
 
-> Implementation status: NOT STARTED
+> Implementation status: DONE
 > Work mode: IMPLEMENTATION; qualification belongs to P14-S12
-> Updated: 2026-12-09 (Asia/Calcutta)
+> Updated: 2026-12-11 (Asia/Calcutta)
 
 ## 1. Sprint objective, outcomes and scope
 
@@ -18,19 +18,19 @@ Read [AGENTS](../../../AGENTS.md), [protocol](../AGENT_PROTOCOL.md), [phase](00_
 
 | Task | Implementation outcome | Status / kind | P14 qualification owner |
 | --- | --- | --- | --- |
-| [P11-S02-T001](#p11-s02-t001) | Compile the exact server-only sample manifest and identities | NOT STARTED | [P14-S12-T016](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t016) |
-| [P11-S02-T002](#p11-s02-t002) | Build the guarded operator target and mode entry | NOT STARTED | [P14-S12-T017](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t017) |
-| [P11-S02-T003](#p11-s02-t003) | Analyze complete known state and preserve resumable intent | NOT STARTED | [P14-S12-T018](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t018) |
-| [P11-S02-T004](#p11-s02-t004) | Integrate normal sample masters and the single opening action | NOT STARTED | [P14-S12-T019](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t019) |
-| [P11-S02-T005](#p11-s02-t005) | Integrate exact purchasing and partial-receipt adapters | NOT STARTED | [P14-S12-T020](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t020) |
-| [P11-S02-T006](#p11-s02-t006) | Integrate exact sales, reservation and fulfillment adapters | NOT STARTED | [P14-S12-T021](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t021) |
-| [P11-S02-T007](#p11-s02-t007) | Integrate exact transfer and unavailable-transit adapters | NOT STARTED | [P14-S12-T022](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t022) |
-| [P11-S02-T008](#p11-s02-t008) | Integrate count, durable-zero and historical-price adapters | NOT STARTED | [P14-S12-T023](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t023) |
-| [P11-S02-T009](#p11-s02-t009) | Deliver ordered apply and independent full read-only verification | NOT STARTED | [P14-S12-T024](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t024) |
+| [P11-S02-T001](#p11-s02-t001) | Compile the exact server-only sample manifest and identities | DONE | [P14-S12-T016](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t016) |
+| [P11-S02-T002](#p11-s02-t002) | Build the guarded operator target and mode entry | DONE | [P14-S12-T017](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t017) |
+| [P11-S02-T003](#p11-s02-t003) | Analyze complete known state and preserve resumable intent | DONE | [P14-S12-T018](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t018) |
+| [P11-S02-T004](#p11-s02-t004) | Integrate normal sample masters and the single opening action | DONE | [P14-S12-T019](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t019) |
+| [P11-S02-T005](#p11-s02-t005) | Integrate exact purchasing and partial-receipt adapters | DONE | [P14-S12-T020](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t020) |
+| [P11-S02-T006](#p11-s02-t006) | Integrate exact sales, reservation and fulfillment adapters | DONE | [P14-S12-T021](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t021) |
+| [P11-S02-T007](#p11-s02-t007) | Integrate exact transfer and unavailable-transit adapters | DONE | [P14-S12-T022](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t022) |
+| [P11-S02-T008](#p11-s02-t008) | Integrate count, durable-zero and historical-price adapters | DONE | [P14-S12-T023](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t023) |
+| [P11-S02-T009](#p11-s02-t009) | Deliver ordered apply and independent full read-only verification | DONE | [P14-S12-T024](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t024) |
 | [P11-S02-T010](#p11-s02-t010) | Qualify rerun, interruption, preserved edits and seed contention | MIGRATED | [P14-S12-T025](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t025) |
-| [P11-S02-T011](#p11-s02-t011) | Implement finite recursive public projections and search policy | NOT STARTED | [P14-S12-T026](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t026) |
-| [P11-S02-T012](#p11-s02-t012) | Compose the fixed sample-only read router and direct denials | NOT STARTED | [P14-S12-T027](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t027) |
-| [P11-S02-T013](#p11-s02-t013) | Build the real read-only demo shell and operational views | NOT STARTED | [P14-S12-T028](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t028) |
+| [P11-S02-T011](#p11-s02-t011) | Implement finite recursive public projections and search policy | DONE | [P14-S12-T026](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t026) |
+| [P11-S02-T012](#p11-s02-t012) | Compose the fixed sample-only read router and direct denials | DONE | [P14-S12-T027](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t027) |
+| [P11-S02-T013](#p11-s02-t013) | Build the real read-only demo shell and operational views | DONE | [P14-S12-T028](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t028) |
 | [P11-S02-T014](#p11-s02-t014) | Qualify private-demo-private state and unknown-operation lifetimes | MIGRATED | [P14-S12-T029](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t029) |
 | [P11-S02-T015](#p11-s02-t015) | Qualify live isolation, bundle privacy and bounded public reads | MIGRATED | [P14-S12-T030](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t030) |
 | [P11-S02-T016](#p11-s02-t016) | Qualify real demo browsing across current UI and AT layers | MIGRATED | [P14-S12-T031](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t031) |
@@ -43,15 +43,15 @@ Read [AGENTS](../../../AGENTS.md), [protocol](../AGENT_PROTOCOL.md), [phase](00_
 
 **Compile the exact server-only sample manifest and identities**
 
-- [ ] P11-S02-T001 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P11-S02-T001 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
+| Task status | DONE |
+| Active implementer/owner | Codex |
+| Branch/worktree/change context | codex/p11-plans-demo-landing; attached isolated worktree |
+| Execution/evidence | Complete server-only v1 manifest compiles 108 ordered steps and 34 original frozen operations with deterministic server identities, original CAS inputs and retained snapshot proofs. Canonical services now accept branded ownerless seed execution and scoped ID/provenance allocation; ordinary private controls remain intact. Typecheck passed; runtime qualification remains P14-S12. |
 | Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
 | Qualification owner | [P14-S12-T016](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t016) |
 
@@ -122,15 +122,15 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 **Build the guarded operator target and mode entry**
 
-- [ ] P11-S02-T002 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P11-S02-T002 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
+| Task status | DONE |
 | Active implementer/owner | Unassigned; claim through this record/protocol before execution |
 | Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
+| Execution/evidence | Guarded seedDemo plan/apply/verify CLI with exact dataset/version/fingerprint flags, protected target/URI inputs, local/test and hosted SRV/TLS/topology guards, unpublished maintenance apply, documented exit codes and tracked resource draining. No command/data operation executed. Typecheck/build and targeted lint observed; formal qualification is deferred. |
 | Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
 | Qualification owner | [P14-S12-T017](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t017) |
 
@@ -204,15 +204,15 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 **Analyze complete known state and preserve resumable intent**
 
-- [ ] P11-S02-T003 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P11-S02-T003 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
+| Task status | DONE |
 | Active implementer/owner | Unassigned; claim through this record/protocol before execution |
 | Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
+| Execution/evidence | Coherent bounded prefix/full-state analyzer checks deterministic provenance, codes/IDs, original accepted digests/results, immutable source/effect linkage, balance history and owning reservations. Drift, missing predecessors and unproven metadata stop dependent writes; original frozen keys remain unchanged. Typecheck/build and targeted lint observed; formal qualification is deferred. |
 | Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
 | Qualification owner | [P14-S12-T018](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t018) |
 
@@ -290,15 +290,15 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 **Integrate normal sample masters and the single opening action**
 
-- [ ] P11-S02-T004 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P11-S02-T004 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
+| Task status | DONE |
 | Active implementer/owner | Unassigned; claim through this record/protocol before execution |
 | Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
+| Execution/evidence | Ownerless root, exact synthetic masters/addresses, unused archives and 19-line opening execute through branded canonical services and real controls with deterministic IDs/provenance; no fake owner/session or direct balance patching. Typecheck/build and targeted lint observed; formal qualification is deferred. |
 | Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
 | Qualification owner | [P14-S12-T019](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t019) |
 
@@ -375,15 +375,15 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 **Integrate exact purchasing and partial-receipt adapters**
 
-- [ ] P11-S02-T005 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P11-S02-T005 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
+| Task status | DONE |
 | Active implementer/owner | Unassigned; claim through this record/protocol before execution |
 | Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
+| Execution/evidence | All seven PO definitions, original commercial snapshots, four receipts/five placements and issue/cancel/partial-receipt/closure actions are compiled in D32 order and dispatched through existing purchasing/posting owners. Typecheck/build and targeted lint observed; formal qualification is deferred. |
 | Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
 | Qualification owner | [P14-S12-T020](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t020) |
 
@@ -457,15 +457,15 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 **Integrate exact sales, reservation and fulfillment adapters**
 
-- [ ] P11-S02-T006 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P11-S02-T006 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
+| Task status | DONE |
 | Active implementer/owner | Unassigned; claim through this record/protocol before execution |
 | Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
+| Execution/evidence | All eight SO definitions, seven reservations, 22 events and two shipments reuse normal Draft/allocation/pick/cancel/ship services with fixed original selections, acknowledgements, snapshots and effect identities. Typecheck/build and targeted lint observed; formal qualification is deferred. |
 | Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
 | Qualification owner | [P14-S12-T021](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t021) |
 
@@ -540,15 +540,15 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 **Integrate exact transfer and unavailable-transit adapters**
 
-- [ ] P11-S02-T007 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P11-S02-T007 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
+| Task status | DONE |
 | Active implementer/owner | Unassigned; claim through this record/protocol before execution |
 | Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
+| Execution/evidence | Four transfer definitions and exact dispatch/receive/cancel descriptors reuse canonical services; in-transit supply stays separate from destination availability and history remains immutable. Typecheck/build and targeted lint observed; formal qualification is deferred. |
 | Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
 | Qualification owner | [P14-S12-T022](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t022) |
 
@@ -625,15 +625,15 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 **Integrate count, durable-zero and historical-price adapters**
 
-- [ ] P11-S02-T008 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P11-S02-T008 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
+| Task status | DONE |
 | Active implementer/owner | Unassigned; claim through this record/protocol before execution |
 | Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
+| Execution/evidence | Eight counts, original capture/review revisions, reservation-floor/stale examples, durable zero capture/post and the final original-revision P01 price save reuse canonical services without balance/history repair. Typecheck/build and targeted lint observed; formal qualification is deferred. |
 | Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
 | Qualification owner | [P14-S12-T023](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t023) |
 
@@ -712,15 +712,15 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 **Deliver ordered apply and independent full read-only verification**
 
-- [ ] P11-S02-T009 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P11-S02-T009 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
+| Task status | DONE |
 | Active implementer/owner | Unassigned; claim through this record/protocol before execution |
 | Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
+| Execution/evidence | Sequential verify-or-resume orchestration reinspects each committed prefix. Independent literals reconcile 34 operations, 30 movements, 23 balances, source/reservation/snapshot/first-use facts, report/card totals, movement pagination and count eligibility. Runtime execution/proof remains P14-S12. Typecheck/build and targeted lint observed; formal qualification is deferred. |
 | Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
 | Qualification owner | [P14-S12-T024](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t024) |
 
@@ -814,15 +814,15 @@ This legacy anchor preserves links and history. It is excluded from implementati
 
 **Implement finite recursive public projections and search policy**
 
-- [ ] P11-S02-T011 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P11-S02-T011 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
+| Task status | DONE |
 | Active implementer/owner | Unassigned; claim through this record/protocol before execution |
 | Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
+| Execution/evidence | Closed recursive demo schemas construct safe DTOs from validated canonical projections, omit private revisions/operation and stock identities, redact nested contact/address snapshots and normalize actors. Contact search uses published aliases only; finite public tuple display keys retain known-zero semantics. Workspace typecheck, production build and targeted lint PASS; runtime/security qualification remains P14-S12. |
 | Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
 | Qualification owner | [P14-S12-T026](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t026) |
 
@@ -896,15 +896,15 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 **Compose the fixed sample-only read router and direct denials**
 
-- [ ] P11-S02-T012 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P11-S02-T012 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
+| Task status | DONE |
 | Active implementer/owner | Unassigned; claim through this record/protocol before execution |
 | Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
+| Execution/evidence | Explicit fixed-root GET/HEAD allowlist reuses canonical read owners in one caller-owned bounded snapshot. Startup read-only verification admits only the configured complete safe Pro sample. Shared public/expensive-read admission counts direct denials; owner cookies never enable mutations, exports, private fallback or proxy routes. Workspace typecheck, production build and targeted lint PASS; runtime/security qualification remains P14-S12. |
 | Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
 | Qualification owner | [P14-S12-T027](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t027) |
 
@@ -980,15 +980,15 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 **Build the real read-only demo shell and operational views**
 
-- [ ] P11-S02-T013 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P11-S02-T013 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
+| Task status | DONE |
 | Active implementer/owner | Unassigned; claim through this record/protocol before execution |
 | Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
+| Execution/evidence | Explicit read-only provider/shell covers master/location/stock/source/history/dashboard/report/workspace/plan views using finite public DTOs, shared tables/selectors/formatters and validated URL filters. Separate query/request lifetimes retire private drafts/tokens/callbacks while retaining the server session and required minimal posting markers. Includes loading/empty/unavailable/stale/archive states, recorded/current links, workspace-timezone dates and separate illustrative USD pricing. Typecheck/build/targeted lint PASS; browser/AT/screenshots remain P14-S12. |
 | Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
 | Qualification owner | [P14-S12-T028](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t028) |
 

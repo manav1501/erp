@@ -5,9 +5,15 @@ import {
 } from '@stockroom/contracts';
 import { ObjectId, type Document } from 'mongodb';
 import { ApiProblem } from '../../http/apiResponse.js';
-import type { AccessDependencies } from '../auth/accessRoutes.js';
-import { workspaceSnapshot } from '../workspaces/workspaceAccess.js';
-import { observePosting, type PostingAuthority } from '../inventory/postingAuthority.js';
+import {
+  domainSnapshot as workspaceSnapshot,
+  type ReadDependencies,
+} from '../workspaces/domainSnapshot.js';
+import {
+  observePosting,
+  type PostingAuthority,
+  type PostingAttempt,
+} from '../inventory/postingAuthority.js';
 import { readSalesCommitments } from './salesCommitments.js';
 import { salesOrders, projectSO } from './salesRepository.js';
 import { salesState } from './salesDraftService.js';
@@ -29,52 +35,53 @@ export function appliedFulfillment(p: FulfillmentQuery) {
   };
 }
 export function readPickList(authority: PostingAuthority, id: ObjectId) {
-  return observePosting(authority, async (c) => {
-    const row = await salesOrders(c.db).findOne(
-      { _id: id, workspaceId: c.workspaceId },
-      { session: c.session, timeoutMS: c.remaining() },
+  return observePosting(authority, (c) => readPickListInSnapshot(c, id));
+}
+export async function readPickListInSnapshot(c: PostingAttempt, id: ObjectId) {
+  const row = await salesOrders(c.db).findOne(
+    { _id: id, workspaceId: c.workspaceId },
+    { session: c.session, timeoutMS: c.remaining() },
+  );
+  if (!row) throw new ApiProblem(404, 'NOT_FOUND', 'The sales order was not found.');
+  if (row.status === 'draft' || !row.confirmed)
+    salesState(row, 'This order has no confirmed pick list.');
+  await readSalesCommitments(c, row);
+  const dto = projectSO(row);
+  const allocations = dto.allocations
+    .map((a) => ({
+      allocationId: a.allocationId,
+      reservationId: a.reservationId,
+      salesOrderLineId: a.salesOrderLineId,
+      product: dto.lines.find((l) => l.lineId === a.salesOrderLineId)!.product,
+      bin: a.bin,
+      quantity: a.quantity,
+    }))
+    .sort((a, b) =>
+      a.bin.code < b.bin.code
+        ? -1
+        : a.bin.code > b.bin.code
+          ? 1
+          : a.product.sku < b.product.sku
+            ? -1
+            : a.product.sku > b.product.sku
+              ? 1
+              : a.salesOrderLineId.localeCompare(b.salesOrderLineId) ||
+                a.allocationId.localeCompare(b.allocationId),
     );
-    if (!row) throw new ApiProblem(404, 'NOT_FOUND', 'The sales order was not found.');
-    if (row.status === 'draft' || !row.confirmed)
-      salesState(row, 'This order has no confirmed pick list.');
-    await readSalesCommitments(c, row);
-    const dto = projectSO(row);
-    const allocations = dto.allocations
-      .map((a) => ({
-        allocationId: a.allocationId,
-        reservationId: a.reservationId,
-        salesOrderLineId: a.salesOrderLineId,
-        product: dto.lines.find((l) => l.lineId === a.salesOrderLineId)!.product,
-        bin: a.bin,
-        quantity: a.quantity,
-      }))
-      .sort((a, b) =>
-        a.bin.code < b.bin.code
-          ? -1
-          : a.bin.code > b.bin.code
-            ? 1
-            : a.product.sku < b.product.sku
-              ? -1
-              : a.product.sku > b.product.sku
-                ? 1
-                : a.salesOrderLineId.localeCompare(b.salesOrderLineId) ||
-                  a.allocationId.localeCompare(b.allocationId),
-      );
-    return PickListSchema.parse({
-      salesOrderId: dto.id,
-      reference: dto.reference,
-      status: dto.status,
-      revision: dto.revision,
-      warehouse: dto.warehouse,
-      customer: dto.customer,
-      shippingAddress: dto.shippingAddress,
-      shipDate: dto.shipDate,
-      allocations,
-      picked: dto.picked,
-    });
+  return PickListSchema.parse({
+    salesOrderId: dto.id,
+    reference: dto.reference,
+    status: dto.status,
+    revision: dto.revision,
+    warehouse: dto.warehouse,
+    customer: dto.customer,
+    shippingAddress: dto.shippingAddress,
+    shipDate: dto.shipDate,
+    allocations,
+    picked: dto.picked,
   });
 }
-export function readShipment(deps: AccessDependencies, current: Current, id: ObjectId) {
+export function readShipment(deps: ReadDependencies, current: Current, id: ObjectId) {
   return workspaceSnapshot(deps, current, async (fresh, session, remaining) => {
     const row = await shipments(deps.db).findOne(
       { _id: id, workspaceId: fresh.workspace._id },
@@ -85,7 +92,7 @@ export function readShipment(deps: AccessDependencies, current: Current, id: Obj
   });
 }
 export function listShipmentHistory(
-  deps: AccessDependencies,
+  deps: ReadDependencies,
   current: Current,
   p: ShipmentHistoryQuery,
 ) {

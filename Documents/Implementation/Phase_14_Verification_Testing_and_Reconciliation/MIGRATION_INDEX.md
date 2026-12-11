@@ -341,8 +341,8 @@ P00–P13 own implementation; P14 owns qualification. Original task/check IDs an
 | [P11-S03-T004](../Phase_11_Plans_Public_Demo_and_Landing_Page/P11-S03_Landing_Page_Pricing_FAQ_and_Application_Screenshots.md#p11-s03-t004) | SPLIT | [P14-S12-T038](P14-S12_P11_Qualification.md#p14-s12-t038) |
 | [P11-S03-T005](../Phase_11_Plans_Public_Demo_and_Landing_Page/P11-S03_Landing_Page_Pricing_FAQ_and_Application_Screenshots.md#p11-s03-t005) | SPLIT | [P14-S12-T039](P14-S12_P11_Qualification.md#p14-s12-t039) |
 | [P11-S03-T006](../Phase_11_Plans_Public_Demo_and_Landing_Page/P11-S03_Landing_Page_Pricing_FAQ_and_Application_Screenshots.md#p11-s03-t006) | MOVED | [P14-S12-T040](P14-S12_P11_Qualification.md#p14-s12-t040) |
-| [P11-S03-T007](../Phase_11_Plans_Public_Demo_and_Landing_Page/P11-S03_Landing_Page_Pricing_FAQ_and_Application_Screenshots.md#p11-s03-t007) | SPLIT | [P14-S12-T041](P14-S12_P11_Qualification.md#p14-s12-t041) |
-| [P11-S03-T008](../Phase_11_Plans_Public_Demo_and_Landing_Page/P11-S03_Landing_Page_Pricing_FAQ_and_Application_Screenshots.md#p11-s03-t008) | SPLIT | [P14-S12-T042](P14-S12_P11_Qualification.md#p14-s12-t042) |
+| [P11-S03-T007](../Phase_11_Plans_Public_Demo_and_Landing_Page/P11-S03_Landing_Page_Pricing_FAQ_and_Application_Screenshots.md#p11-s03-t007) | MOVED | [P14-S12-T041](P14-S12_P11_Qualification.md#p14-s12-t041) |
+| [P11-S03-T008](../Phase_11_Plans_Public_Demo_and_Landing_Page/P11-S03_Landing_Page_Pricing_FAQ_and_Application_Screenshots.md#p11-s03-t008) | MOVED | [P14-S12-T042](P14-S12_P11_Qualification.md#p14-s12-t042) |
 | [P11-S03-T009](../Phase_11_Plans_Public_Demo_and_Landing_Page/P11-S03_Landing_Page_Pricing_FAQ_and_Application_Screenshots.md#p11-s03-t009) | MOVED | [P14-S12-T043](P14-S12_P11_Qualification.md#p14-s12-t043) |
 | [P11-S03-T010](../Phase_11_Plans_Public_Demo_and_Landing_Page/P11-S03_Landing_Page_Pricing_FAQ_and_Application_Screenshots.md#p11-s03-t010) | MOVED | [P14-S12-T044](P14-S12_P11_Qualification.md#p14-s12-t044) |
 | [P11-S03-T011](../Phase_11_Plans_Public_Demo_and_Landing_Page/P11-S03_Landing_Page_Pricing_FAQ_and_Application_Screenshots.md#p11-s03-t011) | MOVED | [P14-S12-T045](P14-S12_P11_Qualification.md#p14-s12-t045) |
@@ -458,3 +458,5 @@ P00–P13 own implementation; P14 owns qualification. Original task/check IDs an
 | [P13-S01](../Phase_13_Deployment_and_Portfolio_Release/P13-S01_Production_Configuration_Deployment_Backup_and_Restore.md) | [P14-S14-T020](P14-S14_P13_Qualification.md#p14-s14-t020) |
 | [P13-S02](../Phase_13_Deployment_and_Portfolio_Release/P13-S02_Release_Smoke_Checks_Demo_Walkthrough_and_Handoff.md) | [P14-S14-T033](P14-S14_P13_Qualification.md#p14-s14-t033) |
 | [P13](../Phase_13_Deployment_and_Portfolio_Release/00_Phase_Plan.md) | [P14-S14-T034](P14-S14_P13_Qualification.md#p14-s14-t034) |
+
+DEC-025 additionally routes production screenshot creation/integration to P14-S12-T041/T042; initial split history is retained in the migration map.

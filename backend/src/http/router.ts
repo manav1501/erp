@@ -1,3 +1,4 @@
+import { ipForRequest } from './accessSecurity.js';
 import { Router } from 'express';
 import type { AppConfig } from '../config/env.js';
 import { ApiProblem, methods } from './apiResponse.js';
@@ -13,6 +14,7 @@ import { mountWarehouseRoutes } from '../modules/warehouses/warehouseRoutes.js';
 
 import { mountTransferRoutes } from '../modules/transfers/transferRoutes.js';
 import { mountCountRoutes } from '../modules/counts/countRoutes.js';
+import { mountDemoRoutes } from '../modules/demo/demoRoutes.js';
 import { mountReportRoutes } from '../modules/reports/reportRoutes.js';
 
 const demoWrites = [
@@ -31,6 +33,7 @@ export function createRouter(
   access?: Omit<AccessDependencies, 'config'>,
 ): Router {
   const router = Router({ caseSensitive: true, strict: true });
+  let demoAdmission: ReturnType<typeof mountAccessRoutes>['limiter'] | undefined;
 
   methods(router, '/health', {
     GET: (_req, res) => {
@@ -55,6 +58,12 @@ export function createRouter(
   });
 
   router.use('/demo', (req, _res, next) => {
+    if (demoAdmission) {
+      const ip = ipForRequest(req);
+      demoAdmission('public', ip, 120, 60_000);
+      if (['GET', 'HEAD'].includes(req.method) && /^\/(?:dashboard|reports(?:\/|$))/.test(req.path))
+        demoAdmission('expensive-read', ip, 30, 60_000);
+    }
     if (
       ['GET', 'HEAD', 'POST'].includes(req.method) &&
       /^\/reports\/(?:current-inventory|low-stock|outstanding-purchases|movements)\/export$/.test(
@@ -76,6 +85,8 @@ export function createRouter(
   if (config.STOCKROOM_SERVE_MODE === 'open' && access) {
     const deps = { ...access, config };
     const accessRoutes = mountAccessRoutes(router, deps);
+    demoAdmission = accessRoutes.limiter;
+    mountDemoRoutes(router, deps, config);
     mountWorkspaceRoutes(router, deps, accessRoutes);
     mountProductRoutes(router, deps, accessRoutes);
     mountContactRoutes(router, deps, accessRoutes);

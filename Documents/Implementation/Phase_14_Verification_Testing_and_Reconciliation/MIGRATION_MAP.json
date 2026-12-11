@@ -6731,7 +6731,7 @@
       "qualificationTask": "P14-S12-T041",
       "sourceFile": "Phase_11_Plans_Public_Demo_and_Landing_Page/P11-S03_Landing_Page_Pricing_FAQ_and_Application_Screenshots.md",
       "qualificationFile": "Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md",
-      "disposition": "split",
+      "disposition": "moved",
       "originalStatus": "NOT STARTED",
       "verifyIds": [
         "P11-S03-T007-VERIFY-001",
@@ -6748,14 +6748,16 @@
         "P11-S03-T007-AC-004",
         "P11-S03-T007-AC-005",
         "P11-S03-T007-AC-006"
-      ]
+      ],
+      "previousDisposition": "split",
+      "overrideDecision": "DEC-025"
     },
     {
       "sourceTask": "P11-S03-T008",
       "qualificationTask": "P14-S12-T042",
       "sourceFile": "Phase_11_Plans_Public_Demo_and_Landing_Page/P11-S03_Landing_Page_Pricing_FAQ_and_Application_Screenshots.md",
       "qualificationFile": "Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md",
-      "disposition": "split",
+      "disposition": "moved",
       "originalStatus": "NOT STARTED",
       "verifyIds": [
         "P11-S03-T008-VERIFY-001",
@@ -6768,7 +6770,9 @@
         "P11-S03-T008-AC-002",
         "P11-S03-T008-AC-003",
         "P11-S03-T008-AC-004"
-      ]
+      ],
+      "previousDisposition": "split",
+      "overrideDecision": "DEC-025"
     },
     {
       "sourceTask": "P11-S03-T009",
@@ -31411,12 +31415,12 @@
       "key": "P14-S14-T033::P13-V40::1"
     },
     {
-      "id": "P13-V01–P13-V17",
+      "id": "P13-V01\u2013P13-V17",
       "owner": "P14-S14-T033",
       "sourceFile": "Phase_13_Deployment_and_Portfolio_Release/P13-S02_Release_Smoke_Checks_Demo_Walkthrough_and_Handoff.md",
       "originalResult": null,
       "originalRowSha256": "200e45dfa489e8231f3625b5a79f021097a68da4cc8bcbd0e078b6413c40bedd",
-      "key": "P14-S14-T033::P13-V01–P13-V17::1"
+      "key": "P14-S14-T033::P13-V01\u2013P13-V17::1"
     },
     {
       "id": "P13-S02-EXIT-001",

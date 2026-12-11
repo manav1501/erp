@@ -1,12 +1,12 @@
+import { domainId, creationSeed } from '../workspaces/domainIdentities.js';
+import type { DomainDependencies, DomainRequest } from '../workspaces/domainExecution.js';
 import type { Assignment, TransferCreate, TransferDraftReplace } from '@stockroom/contracts';
 import { BSON, Long, ObjectId } from 'mongodb';
-import type { Request } from 'express';
 import { requireTransferPlan } from '../billing/billingPolicy.js';
 import { ApiProblem } from '../../http/apiResponse.js';
 import { assertRev } from '../../infrastructure/database/checkedPrimitives.js';
 import { CoreRetryableConflict } from '../../infrastructure/database/transactionRunner.js';
-import type { AccessDependencies } from '../auth/accessRoutes.js';
-import { workspaceMutation } from '../workspaces/workspaceAccess.js';
+import { domainMutation as workspaceMutation } from '../workspaces/domainExecution.js';
 import { acquireProductControl } from '../products/productRepository.js';
 import {
   admitProductReference,
@@ -78,17 +78,20 @@ const unique = (ids: ObjectId[]) =>
     a.toHexString().localeCompare(b.toHexString()),
   );
 export function saveTransferDraft(
-  deps: AccessDependencies,
-  req: Request,
+  deps: DomainDependencies,
+  req: DomainRequest,
   input: TransferCreate | TransferDraftReplace,
   id?: ObjectId,
 ) {
-  const sourceId = id ?? new ObjectId(),
+  const sourceId = id ?? domainId('transfers'),
     identities = new Map<string, ObjectId>(),
     assignments: Assignment[] = [];
   for (const row of input.lines.flatMap((l) => [l, ...l.sourceAllocations]))
     if (row.clientKey) {
-      const assigned = new ObjectId();
+      const assigned = domainId(
+        'allocationId' in row ? 'embedded.allocation' : 'embedded.line',
+        row.clientKey,
+      );
       identities.set(row.clientKey, assigned);
       assignments.push({ clientKey: row.clientKey, id: assigned.toHexString() });
     }
@@ -254,7 +257,7 @@ export function saveTransferDraft(
           _id: sourceId,
           schemaVersion: 1,
           workspaceId,
-          seed: null,
+          seed: creationSeed(sourceId),
           createdAt: now,
           createdBy: c.actor,
           updatedAt: now,

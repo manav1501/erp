@@ -4,12 +4,13 @@ import { useAccess } from './AccessContext';
 import { MasterOperationsContext, type Attempt } from './masterOperationsContext';
 import { DeliveryUnknown, RequestProblem } from '../../lib/api/transport';
 
-type Result = { data: { id: string }; meta: { changed: boolean | null } };
+type Result = { data: unknown; meta: { changed: boolean | null } };
 export function useMasterMutation<T extends Result>(options: {
   key: string;
   label: string;
   path: string;
   mutationFn: (token: string) => Promise<T>;
+  onAccepted?: (result: T) => void | Promise<void>;
   onSuccess?: (result: T) => void;
   onError?: (error: unknown) => void;
   invalidateKeys?: readonly string[];
@@ -32,7 +33,10 @@ export function useMasterMutation<T extends Result>(options: {
   const current = () => access.current(access.epoch);
   const attempt = operations.attempts.get(options.key);
   const blocked = attempt?.kind === 'unknown' && !attempt.reviewed;
-  async function mutate(command?: (token: string) => Promise<T>) {
+  async function mutate(
+    command?: (token: string) => Promise<T>,
+    planIntent?: Attempt['planIntent'],
+  ) {
     const previous = operations!.current.get(options.key);
     if (
       !current() ||
@@ -41,7 +45,12 @@ export function useMasterMutation<T extends Result>(options: {
     )
       return;
     const record = (next: Omit<Attempt, 'label' | 'path'>) =>
-      operations!.record(options.key, { label: options.label, path: options.path, ...next });
+      operations!.record(options.key, {
+        label: options.label,
+        path: options.path,
+        ...(planIntent ? { planIntent: structuredClone(planIntent) } : {}),
+        ...next,
+      });
     record({ kind: 'submitting', message: 'Saving…', reviewed: false });
     let dispatched = false;
     try {
@@ -59,6 +68,7 @@ export function useMasterMutation<T extends Result>(options: {
       const acceptedAttempt = operations!.current.get(options.key);
       // Acceptance is recorded before cache/refresh/navigation work can fail.
       try {
+        if (current()) await options.onAccepted?.(result);
         if (current() && mounted.current && activeKey.current === options.key)
           options.onSuccess?.(result);
         const family = options.key.split(':')[0]!;

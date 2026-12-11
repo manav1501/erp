@@ -1,3 +1,5 @@
+import { domainId, creationSeed } from '../workspaces/domainIdentities.js';
+import type { DomainDependencies, DomainRequest } from '../workspaces/domainExecution.js';
 import type {
   ContactAppliedQuery,
   CustomerCreate,
@@ -8,15 +10,16 @@ import type {
   SupplierCreate,
   SupplierPatch,
 } from '@stockroom/contracts';
-import type { Request } from 'express';
 import { Long, ObjectId, type ClientSession } from 'mongodb';
 import type { z } from 'zod';
 import { ApiProblem } from '../../http/apiResponse.js';
-import type { AccessDependencies } from '../auth/accessRoutes.js';
 import { maxRevision } from '../auth/ownerRepository.js';
-import { masterMutation } from '../catalog/masterAccess.js';
+import { domainMutation as masterMutation } from '../workspaces/domainExecution.js';
 import { target, type Ref } from '../workspaces/scopeObservations.js';
-import { workspaceSnapshot } from '../workspaces/workspaceAccess.js';
+import {
+  domainSnapshot as workspaceSnapshot,
+  type ReadDependencies,
+} from '../workspaces/domainSnapshot.js';
 import { resolveAddressBook, type StoredAddress } from './addressBook.js';
 import { archivePreview, observeContactBlockers } from './contactArchive.js';
 import {
@@ -84,20 +87,21 @@ function createBook(
 }
 
 export async function createSupplier(
-  deps: AccessDependencies,
-  req: Request,
+  deps: DomainDependencies,
+  req: DomainRequest,
   input: SupplierCreate,
 ) {
+  const recordId = domainId('suppliers');
   return masterMutation(deps, req, undefined, async ({ workspace, actor, session, remaining }) => {
     const book = createBook(input.addresses, input.primaryAddressRef);
     const now = new Date(deps.now());
     const record: SupplierRecord = {
-      _id: new ObjectId(),
+      _id: recordId,
       schemaVersion: 1,
       workspaceId: workspace._id,
       createdAt: now,
       createdBy: actor,
-      seed: null,
+      seed: creationSeed(recordId),
       updatedAt: now,
       updatedBy: actor,
       revision: Long.ONE,
@@ -123,10 +127,11 @@ export async function createSupplier(
 }
 
 export async function createCustomer(
-  deps: AccessDependencies,
-  req: Request,
+  deps: DomainDependencies,
+  req: DomainRequest,
   input: CustomerCreate,
 ) {
+  const recordId = domainId('customers');
   return masterMutation(deps, req, undefined, async ({ workspace, actor, session, remaining }) => {
     const book = createBook(
       input.addresses,
@@ -135,12 +140,12 @@ export async function createCustomer(
     );
     const now = new Date(deps.now());
     const record: CustomerRecord = {
-      _id: new ObjectId(),
+      _id: recordId,
       schemaVersion: 1,
       workspaceId: workspace._id,
       createdAt: now,
       createdBy: actor,
-      seed: null,
+      seed: creationSeed(recordId),
       updatedAt: now,
       updatedBy: actor,
       revision: Long.ONE,
@@ -279,8 +284,8 @@ function patchContactCore(
 }
 
 export async function patchSupplier(
-  deps: AccessDependencies,
-  req: Request,
+  deps: DomainDependencies,
+  req: DomainRequest,
   contactId: ObjectId,
   patch: SupplierPatch,
 ): Promise<Saved<SupplierRecord>> {
@@ -327,8 +332,8 @@ export async function patchSupplier(
 }
 
 export async function patchCustomer(
-  deps: AccessDependencies,
-  req: Request,
+  deps: DomainDependencies,
+  req: DomainRequest,
   contactId: ObjectId,
   patch: CustomerPatch,
 ): Promise<Saved<CustomerRecord>> {
@@ -377,8 +382,8 @@ export async function patchCustomer(
 }
 
 async function archiveContact(
-  deps: AccessDependencies,
-  req: Request,
+  deps: DomainDependencies,
+  req: DomainRequest,
   family: ContactFamily,
   contactId: ObjectId,
   expected: Expected,
@@ -425,21 +430,21 @@ async function archiveContact(
 }
 
 export const archiveSupplier = (
-  deps: AccessDependencies,
-  req: Request,
+  deps: DomainDependencies,
+  req: DomainRequest,
   contactId: ObjectId,
   expected: Expected,
 ) => archiveContact(deps, req, 'supplier', contactId, expected);
 
 export const archiveCustomer = (
-  deps: AccessDependencies,
-  req: Request,
+  deps: DomainDependencies,
+  req: DomainRequest,
   contactId: ObjectId,
   expected: Expected,
 ) => archiveContact(deps, req, 'customer', contactId, expected);
 
 export async function readContact(
-  deps: AccessDependencies,
+  deps: ReadDependencies,
   current: Parameters<typeof workspaceSnapshot>[1],
   family: ContactFamily,
   contactId: ObjectId,
@@ -455,21 +460,28 @@ export async function readContact(
 }
 
 export async function listContactPage(
-  deps: AccessDependencies,
+  deps: ReadDependencies,
   current: Parameters<typeof workspaceSnapshot>[1],
   family: ContactFamily,
   query: ContactAppliedQuery,
 ) {
   return workspaceSnapshot(deps, current, async (fresh, session, remaining) =>
-    listContacts(deps.db, family, fresh.workspace._id, query, {
-      session,
-      timeoutMS: remaining(),
-    }),
+    listContacts(
+      deps.db,
+      family,
+      fresh.workspace._id,
+      query,
+      {
+        session,
+        timeoutMS: remaining(),
+      },
+      fresh.workspace.kind === 'demo',
+    ),
   );
 }
 
 export async function previewContactArchive(
-  deps: AccessDependencies,
+  deps: ReadDependencies,
   current: Parameters<typeof workspaceSnapshot>[1],
   family: ContactFamily,
   contactId: ObjectId,

@@ -17,6 +17,133 @@ const targetSchema = z.strictObject({
 });
 
 export type LocalTarget = z.infer<typeof targetSchema>;
+const hostedTargetSchema = z.strictObject({
+  environment: z.enum(['staging', 'production']),
+  host: z
+    .string()
+    .max(253)
+    .regex(/^[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?\.mongodb\.net$/),
+  replicaSet: z.string().min(1).max(160),
+  database: z.string().regex(/^[A-Za-z0-9_-]{1,63}$/),
+  privateWorkspaceId: objectId,
+  ownerUserId: objectId,
+  demoWorkspaceId: objectId.nullable(),
+});
+export type OperatorTarget = LocalTarget | z.infer<typeof hostedTargetSchema>;
+export function parseOperatorTarget(input: unknown): OperatorTarget {
+  if (
+    input &&
+    typeof input === 'object' &&
+    'environment' in input &&
+    ['local', 'test'].includes(String(input.environment))
+  )
+    return parseLocalTarget(input);
+  const parsed = hostedTargetSchema.safeParse(input);
+  if (!parsed.success) throw new InvalidDatabaseTarget('Invalid reviewed operator target.');
+  const t = parsed.data;
+  if (
+    ['admin', 'local', 'config'].includes(t.database) ||
+    new Set([
+      t.privateWorkspaceId,
+      t.ownerUserId,
+      ...(t.demoWorkspaceId ? [t.demoWorkspaceId] : []),
+    ]).size !== (t.demoWorkspaceId ? 3 : 2)
+  )
+    throw new InvalidDatabaseTarget('Invalid operator database or bindings.');
+  return t;
+}
+export function verifyOperatorConfiguration(
+  target: OperatorTarget,
+  fingerprint: string,
+  env: NodeJS.ProcessEnv,
+): string {
+  if (target.environment === 'local' || target.environment === 'test') {
+    verifyLocalConfiguration(target, fingerprint, env);
+    return LOCAL_REPLICA_URI;
+  }
+  if (
+    fingerprint !== targetFingerprint(target) ||
+    env.STOCKROOM_ENVIRONMENT !== target.environment ||
+    env.STOCKROOM_DB_NAME !== target.database ||
+    env.STOCKROOM_PRIVATE_WORKSPACE_ID !== target.privateWorkspaceId ||
+    env.STOCKROOM_OWNER_USER_ID !== target.ownerUserId ||
+    (env.STOCKROOM_DEMO_WORKSPACE_ID ?? null) !== target.demoWorkspaceId
+  )
+    throw new InvalidDatabaseTarget(
+      'Configured operator target does not match the independent descriptor.',
+    );
+  try {
+    const uri = env.STOCKROOM_MONGODB_URI ?? '',
+      url = new URL(uri);
+    if (
+      url.protocol !== 'mongodb+srv:' ||
+      url.hostname !== target.host ||
+      url.port ||
+      !url.username ||
+      !url.password ||
+      !['', '/'].includes(url.pathname) ||
+      url.hash
+    )
+      throw new Error();
+    const seen = new Set<string>();
+    const allowed = new Set([
+      'tls',
+      'ssl',
+      'replicaset',
+      'retrywrites',
+      'retryreads',
+      'w',
+      'appname',
+      'authsource',
+    ]);
+    for (const [k, v] of url.searchParams) {
+      const option = k.toLowerCase();
+      if (
+        seen.has(option) ||
+        !allowed.has(option) ||
+        (['retryreads', 'retrywrites'].includes(option) && v !== 'true') ||
+        (option === 'w' && v !== 'majority')
+      )
+        throw new Error();
+      seen.add(option);
+      if (
+        [
+          'tlsinsecure',
+          'tlsallowinvalidcertificates',
+          'tlsallowinvalidhostnames',
+          'sslvalidate',
+        ].includes(option) ||
+        (['tls', 'ssl'].includes(option) && v !== 'true') ||
+        option === 'directconnection' ||
+        option === 'loadbalanced' ||
+        (option === 'replicaset' && v !== target.replicaSet)
+      )
+        throw new Error();
+    }
+    return uri;
+  } catch {
+    throw new InvalidDatabaseTarget(
+      'The operator URI must match the reviewed SRV host and verified TLS profile.',
+    );
+  }
+}
+export async function verifyOperatorPrimary(
+  db: Db,
+  target: OperatorTarget,
+  capability = '',
+): Promise<void> {
+  if (target.environment === 'test') return verifyTestRun(db, target, capability);
+  if (target.environment === 'local') return verifyLocalPrimary(db, target);
+  if (db.databaseName !== target.database)
+    throw new InvalidDatabaseTarget('Selected operator database differs.');
+  const hello = await db.command({ hello: 1 }, { timeoutMS: 5000 });
+  if (
+    hello.setName !== target.replicaSet ||
+    hello.isWritablePrimary !== true ||
+    hello.msg === 'isdbgrid'
+  )
+    throw new InvalidDatabaseTarget('Operator replica-set identity differs.');
+}
 export const TEST_RUN_COLLECTION = '_stockroom_test_run';
 
 export class InvalidDatabaseTarget extends Error {}
@@ -32,14 +159,15 @@ export function parseLocalTarget(input: unknown): LocalTarget {
   if (
     !expectedName.test(target.database) ||
     target.privateWorkspaceId === target.demoWorkspaceId ||
-    target.privateWorkspaceId === target.ownerUserId
+    target.privateWorkspaceId === target.ownerUserId ||
+    target.demoWorkspaceId === target.ownerUserId
   ) {
     throw new InvalidDatabaseTarget('Invalid database target name or binding');
   }
   return target;
 }
 
-export function targetFingerprint(target: LocalTarget): string {
+export function targetFingerprint(target: OperatorTarget): string {
   return createHash('sha256')
     .update(
       JSON.stringify([

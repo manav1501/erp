@@ -1,3 +1,5 @@
+import { domainId, creationSeed } from '../workspaces/domainIdentities.js';
+import type { DomainDependencies, DomainRequest } from '../workspaces/domainExecution.js';
 import type {
   ArchivePreview,
   Currency,
@@ -8,19 +10,15 @@ import type {
   ProductRetainSchema,
   ProductSelectSchema,
 } from '@stockroom/contracts';
-import type { Request } from 'express';
 import { Long, MongoServerError, ObjectId, type ClientSession, type Db } from 'mongodb';
 import type { z } from 'zod';
 import { ApiProblem } from '../../http/apiResponse.js';
-import type { AccessDependencies } from '../auth/accessRoutes.js';
+import { maxRevision, type StoredActor, type Workspace } from '../auth/ownerRepository.js';
+import { domainMutation as masterMutation } from '../workspaces/domainExecution.js';
 import {
-  maxRevision,
-  type CurrentOwner,
-  type StoredActor,
-  type Workspace,
-} from '../auth/ownerRepository.js';
-import { masterMutation } from '../catalog/masterAccess.js';
-import { workspaceSnapshot } from '../workspaces/workspaceAccess.js';
+  domainSnapshot as workspaceSnapshot,
+  type ReadDependencies,
+} from '../workspaces/domainSnapshot.js';
 import { target, type Ref } from '../workspaces/scopeObservations.js';
 import { archivePreview, observeProductBlockers } from './productArchive.js';
 import { productSnapshot, projectProduct } from './productMapper.js';
@@ -134,10 +132,11 @@ async function controlledProduct(
 }
 
 export async function createProduct(
-  deps: AccessDependencies,
-  req: Request,
+  deps: DomainDependencies,
+  req: DomainRequest,
   input: ProductCreate,
 ): Promise<ProductRecord> {
+  const recordId = domainId('products');
   return masterMutation(deps, req, 'currency', async ({ workspace, actor, session, remaining }) => {
     requireWorkspaceCurrency(workspace, input.currency);
     const existing = await findProductBySku(deps.db, workspace._id, input.sku, {
@@ -147,12 +146,12 @@ export async function createProduct(
     if (existing) throw duplicateSku(existing);
     const now = new Date(deps.now());
     const record: ProductRecord = {
-      _id: new ObjectId(),
+      _id: recordId,
       schemaVersion: 1,
       workspaceId: workspace._id,
       createdAt: now,
       createdBy: actor,
-      seed: null,
+      seed: creationSeed(recordId),
       updatedAt: now,
       updatedBy: actor,
       revision: Long.ONE,
@@ -181,8 +180,8 @@ export async function createProduct(
 }
 
 export async function patchProduct(
-  deps: AccessDependencies,
-  req: Request,
+  deps: DomainDependencies,
+  req: DomainRequest,
   productId: ObjectId,
   patch: ProductPatch,
 ): Promise<Saved> {
@@ -254,8 +253,8 @@ export async function patchProduct(
 }
 
 export async function archiveProduct(
-  deps: AccessDependencies,
-  req: Request,
+  deps: DomainDependencies,
+  req: DomainRequest,
   productId: ObjectId,
   expected: Expected,
 ): Promise<Saved> {
@@ -296,8 +295,8 @@ export async function archiveProduct(
 }
 
 export async function readProduct(
-  deps: AccessDependencies,
-  current: CurrentOwner,
+  deps: ReadDependencies,
+  current: Parameters<typeof workspaceSnapshot>[1],
   productId: ObjectId,
 ): Promise<ProductRecord> {
   return workspaceSnapshot(deps, current, async ({ workspace }, session, remaining) => {
@@ -311,8 +310,8 @@ export async function readProduct(
 }
 
 export async function listProductPage(
-  deps: AccessDependencies,
-  current: CurrentOwner,
+  deps: ReadDependencies,
+  current: Parameters<typeof workspaceSnapshot>[1],
   query: ProductAppliedQuery,
 ) {
   return workspaceSnapshot(deps, current, ({ workspace }, session, remaining) =>
@@ -322,8 +321,8 @@ export async function listProductPage(
 
 /** Read-only observation; the archive command rechecks under the product control. */
 export async function previewProductArchive(
-  deps: AccessDependencies,
-  current: CurrentOwner,
+  deps: ReadDependencies,
+  current: Parameters<typeof workspaceSnapshot>[1],
   productId: ObjectId,
 ): Promise<ArchivePreview> {
   return workspaceSnapshot(deps, current, async ({ workspace }, session, remaining) => {

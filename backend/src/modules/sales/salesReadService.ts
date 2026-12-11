@@ -1,8 +1,10 @@
 import type { SOQuery, SOAppliedQuery } from '@stockroom/contracts';
 import { ObjectId, type Document } from 'mongodb';
 import { ApiProblem } from '../../http/apiResponse.js';
-import type { AccessDependencies } from '../auth/accessRoutes.js';
-import { workspaceSnapshot } from '../workspaces/workspaceAccess.js';
+import {
+  domainSnapshot as workspaceSnapshot,
+  type ReadDependencies,
+} from '../workspaces/domainSnapshot.js';
 import {
   salesOrders,
   salesEvents,
@@ -28,7 +30,7 @@ export function appliedSOQuery(input: SOQuery): SOAppliedQuery {
     order: input.order ?? 'asc',
   };
 }
-export function listSalesPage(deps: AccessDependencies, current: Current, applied: SOAppliedQuery) {
+export function listSalesPage(deps: ReadDependencies, current: Current, applied: SOAppliedQuery) {
   return workspaceSnapshot(deps, current, async (fresh, session, remaining) => {
     const workspaceId = fresh.workspace._id;
     const filter: Document = { workspaceId };
@@ -87,7 +89,7 @@ export function listSalesPage(deps: AccessDependencies, current: Current, applie
     return { rows: page.map(projectSORow), totalRows };
   });
 }
-export function readSales(deps: AccessDependencies, current: Current, id: ObjectId) {
+export function readSales(deps: ReadDependencies, current: Current, id: ObjectId) {
   return workspaceSnapshot(deps, current, async (fresh, session, remaining) => {
     const row = await salesOrders(deps.db).findOne(
       { _id: id, workspaceId: fresh.workspace._id },
@@ -99,7 +101,7 @@ export function readSales(deps: AccessDependencies, current: Current, id: Object
 }
 
 export function listSalesEvents(
-  deps: AccessDependencies,
+  deps: ReadDependencies,
   current: Current,
   id: ObjectId,
   applied: { page: number; pageSize: number; order: 'asc' | 'desc' },

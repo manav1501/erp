@@ -1,3 +1,4 @@
+import { creationSeed } from '../workspaces/domainIdentities.js';
 import { Long, ObjectId } from 'mongodb';
 import { ApiProblem } from '../../http/apiResponse.js';
 import { ownerCollections } from '../auth/ownerRepository.js';
@@ -234,7 +235,7 @@ const openingAdapter: PostingAdapter<'opening.post', PreparedOpening> = {
           workspaceId: context.workspaceId,
           createdAt: context.now,
           createdBy: context.actor,
-          seed: null,
+          seed: creationSeed(movementId),
           operationId: frozen.operationId,
           source,
           sourceLineId: lineId,

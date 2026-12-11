@@ -1,3 +1,4 @@
+import { creationSeed } from '../workspaces/domainIdentities.js';
 import type { PublicAction } from '@stockroom/contracts';
 import { Long, ObjectId } from 'mongodb';
 import { ApiProblem } from '../../http/apiResponse.js';
@@ -91,7 +92,7 @@ async function event(
     _id: f.identities.salesOrderEventId,
     schemaVersion: 1,
     workspaceId: c.workspaceId,
-    seed: null,
+    seed: creationSeed(f.identities.salesOrderEventId),
     createdAt: c.now,
     createdBy: c.actor,
     salesOrderId: row._id,
@@ -467,7 +468,7 @@ const ship: SalesPostingOwner<'sales.ship', { row: SalesOrderRecord; rows: Reser
         _id: f.identities.shipmentId,
         schemaVersion: 1,
         workspaceId: c.workspaceId,
-        seed: null,
+        seed: creationSeed(f.identities.shipmentId),
         createdAt: c.now,
         createdBy: c.actor,
         reference: humanReference('SH', f.identities.shipmentId),
@@ -511,7 +512,7 @@ const ship: SalesPostingOwner<'sales.ship', { row: SalesOrderRecord; rows: Reser
               workspaceId: c.workspaceId,
               createdAt: c.now,
               createdBy: c.actor,
-              seed: null,
+              seed: creationSeed(id),
               operationId: f.operationId,
               source: { type: 'shipment', id: record._id, reference: record.reference },
               sourceLineId: line.lineId,

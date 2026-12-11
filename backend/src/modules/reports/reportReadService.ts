@@ -10,8 +10,10 @@ import {
   type OutstandingAppliedQuery,
 } from '@stockroom/contracts';
 import { ObjectId } from 'mongodb';
-import type { AccessDependencies } from '../auth/accessRoutes.js';
-import { workspaceSnapshot } from '../workspaces/workspaceAccess.js';
+import {
+  domainSnapshot as workspaceSnapshot,
+  type ReadDependencies,
+} from '../workspaces/domainSnapshot.js';
 import {
   appliedInventoryQuery,
   appliedMovementQuery,
@@ -70,7 +72,7 @@ export function normalizedReport(kind: ReportKind, raw: unknown) {
 }
 export type ReportDescriptor = ReturnType<typeof normalizedReport>;
 export function reportObservation<T>(
-  deps: AccessDependencies,
+  deps: ReadDependencies,
   current: Current,
   work: (scope: ReadScope) => Promise<T>,
   options?: Parameters<typeof workspaceSnapshot>[3],
@@ -80,7 +82,7 @@ export function reportObservation<T>(
     current,
     async (fresh, session, remaining) =>
       work({
-        mode: 'private',
+        mode: fresh.workspace.kind === 'demo' ? 'demo' : 'private',
         deps,
         workspaceId: fresh.workspace._id,
         session,
@@ -118,7 +120,7 @@ export async function collectReport(scope: ReadScope, p: ReportDescriptor) {
       return collectOutstanding(scope.deps.db, scope, p.query);
   }
 }
-export function readDashboard(deps: AccessDependencies, current: Current, raw: unknown) {
+export function readDashboard(deps: ReadDependencies, current: Current, raw: unknown) {
   const p = DashboardQuerySchema.parse(raw);
   return reportObservation(deps, current, async (scope) => {
     const options = { session: scope.session, timeoutMS: scope.remaining() };

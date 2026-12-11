@@ -1,4 +1,4 @@
-import { BillingSchema, PlanSchema } from '@stockroom/contracts';
+import { BillingSchema, PlanSchema, PLAN_CATALOG } from '@stockroom/contracts';
 import type { ClientSession, Db } from 'mongodb';
 import type { Workspace } from '../auth/ownerRepository.js';
 import { examples, group, type Blocker } from '../workspaces/scopeObservations.js';
@@ -6,26 +6,7 @@ import { examples, group, type Blocker } from '../workspaces/scopeObservations.j
 import { ApiProblem } from '../../http/apiResponse.js';
 import { countActiveWarehouses } from '../warehouses/warehouseRepository.js';
 
-const catalog = [
-  {
-    plan: 'starter',
-    monthlyMinor: 0,
-    currency: 'USD',
-    ownerSeats: 1,
-    warehouseLimit: 1,
-    transfers: false,
-    csv: false,
-  },
-  {
-    plan: 'pro',
-    monthlyMinor: 2900,
-    currency: 'USD',
-    ownerSeats: 1,
-    warehouseLimit: 3,
-    transfers: true,
-    csv: true,
-  },
-] as const;
+const catalog = PLAN_CATALOG;
 
 export function planEntitlements(plan: Workspace['plan']) {
   return PlanSchema.parse(plan) === 'starter' ? catalog[0] : catalog[1];

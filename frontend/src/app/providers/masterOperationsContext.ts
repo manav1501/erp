@@ -6,6 +6,7 @@ export type Attempt = {
   message: string;
   reviewed: boolean;
   refreshFailed?: boolean;
+  planIntent?: { plan: 'starter' | 'pro'; expectedRevision: string };
 };
 type Operations = {
   attempts: Map<string, Attempt>;

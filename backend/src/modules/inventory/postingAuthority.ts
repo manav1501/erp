@@ -5,11 +5,10 @@ import { ApiProblem } from '../../http/apiResponse.js';
 import { readSecurity, requireCsrf } from '../../http/accessSecurity.js';
 import { runCoreTransaction } from '../../infrastructure/database/transactionRunner.js';
 import {
-  parseLocalTarget,
-  verifyLocalConfiguration,
-  verifyLocalPrimary,
-  verifyTestRun,
-  type LocalTarget,
+  parseOperatorTarget,
+  verifyOperatorConfiguration,
+  verifyOperatorPrimary,
+  type OperatorTarget,
 } from '../../infrastructure/database/target.js';
 import { setupVerifiedSchema } from '../../scripts/database/setupDatabase.js';
 import type { AccessDependencies } from '../auth/accessRoutes.js';
@@ -126,7 +125,7 @@ export function privatePostingAuthority(
 /** Operator/seed construction validates the independently reviewed target, never an HTTP flag. */
 export async function createTrustedOpeningAuthority(input: {
   client: MongoClient;
-  target: LocalTarget;
+  target: OperatorTarget;
   expectedFingerprint: string;
   environment: NodeJS.ProcessEnv;
   capability?: string;
@@ -134,11 +133,18 @@ export async function createTrustedOpeningAuthority(input: {
   displayName: string;
   sample?: boolean;
 }): Promise<PostingAuthority> {
-  const target = parseLocalTarget(input.target);
-  verifyLocalConfiguration(target, input.expectedFingerprint, input.environment);
+  const target = parseOperatorTarget(input.target);
+  verifyOperatorConfiguration(target, input.expectedFingerprint, input.environment);
+  if (
+    (target.environment === 'staging' || target.environment === 'production') &&
+    (input.client.options.srvHost !== target.host ||
+      input.client.options.tls !== true ||
+      input.client.options.tlsAllowInvalidCertificates === true ||
+      input.client.options.tlsAllowInvalidHostnames === true)
+  )
+    throw new Error('The connected client does not match the reviewed SRV/TLS target');
   const db = input.client.db(target.database);
-  if (target.environment === 'test') await verifyTestRun(db, target, input.capability ?? '');
-  else await verifyLocalPrimary(db, target);
+  await verifyOperatorPrimary(db, target, input.capability ?? '');
   await setupVerifiedSchema(db, 'verify');
   const workspaceId = new ObjectId(
     input.sample ? (target.demoWorkspaceId ?? '') : target.privateWorkspaceId,

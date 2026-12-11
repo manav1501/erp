@@ -1,3 +1,4 @@
+import { creationSeed } from '../workspaces/domainIdentities.js';
 import { performance } from 'node:perf_hooks';
 import {
   AcceptedOperationSchema,
@@ -403,7 +404,7 @@ export async function executePosting<A extends Action, Prepared>(
         workspaceId: context.workspaceId,
         createdAt: context.now,
         createdBy: context.actor,
-        seed: null,
+        seed: creationSeed(frozen.operationId),
         operationKey: frozen.operationKey,
         action: frozen.action,
         status: 'accepted',
