@@ -1,6 +1,6 @@
 # P11-S02 - Seeded Pro demo, read-only access and data redaction
 
-> Implementation status: NOT STARTED
+> Implementation status: IN PROGRESS
 > Work mode: IMPLEMENTATION; qualification belongs to P14-S12
 > Updated: 2026-12-09 (Asia/Calcutta)
 
@@ -18,7 +18,7 @@ Read [AGENTS](../../../AGENTS.md), [protocol](../AGENT_PROTOCOL.md), [phase](00_
 
 | Task | Implementation outcome | Status / kind | P14 qualification owner |
 | --- | --- | --- | --- |
-| [P11-S02-T001](#p11-s02-t001) | Compile the exact server-only sample manifest and identities | NOT STARTED | [P14-S12-T016](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t016) |
+| [P11-S02-T001](#p11-s02-t001) | Compile the exact server-only sample manifest and identities | IN PROGRESS | [P14-S12-T016](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t016) |
 | [P11-S02-T002](#p11-s02-t002) | Build the guarded operator target and mode entry | NOT STARTED | [P14-S12-T017](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t017) |
 | [P11-S02-T003](#p11-s02-t003) | Analyze complete known state and preserve resumable intent | NOT STARTED | [P14-S12-T018](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t018) |
 | [P11-S02-T004](#p11-s02-t004) | Integrate normal sample masters and the single opening action | NOT STARTED | [P14-S12-T019](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t019) |
@@ -48,10 +48,10 @@ Read [AGENTS](../../../AGENTS.md), [protocol](../AGENT_PROTOCOL.md), [phase](00_
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
+| Task status | IN PROGRESS |
+| Active implementer/owner | Codex |
+| Branch/worktree/change context | codex/p11-plans-demo-landing; attached isolated worktree |
+| Execution/evidence | Server-only exact identity recipe and 34-operation key/revision registry implemented; full frozen input manifest and trusted normal-service adapters remain. Do not claim a working seed CLI or apply pipeline yet. |
 | Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
 | Qualification owner | [P14-S12-T016](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t016) |
 

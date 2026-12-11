@@ -4,54 +4,54 @@
 
 Completion scope: **implementation and buildability; qualification is separate in P14**.
 
-- [ ] P11 NOT STARTED
+- [ ] P11 IN PROGRESS
 
 ## P11-S01
 
-- [ ] P11-S01 NOT STARTED
+- [x] P11-S01 DONE
 
 ### P11-S01-T001
 
-- [ ] [Integrate the existing plan contracts and shared policy boundary](../Phase_11_Plans_Public_Demo_and_Landing_Page/P11-S01_Plan_Enforcement_Simulated_Changes_and_Downgrade_Guards.md#p11-s01-t001) — NOT STARTED
+- [x] [Integrate the existing plan contracts and shared policy boundary](../Phase_11_Plans_Public_Demo_and_Landing_Page/P11-S01_Plan_Enforcement_Simulated_Changes_and_Downgrade_Guards.md#p11-s01-t001) — DONE
   - Qualification: [P14-S12-T001](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t001) (does not block implementation DONE)
 
 ### P11-S01-T002
 
-- [ ] [Complete coherent billing reads and current plan presentation](../Phase_11_Plans_Public_Demo_and_Landing_Page/P11-S01_Plan_Enforcement_Simulated_Changes_and_Downgrade_Guards.md#p11-s01-t002) — NOT STARTED
+- [x] [Complete coherent billing reads and current plan presentation](../Phase_11_Plans_Public_Demo_and_Landing_Page/P11-S01_Plan_Enforcement_Simulated_Changes_and_Downgrade_Guards.md#p11-s01-t002) — DONE
   - Qualification: [P14-S12-T002](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t002) (does not block implementation DONE)
 
 ### P11-S01-T003
 
-- [ ] [Complete the atomic reviewed simulated plan command](../Phase_11_Plans_Public_Demo_and_Landing_Page/P11-S01_Plan_Enforcement_Simulated_Changes_and_Downgrade_Guards.md#p11-s01-t003) — NOT STARTED
+- [x] [Complete the atomic reviewed simulated plan command](../Phase_11_Plans_Public_Demo_and_Landing_Page/P11-S01_Plan_Enforcement_Simulated_Changes_and_Downgrade_Guards.md#p11-s01-t003) — DONE
   - Qualification: [P14-S12-T003](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t003) (does not block implementation DONE)
 
 ### P11-S01-T004
 
-- [ ] [Integrate complete downgrade blockers and legitimate resolution](../Phase_11_Plans_Public_Demo_and_Landing_Page/P11-S01_Plan_Enforcement_Simulated_Changes_and_Downgrade_Guards.md#p11-s01-t004) — NOT STARTED
+- [x] [Integrate complete downgrade blockers and legitimate resolution](../Phase_11_Plans_Public_Demo_and_Landing_Page/P11-S01_Plan_Enforcement_Simulated_Changes_and_Downgrade_Guards.md#p11-s01-t004) — DONE
   - Qualification: [P14-S12-T004](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t004) (does not block implementation DONE)
 
 ### P11-S01-T006
 
-- [ ] [Preserve transfer history and accepted reconciliation after downgrade](../Phase_11_Plans_Public_Demo_and_Landing_Page/P11-S01_Plan_Enforcement_Simulated_Changes_and_Downgrade_Guards.md#p11-s01-t006) — NOT STARTED
+- [x] [Preserve transfer history and accepted reconciliation after downgrade](../Phase_11_Plans_Public_Demo_and_Landing_Page/P11-S01_Plan_Enforcement_Simulated_Changes_and_Downgrade_Guards.md#p11-s01-t006) — DONE
   - Qualification: [P14-S12-T006](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t006) (does not block implementation DONE)
 
 ### P11-S01-T008
 
-- [ ] [Complete billing review and authoritative capability refresh](../Phase_11_Plans_Public_Demo_and_Landing_Page/P11-S01_Plan_Enforcement_Simulated_Changes_and_Downgrade_Guards.md#p11-s01-t008) — NOT STARTED
+- [x] [Complete billing review and authoritative capability refresh](../Phase_11_Plans_Public_Demo_and_Landing_Page/P11-S01_Plan_Enforcement_Simulated_Changes_and_Downgrade_Guards.md#p11-s01-t008) — DONE
   - Qualification: [P14-S12-T008](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t008) (does not block implementation DONE)
 
 ### P11-S01-T009
 
-- [ ] [Handle non-keyed uncertainty and retired access lifetimes](../Phase_11_Plans_Public_Demo_and_Landing_Page/P11-S01_Plan_Enforcement_Simulated_Changes_and_Downgrade_Guards.md#p11-s01-t009) — NOT STARTED
+- [x] [Handle non-keyed uncertainty and retired access lifetimes](../Phase_11_Plans_Public_Demo_and_Landing_Page/P11-S01_Plan_Enforcement_Simulated_Changes_and_Downgrade_Guards.md#p11-s01-t009) — DONE
   - Qualification: [P14-S12-T009](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t009) (does not block implementation DONE)
 
 ## P11-S02
 
-- [ ] P11-S02 NOT STARTED
+- [ ] P11-S02 IN PROGRESS
 
 ### P11-S02-T001
 
-- [ ] [Compile the exact server-only sample manifest and identities](../Phase_11_Plans_Public_Demo_and_Landing_Page/P11-S02_Seeded_Pro_Demo_Read_Only_Access_and_Data_Redaction.md#p11-s02-t001) — NOT STARTED
+- [ ] [Compile the exact server-only sample manifest and identities](../Phase_11_Plans_Public_Demo_and_Landing_Page/P11-S02_Seeded_Pro_Demo_Read_Only_Access_and_Data_Redaction.md#p11-s02-t001) — IN PROGRESS
   - Qualification: [P14-S12-T016](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t016) (does not block implementation DONE)
 
 ### P11-S02-T002
@@ -111,30 +111,30 @@ Completion scope: **implementation and buildability; qualification is separate i
 
 ## P11-S03
 
-- [ ] P11-S03 NOT STARTED
+- [x] P11-S03 DONE
 
 ### P11-S03-T001
 
-- [ ] [Integrate approved public content and catalog facts](../Phase_11_Plans_Public_Demo_and_Landing_Page/P11-S03_Landing_Page_Pricing_FAQ_and_Application_Screenshots.md#p11-s03-t001) — NOT STARTED
+- [x] [Integrate approved public content and catalog facts](../Phase_11_Plans_Public_Demo_and_Landing_Page/P11-S03_Landing_Page_Pricing_FAQ_and_Application_Screenshots.md#p11-s03-t001) — DONE
   - Qualification: [P14-S12-T035](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t035) (does not block implementation DONE)
 
 ### P11-S03-T002
 
-- [ ] [Build the public landing shell, hero and benefits](../Phase_11_Plans_Public_Demo_and_Landing_Page/P11-S03_Landing_Page_Pricing_FAQ_and_Application_Screenshots.md#p11-s03-t002) — NOT STARTED
+- [x] [Build the public landing shell, hero and benefits](../Phase_11_Plans_Public_Demo_and_Landing_Page/P11-S03_Landing_Page_Pricing_FAQ_and_Application_Screenshots.md#p11-s03-t002) — DONE
   - Qualification: [P14-S12-T036](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t036) (does not block implementation DONE)
 
 ### P11-S03-T003
 
-- [ ] [Implement the labeled receive-to-ship illustration](../Phase_11_Plans_Public_Demo_and_Landing_Page/P11-S03_Landing_Page_Pricing_FAQ_and_Application_Screenshots.md#p11-s03-t003) — NOT STARTED
+- [x] [Implement the labeled receive-to-ship illustration](../Phase_11_Plans_Public_Demo_and_Landing_Page/P11-S03_Landing_Page_Pricing_FAQ_and_Application_Screenshots.md#p11-s03-t003) — DONE
   - Qualification: [P14-S12-T037](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t037) (does not block implementation DONE)
 
 ### P11-S03-T004
 
-- [ ] [Integrate truthful static Starter and Pro pricing](../Phase_11_Plans_Public_Demo_and_Landing_Page/P11-S03_Landing_Page_Pricing_FAQ_and_Application_Screenshots.md#p11-s03-t004) — NOT STARTED
+- [x] [Integrate truthful static Starter and Pro pricing](../Phase_11_Plans_Public_Demo_and_Landing_Page/P11-S03_Landing_Page_Pricing_FAQ_and_Application_Screenshots.md#p11-s03-t004) — DONE
   - Qualification: [P14-S12-T038](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t038) (does not block implementation DONE)
 
 ### P11-S03-T005
 
-- [ ] [Deliver the required FAQ and real public destinations](../Phase_11_Plans_Public_Demo_and_Landing_Page/P11-S03_Landing_Page_Pricing_FAQ_and_Application_Screenshots.md#p11-s03-t005) — NOT STARTED
+- [x] [Deliver the required FAQ and real public destinations](../Phase_11_Plans_Public_Demo_and_Landing_Page/P11-S03_Landing_Page_Pricing_FAQ_and_Application_Screenshots.md#p11-s03-t005) — DONE
   - Qualification: [P14-S12-T039](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t039) (does not block implementation DONE)
 
