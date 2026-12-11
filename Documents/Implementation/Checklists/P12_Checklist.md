@@ -4,7 +4,7 @@
 
 Completion scope: **implementation and buildability; qualification is separate in P14**.
 
-- [ ] P12 IN PROGRESS
+- [x] P12 DONE
 
 ## P12-S01
 
@@ -17,10 +17,10 @@ Completion scope: **implementation and buildability; qualification is separate i
 
 ## P12-S02
 
-- [ ] P12-S02 NOT STARTED
+- [x] P12-S02 DONE
 
 ### P12-S02-T012
 
-- [ ] [Resolve known UI, accessibility and resource implementation defects](../Phase_12_End_to_End_Verification_and_Hardening/P12-S02_Responsive_Accessibility_Performance_and_Release_Readiness.md#p12-s02-t012) — NOT STARTED
+- [x] [Resolve known UI, accessibility and resource implementation defects](../Phase_12_End_to_End_Verification_and_Hardening/P12-S02_Responsive_Accessibility_Performance_and_Release_Readiness.md#p12-s02-t012) — DONE
   - Qualification: [P14-S13-T031](../Phase_14_Verification_Testing_and_Reconciliation/P14-S13_P12_Qualification.md#p14-s13-t031) (does not block implementation DONE)
 

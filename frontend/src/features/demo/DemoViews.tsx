@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
 import { Link, NavLink, Outlet, Route, Routes, useLocation, useParams } from 'react-router-dom';
 import type { ColumnDef } from '@tanstack/react-table';
@@ -217,6 +217,11 @@ function ReadStatus({
 }
 function DemoLayout() {
   const demo = useDemo();
+  const location = useLocation();
+  const main = useRef<HTMLElement>(null);
+  useEffect(() => {
+    main.current?.focus();
+  }, [location.pathname]);
   return (
     <div className="app-shell">
       <a href="#main-content" className="sr-only focus:not-sr-only">
@@ -258,7 +263,7 @@ function DemoLayout() {
           </NavLink>
         ))}
       </nav>
-      <main id="main-content" className="surface" tabIndex={-1}>
+      <main ref={main} id="main-content" className="surface" tabIndex={-1}>
         <Outlet />
       </main>
     </div>
@@ -361,27 +366,25 @@ function policy(config: DemoResource): ReadRoutePolicy {
     ),
     multiFilters: ['status', 'movementType'],
     filters: Object.fromEntries(
-      config.filters
-        .filter((f) => f !== 'view')
-        .map((f) => [
-          f,
-          (v: string) =>
-            f.endsWith('Id')
-              ? C.IdSchema.safeParse(v).success
-              : f === 'from' || f === 'to'
-                ? C.DaySchema.safeParse(v).success
-                : f === 'state'
-                  ? ['active', 'archived', 'all'].includes(v)
-                  : f === 'status'
-                    ? !!config.statuses?.includes(v)
-                    : f === 'movementType'
-                      ? C.MOVEMENT_TYPES.some((t) => t === v)
-                      : f === 'lowStock'
-                        ? ['true', 'false'].includes(v)
-                        : f === 'view'
-                          ? ['history', 'receivable', 'to-pick', 'ready-to-ship'].includes(v)
-                          : false,
-        ]),
+      config.filters.map((f) => [
+        f,
+        (v: string) =>
+          f.endsWith('Id')
+            ? C.IdSchema.safeParse(v).success
+            : f === 'from' || f === 'to'
+              ? C.DaySchema.safeParse(v).success
+              : f === 'state'
+                ? ['active', 'archived', 'all'].includes(v)
+                : f === 'status'
+                  ? !!config.statuses?.includes(v)
+                  : f === 'movementType'
+                    ? C.MOVEMENT_TYPES.some((t) => t === v)
+                    : f === 'lowStock'
+                      ? ['true', 'false'].includes(v)
+                      : f === 'view'
+                        ? ['history', 'receivable', 'to-pick', 'ready-to-ship'].includes(v)
+                        : false,
+      ]),
     ),
   };
 }
