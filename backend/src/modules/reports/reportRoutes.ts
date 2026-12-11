@@ -1,0 +1,76 @@
+import {
+  DashboardQuerySchema,
+  DashboardSchema,
+  REPORT_KINDS,
+  ReportQuerySchemas,
+  ReportRowSchemas,
+  ReportAppliedSchemas,
+  ReportSummarySchemas,
+  ExportInputSchemas,
+} from '@stockroom/contracts';
+import type { Router, RequestHandler } from 'express';
+import type { z } from 'zod';
+import {
+  methods,
+  queryInput,
+  input,
+  success,
+  listSuccess,
+  pageMeta,
+} from '../../http/apiResponse.js';
+import type { AccessDependencies, mountAccessRoutes } from '../auth/accessRoutes.js';
+import {
+  readDashboard,
+  reportObservation,
+  reportPage,
+  normalizedReport,
+} from './reportReadService.js';
+import { exportReport } from './reportExport.js';
+export function mountReportRoutes(
+  router: Router,
+  deps: AccessDependencies,
+  access: ReturnType<typeof mountAccessRoutes>,
+) {
+  const dashboard: RequestHandler = async (req, res) => {
+    const current = await access.privateRequest(req, res);
+    const p = queryInput(req, DashboardQuerySchema);
+    const result = await readDashboard(deps, current, p);
+    success(res, DashboardSchema, result.data, { observation: result.observation });
+  };
+  methods(router, '/dashboard', { GET: dashboard, HEAD: dashboard }, { allowQuery: true });
+  for (const kind of REPORT_KINDS) {
+    const list: RequestHandler = async (req, res) => {
+      const current = await access.privateRequest(req, res);
+      const raw = queryInput(req, ReportQuerySchemas[kind]);
+      const descriptor = normalizedReport(kind, raw);
+      const result = await reportObservation(deps, current, (scope) =>
+        reportPage(scope, descriptor),
+      );
+      const rowSchema: z.ZodType = ReportRowSchemas[kind],
+        appliedSchema: z.ZodType = ReportAppliedSchemas[kind],
+        summarySchema: z.ZodType = ReportSummarySchemas[kind];
+      listSuccess(
+        res,
+        rowSchema,
+        appliedSchema,
+        result.rows,
+        descriptor.query,
+        pageMeta(descriptor.query.page, descriptor.query.pageSize, result.totalRows),
+        {
+          observation: result.observation,
+          summary: { schema: summarySchema, value: result.summary },
+        },
+      );
+    };
+    methods(router, `/reports/${kind}`, { GET: list, HEAD: list }, { allowQuery: true });
+    methods(router, `/reports/${kind}/export`, {
+      POST: async (req, res) => {
+        const current = await access.privateRequest(req, res, true);
+        const body = input(req, ExportInputSchemas[kind]);
+        const raw = { ...body.filters, sort: body.sort, order: body.order };
+        const descriptor = normalizedReport(kind, raw);
+        await exportReport(deps, access, req, res, kind, descriptor, current);
+      },
+    });
+  }
+}

@@ -73,7 +73,11 @@ function sendProblem(
 export const handleApiError: ErrorRequestHandler = (error: unknown, req, res, next) => {
   if (res.headersSent) return next(error);
   const method =
-    req.method === 'POST' && req.originalUrl.split('?')[0] === '/api/v1/operations/lookup'
+    req.method === 'POST' &&
+    (req.originalUrl.split('?')[0] === '/api/v1/operations/lookup' ||
+      /^\/api\/v1\/(?:demo\/)?reports\/(?:current-inventory|low-stock|outstanding-purchases|movements)\/export$/.test(
+        req.originalUrl.split('?')[0] ?? '',
+      ))
       ? 'GET'
       : req.method;
   if (error instanceof ApiProblem) return writeProblem(res, error, method);

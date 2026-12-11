@@ -4,6 +4,7 @@ import { createLogger } from './infrastructure/logging/logger.js';
 import { ObjectId } from 'mongodb';
 import { connectDatabase, disconnectDatabase } from './infrastructure/database/client.js';
 import { drainCoreTransactions } from './infrastructure/database/transactionRunner.js';
+import { drainReportExports } from './modules/reports/reportExport.js';
 import { createMongoSessionStore } from './infrastructure/sessions/mongoSessionStore.js';
 import { makeDummyHash } from './modules/auth/credentials.js';
 import { readCurrentOwner } from './modules/auth/ownerRepository.js';
@@ -106,6 +107,7 @@ async function main(): Promise<void> {
     void (async () => {
       await readiness.drain();
       await closed;
+      await drainReportExports();
       if (liveDb) {
         await drainCoreTransactions(liveDb.mongoClient);
         await disconnectDatabase(liveDb);
