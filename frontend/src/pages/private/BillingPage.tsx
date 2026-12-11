@@ -79,7 +79,10 @@ export function BillingPage() {
     access.updateMe(
       (me) => ({
         ...me,
-        workspace: BigInt(r.planRevision) >= BigInt(me.workspace.planRevision) ? { ...me.workspace, plan: r.plan, planRevision: r.planRevision } : me.workspace,
+        workspace:
+          BigInt(r.planRevision) >= BigInt(me.workspace.planRevision)
+            ? { ...me.workspace, plan: r.plan, planRevision: r.planRevision }
+            : me.workspace,
       }),
       access.epoch,
     );
