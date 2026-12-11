@@ -1,8 +1,8 @@
 # P11-S01 - Plan enforcement, simulated changes and downgrade guards
 
-> Implementation status: NOT STARTED
+> Implementation status: DONE
 > Work mode: IMPLEMENTATION; qualification belongs to P14-S12
-> Updated: 2026-12-09 (Asia/Calcutta)
+> Updated: 2026-12-11 (Asia/Calcutta)
 
 ## 1. Sprint objective, outcomes and scope
 
@@ -18,15 +18,15 @@ Read [AGENTS](../../../AGENTS.md), [protocol](../AGENT_PROTOCOL.md), [phase](00_
 
 | Task | Implementation outcome | Status / kind | P14 qualification owner |
 | --- | --- | --- | --- |
-| [P11-S01-T001](#p11-s01-t001) | Integrate the existing plan contracts and shared policy boundary | NOT STARTED | [P14-S12-T001](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t001) |
-| [P11-S01-T002](#p11-s01-t002) | Complete coherent billing reads and current plan presentation | NOT STARTED | [P14-S12-T002](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t002) |
-| [P11-S01-T003](#p11-s01-t003) | Complete the atomic reviewed simulated plan command | NOT STARTED | [P14-S12-T003](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t003) |
-| [P11-S01-T004](#p11-s01-t004) | Integrate complete downgrade blockers and legitimate resolution | NOT STARTED | [P14-S12-T004](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t004) |
+| [P11-S01-T001](#p11-s01-t001) | Integrate the existing plan contracts and shared policy boundary | DONE | [P14-S12-T001](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t001) |
+| [P11-S01-T002](#p11-s01-t002) | Complete coherent billing reads and current plan presentation | DONE | [P14-S12-T002](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t002) |
+| [P11-S01-T003](#p11-s01-t003) | Complete the atomic reviewed simulated plan command | DONE | [P14-S12-T003](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t003) |
+| [P11-S01-T004](#p11-s01-t004) | Integrate complete downgrade blockers and legitimate resolution | DONE | [P14-S12-T004](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t004) |
 | [P11-S01-T005](#p11-s01-t005) | Qualify canonical warehouse caps across plan changes | MIGRATED | [P14-S12-T005](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t005) |
-| [P11-S01-T006](#p11-s01-t006) | Preserve transfer history and accepted reconciliation after downgrade | NOT STARTED | [P14-S12-T006](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t006) |
+| [P11-S01-T006](#p11-s01-t006) | Preserve transfer history and accepted reconciliation after downgrade | DONE | [P14-S12-T006](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t006) |
 | [P11-S01-T007](#p11-s01-t007) | Qualify current Pro CSV admission and downgrade checkpoint | MIGRATED | [P14-S12-T007](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t007) |
-| [P11-S01-T008](#p11-s01-t008) | Complete billing review and authoritative capability refresh | NOT STARTED | [P14-S12-T008](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t008) |
-| [P11-S01-T009](#p11-s01-t009) | Handle non-keyed uncertainty and retired access lifetimes | NOT STARTED | [P14-S12-T009](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t009) |
+| [P11-S01-T008](#p11-s01-t008) | Complete billing review and authoritative capability refresh | DONE | [P14-S12-T008](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t008) |
+| [P11-S01-T009](#p11-s01-t009) | Handle non-keyed uncertainty and retired access lifetimes | DONE | [P14-S12-T009](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t009) |
 | [P11-S01-T010](#p11-s01-t010) | Prove integrated plan, slot and source ordering under faults | MIGRATED | [P14-S12-T010](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t010) |
 | [P11-S01-T011](#p11-s01-t011) | Verify plan security, context isolation and provision preservation | MIGRATED | [P14-S12-T011](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t011) |
 | [P11-S01-T012](#p11-s01-t012) | Qualify the current billing experience across required UI layers | MIGRATED | [P14-S12-T012](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t012) |
@@ -39,16 +39,16 @@ Read [AGENTS](../../../AGENTS.md), [protocol](../AGENT_PROTOCOL.md), [phase](00_
 
 **Integrate the existing plan contracts and shared policy boundary**
 
-- [ ] P11-S01-T001 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P11-S01-T001 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Codex |
+| Branch/worktree/change context | codex/p11-plans-demo-landing; attached isolated worktree from main 100e242 |
+| Execution/evidence | Reused canonical billing/plan and access/transaction services; shared pure catalog, checked plan CAS, reviewed billing UI and app-lived non-keyed plan intent handling implemented. Workspace typecheck/build and targeted lint PASS; runtime qualification remains P14-S12. |
+| Blocking condition | None for this implementation slice; P14 qualification pending. |
 | Qualification owner | [P14-S12-T001](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t001) |
 
 #### 1. Objective and scope
@@ -120,16 +120,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 **Complete coherent billing reads and current plan presentation**
 
-- [ ] P11-S01-T002 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P11-S01-T002 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Codex |
+| Branch/worktree/change context | codex/p11-plans-demo-landing; attached isolated worktree from main 100e242 |
+| Execution/evidence | Reused canonical billing/plan and access/transaction services; shared pure catalog, checked plan CAS, reviewed billing UI and app-lived non-keyed plan intent handling implemented. Workspace typecheck/build and targeted lint PASS; runtime qualification remains P14-S12. |
+| Blocking condition | None for this implementation slice; P14 qualification pending. |
 | Qualification owner | [P14-S12-T002](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t002) |
 
 #### 1. Objective and scope
@@ -201,16 +201,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 **Complete the atomic reviewed simulated plan command**
 
-- [ ] P11-S01-T003 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P11-S01-T003 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Codex |
+| Branch/worktree/change context | codex/p11-plans-demo-landing; attached isolated worktree from main 100e242 |
+| Execution/evidence | Reused canonical billing/plan and access/transaction services; shared pure catalog, checked plan CAS, reviewed billing UI and app-lived non-keyed plan intent handling implemented. Workspace typecheck/build and targeted lint PASS; runtime qualification remains P14-S12. |
+| Blocking condition | None for this implementation slice; P14 qualification pending. |
 | Qualification owner | [P14-S12-T003](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t003) |
 
 #### 1. Objective and scope
@@ -285,16 +285,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 **Integrate complete downgrade blockers and legitimate resolution**
 
-- [ ] P11-S01-T004 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P11-S01-T004 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Codex |
+| Branch/worktree/change context | codex/p11-plans-demo-landing; attached isolated worktree from main 100e242 |
+| Execution/evidence | Reused canonical billing/plan and access/transaction services; shared pure catalog, checked plan CAS, reviewed billing UI and app-lived non-keyed plan intent handling implemented. Workspace typecheck/build and targeted lint PASS; runtime qualification remains P14-S12. |
+| Blocking condition | None for this implementation slice; P14 qualification pending. |
 | Qualification owner | [P14-S12-T004](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t004) |
 
 #### 1. Objective and scope
@@ -378,16 +378,16 @@ This legacy anchor preserves links and history. It is excluded from implementati
 
 **Preserve transfer history and accepted reconciliation after downgrade**
 
-- [ ] P11-S01-T006 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P11-S01-T006 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Codex |
+| Branch/worktree/change context | codex/p11-plans-demo-landing; attached isolated worktree from main 100e242 |
+| Execution/evidence | Reused canonical billing/plan and access/transaction services; shared pure catalog, checked plan CAS, reviewed billing UI and app-lived non-keyed plan intent handling implemented. Workspace typecheck/build and targeted lint PASS; runtime qualification remains P14-S12. |
+| Blocking condition | None for this implementation slice; P14 qualification pending. |
 | Qualification owner | [P14-S12-T006](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t006) |
 
 #### 1. Objective and scope
@@ -476,16 +476,16 @@ This legacy anchor preserves links and history. It is excluded from implementati
 
 **Complete billing review and authoritative capability refresh**
 
-- [ ] P11-S01-T008 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P11-S01-T008 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Codex |
+| Branch/worktree/change context | codex/p11-plans-demo-landing; attached isolated worktree from main 100e242 |
+| Execution/evidence | Reused canonical billing/plan and access/transaction services; shared pure catalog, checked plan CAS, reviewed billing UI and app-lived non-keyed plan intent handling implemented. Workspace typecheck/build and targeted lint PASS; runtime qualification remains P14-S12. |
+| Blocking condition | None for this implementation slice; P14 qualification pending. |
 | Qualification owner | [P14-S12-T008](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t008) |
 
 #### 1. Objective and scope
@@ -565,16 +565,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 **Handle non-keyed uncertainty and retired access lifetimes**
 
-- [ ] P11-S01-T009 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P11-S01-T009 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Codex |
+| Branch/worktree/change context | codex/p11-plans-demo-landing; attached isolated worktree from main 100e242 |
+| Execution/evidence | Reused canonical billing/plan and access/transaction services; shared pure catalog, checked plan CAS, reviewed billing UI and app-lived non-keyed plan intent handling implemented. Workspace typecheck/build and targeted lint PASS; runtime qualification remains P14-S12. |
+| Blocking condition | None for this implementation slice; P14 qualification pending. |
 | Qualification owner | [P14-S12-T009](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t009) |
 
 #### 1. Objective and scope

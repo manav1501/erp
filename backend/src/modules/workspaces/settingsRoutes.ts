@@ -290,11 +290,17 @@ export function mountWorkspaceRoutes(
               planRevision,
             },
           };
-          await workspaces.updateOne(
-            { _id: workspace._id },
+          const changed = await workspaces.updateOne(
+            { _id: workspace._id, planRevision: workspace.planRevision, plan: workspace.plan },
             { $set: update },
             { session, timeoutMS: remaining() },
           );
+          if (changed.modifiedCount !== 1)
+            throw new ApiProblem(
+              503,
+              'DATA_INTEGRITY',
+              'The reviewed plan change could not be recorded.',
+            );
           return {
             data: await observeBilling(deps.db, { ...workspace, ...update }, session, remaining),
             changed: true,

@@ -31,6 +31,7 @@ type Hint = 'changed' | 'signout-start' | 'signed-out';
 
 export function AppProviders({ children }: { children: ReactNode }) {
   const location = useLocation();
+  const landing = location.pathname === '/';
   const demo = /^\/demo(?:\/|$)/.test(location.pathname);
   const publicOnly = /^\/(?:login\/*)?$/i.test(location.pathname);
   const [cache, setCache] = useState(client);
@@ -110,7 +111,7 @@ export function AppProviders({ children }: { children: ReactNode }) {
   );
 
   useEffect(() => {
-    if (demo) return;
+    if (demo || landing) return;
     const hint = (value: unknown) => {
       if (value === 'signout-start') {
         privacyLock.current = true;
@@ -135,7 +136,7 @@ export function AppProviders({ children }: { children: ReactNode }) {
       channel.current = null;
       window.removeEventListener('storage', storage);
     };
-  }, [check, demo, invalidate, retire]);
+  }, [check, demo, landing, invalidate, retire]);
 
   useEffect(() => {
     // Initial resolution and explicit login recovery are handled separately.

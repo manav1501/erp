@@ -2,7 +2,7 @@
 import { PublicLayout } from '../layouts/PublicLayout';
 import { PrivateLayout } from '../layouts/PrivateLayout';
 import { AppProviders } from '../providers/AppProviders';
-import { FoundationHomePage } from '../../pages/public/FoundationHomePage';
+import { LandingPage } from '../../pages/public/LandingPage';
 import { LoginPage } from '../../pages/public/LoginPage';
 import { SettingsPage } from '../../pages/private/SettingsPage';
 import { ProductsListPage } from '../../pages/private/products/ProductsListPage';
@@ -45,7 +45,8 @@ import {
   OutstandingReportPage,
 } from '../../pages/private/reports/OperationalReportPage';
 import { ReportsIndexPage } from '../../pages/private/reports/ReportsIndexPage';
-const plannedRoutes = [['settings/billing', 'Plan details']] as const;
+import { BillingPage } from '../../pages/private/BillingPage';
+const plannedRoutes: readonly (readonly [string, string])[] = [];
 
 function Unavailable({ title }: { title: string }) {
   return (
@@ -62,7 +63,7 @@ function AccessRoutes() {
     <AppProviders>
       <Routes>
         <Route element={<PublicLayout />}>
-          <Route index element={<FoundationHomePage />} />
+          <Route index element={<LandingPage />} />
           <Route path="login" element={<LoginPage />} />
           <Route
             path="demo/*"
@@ -86,6 +87,7 @@ function AccessRoutes() {
         <Route path={privateHome} element={<PrivateLayout />}>
           <Route index element={<DashboardPage />} />
           <Route path={settingsSegment} element={<SettingsPage />} />
+          <Route path="settings/billing" element={<BillingPage />} />
           <Route path="reports" element={<ReportsIndexPage />} />
           <Route path="reports/current-inventory" element={<InventoryPage report />} />
           <Route path="reports/low-stock" element={<LowReportPage />} />

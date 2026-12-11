@@ -1,5 +1,6 @@
 import {
   ArchivePreviewSchema,
+  BillingSchema,
   ObservationSchema,
   DashboardSchema,
   LowRowSchema,
@@ -129,6 +130,10 @@ export function catalogApi(scope: PrivateAccess) {
     write: { method, body, token } as Write,
   });
   return {
+    getBilling: (signal?: AbortSignal) =>
+      fetchCatalog('/billing', BillingSchema, readOptions(scope, signal)),
+    changePlan: (body: unknown, token: string) =>
+      fetchCatalog('/billing/change-plan', BillingSchema, write('POST', body, token)),
     getDashboard: (params: URLSearchParams, signal?: AbortSignal) =>
       fetchCatalog('/dashboard' + queryString(params), DashboardSchema, readOptions(scope, signal)),
     listLowStock: (params: URLSearchParams, signal?: AbortSignal) =>

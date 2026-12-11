@@ -1,8 +1,8 @@
 # P11-S03 - Landing page, pricing, FAQ and application screenshots
 
-> Implementation status: NOT STARTED
+> Implementation status: DONE
 > Work mode: IMPLEMENTATION; qualification belongs to P14-S12
-> Updated: 2026-12-09 (Asia/Calcutta)
+> Updated: 2026-12-11 (Asia/Calcutta)
 
 ## 1. Sprint objective, outcomes and scope
 
@@ -18,11 +18,11 @@ Read [AGENTS](../../../AGENTS.md), [protocol](../AGENT_PROTOCOL.md), [phase](00_
 
 | Task | Implementation outcome | Status / kind | P14 qualification owner |
 | --- | --- | --- | --- |
-| [P11-S03-T001](#p11-s03-t001) | Integrate approved public content and catalog facts | NOT STARTED | [P14-S12-T035](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t035) |
-| [P11-S03-T002](#p11-s03-t002) | Build the public landing shell, hero and benefits | NOT STARTED | [P14-S12-T036](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t036) |
-| [P11-S03-T003](#p11-s03-t003) | Implement the labeled receive-to-ship illustration | NOT STARTED | [P14-S12-T037](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t037) |
-| [P11-S03-T004](#p11-s03-t004) | Integrate truthful static Starter and Pro pricing | NOT STARTED | [P14-S12-T038](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t038) |
-| [P11-S03-T005](#p11-s03-t005) | Deliver the required FAQ and real public destinations | NOT STARTED | [P14-S12-T039](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t039) |
+| [P11-S03-T001](#p11-s03-t001) | Integrate approved public content and catalog facts | DONE | [P14-S12-T035](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t035) |
+| [P11-S03-T002](#p11-s03-t002) | Build the public landing shell, hero and benefits | DONE | [P14-S12-T036](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t036) |
+| [P11-S03-T003](#p11-s03-t003) | Implement the labeled receive-to-ship illustration | DONE | [P14-S12-T037](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t037) |
+| [P11-S03-T004](#p11-s03-t004) | Integrate truthful static Starter and Pro pricing | DONE | [P14-S12-T038](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t038) |
+| [P11-S03-T005](#p11-s03-t005) | Deliver the required FAQ and real public destinations | DONE | [P14-S12-T039](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t039) |
 | [P11-S03-T006](#p11-s03-t006) | Qualify fixed entry points and a private-data-independent landing | MIGRATED | [P14-S12-T040](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t040) |
 | [P11-S03-T007](#p11-s03-t007) | Capture and review the three real sample WebP assets | MIGRATED | [P14-S12-T041](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t041) |
 | [P11-S03-T008](#p11-s03-t008) | Integrate accessible hero and gallery screenshots | MIGRATED | [P14-S12-T042](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t042) |
@@ -37,16 +37,16 @@ Read [AGENTS](../../../AGENTS.md), [protocol](../AGENT_PROTOCOL.md), [phase](00_
 
 **Integrate approved public content and catalog facts**
 
-- [ ] P11-S03-T001 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P11-S03-T001 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Codex |
+| Branch/worktree/change context | codex/p11-plans-demo-landing; attached isolated worktree from main 100e242 |
+| Execution/evidence | Static landing, exact labeled illustration, shared simulated pricing, eight FAQ topics, semantic navigation and honest unavailable-image states implemented; production assets remain deferred by DEC-025. Workspace typecheck/build and targeted lint PASS; runtime qualification remains P14-S12. |
+| Blocking condition | None for this implementation slice; P14 qualification pending. |
 | Qualification owner | [P14-S12-T035](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t035) |
 
 #### 1. Objective and scope
@@ -121,16 +121,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 **Build the public landing shell, hero and benefits**
 
-- [ ] P11-S03-T002 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P11-S03-T002 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Codex |
+| Branch/worktree/change context | codex/p11-plans-demo-landing; attached isolated worktree from main 100e242 |
+| Execution/evidence | Static landing, exact labeled illustration, shared simulated pricing, eight FAQ topics, semantic navigation and honest unavailable-image states implemented; production assets remain deferred by DEC-025. Workspace typecheck/build and targeted lint PASS; runtime qualification remains P14-S12. |
+| Blocking condition | None for this implementation slice; P14 qualification pending. |
 | Qualification owner | [P14-S12-T036](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t036) |
 
 #### 1. Objective and scope
@@ -202,16 +202,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 **Implement the labeled receive-to-ship illustration**
 
-- [ ] P11-S03-T003 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P11-S03-T003 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Codex |
+| Branch/worktree/change context | codex/p11-plans-demo-landing; attached isolated worktree from main 100e242 |
+| Execution/evidence | Static landing, exact labeled illustration, shared simulated pricing, eight FAQ topics, semantic navigation and honest unavailable-image states implemented; production assets remain deferred by DEC-025. Workspace typecheck/build and targeted lint PASS; runtime qualification remains P14-S12. |
+| Blocking condition | None for this implementation slice; P14 qualification pending. |
 | Qualification owner | [P14-S12-T037](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t037) |
 
 #### 1. Objective and scope
@@ -286,16 +286,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 **Integrate truthful static Starter and Pro pricing**
 
-- [ ] P11-S03-T004 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P11-S03-T004 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Codex |
+| Branch/worktree/change context | codex/p11-plans-demo-landing; attached isolated worktree from main 100e242 |
+| Execution/evidence | Static landing, exact labeled illustration, shared simulated pricing, eight FAQ topics, semantic navigation and honest unavailable-image states implemented; production assets remain deferred by DEC-025. Workspace typecheck/build and targeted lint PASS; runtime qualification remains P14-S12. |
+| Blocking condition | None for this implementation slice; P14 qualification pending. |
 | Qualification owner | [P14-S12-T038](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t038) |
 
 #### 1. Objective and scope
@@ -370,16 +370,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 **Deliver the required FAQ and real public destinations**
 
-- [ ] P11-S03-T005 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P11-S03-T005 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Codex |
+| Branch/worktree/change context | codex/p11-plans-demo-landing; attached isolated worktree from main 100e242 |
+| Execution/evidence | Static landing, exact labeled illustration, shared simulated pricing, eight FAQ topics, semantic navigation and honest unavailable-image states implemented; production assets remain deferred by DEC-025. Workspace typecheck/build and targeted lint PASS; runtime qualification remains P14-S12. |
+| Blocking condition | None for this implementation slice; P14 qualification pending. |
 | Qualification owner | [P14-S12-T039](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t039) |
 
 #### 1. Objective and scope
