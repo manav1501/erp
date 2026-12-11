@@ -129,7 +129,7 @@ export function mountSalesReadRoutes(
   methods(router, '/sales-orders/:id/events', { GET: events, HEAD: events }, { allowQuery: true });
   const preview: RequestHandler = async (req, res) => {
     const current = await access.privateRequest(req, res);
-    access.limiter('sales-preview', current.security.workspaceId, 30, 60_000);
+    access.limiter('expensive-read', current.security.workspaceId, 30, 60_000);
     const id = salesId(req.params.id);
     const result = await observePosting(privatePostingAuthority(deps, req), async (c) => {
       const row = await salesOrders(c.db).findOne(

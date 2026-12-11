@@ -96,17 +96,17 @@ Completion scope: **implementation and buildability; qualification is separate i
 
 ### P11-S02-T011
 
-- [ ] [Implement finite recursive public projections and search policy](../Phase_11_Plans_Public_Demo_and_Landing_Page/P11-S02_Seeded_Pro_Demo_Read_Only_Access_and_Data_Redaction.md#p11-s02-t011) — NOT STARTED
+- [x] [Implement finite recursive public projections and search policy](../Phase_11_Plans_Public_Demo_and_Landing_Page/P11-S02_Seeded_Pro_Demo_Read_Only_Access_and_Data_Redaction.md#p11-s02-t011) — DONE
   - Qualification: [P14-S12-T026](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t026) (does not block implementation DONE)
 
 ### P11-S02-T012
 
-- [ ] [Compose the fixed sample-only read router and direct denials](../Phase_11_Plans_Public_Demo_and_Landing_Page/P11-S02_Seeded_Pro_Demo_Read_Only_Access_and_Data_Redaction.md#p11-s02-t012) — NOT STARTED
+- [x] [Compose the fixed sample-only read router and direct denials](../Phase_11_Plans_Public_Demo_and_Landing_Page/P11-S02_Seeded_Pro_Demo_Read_Only_Access_and_Data_Redaction.md#p11-s02-t012) — DONE
   - Qualification: [P14-S12-T027](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t027) (does not block implementation DONE)
 
 ### P11-S02-T013
 
-- [ ] [Build the real read-only demo shell and operational views](../Phase_11_Plans_Public_Demo_and_Landing_Page/P11-S02_Seeded_Pro_Demo_Read_Only_Access_and_Data_Redaction.md#p11-s02-t013) — NOT STARTED
+- [ ] [Build the real read-only demo shell and operational views](../Phase_11_Plans_Public_Demo_and_Landing_Page/P11-S02_Seeded_Pro_Demo_Read_Only_Access_and_Data_Redaction.md#p11-s02-t013) — IN PROGRESS
   - Qualification: [P14-S12-T028](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t028) (does not block implementation DONE)
 
 ## P11-S03

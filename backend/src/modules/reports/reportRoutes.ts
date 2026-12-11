@@ -33,6 +33,7 @@ export function mountReportRoutes(
 ) {
   const dashboard: RequestHandler = async (req, res) => {
     const current = await access.privateRequest(req, res);
+    access.limiter('expensive-read', current.security.workspaceId, 30, 60_000);
     const p = queryInput(req, DashboardQuerySchema);
     const result = await readDashboard(deps, current, p);
     success(res, DashboardSchema, result.data, { observation: result.observation });
@@ -41,6 +42,7 @@ export function mountReportRoutes(
   for (const kind of REPORT_KINDS) {
     const list: RequestHandler = async (req, res) => {
       const current = await access.privateRequest(req, res);
+      access.limiter('expensive-read', current.security.workspaceId, 30, 60_000);
       const raw = queryInput(req, ReportQuerySchemas[kind]);
       const descriptor = normalizedReport(kind, raw);
       const result = await reportObservation(deps, current, (scope) =>

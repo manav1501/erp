@@ -1,3 +1,5 @@
+import type { AccessDependencies } from './modules/auth/accessRoutes.js';
+import { verifyDemoBinding } from './modules/demo/demoObservation.js';
 import { loadConfig } from './config/env.js';
 import { createApp } from './app.js';
 import { createLogger } from './infrastructure/logging/logger.js';
@@ -32,7 +34,7 @@ async function main(): Promise<void> {
   const needsDatabase = config.STOCKROOM_SERVE_MODE === 'open' || Boolean(uri && dbName);
   type Connected = NonNullable<Awaited<ReturnType<typeof connectDatabase>>>;
   let liveDb: Connected | undefined;
-  let access;
+  let access: Omit<AccessDependencies, 'config'> | undefined;
   if (needsDatabase) {
     const db = await connectDatabase({ uri: uri!, dbName: dbName! });
     try {
@@ -60,6 +62,8 @@ async function main(): Promise<void> {
           dummyHash: await makeDummyHash(),
           now: Date.now,
         };
+        if (config.STOCKROOM_DEMO_ENABLED && !(await verifyDemoBinding(access, config)))
+          logger.warn('Configured sample is unavailable; private access remains independent.');
         liveDb = db;
       } else {
         await db.db.command({ ping: 1 });
