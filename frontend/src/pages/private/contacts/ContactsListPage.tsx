@@ -77,7 +77,9 @@ export function ContactsListPage({ family }: { family: Family }) {
     <section className="surface">
       <header className="page-header">
         <h1>{title}</h1>
-        <Link to={`/app/${family}/new`}>New {family === 'suppliers' ? 'supplier' : 'customer'}</Link>
+        <Link to={`/app/${family}/new`}>
+          New {family === 'suppliers' ? 'supplier' : 'customer'}
+        </Link>
       </header>
       <div className="list-toolbar">
         <label>

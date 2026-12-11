@@ -140,7 +140,9 @@ export function ServerTable<Row>({
       )}
       <div className="flex flex-wrap items-center gap-2">
         <p role="status">
-          {rows.length ? `Showing ${offset + 1}–${offset + rows.length} of ${totalRows}` : `Page ${page}`}
+          {rows.length
+            ? `Showing ${offset + 1}–${offset + rows.length} of ${totalRows}`
+            : `Page ${page}`}
         </p>
         <p>{totalRows} matching results</p>
         <label>

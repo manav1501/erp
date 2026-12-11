@@ -5,64 +5,134 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readModel, validateModel, qualification } from './progress-model.mjs';
 
-const impl = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../Documents/Implementation');
+const impl = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  '../../Documents/Implementation',
+);
 const write = process.argv.includes('--write');
 const model = readModel(impl);
 const errors = validateModel(model, { auditMigration: process.argv.includes('--audit-migration') });
-const box = (v) => v ? 'x' : ' ';
-const counts = (items) => ['NOT STARTED', 'IN PROGRESS', 'BLOCKED', 'DONE'].map((s) => items.filter((i) => i.status === s).length);
-const table = (head, rows) => [head, `| ${head.split('|').slice(1, -1).map(() => '---').join(' | ')} |`, ...rows].join('\n');
+const box = (v) => (v ? 'x' : ' ');
+const counts = (items) =>
+  ['NOT STARTED', 'IN PROGRESS', 'BLOCKED', 'DONE'].map(
+    (s) => items.filter((i) => i.status === s).length,
+  );
+const table = (head, rows) =>
+  [
+    head,
+    `| ${head
+      .split('|')
+      .slice(1, -1)
+      .map(() => '---')
+      .join(' | ')} |`,
+    ...rows,
+  ].join('\n');
 const link = (file) => path.relative(impl, file).replace(/\\/g, '/');
 const shorten = (s) => s.replace(/\|/g, '\\|').replace(/\s+/g, ' ').slice(0, 160);
 const resultChecks = model.checks.filter((c) => c.resultBearing);
-const countRow = (label, entries) => `| ${label} | ${entries.length} | ${counts(entries).join(' | ')} |`;
-const totals = table('| Inventory | Total | NOT STARTED | IN PROGRESS | BLOCKED | DONE |', [
-  countRow('Implementation tasks (P00–P13)', model.tasks.filter((t) => !qualification(t.id))),
-  countRow('Qualification tasks (P14)', model.tasks.filter((t) => qualification(t.id))),
-  countRow('Implementation phases (P00–P13)', model.phases.filter((p) => !qualification(p.id))),
-  countRow('Qualification phase (P14)', model.phases.filter((p) => qualification(p.id))),
-  countRow('Sprints', model.sprints),
-]) + '\n\n' + table('| Qualification checks | Total | PASS | NOT RUN | FAIL |', [
-  `| Result-bearing checks | ${resultChecks.length} | ${['PASS', 'NOT RUN', 'FAIL'].map((s) => resultChecks.filter((c) => c.result === s).length).join(' | ')} |`,
-]) + '\n\nImplementation DONE does not imply qualification PASS or release readiness. Migrated routing entries are excluded from active totals. Existing results retain their original revision and scope.';
-const phases = table('| Phase | Authored tasks | DONE / IN PROGRESS / NOT STARTED / BLOCKED | Completion scope | Current state |', model.phases.map((p) => {
-  const tasks = p.sprints.flatMap((s) => s.tasks), c = counts(tasks);
-  return `| [${p.id}](${link(p.file)}) | ${tasks.length} | ${c[3]} / ${c[1]} / ${c[0]} / ${c[2]} | ${qualification(p.id) ? 'Qualification and evidence' : 'Implementation and buildability'} | ${p.status} |`;
-}));
-const sprints = table('| Sprint | Tasks | DONE / IN PROGRESS / NOT STARTED / BLOCKED | Scope | State |', model.sprints.map((s) => {
-  const c = counts(s.tasks);
-  return `| [${s.id}](${link(s.file)}) | ${s.tasks.length} | ${c[3]} / ${c[1]} / ${c[0]} / ${c[2]} | ${qualification(s.id) ? 'Qualification' : 'Implementation'} | ${s.status} |`;
-}));
-const index = 'Generated from canonical records. Source phases show implementation; P14 shows qualification. Change the owning record, then run `node ops/progress/progress-sync.mjs --write`.\n\n' + table('| Phase | Checklist | Tasks DONE | Scope |', model.phases.map((p) => {
-  const tasks = p.sprints.flatMap((s) => s.tasks);
-  return `| ${p.id} | [${p.id}_Checklist.md](Checklists/${p.id}_Checklist.md) | ${tasks.filter((t) => t.status === 'DONE').length} / ${tasks.length} | ${qualification(p.id) ? 'Qualification' : 'Implementation'} |`;
-}));
+const countRow = (label, entries) =>
+  `| ${label} | ${entries.length} | ${counts(entries).join(' | ')} |`;
+const totals =
+  table('| Inventory | Total | NOT STARTED | IN PROGRESS | BLOCKED | DONE |', [
+    countRow(
+      'Implementation tasks (P00–P13)',
+      model.tasks.filter((t) => !qualification(t.id)),
+    ),
+    countRow(
+      'Qualification tasks (P14)',
+      model.tasks.filter((t) => qualification(t.id)),
+    ),
+    countRow(
+      'Implementation phases (P00–P13)',
+      model.phases.filter((p) => !qualification(p.id)),
+    ),
+    countRow(
+      'Qualification phase (P14)',
+      model.phases.filter((p) => qualification(p.id)),
+    ),
+    countRow('Sprints', model.sprints),
+  ]) +
+  '\n\n' +
+  table('| Qualification checks | Total | PASS | NOT RUN | FAIL |', [
+    `| Result-bearing checks | ${resultChecks.length} | ${['PASS', 'NOT RUN', 'FAIL'].map((s) => resultChecks.filter((c) => c.result === s).length).join(' | ')} |`,
+  ]) +
+  '\n\nImplementation DONE does not imply qualification PASS or release readiness. Migrated routing entries are excluded from active totals. Existing results retain their original revision and scope.';
+const phases = table(
+  '| Phase | Authored tasks | DONE / IN PROGRESS / NOT STARTED / BLOCKED | Completion scope | Current state |',
+  model.phases.map((p) => {
+    const tasks = p.sprints.flatMap((s) => s.tasks),
+      c = counts(tasks);
+    return `| [${p.id}](${link(p.file)}) | ${tasks.length} | ${c[3]} / ${c[1]} / ${c[0]} / ${c[2]} | ${qualification(p.id) ? 'Qualification and evidence' : 'Implementation and buildability'} | ${p.status} |`;
+  }),
+);
+const sprints = table(
+  '| Sprint | Tasks | DONE / IN PROGRESS / NOT STARTED / BLOCKED | Scope | State |',
+  model.sprints.map((s) => {
+    const c = counts(s.tasks);
+    return `| [${s.id}](${link(s.file)}) | ${s.tasks.length} | ${c[3]} / ${c[1]} / ${c[0]} / ${c[2]} | ${qualification(s.id) ? 'Qualification' : 'Implementation'} | ${s.status} |`;
+  }),
+);
+const index =
+  'Generated from canonical records. Source phases show implementation; P14 shows qualification. Change the owning record, then run `node ops/progress/progress-sync.mjs --write`.\n\n' +
+  table(
+    '| Phase | Checklist | Tasks DONE | Scope |',
+    model.phases.map((p) => {
+      const tasks = p.sprints.flatMap((s) => s.tasks);
+      return `| ${p.id} | [${p.id}_Checklist.md](Checklists/${p.id}_Checklist.md) | ${tasks.filter((t) => t.status === 'DONE').length} / ${tasks.length} | ${qualification(p.id) ? 'Qualification' : 'Implementation'} |`;
+    }),
+  );
 const update = (text, name, body) => {
-  const begin = `<!-- BEGIN:${name} -->`, end = `<!-- END:${name} -->`;
-  const a = text.indexOf(begin), b = text.indexOf(end);
+  const begin = `<!-- BEGIN:${name} -->`,
+    end = `<!-- END:${name} -->`;
+  const a = text.indexOf(begin),
+    b = text.indexOf(end);
   if (a < 0 || b < a) throw new Error(`Missing generated ${name} region`);
   return text.slice(0, a) + begin + '\n' + body + '\n' + text.slice(b);
 };
 const progress = path.join(impl, 'PROGRESS.md');
 const current = fs.readFileSync(progress, 'utf8').replace(/\r\n/g, '\n');
 let expected = current;
-for (const [name, body] of [['TOTALS', totals], ['PHASES', phases], ['SPRINTS', sprints], ['CHECKLIST', index]]) expected = update(expected, name, body);
+for (const [name, body] of [
+  ['TOTALS', totals],
+  ['PHASES', phases],
+  ['SPRINTS', sprints],
+  ['CHECKLIST', index],
+])
+  expected = update(expected, name, body);
 function checklist(p) {
-  const out = [`# ${p.id} checklist`, '', '> Generated by `ops/progress/progress-sync.mjs`. Do not edit by hand.', '',
-    `Completion scope: **${qualification(p.id) ? 'qualification with required evidence' : 'implementation and buildability; qualification is separate in P14'}**.`, '',
-    `- [${box(p.status === 'DONE')}] ${p.id} ${p.status}`, ''];
+  const out = [
+    `# ${p.id} checklist`,
+    '',
+    '> Generated by `ops/progress/progress-sync.mjs`. Do not edit by hand.',
+    '',
+    `Completion scope: **${qualification(p.id) ? 'qualification with required evidence' : 'implementation and buildability; qualification is separate in P14'}**.`,
+    '',
+    `- [${box(p.status === 'DONE')}] ${p.id} ${p.status}`,
+    '',
+  ];
   for (const s of p.sprints) {
     out.push(`## ${s.id}`, '', `- [${box(s.status === 'DONE')}] ${s.id} ${s.status}`, '');
     for (const t of s.tasks) {
-      out.push(`### ${t.id}`, '', `- [${box(t.status === 'DONE')}] [${shorten(t.title)}](../${link(t.file)}#${t.id.toLowerCase()}) — ${t.status}`);
+      out.push(
+        `### ${t.id}`,
+        '',
+        `- [${box(t.status === 'DONE')}] [${shorten(t.title)}](../${link(t.file)}#${t.id.toLowerCase()}) — ${t.status}`,
+      );
       if (t.kind === 'IMPLEMENTATION') {
         const r = model.migration.tasks.find((r) => r.sourceTask === t.id);
-        out.push(`  - Qualification: [${r.qualificationTask}](../${r.qualificationFile}#${r.qualificationTask.toLowerCase()}) (does not block implementation DONE)`);
+        out.push(
+          `  - Qualification: [${r.qualificationTask}](../${r.qualificationFile}#${r.qualificationTask.toLowerCase()}) (does not block implementation DONE)`,
+        );
       } else {
-        for (const c of t.checks.filter((c) => c.resultBearing)) out.push(`  - [${box(c.result === 'PASS')}] ${c.id} — ${c.result}`);
+        for (const c of t.checks.filter((c) => c.resultBearing))
+          out.push(`  - [${box(c.result === 'PASS')}] ${c.id} — ${c.result}`);
         for (const a of t.criteria) {
-          const checks = t.checks.filter((c) => c.resultBearing && new RegExp(`${a.id}(?!\\d)`).test(c.acRefs));
-          out.push(`  - [${box(checks.length > 0 && checks.every((c) => c.result === 'PASS'))}] ${a.id} qualification`);
+          const checks = t.checks.filter(
+            (c) => c.resultBearing && new RegExp(`${a.id}(?!\\d)`).test(c.acRefs),
+          );
+          out.push(
+            `  - [${box(checks.length > 0 && checks.every((c) => c.result === 'PASS'))}] ${a.id} qualification`,
+          );
         }
       }
       out.push('');
@@ -73,18 +143,29 @@ function checklist(p) {
 if (write && errors.length === 0) {
   fs.writeFileSync(progress, expected);
   fs.mkdirSync(path.join(impl, 'Checklists'), { recursive: true });
-  for (const p of model.phases) fs.writeFileSync(path.join(impl, 'Checklists', `${p.id}_Checklist.md`), checklist(p));
+  for (const p of model.phases)
+    fs.writeFileSync(path.join(impl, 'Checklists', `${p.id}_Checklist.md`), checklist(p));
 } else if (!write) {
   if (expected !== current) errors.push('PROGRESS.md generated regions are stale; run --write');
   for (const p of model.phases) {
     const file = path.join(impl, 'Checklists', `${p.id}_Checklist.md`);
-    if (!fs.existsSync(file) || fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n') !== checklist(p)) errors.push(`${p.id} checklist is missing or stale; run --write`);
+    if (
+      !fs.existsSync(file) ||
+      fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n') !== checklist(p)
+    )
+      errors.push(`${p.id} checklist is missing or stale; run --write`);
   }
 }
-console.log(`Mode: ${write ? 'write' : 'check'}${process.argv.includes('--audit-migration') ? ' + migration audit' : ''}`);
-console.log(`Implementation tasks: ${model.tasks.filter((t) => t.kind === 'IMPLEMENTATION').length}; qualification tasks: ${model.tasks.filter((t) => t.kind === 'QUALIFICATION').length}`);
+console.log(
+  `Mode: ${write ? 'write' : 'check'}${process.argv.includes('--audit-migration') ? ' + migration audit' : ''}`,
+);
+console.log(
+  `Implementation tasks: ${model.tasks.filter((t) => t.kind === 'IMPLEMENTATION').length}; qualification tasks: ${model.tasks.filter((t) => t.kind === 'QUALIFICATION').length}`,
+);
 console.log(`Phases: ${model.phases.map((p) => `${p.id}=${p.status}`).join(' ')}`);
-console.log(`Qualification checks: ${resultChecks.length}; PASS ${resultChecks.filter((c) => c.result === 'PASS').length}; NOT RUN ${resultChecks.filter((c) => c.result === 'NOT RUN').length}; FAIL ${resultChecks.filter((c) => c.result === 'FAIL').length}`);
+console.log(
+  `Qualification checks: ${resultChecks.length}; PASS ${resultChecks.filter((c) => c.result === 'PASS').length}; NOT RUN ${resultChecks.filter((c) => c.result === 'NOT RUN').length}; FAIL ${resultChecks.filter((c) => c.result === 'FAIL').length}`,
+);
 console.log(`Errors: ${errors.length}`);
 for (const error of errors.slice(0, 100)) console.log(`  ERROR ${error}`);
 process.exitCode = errors.length ? 1 : 0;

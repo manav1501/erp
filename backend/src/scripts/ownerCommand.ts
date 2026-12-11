@@ -1,80 +1,48 @@
-import { readFile, lstat } from 'node:fs/promises';
-import { isAbsolute } from 'node:path';
-import { MongoClient, ObjectId } from 'mongodb';
-import { STOCKROOM_MONGO_CLIENT_OPTIONS } from '../infrastructure/database/client.js';
-import {
-  InvalidDatabaseTarget,
-  LOCAL_REPLICA_URI,
-  parseLocalTarget,
-  verifyLocalConfiguration,
-  verifyLocalPrimary,
-  verifyTestRun,
-} from '../infrastructure/database/target.js';
+import { InvalidDatabaseTarget } from '../infrastructure/database/target.js';
+import { ObjectId, type MongoClient, type Db } from 'mongodb';
+import { operatorConnection } from './operatorConnection.js';
 import { setupVerifiedSchema } from './database/setupDatabase.js';
-
-export async function readSecret(name: string, env = process.env): Promise<string> {
-  const value = env[name];
-  const filename = env[name + '_FILE'];
-  if ((value === undefined) === (filename === undefined))
-    throw new Error('Supply exactly one secret source');
-  if (value !== undefined) return value;
-  if (!filename || !isAbsolute(filename))
-    throw new Error('A protected absolute secret file is required');
-  const metadata = await lstat(filename);
-  if (!metadata.isFile() || metadata.size > 16_384)
-    throw new Error('Invalid protected secret file');
-  const content = await readFile(filename);
-  if (
-    content.length > 16_384 ||
-    (content[0] === 0xef && content[1] === 0xbb && content[2] === 0xbf)
-  ) {
-    throw new Error('Invalid protected secret file');
-  }
-  return new TextDecoder('utf-8', { fatal: true }).decode(content);
-}
-
+export { readSecret } from './protectedSecret.js';
 export async function ownerCommand(
   execute: (input: {
     client: MongoClient;
-    db: ReturnType<MongoClient['db']>;
+    db: Db;
     binding: { workspaceId: ObjectId; userId: ObjectId };
     mode: 'plan' | 'apply' | 'verify';
   }) => Promise<string>,
 ) {
   const flags = process.argv.slice(2);
-  const mode = flags[flags.indexOf('--mode') + 1];
-  const expectTarget = flags[flags.indexOf('--expect-target') + 1];
   if (
     flags.length !== 4 ||
-    !flags.includes('--mode') ||
-    !flags.includes('--expect-target') ||
-    (mode !== 'plan' && mode !== 'apply' && mode !== 'verify') ||
-    !expectTarget
-  ) {
-    throw new InvalidDatabaseTarget('An explicit mode and reviewed fingerprint are required');
-  }
-  const path = process.env.STOCKROOM_TARGET_DESCRIPTOR_FILE;
-  if (!path || !isAbsolute(path))
-    throw new InvalidDatabaseTarget('An absolute target descriptor path is required');
-  const target = parseLocalTarget(JSON.parse(await readFile(path, 'utf8')) as unknown);
-  verifyLocalConfiguration(target, expectTarget, process.env);
-  const client = new MongoClient(LOCAL_REPLICA_URI, STOCKROOM_MONGO_CLIENT_OPTIONS);
+    new Set([flags[0], flags[2]]).size !== 2 ||
+    !['--mode', '--expect-target'].every((k) => flags.includes(k))
+  )
+    throw new InvalidDatabaseTarget('Explicit operator flags required');
+  const mode = flags[flags.indexOf('--mode') + 1],
+    fingerprint = flags[flags.indexOf('--expect-target') + 1];
+  if (!['plan', 'apply', 'verify'].includes(mode ?? '') || !fingerprint)
+    throw new InvalidDatabaseTarget('Invalid operator mode');
+  const c = await operatorConnection(mode as 'plan' | 'apply' | 'verify', fingerprint);
   try {
-    await client.connect();
-    const db = client.db(target.database);
-    if (target.environment === 'test') {
-      await verifyTestRun(db, target, process.env.STOCKROOM_TEST_RUN_CAPABILITY ?? '');
-    } else {
-      await verifyLocalPrimary(db, target);
-    }
-    await setupVerifiedSchema(db, 'verify');
-    const binding = {
-      workspaceId: new ObjectId(target.privateWorkspaceId),
-      userId: new ObjectId(target.ownerUserId),
-    };
-    const outcome = await execute({ client, db, binding, mode });
-    console.log(JSON.stringify({ target: expectTarget, mode, outcome }));
+    await setupVerifiedSchema(c.db, 'verify');
+    const outcome = await execute({
+      client: c.client,
+      db: c.db,
+      binding: {
+        workspaceId: new ObjectId(c.target.privateWorkspaceId),
+        userId: new ObjectId(c.target.ownerUserId),
+      },
+      mode: mode as 'plan' | 'apply' | 'verify',
+    });
+    console.log(
+      JSON.stringify({
+        mode,
+        target: fingerprint,
+        releaseId: c.environment.STOCKROOM_RELEASE_ID ?? null,
+        outcome,
+      }),
+    );
   } finally {
-    await client.close();
+    await c.close();
   }
 }

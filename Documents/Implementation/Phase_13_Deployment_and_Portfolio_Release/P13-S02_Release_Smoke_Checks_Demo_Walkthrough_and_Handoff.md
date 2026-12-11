@@ -1,8 +1,8 @@
 # P13-S02 - Release preparation fixes and handoff drafts
 
-> Implementation status: NOT STARTED
+> Implementation status: DONE
 > Work mode: IMPLEMENTATION; qualification belongs to P14-S14
-> Updated: 2026-12-09 (Asia/Calcutta)
+> Updated: 2026-12-11 (Asia/Calcutta)
 
 ## 1. Sprint objective, outcomes and scope
 
@@ -25,11 +25,13 @@ Read [AGENTS](../../../AGENTS.md), [protocol](../AGENT_PROTOCOL.md), [phase](00_
 | [P13-S02-T005](#p13-s02-t005) | Verify final reports and complete download outcomes | MIGRATED | [P14-S14-T025](../Phase_14_Verification_Testing_and_Reconciliation/P14-S14_P13_Qualification.md#p14-s14-t025) |
 | [P13-S02-T006](#p13-s02-t006) | Verify real captures and required browser, keyboard and AT scope | MIGRATED | [P14-S14-T026](../Phase_14_Verification_Testing_and_Reconciliation/P14-S14_P13_Qualification.md#p14-s14-t026) |
 | [P13-S02-T007](#p13-s02-t007) | Validate operational evidence, recovery freshness and safety | MIGRATED | [P14-S14-T027](../Phase_14_Verification_Testing_and_Reconciliation/P14-S14_P13_Qualification.md#p14-s14-t027) |
-| [P13-S02-T008](#p13-s02-t008) | Resolve known release-preparation implementation defects | NOT STARTED | [P14-S14-T028](../Phase_14_Verification_Testing_and_Reconciliation/P14-S14_P13_Qualification.md#p14-s14-t028) |
+| [P13-S02-T008](#p13-s02-t008) | Resolve known release-preparation implementation defects | DONE | [P14-S14-T028](../Phase_14_Verification_Testing_and_Reconciliation/P14-S14_P13_Qualification.md#p14-s14-t028) |
 | [P13-S02-T009](#p13-s02-t009) | Reconcile every requirement, phase and release-gate assertion | MIGRATED | [P14-S14-T029](../Phase_14_Verification_Testing_and_Reconciliation/P14-S14_P13_Qualification.md#p14-s14-t029) |
-| [P13-S02-T010](#p13-s02-t010) | Draft protected operator, custody and recovery instructions | NOT STARTED | [P14-S14-T030](../Phase_14_Verification_Testing_and_Reconciliation/P14-S14_P13_Qualification.md#p14-s14-t030) |
-| [P13-S02-T011](#p13-s02-t011) | Draft developer setup, handoff and portfolio walkthrough | NOT STARTED | [P14-S14-T031](../Phase_14_Verification_Testing_and_Reconciliation/P14-S14_P13_Qualification.md#p14-s14-t031) |
+| [P13-S02-T010](#p13-s02-t010) | Draft protected operator, custody and recovery instructions | DONE | [P14-S14-T030](../Phase_14_Verification_Testing_and_Reconciliation/P14-S14_P13_Qualification.md#p14-s14-t030) |
+| [P13-S02-T011](#p13-s02-t011) | Draft developer setup, handoff and portfolio walkthrough | DONE | [P14-S14-T031](../Phase_14_Verification_Testing_and_Reconciliation/P14-S14_P13_Qualification.md#p14-s14-t031) |
 | [P13-S02-T012](#p13-s02-t012) | Record the final release disposition without waiving gaps | MIGRATED | [P14-S14-T032](../Phase_14_Verification_Testing_and_Reconciliation/P14-S14_P13_Qualification.md#p14-s14-t032) |
+
+Implementation note (2026-12-11): T008 fixes the concrete release-wrapper formatting failure: LF checkout policy now matches Prettier, and 26 pre-existing formatting drifts are corrected without behavioral changes or test authoring/execution. Root lint/format and workspace compile/build pass; actual provider/tool/runtime qualification remains P14-S14. T010/T011 deliver ops/deployment/README.md, RECOVERY.md and WALKTHROUGH.md plus the root developer entry point. Protected role/target/custody/cost facts are explicitly UNBOUND, and no capture/restore/public walkthrough is claimed. P11 real WebP captures/integration remain P14-S12-T041/T042.
 
 ## 6. Atomic tasks
 
@@ -114,12 +116,12 @@ This legacy anchor preserves links and history. It is excluded from implementati
 
 **Resolve known release-preparation implementation defects**
 
-- [ ] P13-S02-T008 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P13-S02-T008 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
+| Task status | DONE |
 | Qualification owner | [P14-S14-T028](../Phase_14_Verification_Testing_and_Reconciliation/P14-S14_P13_Qualification.md#p14-s14-t028) |
 
 #### 1. Objective and scope
@@ -194,12 +196,12 @@ This legacy anchor preserves links and history. It is excluded from implementati
 
 **Draft protected operator, custody and recovery instructions**
 
-- [ ] P13-S02-T010 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P13-S02-T010 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
+| Task status | DONE |
 | Qualification owner | [P14-S14-T030](../Phase_14_Verification_Testing_and_Reconciliation/P14-S14_P13_Qualification.md#p14-s14-t030) |
 
 #### 1. Objective and scope
@@ -269,12 +271,12 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 **Draft developer setup, handoff and portfolio walkthrough**
 
-- [ ] P13-S02-T011 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P13-S02-T011 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
+| Task status | DONE |
 | Qualification owner | [P14-S14-T031](../Phase_14_Verification_Testing_and_Reconciliation/P14-S14_P13_Qualification.md#p14-s14-t031) |
 
 #### 1. Objective and scope

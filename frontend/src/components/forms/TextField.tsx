@@ -50,9 +50,10 @@ export function QuantityField(props: TypedProps) {
 }
 
 export function MoneyField({ currency, ...props }: TypedProps & { currency: Currency }) {
-  const defaultDescription = currency.minorUnit === 0
-    ? `Enter a whole amount in ${currency.code}.`
-    : `Enter an amount in ${currency.code} with up to ${currency.minorUnit} decimal places.`;
+  const defaultDescription =
+    currency.minorUnit === 0
+      ? `Enter a whole amount in ${currency.code}.`
+      : `Enter an amount in ${currency.code} with up to ${currency.minorUnit} decimal places.`;
   return (
     <TextField
       description={defaultDescription}

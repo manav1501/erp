@@ -1,6 +1,12 @@
 import type { ArchivePreview } from '@stockroom/contracts';
 import { Long, type ClientSession, type Db, type ObjectId } from 'mongodb';
-import { examples, group, target, type Blocker, type Ref } from '../workspaces/scopeObservations.js';
+import {
+  examples,
+  group,
+  target,
+  type Blocker,
+  type Ref,
+} from '../workspaces/scopeObservations.js';
 import { binCollection, type BinRecord, type WarehouseRecord } from './warehouseRepository.js';
 
 const EXAMPLE_LIMIT = 25;
@@ -166,7 +172,15 @@ export async function observeBinBlockers(
     .collection('stock_counts')
     .countDocuments(countFilter, { session, timeoutMS: remaining() });
   if (openCounts) {
-    const rows = await examples(db, 'stock_counts', countFilter, 'stockCount', session, remaining, capacity);
+    const rows = await examples(
+      db,
+      'stock_counts',
+      countFilter,
+      'stockCount',
+      session,
+      remaining,
+      capacity,
+    );
     blockers.push(group('openCounts', openCounts, rows));
   }
   return blockers;
@@ -303,10 +317,7 @@ export async function observeWarehouseBlockers(
   return blockers;
 }
 
-export function archivePreview(
-  status: 'active' | 'archived',
-  blockers: Blocker[],
-): ArchivePreview {
+export function archivePreview(status: 'active' | 'archived', blockers: Blocker[]): ArchivePreview {
   const alreadyArchived = status === 'archived';
   return {
     eligible: !alreadyArchived && blockers.length === 0,

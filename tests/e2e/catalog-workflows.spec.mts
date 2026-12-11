@@ -39,14 +39,18 @@ test.describe('Phase 03 catalog, contacts, and warehouse workflows on the real A
         timeout: 15_000,
       });
       await expect(page.getByText(/Main Depot.*Primary/)).toBeVisible();
-      await expect(page.getByText('No purchase orders recorded for this supplier yet.')).toBeVisible();
+      await expect(
+        page.getByText('No purchase orders recorded for this supplier yet.'),
+      ).toBeVisible();
 
       // 3. Warehouse + Bin create + stock context + archive bin then warehouse
       await page.goto(origin + '/app/warehouses/new');
       await page.getByLabel('Code').fill('srt-main');
       await page.getByLabel('Name').fill('Surat Main');
       await page.getByRole('button', { name: 'Save warehouse' }).click();
-      await expect(page.getByRole('heading', { name: /SRT-MAIN/ })).toBeVisible({ timeout: 15_000 });
+      await expect(page.getByRole('heading', { name: /SRT-MAIN/ })).toBeVisible({
+        timeout: 15_000,
+      });
       await expect(page.getByRole('heading', { name: 'Current stock' })).toBeVisible();
 
       await page.getByRole('link', { name: 'Add bin' }).click();

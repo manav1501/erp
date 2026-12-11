@@ -337,7 +337,10 @@ describe('Phase 03 catalog, contacts, locations, and canonical reads on real rep
           revision: Long.ONE,
           reference: 'PO-2026-0001',
           status: 'issued',
-          supplier: { partyId: ObjectId.createFromHexString(supplierId), businessName: 'Surat Paper Co' },
+          supplier: {
+            partyId: ObjectId.createFromHexString(supplierId),
+            businessName: 'Surat Paper Co',
+          },
           supplierAddress: null,
           warehouse: { warehouseId: whId, code: 'WH-1', name: 'Main' },
           expectedDate: '2026-12-20',
@@ -468,11 +471,11 @@ describe('Phase 03 catalog, contacts, locations, and canonical reads on real rep
           .expect(201);
         const binId = binRes.body.data.id as string;
 
-        const whPrev = await agent
-          .get(`/api/v1/warehouses/${wh1Id}/archive-preview`)
-          .expect(200);
+        const whPrev = await agent.get(`/api/v1/warehouses/${wh1Id}/archive-preview`).expect(200);
         expect(whPrev.body.data.eligible).toBe(false);
-        expect(whPrev.body.data.blockers.some((b: { category: string }) => b.category === 'activeBins')).toBe(true);
+        expect(
+          whPrev.body.data.blockers.some((b: { category: string }) => b.category === 'activeBins'),
+        ).toBe(true);
 
         // Create an active product and test canonical /inventory (warehouseZero / binZero) and /movements reads
         const prod = await agent

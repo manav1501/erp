@@ -4,7 +4,10 @@ import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import { readModel, validateModel, deriveState, evidenceError } from './progress-model.mjs';
 
-const impl = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../Documents/Implementation');
+const impl = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  '../../Documents/Implementation',
+);
 const baseline = readModel(impl);
 const fresh = () => structuredClone(baseline);
 function refresh(model) {
@@ -23,15 +26,20 @@ test('implementation can complete while its P14 checks remain NOT RUN', () => {
   const source = m.tasks.find((t) => t.kind === 'IMPLEMENTATION' && t.status === 'NOT STARTED');
   const route = m.migration.tasks.find((r) => r.sourceTask === source.id);
   assert(m.checks.some((c) => c.owner === route.qualificationTask && c.result === 'NOT RUN'));
-  source.status = 'DONE'; source.checked = true;
+  source.status = 'DONE';
+  source.checked = true;
   refresh(m);
   assert.deepEqual(validateModel(m), []);
 });
 
 test('qualification cannot complete with pending required checks', () => {
   const m = fresh();
-  const t = m.tasks.find((t) => t.kind === 'QUALIFICATION' && t.checks.some((c) => c.result === 'NOT RUN'));
-  t.status = 'DONE'; t.checked = true; refresh(m);
+  const t = m.tasks.find(
+    (t) => t.kind === 'QUALIFICATION' && t.checks.some((c) => c.result === 'NOT RUN'),
+  );
+  t.status = 'DONE';
+  t.checked = true;
+  refresh(m);
   assert(validateModel(m).some((e) => e.includes(`${t.id}: qualification DONE`)));
 });
 
@@ -42,7 +50,8 @@ test('duplicate inherited check definitions are rejected', () => {
 });
 
 test('lost inherited procedures cannot disappear from qualification', () => {
-  const m = fresh(), lost = m.checks.find((c) => c.mapping && c.resultBearing);
+  const m = fresh(),
+    lost = m.checks.find((c) => c.mapping && c.resultBearing);
   m.checks = m.checks.filter((c) => c !== lost);
   assert(validateModel(m).some((e) => e.includes(`${lost.id}: migrated check missing`)));
 });
@@ -57,7 +66,8 @@ test('broken and duplicate migration routes are rejected', () => {
 });
 
 test('historical evidence is accepted only for its explicitly mapped source task', () => {
-  const m = fresh(), a = m.checks.find((c) => c.result === 'PASS');
+  const m = fresh(),
+    a = m.checks.find((c) => c.result === 'PASS');
   assert.equal(evidenceError(a, m), null);
   const other = m.checks.find((c) => c.result === 'PASS' && c.owner !== a.owner);
   a.evidence = other.evidence;
@@ -65,13 +75,15 @@ test('historical evidence is accepted only for its explicitly mapped source task
 });
 
 test('PASS requires an existing timestamped evidence target', () => {
-  const m = fresh(), a = m.checks.find((c) => c.result === 'PASS');
+  const m = fresh(),
+    a = m.checks.find((c) => c.result === 'PASS');
   a.evidence = '[missing](../Evidence/P14/' + a.owner + '/20991231T000000Z-r01/README.md)';
   assert(validateModel(m).some((e) => e.startsWith(a.id + ': missing valid')));
 });
 
 test('reassigned check ownership and missing acceptance criteria are rejected', () => {
-  const m = fresh(), a = m.checks.find((c) => c.mapping && c.resultBearing);
+  const m = fresh(),
+    a = m.checks.find((c) => c.mapping && c.resultBearing);
   a.owner = 'P14-S15-T001';
   m.criteria = m.criteria.slice(1);
   const errors = validateModel(m);
@@ -80,10 +92,16 @@ test('reassigned check ownership and missing acceptance criteria are rejected', 
 });
 
 test('initial audit catches altered results without preventing later legitimate qualification updates', () => {
-  const m = fresh(), c = m.checks.find((c) => c.mapping && c.result === 'NOT RUN');
-  c.row = c.row.replace('NOT RUN', 'FAIL'); c.result = 'FAIL';
+  const m = fresh(),
+    c = m.checks.find((c) => c.mapping && c.result === 'NOT RUN');
+  c.row = c.row.replace('NOT RUN', 'FAIL');
+  c.result = 'FAIL';
   assert(!validateModel(m).some((e) => e.includes('migrated procedure/result changed')));
-  assert(validateModel(m, { auditMigration: true }).some((e) => e.includes('migrated procedure/result changed')));
+  assert(
+    validateModel(m, { auditMigration: true }).some((e) =>
+      e.includes('migrated procedure/result changed'),
+    ),
+  );
 });
 
 test('source routing stubs are excluded from active task counts', () => {
@@ -93,6 +111,7 @@ test('source routing stubs are excluded from active task counts', () => {
 
 test('BLOCKED and mismatched status headers remain visible', () => {
   assert.equal(deriveState([{ status: 'BLOCKED' }, { status: 'NOT STARTED' }]), 'BLOCKED');
-  const m = fresh(); m.sprints[0].header = 'NOT STARTED';
+  const m = fresh();
+  m.sprints[0].header = 'NOT STARTED';
   assert(validateModel(m).some((e) => e.includes('header NOT STARTED differs from derived DONE')));
 });

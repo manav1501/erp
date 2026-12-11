@@ -154,10 +154,12 @@ export const salesOrderDefinition = defineCollection(
         when(present('$confirmed'), allocated, and(eq(size('$allocations'), 0), isNull('$picked'))),
         when(
           present('$picked'),
-          and(
-            distinct('$cancellation.returns', '$$item.allocationId'),
-            { $setEquals: [map('$cancellation.returns', ['$$item.allocationId', '$$item.quantity']), map('$allocations', ['$$item.allocationId', '$$item.quantity'])] },
-          ),
+          and(distinct('$cancellation.returns', '$$item.allocationId'), {
+            $setEquals: [
+              map('$cancellation.returns', ['$$item.allocationId', '$$item.quantity']),
+              map('$allocations', ['$$item.allocationId', '$$item.quantity']),
+            ],
+          }),
           eq(size('$cancellation.returns'), 0),
         ),
       ),

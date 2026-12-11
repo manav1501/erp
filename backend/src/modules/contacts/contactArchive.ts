@@ -94,10 +94,7 @@ export async function observeContactBlockers(
   return blockers;
 }
 
-export function archivePreview(
-  status: 'active' | 'archived',
-  blockers: Blocker[],
-): ArchivePreview {
+export function archivePreview(status: 'active' | 'archived', blockers: Blocker[]): ArchivePreview {
   const alreadyArchived = status === 'archived';
   return {
     eligible: !alreadyArchived && blockers.length === 0,

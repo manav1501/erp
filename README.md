@@ -44,4 +44,6 @@ Run `pnpm run build` before `pnpm run test:integration` and `pnpm run test:e2e`.
 
 ## Documentation
 
+Deployment configuration and operator tooling are prepared under [native release preparation](ops/deployment/README.md), with [protected recovery instructions](ops/deployment/RECOVERY.md) and a [developer/portfolio walkthrough draft](ops/deployment/WALKTHROUGH.md). These are preparation artifacts; no deployment or recovery qualification is implied. Tests, evidence, actual screenshots and release acceptance belong to Phase 14. The API serves the compiled frontend at the same production origin after `pnpm build`.
+
 Specifications and implementation plans live under [`Documents/`](Documents/README.md).

@@ -61,8 +61,7 @@ export function ProductsListPage() {
       {
         id: 'sales',
         header: 'Default sale',
-        cell: ({ row }) =>
-          formatMoney(row.original.defaultSalesPriceMinor, row.original.currency),
+        cell: ({ row }) => formatMoney(row.original.defaultSalesPriceMinor, row.original.currency),
       },
       { accessorKey: 'status', header: 'Status' },
     ],

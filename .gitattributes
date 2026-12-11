@@ -1,0 +1,8 @@
+# Match Prettier and keep native Linux shell/config artifacts executable across checkouts.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.pdf binary
+*.ico binary

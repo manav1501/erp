@@ -3,9 +3,7 @@ import { projectActor } from '../products/productMapper.js';
 import type { WarehouseRecord } from './warehouseRepository.js';
 
 function projectArchived(archived: WarehouseRecord['archived']) {
-  return archived
-    ? { at: archived.at.toISOString(), actor: projectActor(archived.actor) }
-    : null;
+  return archived ? { at: archived.at.toISOString(), actor: projectActor(archived.actor) } : null;
 }
 
 /** D29 warehouse record → D30 Warehouse DTO; internal controls and actor user IDs stay private. */

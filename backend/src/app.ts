@@ -1,3 +1,4 @@
+import { mountReleaseAssets } from './http/releaseAssets.js';
 import express, { type Express, type RequestHandler } from 'express';
 import helmet from 'helmet';
 import type { AppConfig } from './config/env.js';
@@ -130,6 +131,7 @@ export function createApp(deps: AppDependencies): Express {
   );
   app.use('/api', handleApiError);
 
+  mountReleaseAssets(app, deps.config);
   app.use((_req, res) => {
     res.status(404).json({
       type: 'about:blank',

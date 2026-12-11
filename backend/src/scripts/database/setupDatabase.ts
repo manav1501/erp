@@ -1,21 +1,12 @@
+import { operatorConnection } from '../operatorConnection.js';
 /**
  * Idempotent plan/apply/verify schema setup (D35).
  * Never auto-drops or repairs on drift — reports mismatch and exits non-zero.
  */
-import { readFile } from 'node:fs/promises';
-import { isAbsolute } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
-import { STOCKROOM_MONGO_CLIENT_OPTIONS } from '../../infrastructure/database/client.js';
-import {
-  InvalidDatabaseTarget,
-  LOCAL_REPLICA_URI,
-  parseLocalTarget,
-  verifyLocalConfiguration,
-  verifyLocalPrimary,
-  verifyTestRun,
-} from '../../infrastructure/database/target.js';
-import { MongoClient, MongoServerError, type Db, type Document } from 'mongodb';
+import { InvalidDatabaseTarget } from '../../infrastructure/database/target.js';
+import { MongoServerError, type Db, type Document } from 'mongodb';
 import {
   DATABASE_DEFINITIONS,
   DATABASE_DEFINITION_FINGERPRINT,
@@ -37,11 +28,13 @@ function requireArg(name: string): string {
 
 class SchemaDrift extends Error {}
 
-async function inspect(db: Db) {
+async function inspect(db: Db, remaining: () => number) {
   const existing = new Map(
-    (await db.listCollections({}, { nameOnly: false, promoteLongs: false }).toArray()).map(
-      (entry) => [entry.name, entry],
-    ),
+    (
+      await db
+        .listCollections({}, { nameOnly: false, promoteLongs: false, timeoutMS: remaining() })
+        .toArray()
+    ).map((entry) => [entry.name, entry]),
   );
   const create: string[] = [];
   const indexes: { collection: string; spec: IndexDefinition }[] = [];
@@ -61,7 +54,9 @@ async function inspect(db: Db) {
     )
       throw new SchemaDrift('Collection metadata differs: ' + name);
 
-    const installedIndexes = entry ? await db.collection(name).indexes() : [];
+    const installedIndexes = entry
+      ? await db.collection(name).indexes({ timeoutMS: remaining() })
+      : [];
     if (
       installedIndexes.some(
         (installed) =>
@@ -94,8 +89,12 @@ async function inspect(db: Db) {
   return { create, indexes };
 }
 
-export async function setupVerifiedSchema(db: Db, mode: Mode) {
-  const changes = await inspect(db);
+export async function setupVerifiedSchema(
+  db: Db,
+  mode: Mode,
+  remaining: () => number = () => 5_000,
+) {
+  const changes = await inspect(db, remaining);
   const counts = {
     collections: changes.create.length,
     indexes: changes.indexes.length,
@@ -108,11 +107,13 @@ export async function setupVerifiedSchema(db: Db, mode: Mode) {
         validator: DATABASE_DEFINITIONS.find((definition) => definition.name === name)!.validator,
         validationLevel: 'strict',
         validationAction: 'error',
+        timeoutMS: remaining(),
       });
     }
     for (const { collection, spec } of changes.indexes) {
       await db.collection(collection).createIndex(spec.key, {
         name: spec.name,
+        timeoutMS: remaining(),
         unique: spec.unique ?? false,
         ...(spec.partialFilterExpression
           ? { partialFilterExpression: spec.partialFilterExpression }
@@ -123,8 +124,8 @@ export async function setupVerifiedSchema(db: Db, mode: Mode) {
       });
     }
   }
-  const remaining = mode === 'apply' ? await inspect(db) : changes;
-  if (remaining.create.length || remaining.indexes.length) {
+  const outstanding = mode === 'apply' ? await inspect(db, remaining) : changes;
+  if (outstanding.create.length || outstanding.indexes.length) {
     throw new SchemaDrift('Required collections or indexes are missing');
   }
   return counts;
@@ -139,25 +140,13 @@ async function main(): Promise<void> {
     throw new InvalidDatabaseTarget('Invalid setup mode');
   }
   const expectTarget = requireArg('expect-target');
-  const descriptorPath = process.env.STOCKROOM_TARGET_DESCRIPTOR_FILE;
-  if (!descriptorPath || !isAbsolute(descriptorPath)) {
-    throw new InvalidDatabaseTarget('An absolute target descriptor path is required');
-  }
-  const target = parseLocalTarget(JSON.parse(await readFile(descriptorPath, 'utf8')) as unknown);
-  verifyLocalConfiguration(target, expectTarget, process.env);
-  const client = new MongoClient(LOCAL_REPLICA_URI, STOCKROOM_MONGO_CLIENT_OPTIONS);
+  const connection = await operatorConnection(mode, expectTarget);
+  const { db } = connection;
   try {
-    await client.connect();
-    const db = client.db(target.database);
-    if (target.environment === 'test') {
-      await verifyTestRun(db, target, process.env.STOCKROOM_TEST_RUN_CAPABILITY ?? '');
-    } else {
-      await verifyLocalPrimary(db, target);
-    }
     const counts = await setupVerifiedSchema(db, mode);
     console.log(JSON.stringify({ mode, target: expectTarget, result: 'PASS', ...counts }));
   } finally {
-    await client.close();
+    await connection.close();
   }
 }
 

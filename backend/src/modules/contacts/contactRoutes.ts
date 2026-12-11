@@ -117,7 +117,12 @@ function mountFamily(
     const current = await access.privateRequest(req, res);
     const record = await readContact(deps, current, family, contactId(req));
     if (family === 'supplier') success(res, ContactSchema, projectSupplier(record));
-    else success(res, CustomerContactSchema, projectCustomer(record as Parameters<typeof projectCustomer>[0]));
+    else
+      success(
+        res,
+        CustomerContactSchema,
+        projectCustomer(record as Parameters<typeof projectCustomer>[0]),
+      );
   };
 
   methods(router, `${path}/:id`, {
@@ -126,12 +131,19 @@ function mountFamily(
     PATCH: async (req, res) => {
       await write(req, res);
       if (family === 'supplier') {
-        const saved = await patchSupplier(deps, req, contactId(req), input(req, SupplierPatchSchema));
+        const saved = await patchSupplier(
+          deps,
+          req,
+          contactId(req),
+          input(req, SupplierPatchSchema),
+        );
         success(res, ContactSchema, projectSupplier(saved.record), { changed: saved.changed });
         return;
       }
       const saved = await patchCustomer(deps, req, contactId(req), input(req, CustomerPatchSchema));
-      success(res, CustomerContactSchema, projectCustomer(saved.record), { changed: saved.changed });
+      success(res, CustomerContactSchema, projectCustomer(saved.record), {
+        changed: saved.changed,
+      });
     },
   });
 
@@ -155,9 +167,14 @@ function mountFamily(
         return;
       }
       const saved = await archiveCustomer(deps, req, contactId(req), input(req, ExpectedSchema));
-      success(res, CustomerContactSchema, projectCustomer(saved.record as Parameters<typeof projectCustomer>[0]), {
-        changed: saved.changed,
-      });
+      success(
+        res,
+        CustomerContactSchema,
+        projectCustomer(saved.record as Parameters<typeof projectCustomer>[0]),
+        {
+          changed: saved.changed,
+        },
+      );
     },
   });
 }

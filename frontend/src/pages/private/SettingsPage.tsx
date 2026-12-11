@@ -381,9 +381,7 @@ function WorkspaceCard({
       : currencyContext?.kind === 'blockers'
         ? currencyContext.groups
         : eligibility.blockers;
-  const stale = Boolean(
-    rejected?.stale || (dirty && baseline.revision !== settings.revision),
-  );
+  const stale = Boolean(rejected?.stale || (dirty && baseline.revision !== settings.revision));
   const busy = attempt?.kind === 'submitting' || refresh === 'reading';
   const blocked =
     busy || stale || currencyBlocked || (attempt?.kind === 'unknown' && !attempt.reviewed);
