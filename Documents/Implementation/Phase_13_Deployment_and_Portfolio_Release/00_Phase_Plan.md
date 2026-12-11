@@ -20,8 +20,8 @@ Inspect actual upstream implementation and consumed interfaces before selecting 
 
 | Sprint | Active implementation tasks | Implementation status |
 | --- | --- | --- |
-| [P13-S01](P13-S01_Production_Configuration_Deployment_Backup_and_Restore.md) | 7 | IN PROGRESS |
-| [P13-S02](P13-S02_Release_Smoke_Checks_Demo_Walkthrough_and_Handoff.md) | 3 | NOT STARTED |
+| [P13-S01](P13-S01_Production_Configuration_Deployment_Backup_and_Restore.md) | 7 | DONE |
+| [P13-S02](P13-S02_Release_Smoke_Checks_Demo_Walkthrough_and_Handoff.md) | 3 | IN PROGRESS |
 
 ## 9. Phase implementation completion
 

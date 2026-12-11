@@ -4,54 +4,54 @@
 
 Completion scope: **implementation and buildability; qualification is separate in P14**.
 
-- [ ] P13 NOT STARTED
+- [ ] P13 IN PROGRESS
 
 ## P13-S01
 
-- [ ] P13-S01 NOT STARTED
+- [x] P13-S01 DONE
 
 ### P13-S01-T001
 
-- [ ] [Establish deployment preparation scope and toolchain requirements](../Phase_13_Deployment_and_Portfolio_Release/P13-S01_Production_Configuration_Deployment_Backup_and_Restore.md#p13-s01-t001) — NOT STARTED
+- [x] [Establish deployment preparation scope and toolchain requirements](../Phase_13_Deployment_and_Portfolio_Release/P13-S01_Production_Configuration_Deployment_Backup_and_Restore.md#p13-s01-t001) — DONE
   - Qualification: [P14-S14-T001](../Phase_14_Verification_Testing_and_Reconciliation/P14-S14_P13_Qualification.md#p14-s14-t001) (does not block implementation DONE)
 
 ### P13-S01-T002
 
-- [ ] [Prepare the compiled native release artifact and build commands](../Phase_13_Deployment_and_Portfolio_Release/P13-S01_Production_Configuration_Deployment_Backup_and_Restore.md#p13-s01-t002) — NOT STARTED
+- [x] [Prepare the compiled native release artifact and build commands](../Phase_13_Deployment_and_Portfolio_Release/P13-S01_Production_Configuration_Deployment_Backup_and_Restore.md#p13-s01-t002) — DONE
   - Qualification: [P14-S14-T002](../Phase_14_Verification_Testing_and_Reconciliation/P14-S14_P13_Qualification.md#p14-s14-t002) (does not block implementation DONE)
 
 ### P13-S01-T003
 
-- [ ] [Implement closed configuration and independently guarded target profiles](../Phase_13_Deployment_and_Portfolio_Release/P13-S01_Production_Configuration_Deployment_Backup_and_Restore.md#p13-s01-t003) — NOT STARTED
+- [x] [Implement closed configuration and independently guarded target profiles](../Phase_13_Deployment_and_Portfolio_Release/P13-S01_Production_Configuration_Deployment_Backup_and_Restore.md#p13-s01-t003) — DONE
   - Qualification: [P14-S14-T003](../Phase_14_Verification_Testing_and_Reconciliation/P14-S14_P13_Qualification.md#p14-s14-t003) (does not block implementation DONE)
 
 ### P13-S01-T006
 
-- [ ] [Implement maintenance-aware startup, health and bounded drain](../Phase_13_Deployment_and_Portfolio_Release/P13-S01_Production_Configuration_Deployment_Backup_and_Restore.md#p13-s01-t006) — NOT STARTED
+- [x] [Implement maintenance-aware startup, health and bounded drain](../Phase_13_Deployment_and_Portfolio_Release/P13-S01_Production_Configuration_Deployment_Backup_and_Restore.md#p13-s01-t006) — DONE
   - Qualification: [P14-S14-T006](../Phase_14_Verification_Testing_and_Reconciliation/P14-S14_P13_Qualification.md#p14-s14-t006) (does not block implementation DONE)
 
 ### P13-S01-T010
 
-- [ ] [Implement protected backup profiles, artifacts and native streams](../Phase_13_Deployment_and_Portfolio_Release/P13-S01_Production_Configuration_Deployment_Backup_and_Restore.md#p13-s01-t010) — NOT STARTED
+- [x] [Implement protected backup profiles, artifacts and native streams](../Phase_13_Deployment_and_Portfolio_Release/P13-S01_Production_Configuration_Deployment_Backup_and_Restore.md#p13-s01-t010) — DONE
   - Qualification: [P14-S14-T010](../Phase_14_Verification_Testing_and_Reconciliation/P14-S14_P13_Qualification.md#p14-s14-t010) (does not block implementation DONE)
 
 ### P13-S01-T011
 
-- [ ] [Implement the guarded quiesced encrypted backup command](../Phase_13_Deployment_and_Portfolio_Release/P13-S01_Production_Configuration_Deployment_Backup_and_Restore.md#p13-s01-t011) — NOT STARTED
+- [x] [Implement the guarded quiesced encrypted backup command](../Phase_13_Deployment_and_Portfolio_Release/P13-S01_Production_Configuration_Deployment_Backup_and_Restore.md#p13-s01-t011) — DONE
   - Qualification: [P14-S14-T011](../Phase_14_Verification_Testing_and_Reconciliation/P14-S14_P13_Qualification.md#p14-s14-t011) (does not block implementation DONE)
 
 ### P13-S01-T012
 
-- [ ] [Implement the guarded clean-target restore command](../Phase_13_Deployment_and_Portfolio_Release/P13-S01_Production_Configuration_Deployment_Backup_and_Restore.md#p13-s01-t012) — NOT STARTED
+- [x] [Implement the guarded clean-target restore command](../Phase_13_Deployment_and_Portfolio_Release/P13-S01_Production_Configuration_Deployment_Backup_and_Restore.md#p13-s01-t012) — DONE
   - Qualification: [P14-S14-T012](../Phase_14_Verification_Testing_and_Reconciliation/P14-S14_P13_Qualification.md#p14-s14-t012) (does not block implementation DONE)
 
 ## P13-S02
 
-- [ ] P13-S02 NOT STARTED
+- [ ] P13-S02 IN PROGRESS
 
 ### P13-S02-T008
 
-- [ ] [Resolve known release-preparation implementation defects](../Phase_13_Deployment_and_Portfolio_Release/P13-S02_Release_Smoke_Checks_Demo_Walkthrough_and_Handoff.md#p13-s02-t008) — NOT STARTED
+- [ ] [Resolve known release-preparation implementation defects](../Phase_13_Deployment_and_Portfolio_Release/P13-S02_Release_Smoke_Checks_Demo_Walkthrough_and_Handoff.md#p13-s02-t008) — IN PROGRESS
   - Qualification: [P14-S14-T028](../Phase_14_Verification_Testing_and_Reconciliation/P14-S14_P13_Qualification.md#p14-s14-t028) (does not block implementation DONE)
 
 ### P13-S02-T010

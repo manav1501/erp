@@ -28,11 +28,13 @@ function requireArg(name: string): string {
 
 class SchemaDrift extends Error {}
 
-async function inspect(db: Db) {
+async function inspect(db: Db, remaining: () => number) {
   const existing = new Map(
-    (await db.listCollections({}, { nameOnly: false, promoteLongs: false }).toArray()).map(
-      (entry) => [entry.name, entry],
-    ),
+    (
+      await db
+        .listCollections({}, { nameOnly: false, promoteLongs: false, timeoutMS: remaining() })
+        .toArray()
+    ).map((entry) => [entry.name, entry]),
   );
   const create: string[] = [];
   const indexes: { collection: string; spec: IndexDefinition }[] = [];
@@ -52,7 +54,9 @@ async function inspect(db: Db) {
     )
       throw new SchemaDrift('Collection metadata differs: ' + name);
 
-    const installedIndexes = entry ? await db.collection(name).indexes() : [];
+    const installedIndexes = entry
+      ? await db.collection(name).indexes({ timeoutMS: remaining() })
+      : [];
     if (
       installedIndexes.some(
         (installed) =>
@@ -85,8 +89,12 @@ async function inspect(db: Db) {
   return { create, indexes };
 }
 
-export async function setupVerifiedSchema(db: Db, mode: Mode) {
-  const changes = await inspect(db);
+export async function setupVerifiedSchema(
+  db: Db,
+  mode: Mode,
+  remaining: () => number = () => 5_000,
+) {
+  const changes = await inspect(db, remaining);
   const counts = {
     collections: changes.create.length,
     indexes: changes.indexes.length,
@@ -99,11 +107,13 @@ export async function setupVerifiedSchema(db: Db, mode: Mode) {
         validator: DATABASE_DEFINITIONS.find((definition) => definition.name === name)!.validator,
         validationLevel: 'strict',
         validationAction: 'error',
+        timeoutMS: remaining(),
       });
     }
     for (const { collection, spec } of changes.indexes) {
       await db.collection(collection).createIndex(spec.key, {
         name: spec.name,
+        timeoutMS: remaining(),
         unique: spec.unique ?? false,
         ...(spec.partialFilterExpression
           ? { partialFilterExpression: spec.partialFilterExpression }
@@ -114,8 +124,8 @@ export async function setupVerifiedSchema(db: Db, mode: Mode) {
       });
     }
   }
-  const remaining = mode === 'apply' ? await inspect(db) : changes;
-  if (remaining.create.length || remaining.indexes.length) {
+  const outstanding = mode === 'apply' ? await inspect(db, remaining) : changes;
+  if (outstanding.create.length || outstanding.indexes.length) {
     throw new SchemaDrift('Required collections or indexes are missing');
   }
   return counts;

@@ -1,6 +1,6 @@
 # P13-S01 - Deployment and recovery tooling preparation
 
-> Implementation status: IN PROGRESS
+> Implementation status: DONE
 > Work mode: IMPLEMENTATION; qualification belongs to P14-S14
 > Updated: 2026-12-11 (Asia/Calcutta)
 
@@ -27,9 +27,9 @@ Read [AGENTS](../../../AGENTS.md), [protocol](../AGENT_PROTOCOL.md), [phase](00_
 | [P13-S01-T007](#p13-s01-t007) | Earn actual proxy, session and HTTP delivery qualification | MIGRATED | [P14-S14-T007](../Phase_14_Verification_Testing_and_Reconciliation/P14-S14_P13_Qualification.md#p14-s14-t007) |
 | [P13-S01-T008](#p13-s01-t008) | Qualify actual edge CSV, target workloads and resources | MIGRATED | [P14-S14-T008](../Phase_14_Verification_Testing_and_Reconciliation/P14-S14_P13_Qualification.md#p14-s14-t008) |
 | [P13-S01-T009](#p13-s01-t009) | Qualify the one-open-instance maintenance barrier | MIGRATED | [P14-S14-T009](../Phase_14_Verification_Testing_and_Reconciliation/P14-S14_P13_Qualification.md#p14-s14-t009) |
-| [P13-S01-T010](#p13-s01-t010) | Implement protected backup profiles, artifacts and native streams | NOT STARTED | [P14-S14-T010](../Phase_14_Verification_Testing_and_Reconciliation/P14-S14_P13_Qualification.md#p14-s14-t010) |
-| [P13-S01-T011](#p13-s01-t011) | Implement the guarded quiesced encrypted backup command | NOT STARTED | [P14-S14-T011](../Phase_14_Verification_Testing_and_Reconciliation/P14-S14_P13_Qualification.md#p14-s14-t011) |
-| [P13-S01-T012](#p13-s01-t012) | Implement the guarded clean-target restore command | NOT STARTED | [P14-S14-T012](../Phase_14_Verification_Testing_and_Reconciliation/P14-S14_P13_Qualification.md#p14-s14-t012) |
+| [P13-S01-T010](#p13-s01-t010) | Implement protected backup profiles, artifacts and native streams | DONE | [P14-S14-T010](../Phase_14_Verification_Testing_and_Reconciliation/P14-S14_P13_Qualification.md#p14-s14-t010) |
+| [P13-S01-T011](#p13-s01-t011) | Implement the guarded quiesced encrypted backup command | DONE | [P14-S14-T011](../Phase_14_Verification_Testing_and_Reconciliation/P14-S14_P13_Qualification.md#p14-s14-t011) |
+| [P13-S01-T012](#p13-s01-t012) | Implement the guarded clean-target restore command | DONE | [P14-S14-T012](../Phase_14_Verification_Testing_and_Reconciliation/P14-S14_P13_Qualification.md#p14-s14-t012) |
 | [P13-S01-T013](#p13-s01-t013) | Reconcile full baseline and every inventory invariant | MIGRATED | [P14-S14-T013](../Phase_14_Verification_Testing_and_Reconciliation/P14-S14_P13_Qualification.md#p14-s14-t013) |
 | [P13-S01-T014](#p13-s01-t014) | Qualify restored security and accepted-tail handling | MIGRATED | [P14-S14-T014](../Phase_14_Verification_Testing_and_Reconciliation/P14-S14_P13_Qualification.md#p14-s14-t014) |
 | [P13-S01-T015](#p13-s01-t015) | Qualify diagnostics, attended operations and retained custody | MIGRATED | [P14-S14-T015](../Phase_14_Verification_Testing_and_Reconciliation/P14-S14_P13_Qualification.md#p14-s14-t015) |
@@ -38,7 +38,7 @@ Read [AGENTS](../../../AGENTS.md), [protocol](../AGENT_PROTOCOL.md), [phase](00_
 | [P13-S01-T018](#p13-s01-t018) | Measure complete recovery and earn safe promotion readiness | MIGRATED | [P14-S14-T018](../Phase_14_Verification_Testing_and_Reconciliation/P14-S14_P13_Qualification.md#p14-s14-t018) |
 | [P13-S01-T019](#p13-s01-t019) | Reconcile the S01 operational candidate and exact S02 handoff | MIGRATED | [P14-S14-T019](../Phase_14_Verification_Testing_and_Reconciliation/P14-S14_P13_Qualification.md#p14-s14-t019) |
 
-Implementation note (2026-12-11): T001/T002/T003/T006 reuse existing build, schema, owner and lifecycle services. Added same-origin compiled web delivery, production artifact preflight, hosted operator connection guards and an unapplied maintenance-first native template. Workspace build/typecheck and targeted lint are recorded in HANDOFF; actual host/bootstrap/proxy/drain qualification remains P14-S14. Recovery implementation continues under T010–T012.
+Implementation note (2026-12-11): T001/T002/T003/T006 reuse existing build, schema, owner and lifecycle services. Added same-origin compiled web delivery, production artifact preflight, hosted operator connection guards and an unapplied maintenance-first native template. Workspace build/typecheck and targeted lint are recorded in HANDOFF; actual host/bootstrap/proxy/drain qualification remains P14-S14. T010–T012 add closed protected profiles/artifacts, bounded native streams, quiesced encrypted capture, clean-target restore, read-only independent reconciliation and a separately guarded restored-owner recovery context. Full BSON baselines, source/effect/stock invariants and narrowly authorized security deltas are implemented; no native/data operation was executed. Operator drafts are in ops/deployment/RECOVERY.md; native fault/custody/runtime security qualification remains P14-S14.
 
 ## 6. Atomic tasks
 
@@ -392,12 +392,12 @@ This legacy anchor preserves links and history. It is excluded from implementati
 
 **Implement protected backup profiles, artifacts and native streams**
 
-- [ ] P13-S01-T010 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P13-S01-T010 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
+| Task status | DONE |
 | Qualification owner | [P14-S14-T010](../Phase_14_Verification_Testing_and_Reconciliation/P14-S14_P13_Qualification.md#p14-s14-t010) |
 
 #### 1. Objective and scope
@@ -467,12 +467,12 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 **Implement the guarded quiesced encrypted backup command**
 
-- [ ] P13-S01-T011 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P13-S01-T011 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
+| Task status | DONE |
 | Qualification owner | [P14-S14-T011](../Phase_14_Verification_Testing_and_Reconciliation/P14-S14_P13_Qualification.md#p14-s14-t011) |
 
 #### 1. Objective and scope
@@ -542,12 +542,12 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 **Implement the guarded clean-target restore command**
 
-- [ ] P13-S01-T012 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P13-S01-T012 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
+| Task status | DONE |
 | Qualification owner | [P14-S14-T012](../Phase_14_Verification_Testing_and_Reconciliation/P14-S14_P13_Qualification.md#p14-s14-t012) |
 
 #### 1. Objective and scope

@@ -1,8 +1,8 @@
 # P13-S02 - Release preparation fixes and handoff drafts
 
-> Implementation status: NOT STARTED
+> Implementation status: IN PROGRESS
 > Work mode: IMPLEMENTATION; qualification belongs to P14-S14
-> Updated: 2026-12-09 (Asia/Calcutta)
+> Updated: 2026-12-11 (Asia/Calcutta)
 
 ## 1. Sprint objective, outcomes and scope
 
@@ -25,7 +25,7 @@ Read [AGENTS](../../../AGENTS.md), [protocol](../AGENT_PROTOCOL.md), [phase](00_
 | [P13-S02-T005](#p13-s02-t005) | Verify final reports and complete download outcomes | MIGRATED | [P14-S14-T025](../Phase_14_Verification_Testing_and_Reconciliation/P14-S14_P13_Qualification.md#p14-s14-t025) |
 | [P13-S02-T006](#p13-s02-t006) | Verify real captures and required browser, keyboard and AT scope | MIGRATED | [P14-S14-T026](../Phase_14_Verification_Testing_and_Reconciliation/P14-S14_P13_Qualification.md#p14-s14-t026) |
 | [P13-S02-T007](#p13-s02-t007) | Validate operational evidence, recovery freshness and safety | MIGRATED | [P14-S14-T027](../Phase_14_Verification_Testing_and_Reconciliation/P14-S14_P13_Qualification.md#p14-s14-t027) |
-| [P13-S02-T008](#p13-s02-t008) | Resolve known release-preparation implementation defects | NOT STARTED | [P14-S14-T028](../Phase_14_Verification_Testing_and_Reconciliation/P14-S14_P13_Qualification.md#p14-s14-t028) |
+| [P13-S02-T008](#p13-s02-t008) | Resolve known release-preparation implementation defects | IN PROGRESS | [P14-S14-T028](../Phase_14_Verification_Testing_and_Reconciliation/P14-S14_P13_Qualification.md#p14-s14-t028) |
 | [P13-S02-T009](#p13-s02-t009) | Reconcile every requirement, phase and release-gate assertion | MIGRATED | [P14-S14-T029](../Phase_14_Verification_Testing_and_Reconciliation/P14-S14_P13_Qualification.md#p14-s14-t029) |
 | [P13-S02-T010](#p13-s02-t010) | Draft protected operator, custody and recovery instructions | NOT STARTED | [P14-S14-T030](../Phase_14_Verification_Testing_and_Reconciliation/P14-S14_P13_Qualification.md#p14-s14-t030) |
 | [P13-S02-T011](#p13-s02-t011) | Draft developer setup, handoff and portfolio walkthrough | NOT STARTED | [P14-S14-T031](../Phase_14_Verification_Testing_and_Reconciliation/P14-S14_P13_Qualification.md#p14-s14-t031) |
@@ -119,7 +119,7 @@ This legacy anchor preserves links and history. It is excluded from implementati
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
+| Task status | IN PROGRESS |
 | Qualification owner | [P14-S14-T028](../Phase_14_Verification_Testing_and_Reconciliation/P14-S14_P13_Qualification.md#p14-s14-t028) |
 
 #### 1. Objective and scope

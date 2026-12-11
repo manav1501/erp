@@ -24,11 +24,11 @@ The 2026-12-09 user-approved split is recorded in DEC-023. The P14 migration ind
 <!-- BEGIN:TOTALS -->
 | Inventory | Total | NOT STARTED | IN PROGRESS | BLOCKED | DONE |
 | --- | --- | --- | --- | --- | --- |
-| Implementation tasks (P00–P13) | 228 | 6 | 0 | 0 | 222 |
+| Implementation tasks (P00–P13) | 228 | 2 | 1 | 0 | 225 |
 | Qualification tasks (P14) | 448 | 421 | 6 | 0 | 21 |
 | Implementation phases (P00–P13) | 14 | 0 | 1 | 0 | 13 |
 | Qualification phase (P14) | 1 | 0 | 1 | 0 | 0 |
-| Sprints | 45 | 13 | 4 | 0 | 28 |
+| Sprints | 45 | 12 | 4 | 0 | 29 |
 
 | Qualification checks | Total | PASS | NOT RUN | FAIL |
 | --- | --- | --- | --- | --- |
@@ -76,7 +76,7 @@ P00 completion now derives from its already-DONE documentation/contract tasks. I
 | [P10](Phase_10_Dashboard_Inventory_and_Reports/00_Phase_Plan.md) | 15 | 15 / 0 / 0 / 0 | Implementation and buildability | DONE |
 | [P11](Phase_11_Plans_Public_Demo_and_Landing_Page/00_Phase_Plan.md) | 24 | 24 / 0 / 0 / 0 | Implementation and buildability | DONE |
 | [P12](Phase_12_End_to_End_Verification_and_Hardening/00_Phase_Plan.md) | 2 | 2 / 0 / 0 / 0 | Implementation and buildability | DONE |
-| [P13](Phase_13_Deployment_and_Portfolio_Release/00_Phase_Plan.md) | 10 | 4 / 0 / 6 / 0 | Implementation and buildability | IN PROGRESS |
+| [P13](Phase_13_Deployment_and_Portfolio_Release/00_Phase_Plan.md) | 10 | 7 / 1 / 2 / 0 | Implementation and buildability | IN PROGRESS |
 | [P14](Phase_14_Verification_Testing_and_Reconciliation/00_Phase_Plan.md) | 448 | 21 / 6 / 421 / 0 | Qualification and evidence | IN PROGRESS |
 <!-- END:PHASES -->
 
@@ -113,8 +113,8 @@ P00 completion now derives from its already-DONE documentation/contract tasks. I
 | [P11-S03](Phase_11_Plans_Public_Demo_and_Landing_Page/P11-S03_Landing_Page_Pricing_FAQ_and_Application_Screenshots.md) | 5 | 5 / 0 / 0 / 0 | Implementation | DONE |
 | [P12-S01](Phase_12_End_to_End_Verification_and_Hardening/P12-S01_Workflow_Concurrency_Security_and_Traceability_Verification.md) | 1 | 1 / 0 / 0 / 0 | Implementation | DONE |
 | [P12-S02](Phase_12_End_to_End_Verification_and_Hardening/P12-S02_Responsive_Accessibility_Performance_and_Release_Readiness.md) | 1 | 1 / 0 / 0 / 0 | Implementation | DONE |
-| [P13-S01](Phase_13_Deployment_and_Portfolio_Release/P13-S01_Production_Configuration_Deployment_Backup_and_Restore.md) | 7 | 4 / 0 / 3 / 0 | Implementation | IN PROGRESS |
-| [P13-S02](Phase_13_Deployment_and_Portfolio_Release/P13-S02_Release_Smoke_Checks_Demo_Walkthrough_and_Handoff.md) | 3 | 0 / 0 / 3 / 0 | Implementation | NOT STARTED |
+| [P13-S01](Phase_13_Deployment_and_Portfolio_Release/P13-S01_Production_Configuration_Deployment_Backup_and_Restore.md) | 7 | 7 / 0 / 0 / 0 | Implementation | DONE |
+| [P13-S02](Phase_13_Deployment_and_Portfolio_Release/P13-S02_Release_Smoke_Checks_Demo_Walkthrough_and_Handoff.md) | 3 | 0 / 1 / 2 / 0 | Implementation | IN PROGRESS |
 | [P14-S01](Phase_14_Verification_Testing_and_Reconciliation/P14-S01_P00_Qualification.md) | 17 | 14 / 0 / 3 / 0 | Qualification | IN PROGRESS |
 | [P14-S02](Phase_14_Verification_Testing_and_Reconciliation/P14-S02_P01_Qualification.md) | 21 | 5 / 5 / 11 / 0 | Qualification | IN PROGRESS |
 | [P14-S03](Phase_14_Verification_Testing_and_Reconciliation/P14-S03_P02_Qualification.md) | 30 | 2 / 1 / 27 / 0 | Qualification | IN PROGRESS |
@@ -209,6 +209,6 @@ Generated from canonical records. Source phases show implementation; P14 shows q
 | P10 | [P10_Checklist.md](Checklists/P10_Checklist.md) | 15 / 15 | Implementation |
 | P11 | [P11_Checklist.md](Checklists/P11_Checklist.md) | 24 / 24 | Implementation |
 | P12 | [P12_Checklist.md](Checklists/P12_Checklist.md) | 2 / 2 | Implementation |
-| P13 | [P13_Checklist.md](Checklists/P13_Checklist.md) | 4 / 10 | Implementation |
+| P13 | [P13_Checklist.md](Checklists/P13_Checklist.md) | 7 / 10 | Implementation |
 | P14 | [P14_Checklist.md](Checklists/P14_Checklist.md) | 21 / 448 | Qualification |
 <!-- END:CHECKLIST -->
