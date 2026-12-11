@@ -1,7 +1,6 @@
 import { ActionSchema, KeySchema, RevSchema } from '@stockroom/contracts';
 import { z } from 'zod';
-// D32 section 12 literals. Input references are not substitutes for full canonical command inputs.
-// Full descriptor compilation and normal-service adapters remain the owning seed implementation task.
+// D32 section 12 literals. manifest.ts compiles the complete original normalized inputs.
 const rowSchema = z.strictObject({
   alias: z.string().regex(/^OP[0-9]{2}$/),
   action: ActionSchema,

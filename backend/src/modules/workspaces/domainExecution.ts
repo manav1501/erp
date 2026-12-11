@@ -23,7 +23,7 @@ export function trustedDomainMutation(authority: PostingAuthority): TrustedDomai
 }
 export type DomainRequest = Request | TrustedDomainMutation;
 export type DomainDependencies = Pick<AccessDependencies, 'db' | 'client' | 'now'>;
-export type DomainAttempt = Omit<WorkspaceAttempt, 'owner'>;
+export type DomainAttempt = Omit<WorkspaceAttempt, 'owner' | 'expiresAt'>;
 function privateDependencies(deps: DomainDependencies): deps is AccessDependencies {
   return 'binding' in deps && 'store' in deps && 'config' in deps && 'dummyHash' in deps;
 }
@@ -56,7 +56,6 @@ export async function domainMutation<T>(
       actor: c.actor,
       session,
       remaining,
-      expiresAt: new Date(8640000000000000).toISOString(),
     });
   });
   if (result.status === 'committed') return result.value;

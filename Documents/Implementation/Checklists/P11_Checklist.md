@@ -51,47 +51,47 @@ Completion scope: **implementation and buildability; qualification is separate i
 
 ### P11-S02-T001
 
-- [ ] [Compile the exact server-only sample manifest and identities](../Phase_11_Plans_Public_Demo_and_Landing_Page/P11-S02_Seeded_Pro_Demo_Read_Only_Access_and_Data_Redaction.md#p11-s02-t001) — IN PROGRESS
+- [x] [Compile the exact server-only sample manifest and identities](../Phase_11_Plans_Public_Demo_and_Landing_Page/P11-S02_Seeded_Pro_Demo_Read_Only_Access_and_Data_Redaction.md#p11-s02-t001) — DONE
   - Qualification: [P14-S12-T016](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t016) (does not block implementation DONE)
 
 ### P11-S02-T002
 
-- [ ] [Build the guarded operator target and mode entry](../Phase_11_Plans_Public_Demo_and_Landing_Page/P11-S02_Seeded_Pro_Demo_Read_Only_Access_and_Data_Redaction.md#p11-s02-t002) — NOT STARTED
+- [x] [Build the guarded operator target and mode entry](../Phase_11_Plans_Public_Demo_and_Landing_Page/P11-S02_Seeded_Pro_Demo_Read_Only_Access_and_Data_Redaction.md#p11-s02-t002) — DONE
   - Qualification: [P14-S12-T017](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t017) (does not block implementation DONE)
 
 ### P11-S02-T003
 
-- [ ] [Analyze complete known state and preserve resumable intent](../Phase_11_Plans_Public_Demo_and_Landing_Page/P11-S02_Seeded_Pro_Demo_Read_Only_Access_and_Data_Redaction.md#p11-s02-t003) — NOT STARTED
+- [x] [Analyze complete known state and preserve resumable intent](../Phase_11_Plans_Public_Demo_and_Landing_Page/P11-S02_Seeded_Pro_Demo_Read_Only_Access_and_Data_Redaction.md#p11-s02-t003) — DONE
   - Qualification: [P14-S12-T018](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t018) (does not block implementation DONE)
 
 ### P11-S02-T004
 
-- [ ] [Integrate normal sample masters and the single opening action](../Phase_11_Plans_Public_Demo_and_Landing_Page/P11-S02_Seeded_Pro_Demo_Read_Only_Access_and_Data_Redaction.md#p11-s02-t004) — NOT STARTED
+- [x] [Integrate normal sample masters and the single opening action](../Phase_11_Plans_Public_Demo_and_Landing_Page/P11-S02_Seeded_Pro_Demo_Read_Only_Access_and_Data_Redaction.md#p11-s02-t004) — DONE
   - Qualification: [P14-S12-T019](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t019) (does not block implementation DONE)
 
 ### P11-S02-T005
 
-- [ ] [Integrate exact purchasing and partial-receipt adapters](../Phase_11_Plans_Public_Demo_and_Landing_Page/P11-S02_Seeded_Pro_Demo_Read_Only_Access_and_Data_Redaction.md#p11-s02-t005) — NOT STARTED
+- [x] [Integrate exact purchasing and partial-receipt adapters](../Phase_11_Plans_Public_Demo_and_Landing_Page/P11-S02_Seeded_Pro_Demo_Read_Only_Access_and_Data_Redaction.md#p11-s02-t005) — DONE
   - Qualification: [P14-S12-T020](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t020) (does not block implementation DONE)
 
 ### P11-S02-T006
 
-- [ ] [Integrate exact sales, reservation and fulfillment adapters](../Phase_11_Plans_Public_Demo_and_Landing_Page/P11-S02_Seeded_Pro_Demo_Read_Only_Access_and_Data_Redaction.md#p11-s02-t006) — NOT STARTED
+- [x] [Integrate exact sales, reservation and fulfillment adapters](../Phase_11_Plans_Public_Demo_and_Landing_Page/P11-S02_Seeded_Pro_Demo_Read_Only_Access_and_Data_Redaction.md#p11-s02-t006) — DONE
   - Qualification: [P14-S12-T021](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t021) (does not block implementation DONE)
 
 ### P11-S02-T007
 
-- [ ] [Integrate exact transfer and unavailable-transit adapters](../Phase_11_Plans_Public_Demo_and_Landing_Page/P11-S02_Seeded_Pro_Demo_Read_Only_Access_and_Data_Redaction.md#p11-s02-t007) — NOT STARTED
+- [x] [Integrate exact transfer and unavailable-transit adapters](../Phase_11_Plans_Public_Demo_and_Landing_Page/P11-S02_Seeded_Pro_Demo_Read_Only_Access_and_Data_Redaction.md#p11-s02-t007) — DONE
   - Qualification: [P14-S12-T022](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t022) (does not block implementation DONE)
 
 ### P11-S02-T008
 
-- [ ] [Integrate count, durable-zero and historical-price adapters](../Phase_11_Plans_Public_Demo_and_Landing_Page/P11-S02_Seeded_Pro_Demo_Read_Only_Access_and_Data_Redaction.md#p11-s02-t008) — NOT STARTED
+- [x] [Integrate count, durable-zero and historical-price adapters](../Phase_11_Plans_Public_Demo_and_Landing_Page/P11-S02_Seeded_Pro_Demo_Read_Only_Access_and_Data_Redaction.md#p11-s02-t008) — DONE
   - Qualification: [P14-S12-T023](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t023) (does not block implementation DONE)
 
 ### P11-S02-T009
 
-- [ ] [Deliver ordered apply and independent full read-only verification](../Phase_11_Plans_Public_Demo_and_Landing_Page/P11-S02_Seeded_Pro_Demo_Read_Only_Access_and_Data_Redaction.md#p11-s02-t009) — NOT STARTED
+- [x] [Deliver ordered apply and independent full read-only verification](../Phase_11_Plans_Public_Demo_and_Landing_Page/P11-S02_Seeded_Pro_Demo_Read_Only_Access_and_Data_Redaction.md#p11-s02-t009) — DONE
   - Qualification: [P14-S12-T024](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t024) (does not block implementation DONE)
 
 ### P11-S02-T011

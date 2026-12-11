@@ -3,7 +3,11 @@ import { ObjectId } from 'mongodb';
 import * as C from '@stockroom/contracts';
 import { demoIdentity, demoCreation, type SeedIdentityKind } from './seedIdentity.js';
 import { DEMO_OPERATIONS } from './operationRegistry.js';
-import { freezePosting, type FrozenPosting } from '../../modules/inventory/postingIntent.js';
+import {
+  freezePosting,
+  freezeValue,
+  type FrozenPosting,
+} from '../../modules/inventory/postingIntent.js';
 import type { DomainIdentities } from '../../modules/workspaces/domainIdentities.js';
 
 export const SAMPLE_CURRENCY = { code: 'INR', minorUnit: 2 } as const;
@@ -777,30 +781,103 @@ export function compileDemoManifest(root: string) {
   // Later declared transitions preserve these snapshots; a changed dependency blocks resume.
   for (const step of steps) {
     if (step.command === 'supplier' || step.command === 'customer') {
-      const input = C.CustomerCreateSchema.partial({ defaultShippingAddressRef: true }).parse(step.input);
-      const addresses = input.addresses.map(a => {
+      const input = C.CustomerCreateSchema.partial({ defaultShippingAddressRef: true }).parse(
+        step.input,
+      );
+      const addresses = input.addresses.map((a) => {
         const { clientKey: _clientKey, addressId: _addressId, ...fields } = a;
         return { ...fields, addressId: id('embedded.address', `${step.entityKey}.main`) };
       });
-      step.proof = { ...step.proof, addresses, primaryAddressId: addresses[0]?.addressId ?? null,
-        ...(step.command === 'customer' ? { defaultShippingAddressId: input.defaultShippingAddressRef ? addresses[0]!.addressId : null } : {}) };
+      step.proof = {
+        ...step.proof,
+        addresses,
+        primaryAddressId: addresses[0]?.addressId ?? null,
+        ...(step.command === 'customer'
+          ? {
+              defaultShippingAddressId: input.defaultShippingAddressRef
+                ? addresses[0]!.addressId
+                : null,
+            }
+          : {}),
+      };
     }
     if (step.command === 'po' || step.command === 'so' || step.command === 'transfer') {
-      const input = step.command === 'po' ? C.POCreateSchema.parse(step.input) : step.command === 'so' ? C.SOCreateSchema.parse(step.input) : C.TransferCreateSchema.parse(step.input);
+      const input =
+        step.command === 'po'
+          ? C.POCreateSchema.parse(step.input)
+          : step.command === 'so'
+            ? C.SOCreateSchema.parse(step.input)
+            : C.TransferCreateSchema.parse(step.input);
       const lines = input.lines.map((line, i) => {
-        const p = PRODUCTS.findIndex((_p, j) => product(j + 1).productId === line.product.productId);
+        const p = PRODUCTS.findIndex(
+          (_p, j) => product(j + 1).productId === line.product.productId,
+        );
         const [sku, name, _category, unit] = PRODUCTS[p]!;
-        const common = { lineId: id('embedded.line', `${step.entityKey}.l${nn(i + 1)}`), product: { productId: id('products', `product.p${nn(p + 1)}`), productRevision: line.product.expectedRevision, sku, name, unit } };
-        if ('ordered' in line) return { ...common, ordered: line.ordered, unitCostMinor: line.unitCostMinor, lineAmountMinor: String(BigInt(line.ordered) * BigInt(line.unitCostMinor)) };
-        if ('unitPriceMinor' in line) return { ...common, quantity: line.quantity, unitPriceMinor: line.unitPriceMinor, lineAmountMinor: String(BigInt(line.quantity) * BigInt(line.unitPriceMinor)) };
-        return { ...common, quantity: line.quantity, sourceAllocations: line.sourceAllocations.map((a, j) => ({ allocationId: id('embedded.allocation', `${step.entityKey}.l${nn(i + 1)}.a${nn(j + 1)}`), bin: { binId: new ObjectId(a.bin.binId) }, quantity: a.quantity })) };
+        const common = {
+          lineId: id('embedded.line', `${step.entityKey}.l${nn(i + 1)}`),
+          product: {
+            productId: id('products', `product.p${nn(p + 1)}`),
+            productRevision: line.product.expectedRevision,
+            sku,
+            name,
+            unit,
+          },
+        };
+        if ('ordered' in line)
+          return {
+            ...common,
+            ordered: line.ordered,
+            unitCostMinor: line.unitCostMinor,
+            lineAmountMinor: String(BigInt(line.ordered) * BigInt(line.unitCostMinor)),
+          };
+        if ('unitPriceMinor' in line)
+          return {
+            ...common,
+            quantity: line.quantity,
+            unitPriceMinor: line.unitPriceMinor,
+            lineAmountMinor: String(BigInt(line.quantity) * BigInt(line.unitPriceMinor)),
+          };
+        return {
+          ...common,
+          quantity: line.quantity,
+          sourceAllocations: line.sourceAllocations.map((a, j) => ({
+            allocationId: id(
+              'embedded.allocation',
+              `${step.entityKey}.l${nn(i + 1)}.a${nn(j + 1)}`,
+            ),
+            bin: { binId: new ObjectId(a.bin.binId) },
+            quantity: a.quantity,
+          })),
+        };
       });
-      step.proof = { ...step.proof, lines, ...('currency' in input ? { currency: SAMPLE_CURRENCY } : {}) };
+      step.proof = {
+        ...step.proof,
+        lines,
+        ...('currency' in input ? { currency: SAMPLE_CURRENCY } : {}),
+      };
     }
     if (step.command === 'count') {
-      const initial: Record<string, readonly [number, number, number]> = { 'count.ct01': [10,0,4], 'count.ct02': [2,0,2], 'count.ct03': [7,0,2], 'count.ct04': [6,0,2], 'count.ct05': [20,6,3], 'count.ct06': [40,0,2], 'count.ct07': [1,0,2], 'count.ct08': [0,0,1] };
+      const initial: Record<string, readonly [number, number, number]> = {
+        'count.ct01': [10, 0, 4],
+        'count.ct02': [2, 0, 2],
+        'count.ct03': [7, 0, 2],
+        'count.ct04': [6, 0, 2],
+        'count.ct05': [20, 6, 3],
+        'count.ct06': [40, 0, 2],
+        'count.ct07': [1, 0, 2],
+        'count.ct08': [0, 0, 1],
+      };
       const [onHand, reserved, revision] = initial[step.entityKey]!;
-      step.proof = { ...step.proof, snapshotGeneration: 1, lines: [{ lineId: id('embedded.line', `${step.entityKey}.l01`), initialSnapshot: { onHand, reserved, revision } }] };
+      step.proof = {
+        ...step.proof,
+        snapshotGeneration: 1,
+        lines: [
+          {
+            lineId: id('embedded.line', `${step.entityKey}.l01`),
+            initialSnapshot: { onHand, reserved, revision },
+          },
+        ],
+      };
     }
   }
   const operations = steps.filter((s) => s.frozen).map((s) => s.frozen!);
@@ -809,5 +886,15 @@ export function compileDemoManifest(root: string) {
     operations.some((f, i) => f.operationKey !== DEMO_OPERATIONS[i]!.operationKey)
   )
     throw new Error('Invalid seed command order');
-  return { root: new ObjectId(root), steps, records, operations };
+  for (const step of steps) {
+    freezeValue(step.input);
+    Object.freeze(step.identities);
+    Object.freeze(step);
+  }
+  return {
+    root: new ObjectId(root),
+    steps: Object.freeze(steps),
+    records: records as ReadonlyMap<string, { kind: SeedIdentityKind; key: string; id: ObjectId }>,
+    operations: Object.freeze(operations),
+  };
 }
