@@ -4,7 +4,7 @@
 
 Completion scope: **implementation and buildability; qualification is separate in P14**.
 
-- [ ] P13 IN PROGRESS
+- [x] P13 DONE
 
 ## P13-S01
 
@@ -47,7 +47,7 @@ Completion scope: **implementation and buildability; qualification is separate i
 
 ## P13-S02
 
-- [ ] P13-S02 IN PROGRESS
+- [x] P13-S02 DONE
 
 ### P13-S02-T008
 
@@ -56,11 +56,11 @@ Completion scope: **implementation and buildability; qualification is separate i
 
 ### P13-S02-T010
 
-- [ ] [Draft protected operator, custody and recovery instructions](../Phase_13_Deployment_and_Portfolio_Release/P13-S02_Release_Smoke_Checks_Demo_Walkthrough_and_Handoff.md#p13-s02-t010) — IN PROGRESS
+- [x] [Draft protected operator, custody and recovery instructions](../Phase_13_Deployment_and_Portfolio_Release/P13-S02_Release_Smoke_Checks_Demo_Walkthrough_and_Handoff.md#p13-s02-t010) — DONE
   - Qualification: [P14-S14-T030](../Phase_14_Verification_Testing_and_Reconciliation/P14-S14_P13_Qualification.md#p14-s14-t030) (does not block implementation DONE)
 
 ### P13-S02-T011
 
-- [ ] [Draft developer setup, handoff and portfolio walkthrough](../Phase_13_Deployment_and_Portfolio_Release/P13-S02_Release_Smoke_Checks_Demo_Walkthrough_and_Handoff.md#p13-s02-t011) — NOT STARTED
+- [x] [Draft developer setup, handoff and portfolio walkthrough](../Phase_13_Deployment_and_Portfolio_Release/P13-S02_Release_Smoke_Checks_Demo_Walkthrough_and_Handoff.md#p13-s02-t011) — DONE
   - Qualification: [P14-S14-T031](../Phase_14_Verification_Testing_and_Reconciliation/P14-S14_P13_Qualification.md#p14-s14-t031) (does not block implementation DONE)
 
