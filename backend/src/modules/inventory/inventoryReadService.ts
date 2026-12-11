@@ -10,6 +10,11 @@ import {
   type MovementAppliedQuery,
   type MovementQuery,
   type MovementSummary,
+  type Observation,
+  LowRowSchema,
+  type LowRow,
+  type LowAppliedQuery,
+  type LowSummary,
 } from '@stockroom/contracts';
 import { Long, ObjectId, type ClientSession, type Document } from 'mongodb';
 import { ApiProblem } from '../../http/apiResponse.js';
@@ -77,18 +82,21 @@ const binLabel = (row: BinRecord) => ({
   code: row.code,
   name: row.name,
 });
-type ReadScope = {
+export type ReadScope = {
+  mode: 'private' | 'demo';
   deps: AccessDependencies;
   workspaceId: ObjectId;
   session: ClientSession;
   remaining: () => number;
+  timezone: string;
+  observedAt: string;
 };
 const options = (scope: ReadScope) => {
   const remaining = scope.remaining();
   return { session: scope.session, maxTimeMS: remaining, timeoutMS: remaining };
 };
 
-async function validateParents(
+export async function validateParents(
   scope: ReadScope,
   query: { productId: string | null; warehouseId: string | null; binId: string | null },
 ): Promise<void> {
@@ -146,7 +154,7 @@ const activeTuple = {
     { $eq: ['$bin.status', 'active'] },
   ],
 };
-type InventoryProjection = BalanceRecord & {
+export type InventoryProjection = BalanceRecord & {
   kind: InventoryRow['kind'];
   displayKey: string;
   product: ProductRecord;
@@ -154,7 +162,7 @@ type InventoryProjection = BalanceRecord & {
   bin: BinRecord | null;
 };
 
-function inventoryPipeline(scope: ReadScope, query: InventoryAppliedQuery): Document[] {
+export function inventoryPipeline(scope: ReadScope, query: InventoryAppliedQuery): Document[] {
   const workspaceId = scope.workspaceId;
   // Start from scoped products so existing rows and read-only zeros share one transaction-safe pipeline.
   const pipeline: Document[] = [
@@ -281,9 +289,7 @@ function inventoryPipeline(scope: ReadScope, query: InventoryAppliedQuery): Docu
   if (query.q)
     pipeline.push({
       $match: {
-        $or: ['product.sku', 'product.name', 'warehouse.code', 'warehouse.name', 'bin.code'].map(
-          (field) => ({ [field]: regex(query.q!) }),
-        ),
+        $or: ['product.sku', 'product.name'].map((field) => ({ [field]: regex(query.q!) })),
       },
     });
   if (query.lowStock !== null)
@@ -332,7 +338,10 @@ function inventoryPipeline(scope: ReadScope, query: InventoryAppliedQuery): Docu
   return pipeline;
 }
 
-async function assertReadIntegrity(scope: ReadScope, query: InventoryAppliedQuery): Promise<void> {
+export async function assertReadIntegrity(
+  scope: ReadScope,
+  query: InventoryAppliedQuery,
+): Promise<void> {
   const pipeline: Document[] = [
     {
       $match: {
@@ -376,9 +385,9 @@ async function assertReadIntegrity(scope: ReadScope, query: InventoryAppliedQuer
     );
 }
 
-async function warehouseContext(
+export async function warehouseContext(
   scope: ReadScope,
-  rows: InventoryRow[],
+  rows: Pick<InventoryRow, 'product' | 'warehouse'>[],
 ): Promise<InventorySummary['warehouseContext']> {
   const pairs = [
     ...new Map(
@@ -447,109 +456,112 @@ export function listInventoryPage(
   deps: AccessDependencies,
   current: Parameters<typeof workspaceSnapshot>[1],
   query: InventoryAppliedQuery,
-): Promise<{ rows: InventoryRow[]; totalRows: number; summary: InventorySummary }> {
+): Promise<{
+  rows: InventoryRow[];
+  totalRows: number;
+  summary: InventorySummary;
+  observation: Observation;
+}> {
   return workspaceSnapshot(deps, current, async (fresh, session, remaining) => {
-    const scope = { deps, workspaceId: fresh.workspace._id, session, remaining };
-    await validateParents(scope, query);
-    await assertReadIntegrity(scope, query);
-    const pipeline = inventoryPipeline(scope, query);
-    const collection = deps.db.collection('products', { promoteLongs: false });
-    const sortFields = {
-      sku: 'product.sku',
-      name: 'product.nameKey',
-      warehouse: 'warehouse.code',
-      bin: 'bin.code',
-      'on-hand': 'onHand',
-      reserved: 'reserved',
-      available: 'available',
-    } as const;
-    const direction = query.order === 'asc' ? 1 : -1;
-    const pages = await collection
-      .aggregate<{ count: { value: number }[]; page: InventoryProjection[] }>(
-        [
-          ...pipeline,
-          {
-            $facet: {
-              count: [{ $count: 'value' }],
-              page: [
-                { $sort: { [sortFields[query.sort]]: direction, displayKey: direction } },
-                { $skip: (query.page - 1) * query.pageSize },
-                { $limit: query.pageSize },
-              ],
-            },
-          },
-        ],
-        options(scope),
-      )
-      .toArray();
-    const totalRows = pages[0]?.count[0]?.value ?? 0;
-    const rows = (pages[0]?.page ?? []).map((row) =>
-      InventoryRowSchema.parse({
-        kind: row.kind,
-        displayKey: row.displayKey,
-        product: productLabel(row.product),
-        warehouse: warehouseLabel(row.warehouse),
-        bin: row.bin ? binLabel(row.bin) : null,
-        balanceId: row.kind === 'balance' ? row._id.toHexString() : null,
-        balanceRevision: row.kind === 'balance' ? row.revision.toString() : null,
-        onHand: qtyNumber(row.onHand),
-        reserved: qtyNumber(row.reserved),
-        available: qtyNumber(row.onHand) - qtyNumber(row.reserved),
-      }),
-    );
-    const productIds = [...new Set(rows.map((row) => row.product.productId))].map(oid);
-    const grouped = productIds.length
-      ? await collection
-          .aggregate<{
-            _id: { productId: ObjectId; unit: string };
-            onHand: unknown;
-            reserved: unknown;
-            available: unknown;
-          }>(
-            [
-              ...pipeline,
-              { $match: { 'product._id': { $in: productIds } } },
-              {
-                $group: {
-                  _id: { productId: '$product._id', unit: '$product.unit' },
-                  onHand: { $sum: { $toDecimal: '$onHand' } },
-                  reserved: { $sum: { $toDecimal: '$reserved' } },
-                  available: { $sum: { $toDecimal: '$available' } },
-                },
-              },
-              { $sort: { '_id.productId': 1, '_id.unit': 1 } },
-            ],
-            options(scope),
-          )
-          .toArray()
-      : [];
-    const distinct = await collection
-      .aggregate<{ value: number }>(
-        [...pipeline, { $group: { _id: '$product._id' } }, { $count: 'value' }],
-        options(scope),
-      )
-      .toArray();
-    return {
-      rows,
-      totalRows,
-      summary: {
-        matchingRows: totalRows,
-        distinctProducts: distinct[0]?.value ?? 0,
-        totalsScope: 'visibleGroupsFullMatch',
-        groups: grouped.map((group) => ({
-          key: {
-            productId: group._id.productId.toHexString(),
-            unit: group._id.unit,
-            warehouseId: null,
-          },
-          onHand: aggregateNumber(group.onHand),
-          reserved: aggregateNumber(group.reserved),
-          available: aggregateNumber(group.available),
-        })),
-        warehouseContext: await warehouseContext(scope, rows),
-      },
+    const scope = {
+      mode: 'private' as const,
+      deps,
+      workspaceId: fresh.workspace._id,
+      session,
+      remaining,
+      timezone: fresh.workspace.timezone,
+      observedAt: new Date(deps.now()).toISOString(),
     };
+    return readInventoryPage(scope, query);
   });
+}
+export async function readInventoryPage(
+  scope: ReadScope,
+  query: InventoryAppliedQuery,
+): Promise<{
+  rows: InventoryRow[];
+  totalRows: number;
+  summary: InventorySummary;
+  observation: Observation;
+}> {
+  await validateParents(scope, query);
+  await assertReadIntegrity(scope, query);
+  const pipeline = inventoryPipeline(scope, query);
+  const collection = scope.deps.db.collection('products', { promoteLongs: false });
+  const ordering = inventoryOrdering(query);
+  const pages = await collection
+    .aggregate<{ count: { value: number }[]; page: InventoryProjection[] }>(
+      [
+        ...pipeline,
+        {
+          $facet: {
+            count: [{ $count: 'value' }],
+            page: [
+              { $sort: ordering },
+              { $skip: (query.page - 1) * query.pageSize },
+              { $limit: query.pageSize },
+            ],
+          },
+        },
+      ],
+      options(scope),
+    )
+    .toArray();
+  const totalRows = pages[0]?.count[0]?.value ?? 0;
+  const rows = (pages[0]?.page ?? []).map(projectInventoryRow);
+  const productIds = [...new Set(rows.map((row) => row.product.productId))].map(oid);
+  const grouped = productIds.length
+    ? await collection
+        .aggregate<{
+          _id: { productId: ObjectId; unit: string };
+          onHand: unknown;
+          reserved: unknown;
+          available: unknown;
+        }>(
+          [
+            ...pipeline,
+            { $match: { 'product._id': { $in: productIds } } },
+            {
+              $group: {
+                _id: { productId: '$product._id', unit: '$product.unit' },
+                onHand: { $sum: { $toDecimal: '$onHand' } },
+                reserved: { $sum: { $toDecimal: '$reserved' } },
+                available: { $sum: { $toDecimal: '$available' } },
+              },
+            },
+            { $sort: { '_id.productId': 1, '_id.unit': 1 } },
+          ],
+          options(scope),
+        )
+        .toArray()
+    : [];
+  const distinct = await collection
+    .aggregate<{ value: number }>(
+      [...pipeline, { $group: { _id: '$product._id' } }, { $count: 'value' }],
+      options(scope),
+    )
+    .toArray();
+  return {
+    rows,
+    totalRows,
+    observation: readObservation(scope),
+    summary: {
+      matchingRows: totalRows,
+      distinctProducts: distinct[0]?.value ?? 0,
+      totalsScope: 'visibleGroupsFullMatch',
+      groups: grouped.map((group) => ({
+        key: {
+          productId: group._id.productId.toHexString(),
+          unit: group._id.unit,
+          warehouseId: null,
+        },
+        onHand: aggregateNumber(group.onHand),
+        reserved: aggregateNumber(group.reserved),
+        available: aggregateNumber(group.available),
+      })),
+      warehouseContext: await warehouseContext(scope, rows),
+    },
+  };
 }
 
 export function projectMovement(row: MovementRecord): Movement {
@@ -562,6 +574,8 @@ export function projectMovement(row: MovementRecord): Movement {
       reference: row.source.reference,
     },
     sourceLineId: row.sourceLineId.toHexString(),
+    contributionId: row.contributionId.toHexString(),
+    leg: row.leg,
     type: row.type,
     product: {
       productId: row.product.productId.toHexString(),
@@ -599,114 +613,150 @@ export function listMovementsPage(
   deps: AccessDependencies,
   current: Parameters<typeof workspaceSnapshot>[1],
   query: MovementAppliedQuery,
-): Promise<{ rows: Movement[]; totalRows: number; summary: MovementSummary }> {
+): Promise<{
+  rows: Movement[];
+  totalRows: number;
+  summary: MovementSummary;
+  observation: Observation;
+}> {
   return workspaceSnapshot(deps, current, async (fresh, session, remaining) => {
-    const scope = { deps, workspaceId: fresh.workspace._id, session, remaining };
-    await validateParents(scope, query);
-    const filter: Document = {
-      workspaceId: scope.workspaceId,
-      ...(query.productId ? { 'product.productId': oid(query.productId) } : {}),
-      ...(query.warehouseId ? { 'warehouse.warehouseId': oid(query.warehouseId) } : {}),
-      ...(query.binId ? { 'bin.binId': oid(query.binId) } : {}),
-      ...(query.movementType ? { type: query.movementType } : {}),
-      ...(query.from || query.to
-        ? { postedAt: eventDateRange(query.from, query.to, fresh.workspace.timezone) }
-        : {}),
-      ...(query.q
-        ? {
-            $or: [
-              'product.sku',
-              'product.name',
-              'warehouse.code',
-              'bin.code',
-              'source.reference',
-            ].map((field) => ({ [field]: regex(query.q!) })),
-          }
-        : {}),
+    const scope = {
+      mode: 'private' as const,
+      deps,
+      workspaceId: fresh.workspace._id,
+      session,
+      remaining,
+      timezone: fresh.workspace.timezone,
+      observedAt: new Date(deps.now()).toISOString(),
     };
-    if (query.warehouseScope === 'active') {
-      const warehouses = await deps.db
-        .collection<{ _id: ObjectId }>('warehouses')
-        .find(
-          { workspaceId: scope.workspaceId, status: 'active' },
-          { session, timeoutMS: remaining(), projection: { _id: 1 } },
-        )
-        .toArray();
-      filter['warehouse.warehouseId'] = { $in: warehouses.map((row) => row._id) };
-    }
-    const collection = movementRecords(deps.db);
-    const direction = query.order === 'asc' ? 1 : -1;
-    const totalRows = await collection.countDocuments(filter, { session, timeoutMS: remaining() });
-    const page = await collection
-      .find(filter, { session, timeoutMS: remaining() })
-      .sort({ postedAt: direction, _id: direction })
-      .skip((query.page - 1) * query.pageSize)
-      .limit(query.pageSize)
-      .toArray();
-    const rows = page.map(projectMovement);
-    const keys = [
-      ...new Map(
-        rows.map((row) => [
-          `${row.product.productId}:${row.product.unit}:${row.warehouse.warehouseId}`,
-          {
-            productId: row.product.productId,
-            unit: row.product.unit,
-            warehouseId: row.warehouse.warehouseId,
-          },
-        ]),
-      ).values(),
-    ];
-    const totals = keys.length
-      ? await collection
-          .aggregate<{
-            _id: { productId: ObjectId; unit: string; warehouseId: ObjectId };
-            delta: unknown;
-          }>(
-            [
-              { $match: filter },
-              {
-                $match: {
-                  $or: keys.map((key) => ({
-                    'product.productId': oid(key.productId),
-                    'product.unit': key.unit,
-                    'warehouse.warehouseId': oid(key.warehouseId),
-                  })),
-                },
-              },
-              {
-                $group: {
-                  _id: {
-                    productId: '$product.productId',
-                    unit: '$product.unit',
-                    warehouseId: '$warehouse.warehouseId',
-                  },
-                  delta: { $sum: { $toDecimal: '$quantityDelta' } },
-                },
-              },
-              { $sort: { '_id.productId': 1, '_id.unit': 1, '_id.warehouseId': 1 } },
-            ],
-            options(scope),
-          )
-          .toArray()
-      : [];
-    return {
-      rows,
-      totalRows,
-      summary: {
-        matchingMovements: totalRows,
-        totalsScope: 'visibleGroupsFullMatch',
-        groups: totals.map((group) => ({
-          key: {
-            productId: group._id.productId.toHexString(),
-            unit: group._id.unit,
-            warehouseId: group._id.warehouseId.toHexString(),
-          },
-          netChange: aggregateNumber(group.delta),
-        })),
-      },
-    };
+    return readMovementPage(scope, query);
   });
 }
+export async function movementFilter(
+  scope: ReadScope,
+  query: MovementAppliedQuery,
+): Promise<Document> {
+  const filter: Document = {
+    workspaceId: scope.workspaceId,
+    ...(query.productId ? { 'product.productId': oid(query.productId) } : {}),
+    ...(query.warehouseId ? { 'warehouse.warehouseId': oid(query.warehouseId) } : {}),
+    ...(query.binId ? { 'bin.binId': oid(query.binId) } : {}),
+    ...(query.movementType ? { type: { $in: query.movementType } } : {}),
+    ...(query.from || query.to
+      ? { postedAt: eventDateRange(query.from, query.to, scope.timezone) }
+      : {}),
+    ...(query.q
+      ? {
+          $or: [
+            'product.sku',
+            'product.name',
+            'warehouse.code',
+            'bin.code',
+            'source.reference',
+          ].map((field) => ({ [field]: regex(query.q!) })),
+        }
+      : {}),
+  };
+  if (query.warehouseScope === 'active') {
+    const warehouses = await scope.deps.db
+      .collection<{ _id: ObjectId }>('warehouses')
+      .find(
+        { workspaceId: scope.workspaceId, status: 'active' },
+        { session: scope.session, timeoutMS: scope.remaining(), projection: { _id: 1 } },
+      )
+      .toArray();
+    filter['warehouse.warehouseId'] = { $in: warehouses.map((row) => row._id) };
+  }
+  return filter;
+}
+export async function readMovementPage(
+  scope: ReadScope,
+  query: MovementAppliedQuery,
+): Promise<{
+  rows: Movement[];
+  totalRows: number;
+  summary: MovementSummary;
+  observation: Observation;
+}> {
+  await validateParents(scope, query);
+  const filter = await movementFilter(scope, query);
+  const collection = movementRecords(scope.deps.db);
+  const direction = query.order === 'asc' ? 1 : -1;
+  const totalRows = await collection.countDocuments(filter, {
+    session: scope.session,
+    timeoutMS: scope.remaining(),
+  });
+  const page = await collection
+    .find(filter, { session: scope.session, timeoutMS: scope.remaining() })
+    .sort({ postedAt: direction, _id: direction })
+    .skip((query.page - 1) * query.pageSize)
+    .limit(query.pageSize)
+    .toArray();
+  const rows = page.map(projectMovement);
+  const keys = [
+    ...new Map(
+      rows.map((row) => [
+        `${row.product.productId}:${row.product.unit}:${row.warehouse.warehouseId}`,
+        {
+          productId: row.product.productId,
+          unit: row.product.unit,
+          warehouseId: row.warehouse.warehouseId,
+        },
+      ]),
+    ).values(),
+  ];
+  const totals = keys.length
+    ? await collection
+        .aggregate<{
+          _id: { productId: ObjectId; unit: string; warehouseId: ObjectId };
+          delta: unknown;
+        }>(
+          [
+            { $match: filter },
+            {
+              $match: {
+                $or: keys.map((key) => ({
+                  'product.productId': oid(key.productId),
+                  'product.unit': key.unit,
+                  'warehouse.warehouseId': oid(key.warehouseId),
+                })),
+              },
+            },
+            {
+              $group: {
+                _id: {
+                  productId: '$product.productId',
+                  unit: '$product.unit',
+                  warehouseId: '$warehouse.warehouseId',
+                },
+                delta: { $sum: { $toDecimal: '$quantityDelta' } },
+              },
+            },
+            { $sort: { '_id.productId': 1, '_id.unit': 1, '_id.warehouseId': 1 } },
+          ],
+          options(scope),
+        )
+        .toArray()
+    : [];
+  return {
+    rows,
+    totalRows,
+    observation: readObservation(scope),
+    summary: {
+      matchingMovements: totalRows,
+      totalsScope: 'visibleGroupsFullMatch',
+      groups: totals.map((group) => ({
+        key: {
+          productId: group._id.productId.toHexString(),
+          unit: group._id.unit,
+          warehouseId: group._id.warehouseId.toHexString(),
+        },
+        netChange: aggregateNumber(group.delta),
+      })),
+    },
+  };
+}
+
 export function readMovement(
   deps: AccessDependencies,
   current: Parameters<typeof workspaceSnapshot>[1],
@@ -720,4 +770,296 @@ export function readMovement(
     if (!row) throw new ApiProblem(404, 'NOT_FOUND', 'The stock movement was not found.');
     return projectMovement(row);
   });
+}
+
+export function inventoryOrdering(query: InventoryAppliedQuery) {
+  const sortFields = {
+    sku: 'product.sku',
+    name: 'product.nameKey',
+    warehouse: 'warehouse.code',
+    bin: 'bin.code',
+    'on-hand': 'onHand',
+    reserved: 'reserved',
+    available: 'available',
+  } as const;
+  const direction = query.order === 'asc' ? 1 : -1;
+  return {
+    [sortFields[query.sort]]: direction,
+    'product._id': direction,
+    'warehouse._id': direction,
+    'bin._id': direction,
+    displayKey: direction,
+  };
+}
+export function projectInventoryRow(row: InventoryProjection): InventoryRow {
+  return InventoryRowSchema.parse({
+    kind: row.kind,
+    displayKey: row.displayKey,
+    product: productLabel(row.product),
+    warehouse: warehouseLabel(row.warehouse),
+    bin: row.bin ? binLabel(row.bin) : null,
+    balanceId: row.kind === 'balance' ? row._id.toHexString() : null,
+    balanceRevision: row.kind === 'balance' ? row.revision.toString() : null,
+    onHand: qtyNumber(row.onHand),
+    reserved: qtyNumber(row.reserved),
+    available: qtyNumber(row.onHand) - qtyNumber(row.reserved),
+  });
+}
+
+export const readObservation = (scope: ReadScope): Observation => ({
+  observedAt: scope.observedAt,
+  timezone: scope.timezone,
+  scope: 'response',
+});
+export async function readRecentMovements(scope: ReadScope, warehouseIds: ObjectId[]) {
+  const rows = await movementRecords(scope.deps.db)
+    .find(
+      { workspaceId: scope.workspaceId, 'warehouse.warehouseId': { $in: warehouseIds } },
+      options(scope),
+    )
+    .sort({ postedAt: -1, _id: -1 })
+    .limit(10)
+    .toArray();
+  return rows.map(projectMovement);
+}
+function lowInventoryQuery(p: LowAppliedQuery): InventoryAppliedQuery {
+  return { ...p, binId: null, lowStock: true, state: 'active', sort: 'sku' };
+}
+export function lowPipeline(scope: ReadScope, p: LowAppliedQuery): Document[] {
+  // Low-stock is a product/warehouse observation, including pairs whose only retained bin rows
+  // are archived zeros. It must not inherit the inventory table's visible-bin row predicate.
+  return [
+    {
+      $match: {
+        workspaceId: scope.workspaceId,
+        status: 'active',
+        ...(p.productId ? { _id: oid(p.productId) } : {}),
+        ...(p.q ? { $or: ['sku', 'name'].map((field) => ({ [field]: regex(p.q!) })) } : {}),
+      },
+    },
+    { $replaceWith: { product: '$$ROOT' } },
+    {
+      $lookup: {
+        from: 'warehouses',
+        pipeline: [
+          {
+            $match: {
+              workspaceId: scope.workspaceId,
+              status: 'active',
+              ...(p.warehouseId ? { _id: oid(p.warehouseId) } : {}),
+            },
+          },
+        ],
+        as: 'warehouse',
+      },
+    },
+    { $unwind: '$warehouse' },
+    {
+      $lookup: {
+        from: 'stock_balances',
+        let: { productId: '$product._id', warehouseId: '$warehouse._id' },
+        pipeline: [
+          {
+            $match: {
+              workspaceId: scope.workspaceId,
+              $expr: {
+                $and: [
+                  { $eq: ['$productId', '$$productId'] },
+                  { $eq: ['$warehouseId', '$$warehouseId'] },
+                ],
+              },
+            },
+          },
+          {
+            $group: {
+              _id: null,
+              onHand: { $sum: { $toDecimal: '$onHand' } },
+              reserved: { $sum: { $toDecimal: '$reserved' } },
+              available: {
+                $sum: { $subtract: [{ $toDecimal: '$onHand' }, { $toDecimal: '$reserved' }] },
+              },
+            },
+          },
+        ],
+        as: 'totals',
+      },
+    },
+    {
+      $set: {
+        _id: { productId: '$product._id', warehouseId: '$warehouse._id' },
+        onHand: { $ifNull: [{ $arrayElemAt: ['$totals.onHand', 0] }, 0] },
+        reserved: { $ifNull: [{ $arrayElemAt: ['$totals.reserved', 0] }, 0] },
+        available: { $ifNull: [{ $arrayElemAt: ['$totals.available', 0] }, 0] },
+      },
+    },
+    { $match: { $expr: { $lte: ['$available', '$product.lowStockThreshold'] } } },
+    { $unset: 'totals' },
+  ];
+}
+
+function lowOrdering(p: LowAppliedQuery) {
+  const fields = {
+    sku: 'product.sku',
+    name: 'product.nameKey',
+    warehouse: 'warehouse.code',
+    available: 'available',
+    threshold: 'product.lowStockThreshold',
+  } as const;
+  const d = p.order === 'asc' ? 1 : -1;
+  return { [fields[p.sort]]: d, '_id.productId': d, '_id.warehouseId': d };
+}
+type LowProjection = {
+  product: ProductRecord;
+  warehouse: WarehouseRecord;
+  onHand: unknown;
+  reserved: unknown;
+  available: unknown;
+};
+async function projectLowRows(scope: ReadScope, page: LowProjection[]): Promise<LowRow[]> {
+  const contexts = await warehouseContext(
+    scope,
+    page.map((r) => ({ product: productLabel(r.product), warehouse: warehouseLabel(r.warehouse) })),
+  );
+  return page.map((r) => {
+    const supply = contexts.find(
+      (v) =>
+        v.productId === r.product._id.toHexString() &&
+        v.warehouseId === r.warehouse._id.toHexString(),
+    );
+    if (!supply)
+      throw new ApiProblem(503, 'DATA_INTEGRITY', 'Warehouse supply context is unavailable.');
+    return LowRowSchema.parse({
+      product: productLabel(r.product),
+      warehouse: warehouseLabel(r.warehouse),
+      threshold: qtyNumber(r.product.lowStockThreshold),
+      onHand: aggregateNumber(r.onHand),
+      reserved: aggregateNumber(r.reserved),
+      available: aggregateNumber(r.available),
+      incomingPurchases: supply.incomingPurchases,
+      inboundTransit: supply.inboundTransit,
+      outboundTransit: supply.outboundTransit,
+    });
+  });
+}
+export async function validateLow(scope: ReadScope, p: LowAppliedQuery) {
+  await validateParents(scope, { productId: p.productId, warehouseId: p.warehouseId, binId: null });
+  if (p.warehouseId) {
+    const w = await scope.deps.db
+      .collection('warehouses')
+      .findOne({ _id: oid(p.warehouseId), workspaceId: scope.workspaceId }, options(scope));
+    if (w?.status !== 'active')
+      throw new ApiProblem(
+        409,
+        'FILTER_CONTEXT_CHANGED',
+        'The selected warehouse is no longer active.',
+      );
+  }
+  await assertReadIntegrity(scope, lowInventoryQuery(p));
+}
+export async function readLowPage(
+  scope: ReadScope,
+  p: LowAppliedQuery,
+): Promise<{ rows: LowRow[]; totalRows: number; summary: LowSummary; observation: Observation }> {
+  await validateLow(scope, p);
+  const pipeline = lowPipeline(scope, p);
+  const result = await scope.deps.db
+    .collection('products', { promoteLongs: false })
+    .aggregate<{ count: { n: number }[]; distinct: { n: number }[]; page: LowProjection[] }>(
+      [
+        ...pipeline,
+        {
+          $facet: {
+            count: [{ $count: 'n' }],
+            distinct: [{ $group: { _id: '$product._id' } }, { $count: 'n' }],
+            page: [
+              { $sort: lowOrdering(p) },
+              { $skip: (p.page - 1) * p.pageSize },
+              { $limit: p.pageSize },
+            ],
+          },
+        },
+      ],
+      options(scope),
+    )
+    .toArray();
+  const totalRows = result[0]?.count[0]?.n ?? 0,
+    rows = await projectLowRows(scope, result[0]?.page ?? []);
+  return {
+    rows,
+    totalRows,
+    observation: readObservation(scope),
+    summary: {
+      matchingPairs: totalRows,
+      distinctProducts: result[0]?.distinct[0]?.n ?? 0,
+      totalsScope: 'visibleGroupsFullMatch',
+      groups: rows.map((r) => ({
+        key: {
+          productId: r.product.productId,
+          unit: r.product.unit,
+          warehouseId: r.warehouse.warehouseId,
+        },
+        onHand: r.onHand,
+        reserved: r.reserved,
+        available: r.available,
+        incomingPurchases: r.incomingPurchases,
+        inboundTransit: r.inboundTransit,
+        outboundTransit: r.outboundTransit,
+      })),
+    },
+  };
+}
+export async function readLowSkuCount(scope: ReadScope, p: LowAppliedQuery) {
+  await validateLow(scope, p);
+  const rows = await scope.deps.db
+    .collection('products')
+    .aggregate<{ n: number }>(
+      [...lowPipeline(scope, p), { $group: { _id: '$product._id' } }, { $count: 'n' }],
+      options(scope),
+    )
+    .toArray();
+  return rows[0]?.n ?? 0;
+}
+/** Bounded export collection shares each GET predicate/projection/order, without page or group summaries. */
+export async function collectInventory(scope: ReadScope, p: InventoryAppliedQuery) {
+  await validateParents(scope, p);
+  await assertReadIntegrity(scope, p);
+  const rows = await scope.deps.db
+    .collection('products', { promoteLongs: false })
+    .aggregate<InventoryProjection>(
+      [...inventoryPipeline(scope, p), { $sort: inventoryOrdering(p) }, { $limit: 10001 }],
+      options(scope),
+    )
+    .toArray();
+  return rows.map(projectInventoryRow);
+}
+export async function collectMovements(scope: ReadScope, p: MovementAppliedQuery) {
+  await validateParents(scope, p);
+  const filter = await movementFilter(scope, p),
+    d = p.order === 'asc' ? 1 : -1;
+  const rows = await movementRecords(scope.deps.db)
+    .find(filter, options(scope))
+    .sort({ postedAt: d, _id: d })
+    .limit(10001)
+    .toArray();
+  return rows.map(projectMovement);
+}
+export async function collectLow(scope: ReadScope, p: LowAppliedQuery) {
+  await validateLow(scope, p);
+  const rows = await scope.deps.db
+    .collection('products', { promoteLongs: false })
+    .aggregate<LowProjection>(
+      [...lowPipeline(scope, p), { $sort: lowOrdering(p) }, { $limit: 10001 }],
+      options(scope),
+    )
+    .toArray();
+  if (rows.length > 10000)
+    throw new ApiProblem(422, 'REPORT_ROW_LIMIT', 'Narrow the report to at most 10,000 rows.', {
+      kind: 'limit',
+      limit: 10000,
+      unit: 'rows',
+    });
+  const projected: LowRow[] = [];
+  for (let i = 0; i < rows.length; i += 100)
+    projected.push(...(await projectLowRows(scope, rows.slice(i, i + 100))));
+  return projected;
 }

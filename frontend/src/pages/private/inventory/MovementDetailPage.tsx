@@ -140,6 +140,11 @@ export function MovementDetailPage() {
             <dl>
               <dt>Type</dt>
               <dd>{movement.type}</dd>
+              <dt>Recorded effect</dt>
+              <dd>
+                {movement.leg} · source line {movement.sourceLineId} · contribution{' '}
+                {movement.contributionId}
+              </dd>
               <dt>Product</dt>
               <dd>
                 {movement.product.sku} — {movement.product.name}

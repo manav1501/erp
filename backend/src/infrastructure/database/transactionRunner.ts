@@ -88,6 +88,7 @@ export async function runCoreTransaction<T>(
     readBudgetMs?: 2_000 | 5_000;
     deadlineAt?: number;
     onLateResult?: (status: CoreTransactionResult<T>['status']) => void;
+    onSettled?: () => void;
   } = {},
 ): Promise<CoreTransactionResult<T>> {
   const start = options.admittedAt ?? performance.now();
@@ -174,6 +175,7 @@ export async function runCoreTransaction<T>(
   void running
     .then((result) => {
       pending.delete(running);
+      options.onSettled?.();
       if (closed && options.onLateResult) options.onLateResult(result.status);
     })
     .catch(() => undefined);

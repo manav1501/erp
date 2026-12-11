@@ -13,6 +13,7 @@ import { mountWarehouseRoutes } from '../modules/warehouses/warehouseRoutes.js';
 
 import { mountTransferRoutes } from '../modules/transfers/transferRoutes.js';
 import { mountCountRoutes } from '../modules/counts/countRoutes.js';
+import { mountReportRoutes } from '../modules/reports/reportRoutes.js';
 
 const demoWrites = [
   /^\/(?:products|suppliers|customers|warehouses)(?:\/[0-9a-f]{24}(?:\/archive)?)?$/,
@@ -85,6 +86,7 @@ export function createRouter(
     mountSalesReadRoutes(router, deps, accessRoutes);
     mountTransferRoutes(router, deps, accessRoutes);
     mountCountRoutes(router, deps, accessRoutes);
+    mountReportRoutes(router, deps, accessRoutes);
   }
   return router;
 }

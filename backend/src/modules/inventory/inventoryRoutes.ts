@@ -40,7 +40,11 @@ export function mountInventoryRoutes(
   const listInventory: RequestHandler = async (req, res) => {
     const current = await access.privateRequest(req, res);
     const applied = appliedInventoryQuery(queryInput(req, InventoryQuerySchema));
-    const { rows, totalRows, summary } = await listInventoryPage(deps, current, applied);
+    const { rows, totalRows, summary, observation } = await listInventoryPage(
+      deps,
+      current,
+      applied,
+    );
     listSuccess(
       res,
       InventoryRowSchema,
@@ -48,14 +52,18 @@ export function mountInventoryRoutes(
       rows,
       applied,
       pageMeta(applied.page, applied.pageSize, totalRows),
-      { summary: { schema: InventorySummarySchema, value: summary } },
+      { observation, summary: { schema: InventorySummarySchema, value: summary } },
     );
   };
 
   const listMovements: RequestHandler = async (req, res) => {
     const current = await access.privateRequest(req, res);
     const applied = appliedMovementQuery(queryInput(req, MovementQuerySchema));
-    const { rows, totalRows, summary } = await listMovementsPage(deps, current, applied);
+    const { rows, totalRows, summary, observation } = await listMovementsPage(
+      deps,
+      current,
+      applied,
+    );
     listSuccess(
       res,
       MovementSchema,
@@ -63,7 +71,7 @@ export function mountInventoryRoutes(
       rows,
       applied,
       pageMeta(applied.page, applied.pageSize, totalRows),
-      { summary: { schema: MovementSummarySchema, value: summary } },
+      { observation, summary: { schema: MovementSummarySchema, value: summary } },
     );
   };
 
@@ -75,7 +83,7 @@ export function mountInventoryRoutes(
     success(res, MovementSchema, movement);
   };
 
-  methods(router, '/inventory', { GET: listInventory }, { allowQuery: true });
-  methods(router, '/movements', { GET: listMovements }, { allowQuery: true });
-  methods(router, '/movements/:id', { GET: getMovement });
+  methods(router, '/inventory', { GET: listInventory, HEAD: listInventory }, { allowQuery: true });
+  methods(router, '/movements', { GET: listMovements, HEAD: listMovements }, { allowQuery: true });
+  methods(router, '/movements/:id', { GET: getMovement, HEAD: getMovement });
 }

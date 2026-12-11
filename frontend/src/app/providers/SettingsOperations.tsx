@@ -185,6 +185,10 @@ export function SettingsOperationsProvider({ me, children }: { me: Me; children:
       // Cancel an older read before writing the accepted response to this epoch's cache.
       void cache.cancelQueries({ queryKey: query.queryKey, exact: true });
       cacheWorkspace(result);
+      void cache.invalidateQueries({
+        predicate: (q) =>
+          ['dashboard', 'reports', 'inventory', 'movements'].includes(String(q.queryKey[0])),
+      });
     },
     async () => {
       await cache.cancelQueries({ queryKey: query.queryKey, exact: true });

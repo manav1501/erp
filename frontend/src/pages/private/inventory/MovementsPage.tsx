@@ -1,12 +1,17 @@
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import type { ColumnDef } from '@tanstack/react-table';
-import { MOVEMENT_TYPES, type Movement } from '@stockroom/contracts';
+import { type Movement } from '@stockroom/contracts';
 import { useAccess } from '../../../app/providers/AccessContext';
 import { ServerTable } from '../../../components/tables/ServerTable';
 import { useCatalogApi } from '../../../lib/api/useCatalogApi';
 import { useReadList } from '../../../lib/query/useReadList';
-import { movementPolicy, stockApiParams } from '../../../features/inventory/readPolicy';
+import {
+  movementPolicy,
+  stockApiParams,
+  MOVEMENT_SLUGS,
+} from '../../../features/inventory/readPolicy';
+import { ReportHeader } from '../../../features/reports/ReportHeader';
 import { StockFilters } from '../../../features/inventory/StockFilters';
 import { formatQuantity } from '../../../lib/formatters';
 
@@ -49,15 +54,21 @@ const columns: ColumnDef<Movement>[] = [
       `${formatQuantity(row.original.quantityDelta, true)} ${row.original.product.unit}`,
   },
 ];
-export function MovementsPage() {
+export function MovementsPage({ report = false }: { report?: boolean }) {
   const access = useAccess();
   const api = useCatalogApi();
   const list = useReadList(movementPolicy);
   const params = list.applied ? stockApiParams(list.applied, true) : null;
   const query = useQuery({
-    queryKey: ['movements', access.epoch, params?.toString()],
+    queryKey: [
+      report ? 'reports' : 'movements',
+      access.epoch,
+      report ? 'movements' : 'stock',
+      params?.toString(),
+    ],
     enabled: access.phase === 'private' && params !== null,
-    queryFn: ({ signal }) => api.listMovements(params!, signal),
+    queryFn: ({ signal }) =>
+      report ? api.listMovementReport(params!, signal) : api.listMovements(params!, signal),
   });
   const setFilter = (key: string, value: string) => {
     const filters = { ...list.applied!.filters };
@@ -80,7 +91,14 @@ export function MovementsPage() {
             : 'ready';
   return (
     <section className="surface stack">
-      <h1>Stock movements</h1>
+      <h1>{report ? 'Movement report' : 'Stock movements'}</h1>
+      {report && <ReportHeader kind="movements" params={params} />}
+      {query.data?.meta.observation && (
+        <p>
+          Observed {query.data.meta.observation.observedAt} ({query.data.meta.observation.timezone}
+          ); one response snapshot.
+        </p>
+      )}
       <p>
         Immutable physical stock changes. Dates use {access.me?.workspace.timezone}; the end date
         includes the complete local day.
@@ -96,11 +114,16 @@ export function MovementsPage() {
             <label>
               Movement type
               <select
-                value={list.applied.filters.movementType ?? ''}
-                onChange={(event) => setFilter('movementType', event.target.value)}
+                multiple
+                value={list.applied.filters.movementType?.split(',') ?? []}
+                onChange={(event) =>
+                  setFilter(
+                    'movementType',
+                    Array.from(event.target.selectedOptions, (o) => o.value).join(','),
+                  )
+                }
               >
-                <option value="">All types</option>
-                {MOVEMENT_TYPES.map((type) => (
+                {MOVEMENT_SLUGS.map((type) => (
                   <option key={type} value={type}>
                     {type}
                   </option>

@@ -1,8 +1,8 @@
 # P10-S02 - Operational reports, filters and CSV export
 
-> Implementation status: NOT STARTED
+> Implementation status: DONE
 > Work mode: IMPLEMENTATION; qualification belongs to P14-S11
-> Updated: 2026-12-09 (Asia/Calcutta)
+> Updated: 2026-12-11 (Asia/Calcutta)
 
 ## 1. Sprint objective, outcomes and scope
 
@@ -18,13 +18,13 @@ Read [AGENTS](../../../AGENTS.md), [protocol](../AGENT_PROTOCOL.md), [phase](00_
 
 | Task | Implementation outcome | Status / kind | P14 qualification owner |
 | --- | --- | --- | --- |
-| [P10-S02-T001](#p10-s02-t001) | Verify actual S01 read, entitlement and export-fixture readiness | NOT STARTED | [P14-S11-T017](../Phase_14_Verification_Testing_and_Reconciliation/P14-S11_P10_Qualification.md#p14-s11-t017) |
-| [P10-S02-T002](#p10-s02-t002) | Integrate exact four-report, export-input and response contracts | NOT STARTED | [P14-S11-T018](../Phase_14_Verification_Testing_and_Reconciliation/P14-S11_P10_Qualification.md#p14-s11-t018) |
-| [P10-S02-T003](#p10-s02-t003) | Complete four canonical report queries and coherent JSON observations | NOT STARTED | [P14-S11-T019](../Phase_14_Verification_Testing_and_Reconciliation/P14-S11_P10_Qualification.md#p14-s11-t019) |
-| [P10-S02-T004](#p10-s02-t004) | Complete all report screens, applied filters and authoritative states | NOT STARTED | [P14-S11-T020](../Phase_14_Verification_Testing_and_Reconciliation/P14-S11_P10_Qualification.md#p14-s11-t020) |
-| [P10-S02-T005](#p10-s02-t005) | Implement fixed typed CSV projections and safe byte encoding | NOT STARTED | [P14-S11-T021](../Phase_14_Verification_Testing_and_Reconciliation/P14-S11_P10_Qualification.md#p14-s11-t021) |
-| [P10-S02-T006](#p10-s02-t006) | Deliver complete bounded private Pro export preparation and response | NOT STARTED | [P14-S11-T022](../Phase_14_Verification_Testing_and_Reconciliation/P14-S11_P10_Qualification.md#p14-s11-t022) |
-| [P10-S02-T007](#p10-s02-t007) | Integrate real export dispatch, full-file verification and current browser lifetime | NOT STARTED | [P14-S11-T023](../Phase_14_Verification_Testing_and_Reconciliation/P14-S11_P10_Qualification.md#p14-s11-t023) |
+| [P10-S02-T001](#p10-s02-t001) | Verify actual S01 read, entitlement and export-fixture readiness | DONE | [P14-S11-T017](../Phase_14_Verification_Testing_and_Reconciliation/P14-S11_P10_Qualification.md#p14-s11-t017) |
+| [P10-S02-T002](#p10-s02-t002) | Integrate exact four-report, export-input and response contracts | DONE | [P14-S11-T018](../Phase_14_Verification_Testing_and_Reconciliation/P14-S11_P10_Qualification.md#p14-s11-t018) |
+| [P10-S02-T003](#p10-s02-t003) | Complete four canonical report queries and coherent JSON observations | DONE | [P14-S11-T019](../Phase_14_Verification_Testing_and_Reconciliation/P14-S11_P10_Qualification.md#p14-s11-t019) |
+| [P10-S02-T004](#p10-s02-t004) | Complete all report screens, applied filters and authoritative states | DONE | [P14-S11-T020](../Phase_14_Verification_Testing_and_Reconciliation/P14-S11_P10_Qualification.md#p14-s11-t020) |
+| [P10-S02-T005](#p10-s02-t005) | Implement fixed typed CSV projections and safe byte encoding | DONE | [P14-S11-T021](../Phase_14_Verification_Testing_and_Reconciliation/P14-S11_P10_Qualification.md#p14-s11-t021) |
+| [P10-S02-T006](#p10-s02-t006) | Deliver complete bounded private Pro export preparation and response | DONE | [P14-S11-T022](../Phase_14_Verification_Testing_and_Reconciliation/P14-S11_P10_Qualification.md#p14-s11-t022) |
+| [P10-S02-T007](#p10-s02-t007) | Integrate real export dispatch, full-file verification and current browser lifetime | DONE | [P14-S11-T023](../Phase_14_Verification_Testing_and_Reconciliation/P14-S11_P10_Qualification.md#p14-s11-t023) |
 | [P10-S02-T008](#p10-s02-t008) | Prove report oracles, exact matching 26 and per-response observation semantics | MIGRATED | [P14-S11-T024](../Phase_14_Verification_Testing_and_Reconciliation/P14-S11_P10_Qualification.md#p14-s11-t024) |
 | [P10-S02-T009](#p10-s02-t009) | Qualify typed CSV parsing, supported import and exact row/byte limits | MIGRATED | [P14-S11-T025](../Phase_14_Verification_Testing_and_Reconciliation/P14-S11_P10_Qualification.md#p14-s11-t025) |
 | [P10-S02-T010](#p10-s02-t010) | Prove preparation permits, deadlines, faults and transfer cleanup | MIGRATED | [P14-S11-T026](../Phase_14_Verification_Testing_and_Reconciliation/P14-S11_P10_Qualification.md#p14-s11-t026) |
@@ -41,16 +41,16 @@ Read [AGENTS](../../../AGENTS.md), [protocol](../AGENT_PROTOCOL.md), [phase](00_
 
 **Verify actual S01 read, entitlement and export-fixture readiness**
 
-- [ ] P10-S02-T001 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P10-S02-T001 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Codex |
+| Branch/worktree/change context | codex/p10-dashboard-reports; attached isolated worktree from main c24d7c7 |
+| Execution/evidence | Consumed actual public read collaborators, canonical plan policy, pinned serializer and configured private read/session controls; no prerequisite qualification gate added. Workspace typecheck, production build and changed-source lint PASS; qualification remains P14-S11. |
+| Blocking condition | None for implementation; P14 qualification remains pending. |
 | Qualification owner | [P14-S11-T017](../Phase_14_Verification_Testing_and_Reconciliation/P14-S11_P10_Qualification.md#p14-s11-t017) |
 
 #### 1. Objective and scope
@@ -118,16 +118,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 **Integrate exact four-report, export-input and response contracts**
 
-- [ ] P10-S02-T002 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P10-S02-T002 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Codex |
+| Branch/worktree/change context | codex/p10-dashboard-reports; attached isolated worktree from main c24d7c7 |
+| Execution/evidence | Finite four-report and strict non-keyed export contracts, full-match summaries, LimitContext and CSV observation/header bounds integrated. Workspace typecheck, production build and changed-source lint PASS; qualification remains P14-S11. |
+| Blocking condition | None for implementation; P14 qualification remains pending. |
 | Qualification owner | [P14-S11-T018](../Phase_14_Verification_Testing_and_Reconciliation/P14-S11_P10_Qualification.md#p14-s11-t018) |
 
 #### 1. Objective and scope
@@ -196,16 +196,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 **Complete four canonical report queries and coherent JSON observations**
 
-- [ ] P10-S02-T003 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P10-S02-T003 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Codex |
+| Branch/worktree/change context | codex/p10-dashboard-reports; attached isolated worktree from main c24d7c7 |
+| Execution/evidence | Four report endpoints share GET/export predicates, projections and order; scoped positive outstanding PO lines and full-match groups use one observation. Workspace typecheck, production build and changed-source lint PASS; qualification remains P14-S11. |
+| Blocking condition | None for implementation; P14 qualification remains pending. |
 | Qualification owner | [P14-S11-T019](../Phase_14_Verification_Testing_and_Reconciliation/P14-S11_P10_Qualification.md#p14-s11-t019) |
 
 #### 1. Objective and scope
@@ -276,16 +276,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 **Complete all report screens, applied filters and authoritative states**
 
-- [ ] P10-S02-T004 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P10-S02-T004 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Codex |
+| Branch/worktree/change context | codex/p10-dashboard-reports; attached isolated worktree from main c24d7c7 |
+| Execution/evidence | All report screens/navigation and compatible state switches, searchable pagination, truthful units/counts, current scope and stale/error states integrated. Workspace typecheck, production build and changed-source lint PASS; qualification remains P14-S11. |
+| Blocking condition | None for implementation; P14 qualification remains pending. |
 | Qualification owner | [P14-S11-T020](../Phase_14_Verification_Testing_and_Reconciliation/P14-S11_P10_Qualification.md#p14-s11-t020) |
 
 #### 1. Objective and scope
@@ -357,16 +357,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 **Implement fixed typed CSV projections and safe byte encoding**
 
-- [ ] P10-S02-T005 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P10-S02-T005 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Codex |
+| Branch/worktree/change context | codex/p10-dashboard-reports; attached isolated worktree from main c24d7c7 |
+| Execution/evidence | Fixed typed CSV columns, UTF-8 BOM/comma/CRLF, exact numeric cells and text formula protection with incremental encoded-byte bound using installed csv-stringify. Workspace typecheck, production build and changed-source lint PASS; qualification remains P14-S11. |
+| Blocking condition | None for implementation; P14 qualification remains pending. |
 | Qualification owner | [P14-S11-T021](../Phase_14_Verification_Testing_and_Reconciliation/P14-S11_P10_Qualification.md#p14-s11-t021) |
 
 #### 1. Objective and scope
@@ -438,16 +438,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 **Deliver complete bounded private Pro export preparation and response**
 
-- [ ] P10-S02-T006 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P10-S02-T006 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Codex |
+| Branch/worktree/change context | codex/p10-dashboard-reports; attached isolated worktree from main c24d7c7 |
+| Execution/evidence | Private Pro export implements three attempts/minute, one preparing process/workspace permit, 10001 sentinel, 5s read/10s preparation and fresh stored-session/Pro checkpoint; late work/delivery ownership is drained. Workspace typecheck, production build and changed-source lint PASS; qualification remains P14-S11. |
+| Blocking condition | None for implementation; P14 qualification remains pending. |
 | Qualification owner | [P14-S11-T022](../Phase_14_Verification_Testing_and_Reconciliation/P14-S11_P10_Qualification.md#p14-s11-t022) |
 
 #### 1. Objective and scope
@@ -522,16 +522,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 **Integrate real export dispatch, full-file verification and current browser lifetime**
 
-- [ ] P10-S02-T007 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P10-S02-T007 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Task status | DONE |
+| Active implementer/owner | Codex |
+| Branch/worktree/change context | codex/p10-dashboard-reports; attached isolated worktree from main c24d7c7 |
+| Execution/evidence | Native Fetch complete-file verification uses applied full predicates, 60s client bound, no duplicate/automatic replay, exact metadata/bytes and retired-context cancellation with Blob URL cleanup. Workspace typecheck, production build and changed-source lint PASS; qualification remains P14-S11. |
+| Blocking condition | None for implementation; P14 qualification remains pending. |
 | Qualification owner | [P14-S11-T023](../Phase_14_Verification_Testing_and_Reconciliation/P14-S11_P10_Qualification.md#p14-s11-t023) |
 
 #### 1. Objective and scope

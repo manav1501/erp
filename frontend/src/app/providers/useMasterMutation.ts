@@ -71,6 +71,9 @@ export function useMasterMutation<T extends Result>(options: {
           singular + '-archive-preview',
           ...(singular === 'bin' ? ['warehouse', 'warehouses'] : []),
           ...(singular === 'product' ? ['inventory-context'] : []),
+          ...(['product', 'warehouse', 'bin', 'supplier'].includes(singular)
+            ? ['dashboard', 'reports', 'inventory', 'movements', 'stock-filter-options']
+            : []),
         ]);
         await cache.invalidateQueries(
           { predicate: (query) => related.has(String(query.queryKey[0])) },

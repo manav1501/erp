@@ -5,6 +5,8 @@ import { validSalesDestination } from '../../features/sales/readPolicy';
 
 import { validFulfillmentDestination } from '../../features/sales/fulfillmentPolicy';
 import { validTransferDestination } from '../../features/transfers/readPolicy';
+import { validReportDestination } from '../../features/reports/readPolicy';
+import { REPORT_KINDS } from '@stockroom/contracts';
 import { validCountDestination } from '../../features/counts/readPolicy';
 export const privateHome = '/app';
 export const settingsSegment = 'settings';
@@ -16,6 +18,13 @@ export function privateReadDestination(value: string): string {
   const [path, query, extra] = value.split('?');
   if (extra !== undefined || path?.includes('%')) return privateHome;
   if (path === privateSettings && query === undefined) return privateSettings;
+  for (const kind of REPORT_KINDS)
+    if (path === `/app/reports/${kind}`)
+      return validReportDestination(new URLSearchParams(query ?? ''), kind) ? value : privateHome;
+  if (path === '/app/reports')
+    return validReportDestination(new URLSearchParams(query ?? ''), 'current-inventory')
+      ? value
+      : privateHome;
   if (path === '/app/counts')
     return validCountDestination(new URLSearchParams(query ?? '')) ? value : privateHome;
   if (/^\/app\/counts\/[a-f0-9]{24}$/.test(path ?? '') && query === undefined) return value;

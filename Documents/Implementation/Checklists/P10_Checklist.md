@@ -4,88 +4,88 @@
 
 Completion scope: **implementation and buildability; qualification is separate in P14**.
 
-- [ ] P10 NOT STARTED
+- [x] P10 DONE
 
 ## P10-S01
 
-- [ ] P10-S01 NOT STARTED
+- [x] P10-S01 DONE
 
 ### P10-S01-T001
 
-- [ ] [Verify actual source, access and legal-oracle readiness](../Phase_10_Dashboard_Inventory_and_Reports/P10-S01_Inventory_Search_Dashboard_Metrics_and_Drilldowns.md#p10-s01-t001) — NOT STARTED
+- [x] [Verify actual source, access and legal-oracle readiness](../Phase_10_Dashboard_Inventory_and_Reports/P10-S01_Inventory_Search_Dashboard_Metrics_and_Drilldowns.md#p10-s01-t001) — DONE
   - Qualification: [P14-S11-T001](../Phase_14_Verification_Testing_and_Reconciliation/P14-S11_P10_Qualification.md#p14-s11-t001) (does not block implementation DONE)
 
 ### P10-S01-T002
 
-- [ ] [Integrate exact inventory, movement, dashboard and low-stock read contracts](../Phase_10_Dashboard_Inventory_and_Reports/P10-S01_Inventory_Search_Dashboard_Metrics_and_Drilldowns.md#p10-s01-t002) — NOT STARTED
+- [x] [Integrate exact inventory, movement, dashboard and low-stock read contracts](../Phase_10_Dashboard_Inventory_and_Reports/P10-S01_Inventory_Search_Dashboard_Metrics_and_Drilldowns.md#p10-s01-t002) — DONE
   - Qualification: [P14-S11-T002](../Phase_14_Verification_Testing_and_Reconciliation/P14-S11_P10_Qualification.md#p14-s11-t002) (does not block implementation DONE)
 
 ### P10-S01-T003
 
-- [ ] [Provide bounded scoped read observations and public collaborator interfaces](../Phase_10_Dashboard_Inventory_and_Reports/P10-S01_Inventory_Search_Dashboard_Metrics_and_Drilldowns.md#p10-s01-t003) — NOT STARTED
+- [x] [Provide bounded scoped read observations and public collaborator interfaces](../Phase_10_Dashboard_Inventory_and_Reports/P10-S01_Inventory_Search_Dashboard_Metrics_and_Drilldowns.md#p10-s01-t003) — DONE
   - Qualification: [P14-S11-T003](../Phase_14_Verification_Testing_and_Reconciliation/P14-S11_P10_Qualification.md#p14-s11-t003) (does not block implementation DONE)
 
 ### P10-S01-T004
 
-- [ ] [Implement canonical inventory, low-stock and source-context reads](../Phase_10_Dashboard_Inventory_and_Reports/P10-S01_Inventory_Search_Dashboard_Metrics_and_Drilldowns.md#p10-s01-t004) — NOT STARTED
+- [x] [Implement canonical inventory, low-stock and source-context reads](../Phase_10_Dashboard_Inventory_and_Reports/P10-S01_Inventory_Search_Dashboard_Metrics_and_Drilldowns.md#p10-s01-t004) — DONE
   - Qualification: [P14-S11-T004](../Phase_14_Verification_Testing_and_Reconciliation/P14-S11_P10_Qualification.md#p14-s11-t004) (does not block implementation DONE)
 
 ### P10-S01-T005
 
-- [ ] [Implement immutable movement history with exact date and affected-location filters](../Phase_10_Dashboard_Inventory_and_Reports/P10-S01_Inventory_Search_Dashboard_Metrics_and_Drilldowns.md#p10-s01-t005) — NOT STARTED
+- [x] [Implement immutable movement history with exact date and affected-location filters](../Phase_10_Dashboard_Inventory_and_Reports/P10-S01_Inventory_Search_Dashboard_Metrics_and_Drilldowns.md#p10-s01-t005) — DONE
   - Qualification: [P14-S11-T005](../Phase_14_Verification_Testing_and_Reconciliation/P14-S11_P10_Qualification.md#p14-s11-t005) (does not block implementation DONE)
 
 ### P10-S01-T006
 
-- [ ] [Compose one-observation dashboard metrics with correct distinct counts](../Phase_10_Dashboard_Inventory_and_Reports/P10-S01_Inventory_Search_Dashboard_Metrics_and_Drilldowns.md#p10-s01-t006) — NOT STARTED
+- [x] [Compose one-observation dashboard metrics with correct distinct counts](../Phase_10_Dashboard_Inventory_and_Reports/P10-S01_Inventory_Search_Dashboard_Metrics_and_Drilldowns.md#p10-s01-t006) — DONE
   - Qualification: [P14-S11-T006](../Phase_14_Verification_Testing_and_Reconciliation/P14-S11_P10_Qualification.md#p14-s11-t006) (does not block implementation DONE)
 
 ### P10-S01-T007
 
-- [ ] [Deliver actual inventory and movement screens with applied URL state](../Phase_10_Dashboard_Inventory_and_Reports/P10-S01_Inventory_Search_Dashboard_Metrics_and_Drilldowns.md#p10-s01-t007) — NOT STARTED
+- [x] [Deliver actual inventory and movement screens with applied URL state](../Phase_10_Dashboard_Inventory_and_Reports/P10-S01_Inventory_Search_Dashboard_Metrics_and_Drilldowns.md#p10-s01-t007) — DONE
   - Qualification: [P14-S11-T007](../Phase_14_Verification_Testing_and_Reconciliation/P14-S11_P10_Qualification.md#p14-s11-t007) (does not block implementation DONE)
 
 ### P10-S01-T008
 
-- [ ] [Complete dashboard UI and real low-stock/receiving/sales/movement drilldowns](../Phase_10_Dashboard_Inventory_and_Reports/P10-S01_Inventory_Search_Dashboard_Metrics_and_Drilldowns.md#p10-s01-t008) — NOT STARTED
+- [x] [Complete dashboard UI and real low-stock/receiving/sales/movement drilldowns](../Phase_10_Dashboard_Inventory_and_Reports/P10-S01_Inventory_Search_Dashboard_Metrics_and_Drilldowns.md#p10-s01-t008) — DONE
   - Qualification: [P14-S11-T008](../Phase_14_Verification_Testing_and_Reconciliation/P14-S11_P10_Qualification.md#p14-s11-t008) (does not block implementation DONE)
 
 ## P10-S02
 
-- [ ] P10-S02 NOT STARTED
+- [x] P10-S02 DONE
 
 ### P10-S02-T001
 
-- [ ] [Verify actual S01 read, entitlement and export-fixture readiness](../Phase_10_Dashboard_Inventory_and_Reports/P10-S02_Operational_Reports_Filters_and_CSV_Export.md#p10-s02-t001) — NOT STARTED
+- [x] [Verify actual S01 read, entitlement and export-fixture readiness](../Phase_10_Dashboard_Inventory_and_Reports/P10-S02_Operational_Reports_Filters_and_CSV_Export.md#p10-s02-t001) — DONE
   - Qualification: [P14-S11-T017](../Phase_14_Verification_Testing_and_Reconciliation/P14-S11_P10_Qualification.md#p14-s11-t017) (does not block implementation DONE)
 
 ### P10-S02-T002
 
-- [ ] [Integrate exact four-report, export-input and response contracts](../Phase_10_Dashboard_Inventory_and_Reports/P10-S02_Operational_Reports_Filters_and_CSV_Export.md#p10-s02-t002) — NOT STARTED
+- [x] [Integrate exact four-report, export-input and response contracts](../Phase_10_Dashboard_Inventory_and_Reports/P10-S02_Operational_Reports_Filters_and_CSV_Export.md#p10-s02-t002) — DONE
   - Qualification: [P14-S11-T018](../Phase_14_Verification_Testing_and_Reconciliation/P14-S11_P10_Qualification.md#p14-s11-t018) (does not block implementation DONE)
 
 ### P10-S02-T003
 
-- [ ] [Complete four canonical report queries and coherent JSON observations](../Phase_10_Dashboard_Inventory_and_Reports/P10-S02_Operational_Reports_Filters_and_CSV_Export.md#p10-s02-t003) — NOT STARTED
+- [x] [Complete four canonical report queries and coherent JSON observations](../Phase_10_Dashboard_Inventory_and_Reports/P10-S02_Operational_Reports_Filters_and_CSV_Export.md#p10-s02-t003) — DONE
   - Qualification: [P14-S11-T019](../Phase_14_Verification_Testing_and_Reconciliation/P14-S11_P10_Qualification.md#p14-s11-t019) (does not block implementation DONE)
 
 ### P10-S02-T004
 
-- [ ] [Complete all report screens, applied filters and authoritative states](../Phase_10_Dashboard_Inventory_and_Reports/P10-S02_Operational_Reports_Filters_and_CSV_Export.md#p10-s02-t004) — NOT STARTED
+- [x] [Complete all report screens, applied filters and authoritative states](../Phase_10_Dashboard_Inventory_and_Reports/P10-S02_Operational_Reports_Filters_and_CSV_Export.md#p10-s02-t004) — DONE
   - Qualification: [P14-S11-T020](../Phase_14_Verification_Testing_and_Reconciliation/P14-S11_P10_Qualification.md#p14-s11-t020) (does not block implementation DONE)
 
 ### P10-S02-T005
 
-- [ ] [Implement fixed typed CSV projections and safe byte encoding](../Phase_10_Dashboard_Inventory_and_Reports/P10-S02_Operational_Reports_Filters_and_CSV_Export.md#p10-s02-t005) — NOT STARTED
+- [x] [Implement fixed typed CSV projections and safe byte encoding](../Phase_10_Dashboard_Inventory_and_Reports/P10-S02_Operational_Reports_Filters_and_CSV_Export.md#p10-s02-t005) — DONE
   - Qualification: [P14-S11-T021](../Phase_14_Verification_Testing_and_Reconciliation/P14-S11_P10_Qualification.md#p14-s11-t021) (does not block implementation DONE)
 
 ### P10-S02-T006
 
-- [ ] [Deliver complete bounded private Pro export preparation and response](../Phase_10_Dashboard_Inventory_and_Reports/P10-S02_Operational_Reports_Filters_and_CSV_Export.md#p10-s02-t006) — NOT STARTED
+- [x] [Deliver complete bounded private Pro export preparation and response](../Phase_10_Dashboard_Inventory_and_Reports/P10-S02_Operational_Reports_Filters_and_CSV_Export.md#p10-s02-t006) — DONE
   - Qualification: [P14-S11-T022](../Phase_14_Verification_Testing_and_Reconciliation/P14-S11_P10_Qualification.md#p14-s11-t022) (does not block implementation DONE)
 
 ### P10-S02-T007
 
-- [ ] [Integrate real export dispatch, full-file verification and current browser lifetime](../Phase_10_Dashboard_Inventory_and_Reports/P10-S02_Operational_Reports_Filters_and_CSV_Export.md#p10-s02-t007) — NOT STARTED
+- [x] [Integrate real export dispatch, full-file verification and current browser lifetime](../Phase_10_Dashboard_Inventory_and_Reports/P10-S02_Operational_Reports_Filters_and_CSV_Export.md#p10-s02-t007) — DONE
   - Qualification: [P14-S11-T023](../Phase_14_Verification_Testing_and_Reconciliation/P14-S11_P10_Qualification.md#p14-s11-t023) (does not block implementation DONE)
 
