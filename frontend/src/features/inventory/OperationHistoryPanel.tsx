@@ -43,6 +43,11 @@ export function OperationHistoryPanel({ operationId }: { operationId: string }) 
             accepted {query.data.data.accepted.acceptedAt}
           </p>
           <p>This is the recorded acceptance, independent of the source’s current state.</p>
+          {query.data.data.accepted.source.type === 'stockCount' && (
+            <Link to={`/app/counts/${query.data.data.accepted.source.id}`}>
+              Recorded count and retained snapshots
+            </Link>
+          )}
           {query.data.data.opening && (
             <>
               <h3>Opening manifest</h3>

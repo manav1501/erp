@@ -164,7 +164,10 @@ export const CountQuerySchema = listQueryBase(['created-at'] as const)
   })
   .strict()
   .refine(
-    (v) => (!v.binId || Boolean(v.warehouseId)) && (!v.order || v.order === 'desc') && (!v.from || !v.to || v.from <= v.to),
+    (v) =>
+      (!v.binId || Boolean(v.warehouseId)) &&
+      (!v.order || v.order === 'desc') &&
+      (!v.from || !v.to || v.from <= v.to),
     'Use a matching warehouse for bin filters; check the date range and descending order.',
   );
 export const CountAppliedQuerySchema = z.strictObject({

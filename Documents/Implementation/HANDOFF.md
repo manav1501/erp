@@ -1,11 +1,23 @@
 # Stockroom Implementation Handoff
 
-> Updated: 2026-12-10 (Asia/Calcutta)
+> Updated: 2026-12-11 (Asia/Calcutta)
 
-Phase 9 is IN PROGRESS on `codex/p09-stock-counts-adjustments` in `C:/Users/PC/.codex/worktrees/p09-stock-counts-adjustments/ERP`, attached to this chat, based on integrated main `de1d089`. The original dirty migration checkout is preserved.
+## Current implementation state
 
-P09-S01-T001/T002 readiness/contracts are complete; workspace typecheck PASS. Reuse the canonical stock kernel, guarded durable zero identities, source coordinator and posting recovery provider. Count services/posting are being integrated; screens remain. Current task P09-S01-T003. Next: finish coherent count capture/save/review/recount/cancel/read consumers, then keyed posting and screens.
+Phase 9 implementation is complete: all 14 active tasks and both sprints are DONE and buildable. Work is on `codex/p09-stock-counts-adjustments` in the attached `C:/Users/PC/.codex/worktrees/p09-stock-counts-adjustments/ERP`, from integrated main `de1d089`. Contracts/readiness commit `692627b` and backend commit `43003a2` are followed by the UI/recovery completion slice. The authorized local merge is next; preserve this branch and all previous phase branches.
 
-No suites or evidence work performed; qualification remains P14-S10. No data/schema operations, deployment or remote actions. Main and all existing phase branches remain preserved.
+Implemented fixed one-bin capture with selected master revisions, stable line/balance identities and durable zeros; complete-entry/partial-value saves; saved review, explicit whole recount and unposted cancellation; full scoped reservation-floor context; and atomic count.post through the existing stock kernel/coordinator. Posting preserves reservations, advances every fixed balance freshness including zero variance, retains original/final snapshots, writes signed movements only for nonzero lines, establishes first-use/currency facts and records acceptance last. Existing archive/opening services remain canonical.
 
-Backend count capture/save/review/recount/cancel, coherent list/detail/full reservation-floor reads and count.post now implemented against canonical stock controls. Whole posting retains reservations, updates every fixed freshness revision and accepts zero variance without movements. Current work: finish UI/recovery integration and final build/lint review. Workspace typecheck PASS.
+Delivered count list/create/edit/detail/review routes, shared dirty/uncertain-save coordination, current versus recorded location metadata, paginated blockers and order links, access-scoped posting markers/recovery and accepted-before-refresh history. Purchasing/sales/transfer refreshes include count eligibility. No parallel stock store, posting engine or public adjustment endpoint was added.
+
+## Checks and pending qualification
+
+Workspace typecheck and full production build PASS. Targeted changed-source ESLint and final frontend production build PASS. Vite retains its nonblocking main-chunk size warning (about 854 kB minified). Progress generation/check reports Errors: 0.
+
+Static implementation review covered stale/away-and-back snapshots, no-op/material edits, fixed identities, floors, mixed-sign reasons, zero-variance completion, duplicate dispatch/replay, marker failures, retired access, pagination and workspace-local dates. No unit/integration/Playwright suites, runtime postings, browser/accessibility/AT checks or evidence collection were performed. All tests, rollback/concurrency/security/recovery/workload qualification and formal acceptance remain P14-S10; no new qualification PASS is claimed.
+
+## Preserved workspace and exact next action
+
+The original dirty `D:/POC/ERP` migration checkout and its staged P08/P09 Cursor plans, staged local helper and untracked P10 plan are preserved. No schema apply, seed/reset, actual stock posting, deployment, push or PR occurred.
+
+Merge the completed phase branch into main in the clean phase-integration worktree with a merge commit, synchronize brief integration records and require progress Errors: 0. Then the next implementation task is P10-S01-T001 in `Phase_10_Dashboard_Inventory_and_Reports/P10-S01_Inventory_Search_Dashboard_Metrics_and_Drilldowns.md`; inspect and reuse current inventory/source/count services before adding dashboard/report behavior. Do not begin P10 without its own user authorization.

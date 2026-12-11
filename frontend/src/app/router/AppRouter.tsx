@@ -36,8 +36,10 @@ import { TransferListPage } from '../../pages/private/transfers/TransferListPage
 import { TransferFormPage } from '../../pages/private/transfers/TransferFormPage';
 import { TransferDetailPage } from '../../pages/private/transfers/TransferDetailPage';
 import { TransferActionPage } from '../../pages/private/transfers/TransferActionPage';
+import { CountListPage } from '../../pages/private/counts/CountListPage';
+import { CountFormPage } from '../../pages/private/counts/CountFormPage';
+import { CountDetailPage } from '../../pages/private/counts/CountDetailPage';
 const plannedRoutes = [
-  ['counts', 'Counts'],
   ['reports', 'Reports'],
   ['settings/billing', 'Plan details'],
 ] as const;
@@ -90,6 +92,11 @@ function AccessRoutes() {
           />
           <Route path={settingsSegment} element={<SettingsPage />} />
           <Route path="inventory" element={<InventoryPage />} />
+          <Route path="counts" element={<CountListPage />} />
+          <Route path="counts/new" element={<CountFormPage mode="create" />} />
+          <Route path="counts/:countId" element={<CountDetailPage />} />
+          <Route path="counts/:countId/edit" element={<CountFormPage mode="edit" />} />
+          <Route path="counts/:countId/review" element={<CountDetailPage review />} />
           <Route path="movements" element={<MovementsPage />} />
           <Route path="movements/:movementId" element={<MovementDetailPage />} />
           <Route path="transfers" element={<TransferListPage />} />

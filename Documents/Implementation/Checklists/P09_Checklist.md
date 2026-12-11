@@ -4,11 +4,11 @@
 
 Completion scope: **implementation and buildability; qualification is separate in P14**.
 
-- [ ] P09 IN PROGRESS
+- [x] P09 DONE
 
 ## P09-S01
 
-- [ ] P09-S01 IN PROGRESS
+- [x] P09-S01 DONE
 
 ### P09-S01-T001
 
@@ -32,22 +32,22 @@ Completion scope: **implementation and buildability; qualification is separate i
 
 ### P09-S01-T005
 
-- [ ] [Deliver fixed scope selection, entry forms and bounded count reads](../Phase_09_Stock_Counts_and_Adjustments/P09-S01_Bin_Counts_Variance_Review_and_Stale_Balances.md#p09-s01-t005) — IN PROGRESS
+- [x] [Deliver fixed scope selection, entry forms and bounded count reads](../Phase_09_Stock_Counts_and_Adjustments/P09-S01_Bin_Counts_Variance_Review_and_Stale_Balances.md#p09-s01-t005) — DONE
   - Qualification: [P14-S10-T005](../Phase_14_Verification_Testing_and_Reconciliation/P14-S10_P09_Qualification.md#p14-s10-t005) (does not block implementation DONE)
 
 ### P09-S01-T006
 
-- [ ] [Deliver saved complete review and authorized floor preview](../Phase_09_Stock_Counts_and_Adjustments/P09-S01_Bin_Counts_Variance_Review_and_Stale_Balances.md#p09-s01-t006) — NOT STARTED
+- [x] [Deliver saved complete review and authorized floor preview](../Phase_09_Stock_Counts_and_Adjustments/P09-S01_Bin_Counts_Variance_Review_and_Stale_Balances.md#p09-s01-t006) — DONE
   - Qualification: [P14-S10-T006](../Phase_14_Verification_Testing_and_Reconciliation/P14-S10_P09_Qualification.md#p14-s10-t006) (does not block implementation DONE)
 
 ### P09-S01-T007
 
-- [ ] [Deliver explicit whole recount and unposted cancellation](../Phase_09_Stock_Counts_and_Adjustments/P09-S01_Bin_Counts_Variance_Review_and_Stale_Balances.md#p09-s01-t007) — NOT STARTED
+- [x] [Deliver explicit whole recount and unposted cancellation](../Phase_09_Stock_Counts_and_Adjustments/P09-S01_Bin_Counts_Variance_Review_and_Stale_Balances.md#p09-s01-t007) — DONE
   - Qualification: [P14-S10-T007](../Phase_14_Verification_Testing_and_Reconciliation/P14-S10_P09_Qualification.md#p14-s10-t007) (does not block implementation DONE)
 
 ## P09-S02
 
-- [ ] P09-S02 IN PROGRESS
+- [x] P09-S02 DONE
 
 ### P09-S02-T001
 
@@ -76,11 +76,11 @@ Completion scope: **implementation and buildability; qualification is separate i
 
 ### P09-S02-T006
 
-- [ ] [Integrate the source-specific pre-dispatch journal and recovery interface](../Phase_09_Stock_Counts_and_Adjustments/P09-S02_Adjustment_Posting_Reservation_Guards_and_Audit.md#p09-s02-t006) — IN PROGRESS
+- [x] [Integrate the source-specific pre-dispatch journal and recovery interface](../Phase_09_Stock_Counts_and_Adjustments/P09-S02_Adjustment_Posting_Reservation_Guards_and_Audit.md#p09-s02-t006) — DONE
   - Qualification: [P14-S10-T021](../Phase_14_Verification_Testing_and_Reconciliation/P14-S10_P09_Qualification.md#p14-s10-t021) (does not block implementation DONE)
 
 ### P09-S02-T007
 
-- [ ] [Deliver the real Post count review and accepted/blocked/unknown UI](../Phase_09_Stock_Counts_and_Adjustments/P09-S02_Adjustment_Posting_Reservation_Guards_and_Audit.md#p09-s02-t007) — NOT STARTED
+- [x] [Deliver the real Post count review and accepted/blocked/unknown UI](../Phase_09_Stock_Counts_and_Adjustments/P09-S02_Adjustment_Posting_Reservation_Guards_and_Audit.md#p09-s02-t007) — DONE
   - Qualification: [P14-S10-T022](../Phase_14_Verification_Testing_and_Reconciliation/P14-S10_P09_Qualification.md#p14-s10-t022) (does not block implementation DONE)
 

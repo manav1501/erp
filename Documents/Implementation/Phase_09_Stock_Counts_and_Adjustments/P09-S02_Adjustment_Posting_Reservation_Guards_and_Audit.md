@@ -1,8 +1,8 @@
 # P09-S02 - Adjustment posting, reservation guards and audit
 
-> Implementation status: IN PROGRESS
+> Implementation status: DONE
 > Work mode: IMPLEMENTATION; qualification belongs to P14-S10
-> Updated: 2026-12-09 (Asia/Calcutta)
+> Updated: 2026-12-11 (Asia/Calcutta)
 
 ## 1. Sprint objective, outcomes and scope
 
@@ -23,8 +23,8 @@ Read [AGENTS](../../../AGENTS.md), [protocol](../AGENT_PROTOCOL.md), [phase](00_
 | [P09-S02-T003](#p09-s02-t003) | Bind count.post to the shared command and scoped lookup coordinator | DONE | [P14-S10-T018](../Phase_14_Verification_Testing_and_Reconciliation/P14-S10_P09_Qualification.md#p14-s10-t018) |
 | [P09-S02-T004](#p09-s02-t004) | Implement the complete atomic whole-count posting transaction | DONE | [P14-S10-T019](../Phase_14_Verification_Testing_and_Reconciliation/P14-S10_P09_Qualification.md#p14-s10-t019) |
 | [P09-S02-T005](#p09-s02-t005) | Integrate Posted history, terminal guards and durable use boundaries | DONE | [P14-S10-T020](../Phase_14_Verification_Testing_and_Reconciliation/P14-S10_P09_Qualification.md#p14-s10-t020) |
-| [P09-S02-T006](#p09-s02-t006) | Integrate the source-specific pre-dispatch journal and recovery interface | IN PROGRESS | [P14-S10-T021](../Phase_14_Verification_Testing_and_Reconciliation/P14-S10_P09_Qualification.md#p14-s10-t021) |
-| [P09-S02-T007](#p09-s02-t007) | Deliver the real Post count review and accepted/blocked/unknown UI | NOT STARTED | [P14-S10-T022](../Phase_14_Verification_Testing_and_Reconciliation/P14-S10_P09_Qualification.md#p14-s10-t022) |
+| [P09-S02-T006](#p09-s02-t006) | Integrate the source-specific pre-dispatch journal and recovery interface | DONE | [P14-S10-T021](../Phase_14_Verification_Testing_and_Reconciliation/P14-S10_P09_Qualification.md#p14-s10-t021) |
+| [P09-S02-T007](#p09-s02-t007) | Deliver the real Post count review and accepted/blocked/unknown UI | DONE | [P14-S10-T022](../Phase_14_Verification_Testing_and_Reconciliation/P14-S10_P09_Qualification.md#p14-s10-t022) |
 | [P09-S02-T008](#p09-s02-t008) | Prove original-key replay and independent source/effect uniqueness | MIGRATED | [P14-S10-T023](../Phase_14_Verification_Testing_and_Reconciliation/P14-S10_P09_Qualification.md#p14-s10-t023) |
 | [P09-S02-T009](#p09-s02-t009) | Qualify real freshness, floors and valid concurrent stock/source actions | MIGRATED | [P14-S10-T024](../Phase_14_Verification_Testing_and_Reconciliation/P14-S10_P09_Qualification.md#p14-s10-t024) |
 | [P09-S02-T010](#p09-s02-t010) | Qualify bounded driver commit, lost responses and current recovery lifetimes | MIGRATED | [P14-S10-T025](../Phase_14_Verification_Testing_and_Reconciliation/P14-S10_P09_Qualification.md#p14-s10-t025) |
@@ -47,10 +47,10 @@ Read [AGENTS](../../../AGENTS.md), [protocol](../AGENT_PROTOCOL.md), [phase](00_
 | --- | --- |
 | Work type | IMPLEMENTATION |
 | Task status | DONE |
-| Active implementer/owner | Unassigned; one active task per agent |
-| Branch/worktree/change context | NONE RECORDED for execution; inspect current assigned context before starting |
-| Execution/evidence | Canonical count capture/ordinary lifecycle, coherent floor reads and atomic posting adapter implemented. Workspace typecheck PASS; runtime qualification remains P14-S10. |
-| Blocking condition | No executing task assessed; verify dependencies before claiming readiness |
+| Active implementer/owner | Codex |
+| Branch/worktree/change context | codex/p09-stock-counts-adjustments; attached isolated worktree from main de1d089 |
+| Execution/evidence | Consumed actual S01 lifecycle/read/snapshot producers and P04 posting/current access controls; reused both-plan authority. Workspace typecheck, production build and changed-source lint PASS; qualification remains P14-S10. |
+| Blocking condition | None for implementation; P14 qualification remains pending. |
 | Qualification owner | [P14-S10-T016](../Phase_14_Verification_Testing_and_Reconciliation/P14-S10_P09_Qualification.md#p14-s10-t016) |
 
 #### 1. Objective and scope
@@ -118,10 +118,10 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 | --- | --- |
 | Work type | IMPLEMENTATION |
 | Task status | DONE |
-| Active implementer/owner | Unassigned; one active task per agent |
-| Branch/worktree/change context | NONE RECORDED for execution; inspect current assigned context before starting |
-| Execution/evidence | Canonical count capture/ordinary lifecycle, coherent floor reads and atomic posting adapter implemented. Workspace typecheck PASS; runtime qualification remains P14-S10. |
-| Blocking condition | No executing task assessed; verify dependencies before claiming readiness |
+| Active implementer/owner | Codex |
+| Branch/worktree/change context | codex/p09-stock-counts-adjustments; attached isolated worktree from main de1d089 |
+| Execution/evidence | Bound exact Expected plus snapshotGeneration post input, canonical source/effect identities, finite accepted result and CountContext. Workspace typecheck, production build and changed-source lint PASS; qualification remains P14-S10. |
+| Blocking condition | None for implementation; P14 qualification remains pending. |
 | Qualification owner | [P14-S10-T017](../Phase_14_Verification_Testing_and_Reconciliation/P14-S10_P09_Qualification.md#p14-s10-t017) |
 
 #### 1. Objective and scope
@@ -190,10 +190,10 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 | --- | --- |
 | Work type | IMPLEMENTATION |
 | Task status | DONE |
-| Active implementer/owner | Unassigned; one active task per agent |
-| Branch/worktree/change context | NONE RECORDED for execution; inspect current assigned context before starting |
-| Execution/evidence | Canonical count capture/ordinary lifecycle, coherent floor reads and atomic posting adapter implemented. Workspace typecheck PASS; runtime qualification remains P14-S10. |
-| Blocking condition | No executing task assessed; verify dependencies before claiming readiness |
+| Active implementer/owner | Codex |
+| Branch/worktree/change context | codex/p09-stock-counts-adjustments; attached isolated worktree from main de1d089 |
+| Execution/evidence | Integrated count.post with existing V1 intent/coordinator, scoped accepted lookup/history, replay reconfirmation and attempt-stable effects. Workspace typecheck, production build and changed-source lint PASS; qualification remains P14-S10. |
+| Blocking condition | None for implementation; P14 qualification remains pending. |
 | Qualification owner | [P14-S10-T018](../Phase_14_Verification_Testing_and_Reconciliation/P14-S10_P09_Qualification.md#p14-s10-t018) |
 
 #### 1. Objective and scope
@@ -263,10 +263,10 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 | --- | --- |
 | Work type | IMPLEMENTATION |
 | Task status | DONE |
-| Active implementer/owner | Unassigned; one active task per agent |
-| Branch/worktree/change context | NONE RECORDED for execution; inspect current assigned context before starting |
-| Execution/evidence | Canonical count capture/ordinary lifecycle, coherent floor reads and atomic posting adapter implemented. Workspace typecheck PASS; runtime qualification remains P14-S10. |
-| Blocking condition | No executing task assessed; verify dependencies before claiming readiness |
+| Active implementer/owner | Codex |
+| Branch/worktree/change context | codex/p09-stock-counts-adjustments; attached isolated worktree from main de1d089 |
+| Execution/evidence | Atomic all-line freshness/floor/commitment recheck, H=counted with R retained, every-line freshness, signed nonzero movements and accepted result last. Workspace typecheck, production build and changed-source lint PASS; qualification remains P14-S10. |
+| Blocking condition | None for implementation; P14 qualification remains pending. |
 | Qualification owner | [P14-S10-T019](../Phase_14_Verification_Testing_and_Reconciliation/P14-S10_P09_Qualification.md#p14-s10-t019) |
 
 #### 1. Objective and scope
@@ -339,10 +339,10 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 | --- | --- |
 | Work type | IMPLEMENTATION |
 | Task status | DONE |
-| Active implementer/owner | Unassigned; one active task per agent |
-| Branch/worktree/change context | NONE RECORDED for execution; inspect current assigned context before starting |
-| Execution/evidence | Canonical count capture/ordinary lifecycle, coherent floor reads and atomic posting adapter implemented. Workspace typecheck PASS; runtime qualification remains P14-S10. |
-| Blocking condition | No executing task assessed; verify dependencies before claiming readiness |
+| Active implementer/owner | Codex |
+| Branch/worktree/change context | codex/p09-stock-counts-adjustments; attached isolated worktree from main de1d089 |
+| Execution/evidence | Immutable terminal count history, original/final snapshots and provenance, existing archive/opening/first-use/currency boundaries retained. Workspace typecheck, production build and changed-source lint PASS; qualification remains P14-S10. |
+| Blocking condition | None for implementation; P14 qualification remains pending. |
 | Qualification owner | [P14-S10-T020](../Phase_14_Verification_Testing_and_Reconciliation/P14-S10_P09_Qualification.md#p14-s10-t020) |
 
 #### 1. Objective and scope
@@ -406,16 +406,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 **Integrate the source-specific pre-dispatch journal and recovery interface**
 
-- [ ] P09-S02-T006 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P09-S02-T006 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | IN PROGRESS |
-| Active implementer/owner | Unassigned; one active task per agent |
-| Branch/worktree/change context | NONE RECORDED for execution; inspect current assigned context before starting |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | No executing task assessed; verify dependencies before claiming readiness |
+| Task status | DONE |
+| Active implementer/owner | Codex |
+| Branch/worktree/change context | codex/p09-stock-counts-adjustments; attached isolated worktree from main de1d089 |
+| Execution/evidence | Reused access-scoped posting provider, exact minimal journal, bounded lookup, original-memory explicit replay and retired access guards. Workspace typecheck, production build and changed-source lint PASS; qualification remains P14-S10. |
+| Blocking condition | None for implementation; P14 qualification remains pending. |
 | Qualification owner | [P14-S10-T021](../Phase_14_Verification_Testing_and_Reconciliation/P14-S10_P09_Qualification.md#p14-s10-t021) |
 
 #### 1. Objective and scope
@@ -481,16 +481,16 @@ Complete the scoped production behavior and affected consumers; fix introduced c
 
 **Deliver the real Post count review and accepted/blocked/unknown UI**
 
-- [ ] P09-S02-T007 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P09-S02-T007 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; one active task per agent |
-| Branch/worktree/change context | NONE RECORDED for execution; inspect current assigned context before starting |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | No executing task assessed; verify dependencies before claiming readiness |
+| Task status | DONE |
+| Active implementer/owner | Codex |
+| Branch/worktree/change context | codex/p09-stock-counts-adjustments; attached isolated worktree from main de1d089 |
+| Execution/evidence | Saved review/Post count UI, full floor/stale context, zero-movement explanation, accepted-before-refresh history and scoped cache integration. Workspace typecheck, production build and changed-source lint PASS; qualification remains P14-S10. |
+| Blocking condition | None for implementation; P14 qualification remains pending. |
 | Qualification owner | [P14-S10-T022](../Phase_14_Verification_Testing_and_Reconciliation/P14-S10_P09_Qualification.md#p14-s10-t022) |
 
 #### 1. Objective and scope

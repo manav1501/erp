@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import type { OperationMarker } from '@stockroom/contracts';
 import { usePostingOperations } from '../../app/providers/postingContext';
 import { ReviewDialog } from '../ui/ReviewDialog';
+import { CountProblem } from '../../features/counts/CountProblem';
+import { OperationHistoryPanel } from '../../features/inventory/OperationHistoryPanel';
 
 export function PostingOutcomes() {
   const operations = usePostingOperations();
@@ -42,6 +44,7 @@ export function PostingOutcomes() {
               {error.path}: {error.message}
             </p>
           ))}
+          <CountProblem error={entry.problem} />
           {entry.state === 'submitting' && (
             <p>Posting continues if you move to another screen. Avoid another submission.</p>
           )}
@@ -86,6 +89,18 @@ export function PostingOutcomes() {
                 <Link to={`/app/transfers/${entry.accepted.source.id}`}>
                   Inspect current transfer
                 </Link>
+              )}
+              {entry.accepted?.source.type === 'stockCount' && (
+                <>
+                  <Link to={`/app/counts/${entry.accepted.source.id}`}>Inspect current count</Link>
+                  <p>
+                    Recorded result: {entry.accepted.result.sourceStatus}, source revision{' '}
+                    {entry.accepted.result.sourceRevision}.{' '}
+                    {entry.accepted.result.movementIds.length === 0 &&
+                      'This accepted zero-variance count created no physical movement.'}
+                  </p>
+                  <OperationHistoryPanel operationId={entry.accepted.operationId} />
+                </>
               )}
               {entry.accepted?.source.type === 'salesOrder' && (
                 <Link to={`/app/sales-orders/${entry.accepted.source.id}`}>
