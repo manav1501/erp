@@ -22,7 +22,7 @@ Inspect actual upstream implementation and consumed interfaces before selecting 
 | --- | --- | --- |
 | [P11-S01](P11-S01_Plan_Enforcement_Simulated_Changes_and_Downgrade_Guards.md) | 7 | NOT STARTED |
 | [P11-S02](P11-S02_Seeded_Pro_Demo_Read_Only_Access_and_Data_Redaction.md) | 12 | NOT STARTED |
-| [P11-S03](P11-S03_Landing_Page_Pricing_FAQ_and_Application_Screenshots.md) | 7 | NOT STARTED |
+| [P11-S03](P11-S03_Landing_Page_Pricing_FAQ_and_Application_Screenshots.md) | 5 | NOT STARTED |
 
 ## 9. Phase implementation completion
 

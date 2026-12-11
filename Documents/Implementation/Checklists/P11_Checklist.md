@@ -138,13 +138,3 @@ Completion scope: **implementation and buildability; qualification is separate i
 - [ ] [Deliver the required FAQ and real public destinations](../Phase_11_Plans_Public_Demo_and_Landing_Page/P11-S03_Landing_Page_Pricing_FAQ_and_Application_Screenshots.md#p11-s03-t005) — NOT STARTED
   - Qualification: [P14-S12-T039](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t039) (does not block implementation DONE)
 
-### P11-S03-T007
-
-- [ ] [Capture and review the three real sample WebP assets](../Phase_11_Plans_Public_Demo_and_Landing_Page/P11-S03_Landing_Page_Pricing_FAQ_and_Application_Screenshots.md#p11-s03-t007) — NOT STARTED
-  - Qualification: [P14-S12-T041](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t041) (does not block implementation DONE)
-
-### P11-S03-T008
-
-- [ ] [Integrate accessible hero and gallery screenshots](../Phase_11_Plans_Public_Demo_and_Landing_Page/P11-S03_Landing_Page_Pricing_FAQ_and_Application_Screenshots.md#p11-s03-t008) — NOT STARTED
-  - Qualification: [P14-S12-T042](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t042) (does not block implementation DONE)
-

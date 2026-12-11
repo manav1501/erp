@@ -2832,6 +2832,8 @@ Bind actual revision, procedure, environment, date, result, evidence and limitat
 
 ### P14-S12-T041
 
+DEC-025: this owner now includes the deferred production asset work as well as its original qualification. Create/capture/integrate real sample assets before claiming its existing acceptance or checks; keep original IDs and results unchanged.
+
 **Qualify Capture and review the three real sample WebP assets**
 
 - [ ] P14-S12-T041 complete: required qualification procedures, evidence and acceptance complete.
@@ -2891,7 +2893,20 @@ Use owned synthetic targets for destructive tests and actual replica-set overlap
 Bind actual revision, procedure, environment, date, result, evidence and limitations. DONE requires every required check PASS with valid evidence; no mock or aggregate run substitutes for a required independent assertion. Retain original IDs as legacy identifiers.
 
 
+#### Retained production-asset acceptance (DEC-025)
+
+| Criterion | Trigger | Required behavior | Requirement | Procedure |
+| --- | --- | --- | --- | --- |
+| P11-S03-T007-AC-001 | Actual dashboard hero capture at fresh unedited full sample | dashboard.webp contains real same-sample scoped dashboard and notice, baseline 6 / 2 / 2 facts/recent context readable; no fabricated card or different private dataset | FR-PUB-003; D32 §15 | P11-S03-T007-VERIFY-001 |
+| P11-S03-T007-AC-002 | Actual warehouse inventory gallery capture | inventory.webp shows real SRT context/SKU/bin/H/R/A with intended P01 9/20 or P03 R10 evidence, same dataset/context and readable supported screen | FR-PUB-003; D25/D32 | P11-S03-T007-VERIFY-002 |
+| P11-S03-T007-AC-003 | Actual SO pick/source or shipment gallery capture | sales-order.webp shows real SO03 pick or SO01 shipment/generated source reference/lines/history and sample notice, same verified sample | FR-PUB-003; D32 §15 | P11-S03-T007-VERIFY-003 |
+| P11-S03-T007-AC-004 | Raw source/final pixels/metadata/filename inspected | No private owner/contact/credentials/token/CSRF/URI/console/notification/raw payload or unsafe tracking/note, no screenshot of private workspace relabeled sample | AS-017-C11; NFR-014; D25 §10 | P11-S03-T007-VERIFY-004 |
+| P11-S03-T007-AC-005 | Encoding/crop/resize versus source capture and current data drift | Faithful fact-preserving WebP only, no painted quantities/status/composite/AI/mockup/placeholder; material drift reviewed and affected real assets recaptured | D25 §10; V34-24 | P11-S03-T007-VERIFY-005 |
+| P11-S03-T007-AC-006 | Provenance/source/dataset/route/viewport/date recorded | Existing evidence identifies actual compatible app/change context/manifest/target/scope/generatedID/capture/transform/results, no invented date/commit/run/private backup; capture does not prove direct isolation or restore | V32-12 capture; AS-018-C07 | P11-S03-T007-VERIFY-006 |
+
 ### P14-S12-T042
+
+DEC-025: this owner now includes the deferred production asset work as well as its original qualification. Create/capture/integrate real sample assets before claiming its existing acceptance or checks; keep original IDs and results unchanged.
 
 **Qualify Integrate accessible hero and gallery screenshots**
 
@@ -2944,6 +2959,15 @@ Use owned synthetic targets for destructive tests and actual replica-set overlap
 
 Bind actual revision, procedure, environment, date, result, evidence and limitations. DONE requires every required check PASS with valid evidence; no mock or aggregate run substitutes for a required independent assertion. Retain original IDs as legacy identifiers.
 
+
+#### Retained production-asset acceptance (DEC-025)
+
+| Criterion | Trigger | Required behavior | Requirement | Procedure |
+| --- | --- | --- | --- | --- |
+| P11-S03-T008-AC-001 | Hero/gallery deployed within actual local production build | All three exact local WebP assets load with correct media and same captured sample context; no missing/placeholder/mockup/different dataset accepted | AS-017-C11; D25 §10 | P11-S03-T008-VERIFY-001 |
+| P11-S03-T008-AC-002 | Alt text/captions and essential benefit explanations read by text/AT | Useful accurate context rather than repeated decorative text or private source data; workflow/quantities understandable without reading image pixels | AS-017-C09/C11; D25 §10 | P11-S03-T008-VERIFY-002 |
+| P11-S03-T008-AC-003 | Narrow/desktop/zoom/long-caption layouts inspected | Readable final image facts with reserved space/usable layout; no misleading interactive screenshot or clipped essential content, extra carousel/lightbox not introduced | AS-017-C10/C11 | P11-S03-T008-VERIFY-003 |
+| P11-S03-T008-AC-004 | Image unavailable or visible facts materially change | Honest failure leaves final acceptance open; affected asset/provenance/caption reviewed/recaptured, never repaint/reset source to fit stale image | FR-PUB-003; D25 §10 | P11-S03-T008-VERIFY-004 |
 
 ### P14-S12-T043
 
@@ -3427,3 +3451,4 @@ These inherited phase criteria are qualification procedures. Their original IDs,
 | P11-EXIT-033 | Current phase evidence and downstream bindings distinguish earned local capability from outstanding operational, conditional destructive-reset and release results | P11-V28/P11-V29; SG-07/SG-08; sections 11–12 | NONE RECORDED | NOT RUN | Record actual receiving task/target/readiness and exact open branch. A later successful restore is not required to begin its rehearsal; no unearned later PASS is required or implied here. |
 
 Review every required source/sprint qualification outcome before DONE. Use actual P14 task evidence for new results; preserve historical source evidence and FAIL/NOT RUN.
+

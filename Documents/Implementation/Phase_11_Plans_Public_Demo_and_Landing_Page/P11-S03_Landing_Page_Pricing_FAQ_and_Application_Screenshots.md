@@ -24,8 +24,8 @@ Read [AGENTS](../../../AGENTS.md), [protocol](../AGENT_PROTOCOL.md), [phase](00_
 | [P11-S03-T004](#p11-s03-t004) | Integrate truthful static Starter and Pro pricing | NOT STARTED | [P14-S12-T038](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t038) |
 | [P11-S03-T005](#p11-s03-t005) | Deliver the required FAQ and real public destinations | NOT STARTED | [P14-S12-T039](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t039) |
 | [P11-S03-T006](#p11-s03-t006) | Qualify fixed entry points and a private-data-independent landing | MIGRATED | [P14-S12-T040](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t040) |
-| [P11-S03-T007](#p11-s03-t007) | Capture and review the three real sample WebP assets | NOT STARTED | [P14-S12-T041](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t041) |
-| [P11-S03-T008](#p11-s03-t008) | Integrate accessible hero and gallery screenshots | NOT STARTED | [P14-S12-T042](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t042) |
+| [P11-S03-T007](#p11-s03-t007) | Capture and review the three real sample WebP assets | MIGRATED | [P14-S12-T041](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t041) |
+| [P11-S03-T008](#p11-s03-t008) | Integrate accessible hero and gallery screenshots | MIGRATED | [P14-S12-T042](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t042) |
 | [P11-S03-T009](#p11-s03-t009) | Verify public privacy, built graphs and no-effect behavior | MIGRATED | [P14-S12-T043](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t043) |
 | [P11-S03-T010](#p11-s03-t010) | Qualify current landing browsers, keyboard and assistive access | MIGRATED | [P14-S12-T044](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t044) |
 | [P11-S03-T011](#p11-s03-t011) | Measure built page and image loading within existing budgets | MIGRATED | [P14-S12-T045](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t045) |
@@ -465,175 +465,25 @@ This legacy anchor preserves links and history. It is excluded from implementati
 
 ### P11-S03-T007
 
-**Capture and review the three real sample WebP assets**
+**Production screenshot work deferred — DEC-025**
 
-- [ ] P11-S03-T007 complete: implementation complete and buildable; qualification tracked separately.
-
-| Execution field | Actual state / update rule |
+| Execution field | Routing record |
 | --- | --- |
-| Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Work type | MIGRATED |
 | Qualification owner | [P14-S12-T041](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t041) |
 
-#### 1. Objective and scope
-
-Create the three actual screenshot assets only after real S02 sample/projection/rendering verification and SG-06. Use the same designated synthetic workspace and compatible recorded app/dataset context. Each image is evidence of an actual screen, not a mockup or a substitute for API/stock/privacy tests.
-
-| Included behavior / excluded or later boundary | Concrete observable scope / consumer | Requirement or owning route |
-| --- | --- | --- |
-| Included | Create the three actual screenshot assets only after real S02 sample/projection/rendering verification and SG-06. Use the same designated synthetic workspace and compatible recorded app/dataset context. Each image is evidence of an actual screen, not a mockup or a substitute for API/stock/privacy tests. | FR-PUB-003; AS-017-C11; V32-12 capture branch; V34-24 |
-| Remaining consumer/target boundary | T008 integrates only earned final assets. Full seed/API isolation evidence remains S02; V32-12 coherent restore branch remains actual P13 work. | Parent phase/master/schedule; D24/D25/D32/D34–37 |
-| Current file-only authorization | This task is authored, not assigned/executed. No source/assets/tests/seed/config/database/evidence/control action now | User request; root documentation mode |
-
-#### 2. Exact requirements and contracts
-
-| Existing requirement / AS child ID(s) | Exact owning document/section/decision | Task contribution / independent branch | Local acceptance reference(s) | Remaining owner/phase/sprint if outside this task |
-| --- | --- | --- | --- | --- |
-| FR-PUB-003; AS-017-C11; V32-12 capture branch; V34-24 | D25 §10; D32 §15; D28 routes; SG-06; P11-V24 | Independent owned observable triggers/results below | P11-S03-T007-AC-001–P11-S03-T007-AC-006 | Named remaining consumer/host/native/recovery owner stays open |
-| AS-018-C07; applicable AS-017 children | D34/D37; protocol; exact branch in each AC | Actual assertion/procedure/layer/context/evidence and honest phase contribution | P11-S03-T007-AC-001–P11-S03-T007-AC-006 | T008 integrates only earned final assets. Full seed/API isolation evidence remains S02; V32-12 coherent restore branch remains actual P13 work. |
-
-Read applicable root/phase/protocol instructions and actual existing code/tests before editing. [29](../../29_Data_Model_Spec.md), [30](../../30_API_Contract_Spec.md) and [31](../../31_Inventory_Transactions_Concurrency_and_Idempotency.md) retain storage/wire/consistency authority. Task prose cannot invent another enum, allocation rule or retry contract.
-
-#### 3. Dependencies and readiness
-
-Inspect actual prerequisite implementation and interfaces from the source contracts and downstream consumers below. A migrated qualification task or pending P14 check is not an implementation prerequisite. Read source and contracts; do not require prior test/evidence PASS to begin development. Preserve required runtime safety and target guards before any real operation.
-
-| Producer task or planned locator/capability | Stage: entry/before action/exit/downstream | Required observable capability / exact contract | Actual inspected proof/result | Missing condition / resolution | Safe next action |
-| --- | --- | --- | --- | --- | --- |
-| Actual P11-S02 normal safe sample/read/lifetime capability; P11-S02-T009/T015/T016/T017/T018 | entry | Central S03←S02; inspect real current producer interfaces/evidence, exact same-sample safety and rendering before consuming it | Sprint records exist; no S02 runtime capability earned by this authoring | S01 full billing UI is not an extra hard predecessor; shared approved catalog facts remain required | Verify actual producer proof. Independent authorized static content/layout work needs no future image PASS, but capture/publication waits for SG-06 |
-| P11-S03-T002 | entry | Build the public landing shell, hero and benefits | NOT STARTED; runtime evidence NONE RECORDED | Consume exact earned output/interface, not filename/checkbox | Inspect actual implementation/evidence and preserve valid unchanged scope |
-| P11-S03-T006 | entry | Qualify fixed entry points and a private-data-independent landing | NOT STARTED; runtime evidence NONE RECORDED | Consume exact earned output/interface, not filename/checkbox | Inspect actual implementation/evidence and preserve valid unchanged scope |
-| Actual SG-06 sample/source/privacy/rendering and safe owned browser/AT/capture/test target | before affected capture/public response/qualification action | Current source/target/context, compatible dataset/revision/projections and tooling; no private screenshot or reset to meet expected values | NOT RUN; no target/capture/check performed here | No future successful capture/qualification needed to begin its own safe procedure | Establish action readiness, then earn result; no external target authority created by this file |
-| T008 integrates only earned final assets. Full seed/API isolation evidence remains S02; V32-12 coherent restore branch remains actual P13 work. | downstream | Exact earned current capability/artifact/provenance and remaining owner | Receiving evidence association UNBOUND until actually recorded | No whole phase/global/host/native/recovery PASS inferred | Record actual receiving task/interface and next ready action |
-
-#### 4. Existing implementation and expected files
-
-| Existing or planned path / owner | Inspected baseline or explicit planned availability | Required change / interface responsibility | Affected consumer / ownership boundary |
-| --- | --- | --- | --- |
-| frontend/public/images/screenshots/dashboard.webp; inventory.webp; sales-order.webp | Absent at inspection; exact agreed output paths, planned until real capture | Real source captures encoded/resized/cropped faithfully into final WebP files | Hero and two gallery slots |
-| Actual S02 normal demo dashboard/inventory/sales routes; existing browser capture tools | S02 planned tasks exist; real implemented verified views/evidence not established | Fixed sample-only render, exact generated source IDs/current scope/readiness and privacy review | Capture producer, no operational mutation |
-| Existing task-scoped Evidence/ capture record under its README | Planned during authorized implementation only | Actual revision/dataset/manifest/target fingerprint/route/generatedID/scope/date/viewport and original-to-WebP review | T008/T009/T012 acceptance provenance |
-
-Use [04 structure](../../04_Project_Structure.md) and [33 coding standards](../../33_Development_and_Agent_Coding_Standards.md). Reuse current contracts/services/components/tests; inspect package scripts/lockfiles and preserve unrelated edits. Planned file paths are implementation intent, not existing code/evidence.
-
-#### 5. Ordered implementation steps
-
-1. Verify actual P11-S02-T009/T015/T016/T017/T018 capabilities and SG-06, not checkbox/seed label; confirm same target/private separation/current runtime/rendering safe.
-2. Open actual public sample dashboard all-active scope and record true low-stock SKU6/open-receipt2/awaiting-dispatch2 for fresh unedited baseline; review current data if drift rather than resetting it.
-3. Open actual SRT inventory with P01 bins 9 / 20 and/or P03 reserved 10 visible, clear SKU/unit/bin/H/R/A and selected warehouse context.
-4. Open actual SO03 pick/source or SO01 shipment history using generated source reference, readable reviewed lines and visible synthetic read-only notice.
-5. Capture real app pixels with approved existing browser tooling, excluding private/credential/console/notification/network payloads; no AI/mockup/status/value repaint or invented composite.
-6. Encode/resize/crop only to preserve real facts/readability, inspect final WebP pixels/file/metadata, and save exact three destinations. Prefer fixing safe synthetic view and recapture over masking private pixels.
-8. Review relevant app/data drift and recapture affected slots; images must agree with current implemented functionality. No capture/image/database operation occurs through this authoring.
-
-For affected mutations follow the real scope/user/workspace/control/transaction protocol, exact accepted identity and truthful outcome handling. No direct balance patch, unsafe temporary writer, duplicate posting engine, public seed/reset route or fictitious accepted UI state is a shortcut.
-
-#### 6. Observable acceptance
-
-| Task-local AC ID | Trigger / independent precondition | Required observable result and relevant unchanged/no-effect boundary | Existing AS child / exact contract branch | Verification procedure reference |
-| --- | --- | --- | --- | --- |
-| P11-S03-T007-AC-001 | Actual dashboard hero capture at fresh unedited full sample | dashboard.webp contains real same-sample scoped dashboard and notice, baseline 6 / 2 / 2 facts/recent context readable; no fabricated card or different private dataset | FR-PUB-003; D32 §15 | P11-S03-T007-VERIFY-001 |
-| P11-S03-T007-AC-002 | Actual warehouse inventory gallery capture | inventory.webp shows real SRT context/SKU/bin/H/R/A with intended P01 9/20 or P03 R10 evidence, same dataset/context and readable supported screen | FR-PUB-003; D25/D32 | P11-S03-T007-VERIFY-002 |
-| P11-S03-T007-AC-003 | Actual SO pick/source or shipment gallery capture | sales-order.webp shows real SO03 pick or SO01 shipment/generated source reference/lines/history and sample notice, same verified sample | FR-PUB-003; D32 §15 | P11-S03-T007-VERIFY-003 |
-| P11-S03-T007-AC-004 | Raw source/final pixels/metadata/filename inspected | No private owner/contact/credentials/token/CSRF/URI/console/notification/raw payload or unsafe tracking/note, no screenshot of private workspace relabeled sample | AS-017-C11; NFR-014; D25 §10 | P11-S03-T007-VERIFY-004 |
-| P11-S03-T007-AC-005 | Encoding/crop/resize versus source capture and current data drift | Faithful fact-preserving WebP only, no painted quantities/status/composite/AI/mockup/placeholder; material drift reviewed and affected real assets recaptured | D25 §10; V34-24 | P11-S03-T007-VERIFY-005 |
-| P11-S03-T007-AC-006 | Provenance/source/dataset/route/viewport/date recorded | Existing evidence identifies actual compatible app/change context/manifest/target/scope/generatedID/capture/transform/results, no invented date/commit/run/private backup; capture does not prove direct isolation or restore | V32-12 capture; AS-018-C07 | P11-S03-T007-VERIFY-006 |
-
-Split independently necessary branches into distinct assertions. Positive/negative, foreign/inactive/archived/stale/terminal, plan, precision, fault/race/replay and UI state cases apply according to this task's behavior; do not copy irrelevant tests or omit required ones.
-
-“No new effect for this attempt” must not claim that a previous unknown operation rolled back. A rendered control, helper pass, equal current stock or absent lookup is not full business acceptance.
-
-#### 7. Implementation completion and next action
-
-Complete the scoped production behavior and affected consumers; fix introduced compile/type/build failures. Update task status/checkbox, brief handoff and generated progress. Test authoring/execution, evidence, accessibility qualification, formal acceptance and traceability reconciliation belong to [P14-S12-T041](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t041). Pending qualification does not prevent implementation DONE or continuation to the next dependency-ready task. Production safeguards and accurate outcome handling remain required.
+The user explicitly deferred production capture and final screenshot integration to this existing Phase 14 owner. Original requirements, acceptance and qualification IDs remain in force. No real asset or screenshot acceptance is claimed; Phase 11 supplies honest unavailable-image states.
 
 ### P11-S03-T008
 
-**Integrate accessible hero and gallery screenshots**
+**Production screenshot work deferred — DEC-025**
 
-- [ ] P11-S03-T008 complete: implementation complete and buildable; qualification tracked separately.
-
-| Execution field | Actual state / update rule |
+| Execution field | Routing record |
 | --- | --- |
-| Work type | IMPLEMENTATION |
-| Task status | NOT STARTED |
-| Active implementer/owner | Unassigned; claim through this record/protocol before execution |
-| Branch/worktree/change context | NONE RECORDED |
-| Execution/evidence | NONE RECORDED |
-| Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
+| Work type | MIGRATED |
 | Qualification owner | [P14-S12-T042](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t042) |
 
-#### 1. Objective and scope
-
-Deliver the actual hero dashboard and two gallery slots with useful text, alt/captions and responsive layout. Treat images as captured examples, not interactive controls or the sole explanation of stock behavior. Missing actual assets keep final acceptance open.
-
-| Included behavior / excluded or later boundary | Concrete observable scope / consumer | Requirement or owning route |
-| --- | --- | --- |
-| Included | Deliver the actual hero dashboard and two gallery slots with useful text, alt/captions and responsive layout. Treat images as captured examples, not interactive controls or the sole explanation of stock behavior. Missing actual assets keep final acceptance open. | FR-PUB-003; AS-017-C09/C10/C11; NFR-006/007 |
-| Remaining consumer/target boundary | T010 qualifies actual current UI/AT; T011 measures real image/network/layout behavior. Image existence alone is not screenshot quality or runtime privacy proof. | Parent phase/master/schedule; D24/D25/D32/D34–37 |
-| Current file-only authorization | This task is authored, not assigned/executed. No source/assets/tests/seed/config/database/evidence/control action now | User request; root documentation mode |
-
-#### 2. Exact requirements and contracts
-
-| Existing requirement / AS child ID(s) | Exact owning document/section/decision | Task contribution / independent branch | Local acceptance reference(s) | Remaining owner/phase/sprint if outside this task |
-| --- | --- | --- | --- | --- |
-| FR-PUB-003; AS-017-C09/C10/C11; NFR-006/007 | D25 §10; D26/D27/D28; D34 §13; P11-V24/V25 | Independent owned observable triggers/results below | P11-S03-T008-AC-001–P11-S03-T008-AC-004 | Named remaining consumer/host/native/recovery owner stays open |
-| AS-018-C07; applicable AS-017 children | D34/D37; protocol; exact branch in each AC | Actual assertion/procedure/layer/context/evidence and honest phase contribution | P11-S03-T008-AC-001–P11-S03-T008-AC-004 | T010 qualifies actual current UI/AT; T011 measures real image/network/layout behavior. Image existence alone is not screenshot quality or runtime privacy proof. |
-
-Read applicable root/phase/protocol instructions and actual existing code/tests before editing. [29](../../29_Data_Model_Spec.md), [30](../../30_API_Contract_Spec.md) and [31](../../31_Inventory_Transactions_Concurrency_and_Idempotency.md) retain storage/wire/consistency authority. Task prose cannot invent another enum, allocation rule or retry contract.
-
-#### 3. Dependencies and readiness
-
-Inspect actual prerequisite implementation and interfaces from the source contracts and downstream consumers below. A migrated qualification task or pending P14 check is not an implementation prerequisite. Read source and contracts; do not require prior test/evidence PASS to begin development. Preserve required runtime safety and target guards before any real operation.
-
-| Producer task or planned locator/capability | Stage: entry/before action/exit/downstream | Required observable capability / exact contract | Actual inspected proof/result | Missing condition / resolution | Safe next action |
-| --- | --- | --- | --- | --- | --- |
-| Actual P11-S02 normal safe sample/read/lifetime capability; P11-S02-T009/T015/T016/T017/T018 | entry | Central S03←S02; inspect real current producer interfaces/evidence, exact same-sample safety and rendering before consuming it | Sprint records exist; no S02 runtime capability earned by this authoring | S01 full billing UI is not an extra hard predecessor; shared approved catalog facts remain required | Verify actual producer proof. Independent authorized static content/layout work needs no future image PASS, but capture/publication waits for SG-06 |
-| P11-S03-T002 | entry | Build the public landing shell, hero and benefits | NOT STARTED; runtime evidence NONE RECORDED | Consume exact earned output/interface, not filename/checkbox | Inspect actual implementation/evidence and preserve valid unchanged scope |
-| P11-S03-T007 | entry | Capture and review the three real sample WebP assets | NOT STARTED; runtime evidence NONE RECORDED | Consume exact earned output/interface, not filename/checkbox | Inspect actual implementation/evidence and preserve valid unchanged scope |
-| Actual SG-06 sample/source/privacy/rendering and safe owned browser/AT/capture/test target | before affected capture/public response/qualification action | Current source/target/context, compatible dataset/revision/projections and tooling; no private screenshot or reset to meet expected values | NOT RUN; no target/capture/check performed here | No future successful capture/qualification needed to begin its own safe procedure | Establish action readiness, then earn result; no external target authority created by this file |
-| T010 qualifies actual current UI/AT; T011 measures real image/network/layout behavior. Image existence alone is not screenshot quality or runtime privacy proof. | downstream | Exact earned current capability/artifact/provenance and remaining owner | Receiving evidence association UNBOUND until actually recorded | No whole phase/global/host/native/recovery PASS inferred | Record actual receiving task/interface and next ready action |
-
-#### 4. Existing implementation and expected files
-
-| Existing or planned path / owner | Inspected baseline or explicit planned availability | Required change / interface responsibility | Affected consumer / ownership boundary |
-| --- | --- | --- | --- |
-| frontend/src/features/landing/components/Hero.tsx; ScreenshotGallery.tsx; content.ts (proposed/reuse) | T002 page + T007 real assets required | Exact final local WebP references, contextual alt/captions and stable responsive layout | Public hero/#screens |
-| frontend/tests/landing.screenshots.test.tsx; tests/e2e/landing.images.spec.ts (planned) | No actual screenshot integration evidence | Real asset load/dimension/layout/privacy/text/readability/error assertions | T010 full current matrix, T011 measured loading |
-
-Use [04 structure](../../04_Project_Structure.md) and [33 coding standards](../../33_Development_and_Agent_Coding_Standards.md). Reuse current contracts/services/components/tests; inspect package scripts/lockfiles and preserve unrelated edits. Planned file paths are implementation intent, not existing code/evidence.
-
-#### 5. Ordered implementation steps
-
-1. Inspect actual final asset metadata/natural dimensions/current capture provenance and use exact local public paths; do not substitute remote images/private URLs.
-2. Integrate dashboard hero and inventory/sales gallery with concise descriptive alt, visible scope captions and textual benefit explanation independent of pixels.
-3. Reserve actual aspect-ratio/dimensions/layout space, use responsive rendering/sizes and preserve essential screen readability. No unrequested carousel/lightbox or inaccessible faux controls.
-4. Choose loading behavior in T011 measurement context so hero/below-fold assets do not cause avoidable shift/content obstruction; do not invent universal image dimensions/byte/LCP budgets.
-5. Handle missing/failed asset honestly during development and verify final production path/load. Placeholder/broken/mismatched asset cannot pass final screenshot gate.
-6. Inspect actual assembled images/alt/captions/accessibility/privacy at supported narrow/desktop layouts; recapture rather than shrinking all content to unreadable text.
-
-For affected mutations follow the real scope/user/workspace/control/transaction protocol, exact accepted identity and truthful outcome handling. No direct balance patch, unsafe temporary writer, duplicate posting engine, public seed/reset route or fictitious accepted UI state is a shortcut.
-
-#### 6. Observable acceptance
-
-| Task-local AC ID | Trigger / independent precondition | Required observable result and relevant unchanged/no-effect boundary | Existing AS child / exact contract branch | Verification procedure reference |
-| --- | --- | --- | --- | --- |
-| P11-S03-T008-AC-001 | Hero/gallery deployed within actual local production build | All three exact local WebP assets load with correct media and same captured sample context; no missing/placeholder/mockup/different dataset accepted | AS-017-C11; D25 §10 | P11-S03-T008-VERIFY-001 |
-| P11-S03-T008-AC-002 | Alt text/captions and essential benefit explanations read by text/AT | Useful accurate context rather than repeated decorative text or private source data; workflow/quantities understandable without reading image pixels | AS-017-C09/C11; D25 §10 | P11-S03-T008-VERIFY-002 |
-| P11-S03-T008-AC-003 | Narrow/desktop/zoom/long-caption layouts inspected | Readable final image facts with reserved space/usable layout; no misleading interactive screenshot or clipped essential content, extra carousel/lightbox not introduced | AS-017-C10/C11 | P11-S03-T008-VERIFY-003 |
-| P11-S03-T008-AC-004 | Image unavailable or visible facts materially change | Honest failure leaves final acceptance open; affected asset/provenance/caption reviewed/recaptured, never repaint/reset source to fit stale image | FR-PUB-003; D25 §10 | P11-S03-T008-VERIFY-004 |
-
-Split independently necessary branches into distinct assertions. Positive/negative, foreign/inactive/archived/stale/terminal, plan, precision, fault/race/replay and UI state cases apply according to this task's behavior; do not copy irrelevant tests or omit required ones.
-
-“No new effect for this attempt” must not claim that a previous unknown operation rolled back. A rendered control, helper pass, equal current stock or absent lookup is not full business acceptance.
-
-#### 7. Implementation completion and next action
-
-Complete the scoped production behavior and affected consumers; fix introduced compile/type/build failures. Update task status/checkbox, brief handoff and generated progress. Test authoring/execution, evidence, accessibility qualification, formal acceptance and traceability reconciliation belong to [P14-S12-T042](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t042). Pending qualification does not prevent implementation DONE or continuation to the next dependency-ready task. Production safeguards and accurate outcome handling remain required.
+The user explicitly deferred production capture and final screenshot integration to this existing Phase 14 owner. Original requirements, acceptance and qualification IDs remain in force. No real asset or screenshot acceptance is claimed; Phase 11 supplies honest unavailable-image states.
 
 ### P11-S03-T009
 
