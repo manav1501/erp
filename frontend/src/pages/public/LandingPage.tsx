@@ -1,3 +1,4 @@
+import { ScreenshotPlaceholder } from '../../components/feedback/ScreenshotPlaceholder';
 import { PLAN_CATALOG } from '@stockroom/contracts';
 import { Link } from 'react-router-dom';
 const steps = [
@@ -43,21 +44,6 @@ const faq = [
     'Public signup, extra staff roles, live payments, accounting, tax invoicing, payroll, manufacturing, AI forecasting, storefront/carrier integrations, barcode scanning, returns, serial/expiry tracking and partial sales shipments are deferred.',
   ],
 ] as const;
-function ScreenshotSlot({ title, description }: { title: string; description: string }) {
-  return (
-    <section className="surface stack">
-      <h3>{title}</h3>
-      <div
-        className="grid min-h-48 place-items-center rounded-lg border"
-        role="img"
-        aria-label={`${title}: application screenshot unavailable`}
-      >
-        <p>Application screenshot unavailable</p>
-      </div>
-      <p>{description}</p>
-    </section>
-  );
-}
 export function LandingPage() {
   return (
     <div className="stack landing-page">
@@ -72,7 +58,8 @@ export function LandingPage() {
           <Link to="/demo">Explore Demo</Link> · <Link to="/login">Sign in</Link>
         </p>
         <p>The public sample is read only. Private access is for the configured owner.</p>
-        <ScreenshotSlot
+        <ScreenshotPlaceholder
+          variant="dashboard"
           title="Warehouse dashboard"
           description="The implemented dashboard separates low-stock SKUs, open receipt orders, orders awaiting dispatch and recent physical movements. Real sample images will be added when available."
         />
@@ -137,11 +124,13 @@ export function LandingPage() {
         <p>
           The application views are implemented; production screenshots are currently unavailable.
         </p>
-        <ScreenshotSlot
+        <ScreenshotPlaceholder
+          variant="inventory"
           title="Warehouse inventory"
           description="Inventory presents SKU, bin, on-hand, reserved and available quantities with separate incoming and transfer context."
         />
-        <ScreenshotSlot
+        <ScreenshotPlaceholder
+          variant="fulfillment"
           title="Sales order and fulfillment history"
           description="Sales detail links recorded allocations, picking and shipment facts without rewriting history when master records change."
         />

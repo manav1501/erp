@@ -1,0 +1,123 @@
+## api-unit-expanded.log
+
+RUN  v5.1.2 C:/Users/PC/.codex/worktrees/p14-local-qualification/ERP/backend
+Test Files  6 passed (6)
+Tests  36 passed (36)
+Duration  8.85s (import 76%, transform 13%, tests 10%, worker 1%)
+
+## baseline-api-unit.log
+
+RUN  v5.1.2 C:/Users/PC/.codex/worktrees/p14-local-qualification/ERP/backend
+Test Files  5 passed (5)
+Tests  11 passed (11)
+Duration  40.02s (transform 82%, import 15%, tests 3%)
+
+## baseline-integration.log
+
+RUN  v5.1.2 C:/Users/PC/.codex/worktrees/p14-local-qualification/ERP/backend
+Retained isolated database stockroom_test_269c6741708168c951a32bd2abd90013; cleanup requires outcome and ownership review.
+Retained isolated database stockroom_test_bf7e5fd42730750d13847f467e378aa6; cleanup requires outcome and ownership review.
+Retained isolated database stockroom_test_f0ce3b07c174bfbfab8ebaa33ff5e284; cleanup requires outcome and ownership review.
+Retained isolated database stockroom_test_4dee2d19e6af13ca9798e0b0fc3761a9; cleanup requires outcome and ownership review.
+FAIL  |integration| tests/integration/catalog.p03.test.ts > Phase 03 catalog, contacts, locations, and canonical reads on real replica set > P03-S01: enforces SKU uniqueness, currency admission vs settings race, archive blockers, and demo denial
+FAIL  |integration| tests/integration/catalog.p03.test.ts > Phase 03 catalog, contacts, locations, and canonical reads on real replica set > P03-S02: handles separate contacts, address book pointer preservation, snapshot archive blockers, and related reads
+FAIL  |integration| tests/integration/schema.validators.test.ts > raw BSON / validator / unique corpus > refuses wrong targets and compares actual schema before writing
+FAIL  |integration| tests/integration/transaction.runner.test.ts > Core transaction runner > preserves ambiguity when commit was applied and the next acknowledgment fails
+Test Files  3 failed | 4 passed (7)
+Tests  4 failed | 16 passed (20)
+Duration  62.18s (tests 81%, import 17%, transform 2%)
+
+## baseline-unit.log
+
+RUN  v5.1.2 C:/Users/PC/.codex/worktrees/p14-local-qualification/ERP/packages/contracts
+FAIL  tests/catalog.test.ts > P03 catalog, contact, location, and read contracts > validates warehouse, bin, inventory, movement, and order read queries
+Test Files  1 failed | 2 passed (3)
+Tests  1 failed | 15 passed (16)
+Duration  2.12s (transform 60%, import 35%, tests 4%, worker 1%)
+
+## baseline-web-unit.log
+
+RUN  v5.1.2 C:/Users/PC/.codex/worktrees/p14-local-qualification/ERP/frontend
+FAIL  tests/access-and-settings.test.tsx > private access boundaries > refetches ordinary private reads on focus and hides private data during 401 retirement
+FAIL  tests/access-and-settings.test.tsx > private access boundaries > clears the retired query client and ignores an old-epoch 401 and current 403s
+FAIL  tests/access-and-settings.test.tsx > route-lived settings saves > keeps acceptance after leaving mid-save and reports a separate refresh failure
+FAIL  tests/access-and-settings.test.tsx > route-lived settings saves > blocks another workspace save until an explicit read and never auto-resubmits an unknown save
+FAIL  tests/access-and-settings.test.tsx > route-lived settings saves > keeps a dirty draft on a newer background read and shows linked field errors and frozen currency review
+FAIL  tests/catalog-forms.test.tsx > Phase 03 catalog forms and stock context > supports adding/removing addresses and customer-only default shipping selection
+FAIL  tests/catalog-forms.test.tsx > Phase 03 catalog forms and stock context > renders canonical warehouseZero stock and keeps incoming stock separate
+FAIL  tests/read-navigation.test.tsx > safe login destinations > rejects /app/reports/low-stock at the guard and at login
+Test Files  3 failed | 3 passed (6)
+Tests  8 failed | 30 passed (38)
+Duration  46.86s (transform 42%, import 23%, environment 22%, tests 13%)
+
+## catalog-issue-cause.log
+
+RUN  v5.1.2 C:/Users/PC/.codex/worktrees/p14-local-qualification/ERP/backend
+Retained isolated database stockroom_test_9af4db8f78fbe12d3518e428f3963d0a; cleanup requires outcome and ownership review.
+FAIL  |integration| tests/integration/catalog.p03.test.ts > Phase 03 catalog, contacts, locations, and canonical reads on real replica set > P03-S02: handles separate contacts, address book pointer preservation, snapshot archive blockers, and related reads
+Test Files  1 failed (1)
+Tests  1 failed | 2 skipped (3)
+Duration  10.32s (tests 59%, import 33%, transform 8%)
+
+## catalog-issue-diagnostic.log
+
+RUN  v5.1.2 C:/Users/PC/.codex/worktrees/p14-local-qualification/ERP/backend
+Retained isolated database stockroom_test_a408a8fde3908287170e8b89062bba32; cleanup requires outcome and ownership review.
+FAIL  |integration| tests/integration/catalog.p03.test.ts > Phase 03 catalog, contacts, locations, and canonical reads on real replica set > P03-S02: handles separate contacts, address book pointer preservation, snapshot archive blockers, and related reads
+Test Files  1 failed (1)
+Tests  1 failed | 2 skipped (3)
+Duration  5.66s (tests 66%, import 25%, transform 9%)
+
+## contracts-rerun-1.log
+
+RUN  v5.1.2 C:/Users/PC/.codex/worktrees/p14-local-qualification/ERP/packages/contracts
+FAIL  tests/catalog.test.ts > P03 catalog, contact, location, and read contracts > validates warehouse, bin, inventory, movement, and order read queries
+Test Files  1 failed | 2 passed (3)
+Tests  1 failed | 15 passed (16)
+Duration  1.15s (import 58%, transform 34%, tests 7%, worker 2%)
+
+## contracts-rerun-2.log
+
+RUN  v5.1.2 C:/Users/PC/.codex/worktrees/p14-local-qualification/ERP/packages/contracts
+Test Files  3 passed (3)
+Tests  16 passed (16)
+Duration  1.26s (import 54%, transform 36%, tests 8%, worker 2%)
+
+## integration-rerun-1.log
+
+RUN  v5.1.2 C:/Users/PC/.codex/worktrees/p14-local-qualification/ERP/backend
+Retained isolated database stockroom_test_2a4ab1fc0c8f421e50b93bceea70e01d; cleanup requires outcome and ownership review.
+Retained isolated database stockroom_test_ce4052f89adc666d53511a135177cf93; cleanup requires outcome and ownership review.
+FAIL  |integration| tests/integration/catalog.p03.test.ts > Phase 03 catalog, contacts, locations, and canonical reads on real replica set > P03-S02: handles separate contacts, address book pointer preservation, snapshot archive blockers, and related reads
+FAIL  |integration| tests/integration/transaction.runner.test.ts > Core transaction runner > retries an ambiguous commit on the same session without repeating the body
+Test Files  2 failed | 6 passed (8)
+Tests  2 failed | 19 passed (21)
+Duration  67.47s (tests 82%, import 15%, transform 3%)
+
+## markers-first.log
+
+RUN  v5.1.2 C:/Users/PC/.codex/worktrees/p14-local-qualification/ERP/frontend
+Test Files  1 passed (1)
+Tests  8 passed (8)
+Duration  4.18s (environment 69%, import 19%, transform 8%, tests 4%, worker 1%)
+
+## posting-and-transactions-fixed.log
+
+RUN  v5.1.2 C:/Users/PC/.codex/worktrees/p14-local-qualification/ERP/backend
+Test Files  2 passed (2)
+Tests  11 passed (11)
+Duration  21.92s (tests 76%, import 17%, transform 7%)
+
+## sample-workflows-first.log
+
+RUN  v5.1.2 C:/Users/PC/.codex/worktrees/p14-local-qualification/ERP/backend
+Test Files  1 passed (1)
+Tests  1 passed (1)
+Duration  18.05s (tests 90%, import 7%, transform 3%)
+
+## web-rerun-1.log
+
+RUN  v5.1.2 C:/Users/PC/.codex/worktrees/p14-local-qualification/ERP/frontend
+Test Files  6 passed (6)
+Tests  38 passed (38)
+Duration  19.99s (environment 51%, import 22%, tests 21%, transform 5%)

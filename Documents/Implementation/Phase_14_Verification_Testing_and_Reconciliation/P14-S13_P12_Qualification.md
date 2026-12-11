@@ -1,6 +1,6 @@
 # P14-S13 - P12 qualification
 
-> Implementation status: NOT STARTED
+> Implementation status: IN PROGRESS
 > Work mode: QUALIFICATION
 > Source phase: [P12](../Phase_12_End_to_End_Verification_and_Hardening/00_Phase_Plan.md)
 
@@ -12,7 +12,7 @@ Ordinary entry requires P00–P13 implementation DONE. Earlier targeted qualific
 
 | Task | Qualification outcome | Status |
 | --- | --- | --- |
-| [P14-S13-T001](#p14-s13-t001) | Establish explicit qualification scope and safe independent fixtures | NOT STARTED |
+| [P14-S13-T001](#p14-s13-t001) | Establish explicit qualification scope and safe independent fixtures | IN PROGRESS |
 | [P14-S13-T002](#p14-s13-t002) | Qualify strict contracts, numeric fidelity and stored constraints | NOT STARTED |
 | [P14-S13-T003](#p14-s13-t003) | Qualify current owner, session and protected HTTP behavior | NOT STARTED |
 | [P14-S13-T004](#p14-s13-t004) | Qualify masters, location archives and historical snapshots | NOT STARTED |
@@ -58,7 +58,7 @@ Ordinary entry requires P00–P13 implementation DONE. Earlier targeted qualific
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | QUALIFICATION |
-| Task status | NOT STARTED |
+| Task status | IN PROGRESS |
 | Source task | [P12-S01-T001](../Phase_12_End_to_End_Verification_and_Hardening/P12-S01_Workflow_Concurrency_Security_and_Traceability_Verification.md#p12-s01-t001) |
 | Source phase / sprint | P12 / P12-S01 |
 | Qualification evidence | New runs use Evidence/P14/P14-S13-T001/; existing legacy task evidence retains its original path and scope |
@@ -111,7 +111,7 @@ No direct balance/history patch, duplicate posting engine, production test route
 
 | Procedure / intended location | AC / existing references | Independent oracle and safe layer | Expected assertion | Result | Evidence / context | Limitation / next action |
 | --- | --- | --- | --- | --- | --- | --- |
-| P12-S01-T001-VERIFY-001 — planned; use section 4 owner after actual script inspection | P12-S01-T001-AC-001; AGENTS §3; AS-018-C07 | Source/scope inspection then only assigned procedures; owned synthetic target | Exactly P12-S01-T001-AC-001 including its negative/no-effect and identity boundary | NOT RUN | NONE RECORDED | Execute only within explicit qualification scope; retain exact candidate/layer/date and later section 9 boundary |
+| P12-S01-T001-VERIFY-001 — planned; use section 4 owner after actual script inspection | P12-S01-T001-AC-001; AGENTS §3; AS-018-C07 | Source/scope inspection then only assigned procedures; owned synthetic target | Exactly P12-S01-T001-AC-001 including its negative/no-effect and identity boundary | PASS | Evidence/P14/P14-S13-T001/20261211T110250Z-r01; explicit approved local scope and exclusions, 2026-12-11 | Scope/authorization only; no domain, browser, external or release qualification inferred |
 | P12-S01-T001-VERIFY-002 — planned; use section 4 owner after actual script inspection | P12-S01-T001-AC-002; P12 entry; AS-018-C07 | Actual source/evidence/target inspection; owned synthetic target | Exactly P12-S01-T001-AC-002 including its negative/no-effect and identity boundary | NOT RUN | NONE RECORDED | Execute only within explicit qualification scope; retain exact candidate/layer/date and later section 9 boundary |
 | P12-S01-T001-VERIFY-003 — planned; use section 4 owner after actual script inspection | P12-S01-T001-AC-003; AS-018-C06; D34 §4 | Owned real harness guard/cleanup assertions; owned synthetic target | Exactly P12-S01-T001-AC-003 including its negative/no-effect and identity boundary | NOT RUN | NONE RECORDED | Execute only within explicit qualification scope; retain exact candidate/layer/date and later section 9 boundary |
 | P12-S01-T001-VERIFY-004 — planned; use section 4 owner after actual script inspection | P12-S01-T001-AC-004; NFR-005/012; D34 §§3–5 | Actual owned replica/API/browser fixtures; owned synthetic target | Exactly P12-S01-T001-AC-004 including its negative/no-effect and identity boundary | NOT RUN | NONE RECORDED | Execute only within explicit qualification scope; retain exact candidate/layer/date and later section 9 boundary |

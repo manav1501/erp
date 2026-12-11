@@ -1,3 +1,4 @@
+import { MasterOperationsProvider } from '../src/app/providers/MasterOperations';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
@@ -36,7 +37,14 @@ vi.mock('../src/lib/api/catalogApi', () => ({
         },
       ],
       meta: {
-        page: 1,
+        page: {
+          number: 1,
+          pageSize: 20,
+          totalRows: 1,
+          totalPages: 1,
+          hasNext: false,
+          hasPrevious: false,
+        },
         pageSize: 20,
         total: 1,
         totalPages: 1,
@@ -66,7 +74,14 @@ vi.mock('../src/lib/api/catalogApi', () => ({
     listMovements: vi.fn().mockResolvedValue({
       data: [],
       meta: {
-        page: 1,
+        page: {
+          number: 1,
+          pageSize: 20,
+          totalRows: 1,
+          totalPages: 1,
+          hasNext: false,
+          hasPrevious: false,
+        },
         pageSize: 20,
         total: 0,
         totalPages: 1,
@@ -83,35 +98,28 @@ vi.mock('../src/lib/api/catalogApi', () => ({
 const mockAccess: Access = {
   phase: 'private',
   me: {
-    session: {
-      authenticated: true,
-      workspaceScope: 'private',
-      expiresAt: '2026-12-10T00:00:00.000Z',
-    },
-    user: {
+    mode: 'private',
+    sessionExpiresAt: new Date(Date.now() + 600000).toISOString(),
+    owner: {
       id: '507f1f77bcf86cd799439011',
+      name: 'Owner User',
       email: 'owner@example.test',
-      fullName: 'Owner User',
       role: 'owner',
       status: 'active',
+      membershipStatus: 'active',
+      revision: '1',
     },
     workspace: {
       id: '507f1f77bcf86cd799439012',
       name: 'Acme Supply',
-      slug: 'acme',
-      kind: 'private',
-      baseCurrency: 'INR',
+      currency: { code: 'INR', minorUnit: 2 },
       currencyLocked: false,
       timezone: 'Asia/Kolkata',
       plan: 'starter',
-      planSimulated: true,
-    },
-    entitlements: {
-      readOnly: false,
-      warehouseLimit: 1,
-      activeWarehouses: 0,
-      transfersEnabled: false,
-      csvExportEnabled: false,
+      subscriptionMode: 'simulated',
+      status: 'active',
+      revision: '1',
+      planRevision: '1',
     },
   },
   epoch: 1,
@@ -133,12 +141,14 @@ describe('Phase 03 catalog forms and stock context', () => {
       <AccessContext.Provider value={mockAccess}>
         <QueryClientProvider client={client}>
           <MemoryRouter initialEntries={['/app/suppliers/new']}>
-            <Routes>
-              <Route
-                path="/app/suppliers/new"
-                element={<ContactFormPage family="suppliers" mode="create" />}
-              />
-            </Routes>
+            <MasterOperationsProvider>
+              <Routes>
+                <Route
+                  path="/app/suppliers/new"
+                  element={<ContactFormPage family="suppliers" mode="create" />}
+                />
+              </Routes>
+            </MasterOperationsProvider>
           </MemoryRouter>
         </QueryClientProvider>
       </AccessContext.Provider>,
@@ -156,12 +166,14 @@ describe('Phase 03 catalog forms and stock context', () => {
       <AccessContext.Provider value={mockAccess}>
         <QueryClientProvider client={client}>
           <MemoryRouter initialEntries={['/app/customers/new']}>
-            <Routes>
-              <Route
-                path="/app/customers/new"
-                element={<ContactFormPage family="customers" mode="create" />}
-              />
-            </Routes>
+            <MasterOperationsProvider>
+              <Routes>
+                <Route
+                  path="/app/customers/new"
+                  element={<ContactFormPage family="customers" mode="create" />}
+                />
+              </Routes>
+            </MasterOperationsProvider>
           </MemoryRouter>
         </QueryClientProvider>
       </AccessContext.Provider>,
@@ -176,14 +188,14 @@ describe('Phase 03 catalog forms and stock context', () => {
       <AccessContext.Provider value={mockAccess}>
         <QueryClientProvider client={client}>
           <MemoryRouter>
-            <StockContextSection productId="p1" title="Stock across warehouses" />
+            <StockContextSection productId="p1" />
           </MemoryRouter>
         </QueryClientProvider>
       </AccessContext.Provider>,
     );
 
     expect(await screen.findByText(/No bin balances \(known zero\)/i)).toBeTruthy();
-    expect(screen.getByText('10')).toBeTruthy();
+    expect(screen.getByText(/incoming purchases 10; transit inbound 0, outbound 0/)).toBeTruthy();
     expect(screen.getByText(/No posted stock movements recorded yet/i)).toBeTruthy();
   });
 });

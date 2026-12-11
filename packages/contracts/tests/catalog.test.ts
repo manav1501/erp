@@ -121,11 +121,19 @@ describe('P03 catalog, contact, location, and read contracts', () => {
     expect(
       MovementQuerySchema.parse({ warehouseId: OID1, movementType: 'opening', order: 'asc' }).order,
     ).toBe('asc');
-    expect(POQuerySchema.parse({ supplierId: OID1, status: 'issued' }).status).toBe('issued');
+    expect(POQuerySchema.parse({ supplierId: OID1, status: 'issued' }).status).toEqual(['issued']);
+    expect(POQuerySchema.parse({ status: ['received', 'issued'] }).status).toEqual([
+      'issued',
+      'received',
+    ]);
+    expect(POQuerySchema.safeParse({ status: ['invalid'] }).success).toBe(false);
+    expect(POQuerySchema.safeParse({ status: ['issued', 'issued'] }).success).toBe(false);
     expect(ReceiptHistoryQuerySchema.parse({ view: 'history', purchaseOrderId: OID1 }).view).toBe(
       'history',
     );
-    expect(SOQuerySchema.parse({ customerId: OID1, status: 'confirmed' }).status).toBe('confirmed');
+    expect(SOQuerySchema.parse({ customerId: OID1, status: 'confirmed' }).status).toEqual([
+      'confirmed',
+    ]);
     expect(ShipmentHistoryQuerySchema.parse({ view: 'history', customerId: OID1 }).view).toBe(
       'history',
     );

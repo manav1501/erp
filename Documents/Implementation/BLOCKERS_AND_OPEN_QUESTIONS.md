@@ -1,5 +1,7 @@
 # Stockroom Blockers and Open Questions
 
+**Local P14 scope (2026-12-11):** User authorized available local qualification and labeled dummy panels, while deferring final merge and leaving real captures/external gates open. No reviewed hosted/recovery custody context is bound; age/Database Tools/NVDA were not found on PATH (not proof they are absent elsewhere). No actual-host, native backup/restore, custody or manual-AT proof is inferred. Existing BLK-005/006/007 remain OPEN.
+
 **Current routing (DEC-023):** Qualification-only blockers (including browser/AT, evidence binding, actual host and recovery proof) now belong to P14 and do not block independent P00–P13 implementation. Use [migration index](Phase_14_Verification_Testing_and_Reconciliation/MIGRATION_INDEX.md) for exact source-task/register owners. Real missing production capabilities/contracts or before-action target safeguards still constrain their affected implementation/action. BLK-005/006/007 remain OPEN qualification obligations, not development closure gates.
 
 > Reconciled: 2026-12-09 (Asia/Calcutta)\

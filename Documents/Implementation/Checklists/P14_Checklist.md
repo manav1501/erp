@@ -5074,16 +5074,16 @@ Completion scope: **qualification with required evidence**.
 
 ## P14-S13
 
-- [ ] P14-S13 NOT STARTED
+- [ ] P14-S13 IN PROGRESS
 
 ### P14-S13-T001
 
-- [ ] [Establish explicit qualification scope and safe independent fixtures](../Phase_14_Verification_Testing_and_Reconciliation/P14-S13_P12_Qualification.md#p14-s13-t001) — NOT STARTED
-  - [ ] P12-S01-T001-VERIFY-001 — NOT RUN
+- [ ] [Establish explicit qualification scope and safe independent fixtures](../Phase_14_Verification_Testing_and_Reconciliation/P14-S13_P12_Qualification.md#p14-s13-t001) — IN PROGRESS
+  - [x] P12-S01-T001-VERIFY-001 — PASS
   - [ ] P12-S01-T001-VERIFY-002 — NOT RUN
   - [ ] P12-S01-T001-VERIFY-003 — NOT RUN
   - [ ] P12-S01-T001-VERIFY-004 — NOT RUN
-  - [ ] P12-S01-T001-AC-001 qualification
+  - [x] P12-S01-T001-AC-001 qualification
   - [ ] P12-S01-T001-AC-002 qualification
   - [ ] P12-S01-T001-AC-003 qualification
   - [ ] P12-S01-T001-AC-004 qualification

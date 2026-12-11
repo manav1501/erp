@@ -2002,3 +2002,9 @@ DEC-023 supersedes earlier phase-level qualification ownership. The source task 
 | [P13-S02-T012](Implementation/Phase_13_Deployment_and_Portfolio_Release/P13-S02_Release_Smoke_Checks_Demo_Walkthrough_and_Handoff.md#p13-s02-t012) | Legacy qualification anchor; no implementation task | [P14-S14-T032](Implementation/Phase_14_Verification_Testing_and_Reconciliation/P14-S14_P13_Qualification.md#p14-s14-t032) |
 
 All 44 source sprint/phase registers and initial check identities are indexed in [P14 migration index](Implementation/Phase_14_Verification_Testing_and_Reconciliation/MIGRATION_INDEX.md). [P14-S15-T001](Implementation/Phase_14_Verification_Testing_and_Reconciliation/P14-S15_Final_Reconciliation_and_Release_Disposition.md#p14-s15-t001) owns final forward/reverse reconciliation. This routing update is not runtime qualification.
+
+### Local P14 qualification execution, 2026-12-11
+
+Candidate main 0ff79ae plus the local qualification branch patch; final pinned per-assertion reconciliation is pending. Evidence: [20261211T110250Z-r01](Implementation/Evidence/P14/P14-S13-T001/20261211T110250Z-r01/README.md). P14-S13-T001-VERIFY source P12-S01-T001-VERIFY-001 binds the explicit local assignment/exclusions only. NFR-018 is not globally qualified by that scope check.
+
+FR-PUB-003 real capture/integration continues to P14-S12-T041/T042, NOT RUN by user deferral. The labeled placeholder component and landing-placeholders.test.tsx validate honest dummy presentation only. D30 keyed HTTP response regression is in backend/tests/integration/catalog.p03.test.ts with backend/src/http/apiResponse.ts; original 503 failure and passing issue/replay rerun are preserved in the scoped evidence. Full purchasing/idempotency/rollback and browser assertions remain with their existing P14 owners. Sample workflows use normal service construction plus D32 literal balance/report oracles; they do not qualify all concurrency, privacy or release branches.

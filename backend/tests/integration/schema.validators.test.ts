@@ -1,3 +1,4 @@
+import { DATABASE_DEFINITION_FINGERPRINT } from '../../src/infrastructure/database/manifest.js';
 import { describe, expect, it } from 'vitest';
 import { ObjectId, Long } from 'mongodb';
 import { withRawClient } from '../support/replicaSet.js';
@@ -25,8 +26,16 @@ describe('raw BSON / validator / unique corpus', () => {
 
       await setupVerifiedSchema(db, 'apply');
       const installed = await db.listCollections().toArray();
-      expect(await setupVerifiedSchema(db, 'verify')).toEqual({ collections: 0, indexes: 0 });
-      expect(await setupVerifiedSchema(db, 'apply')).toEqual({ collections: 0, indexes: 0 });
+      expect(await setupVerifiedSchema(db, 'verify')).toEqual({
+        collections: 0,
+        indexes: 0,
+        definitionFingerprint: DATABASE_DEFINITION_FINGERPRINT,
+      });
+      expect(await setupVerifiedSchema(db, 'apply')).toEqual({
+        collections: 0,
+        indexes: 0,
+        definitionFingerprint: DATABASE_DEFINITION_FINGERPRINT,
+      });
       expect(await db.listCollections().toArray()).toEqual(installed);
 
       await db.collection('users').dropIndex('uq_users_email');
