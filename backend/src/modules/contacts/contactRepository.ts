@@ -1,8 +1,4 @@
-import {
-  IdSchema,
-  type ContactAppliedQuery,
-  type ContactQuery,
-} from '@stockroom/contracts';
+import { IdSchema, type ContactAppliedQuery, type ContactQuery } from '@stockroom/contracts';
 import { Long, ObjectId, type ClientSession, type Db, type Filter, type Sort } from 'mongodb';
 import { revisions, type StoredActor } from '../auth/ownerRepository.js';
 import { searchKey } from '../products/productRepository.js';
@@ -18,7 +14,7 @@ type ContactBase = {
   workspaceId: ObjectId;
   createdAt: Date;
   createdBy: StoredActor;
-  seed: { datasetKey: string; entityKey: string; version: Long } | null;
+  seed: { datasetKey: string; entityKey: string; version: number } | null;
   updatedAt: Date;
   updatedBy: StoredActor;
   revision: Long;
@@ -107,6 +103,7 @@ export async function listContacts(
   workspaceId: ObjectId,
   query: ContactAppliedQuery,
   options: ReadOptions,
+  publishedAliasesOnly = false,
 ) {
   const collection = family === 'supplier' ? suppliers(db) : customers(db);
   const filter: Filter<ContactRecord> = { workspaceId };
@@ -116,7 +113,7 @@ export async function listContacts(
     filter.$or = [
       { businessNameKey: { $regex: needle } },
       { contactNameKey: { $regex: needle } },
-      { emailKey: { $regex: needle } },
+      ...(publishedAliasesOnly ? [] : [{ emailKey: { $regex: needle } }]),
     ];
   }
   const direction = query.order === 'asc' ? 1 : -1;

@@ -1,8 +1,11 @@
+import { domainId, creationSeed } from '../workspaces/domainIdentities.js';
+import type { DomainDependencies, DomainRequest } from '../workspaces/domainExecution.js';
 import type { CountCreate, CountPatch } from '@stockroom/contracts';
 import { Long, ObjectId } from 'mongodb';
-import type { Request } from 'express';
-import type { AccessDependencies } from '../auth/accessRoutes.js';
-import { workspaceMutation, type WorkspaceAttempt } from '../workspaces/workspaceAccess.js';
+import {
+  domainMutation as workspaceMutation,
+  type DomainAttempt as WorkspaceAttempt,
+} from '../workspaces/domainExecution.js';
 import type { PostingAttempt } from '../inventory/postingAuthority.js';
 import {
   admitStockTuples,
@@ -27,7 +30,7 @@ import {
   type CountRecord,
 } from './countRepository.js';
 import { observeCount } from './countObservation.js';
-export const countAttempt = (deps: AccessDependencies, c: WorkspaceAttempt): PostingAttempt => ({
+export const countAttempt = (deps: DomainDependencies, c: WorkspaceAttempt): PostingAttempt => ({
   db: deps.db,
   client: deps.client,
   workspace: c.workspace,
@@ -135,10 +138,16 @@ async function replaceCount(c: PostingAttempt, old: CountRecord, next: CountReco
   );
   if (result.modifiedCount !== 1) throw new CoreRetryableConflict('Count source changed');
 }
-export function createCount(deps: AccessDependencies, req: Request, input: CountCreate) {
-  const id = new ObjectId(),
+export function createCount(deps: DomainDependencies, req: DomainRequest, input: CountCreate) {
+  const id = domainId('stock_counts'),
     ids = new Map(
-      input.products.map((p) => [p.productId, { line: new ObjectId(), balance: new ObjectId() }]),
+      input.products.map((p) => [
+        p.productId,
+        {
+          line: domainId('embedded.line', p.productId),
+          balance: domainId('stock_balances', p.productId),
+        },
+      ]),
     );
   return workspaceMutation(deps, req, 'currency', async (a) => {
     const c = countAttempt(deps, a);
@@ -186,7 +195,7 @@ export function createCount(deps: AccessDependencies, req: Request, input: Count
       updatedAt: c.now,
       updatedBy: c.actor,
       revision: Long.ONE,
-      seed: null,
+      seed: creationSeed(id),
       reference: humanReference('CT', id),
       status: 'draft',
       warehouse: { warehouseId: t.warehouse._id, code: t.warehouse.code, name: t.warehouse.name },
@@ -206,8 +215,8 @@ export function createCount(deps: AccessDependencies, req: Request, input: Count
   });
 }
 export function mutateCount(
-  deps: AccessDependencies,
-  req: Request,
+  deps: DomainDependencies,
+  req: DomainRequest,
   id: ObjectId,
   action: 'save' | 'review' | 'recount' | 'cancel',
   input: { expectedRevision: string } | CountPatch,

@@ -1,3 +1,4 @@
+import { domainId, type DomainIdentities } from '../workspaces/domainIdentities.js';
 import { createHash } from 'node:crypto';
 import {
   ActionInputSchemas,
@@ -7,7 +8,7 @@ import {
   type Action,
   type ActionInput,
 } from '@stockroom/contracts';
-import { ObjectId } from 'mongodb';
+import type { ObjectId } from 'mongodb';
 import { ApiProblem } from '../../http/apiResponse.js';
 
 function validUnicode(value: string): void {
@@ -112,14 +113,19 @@ export function verifyFrozenPosting(frozen: FrozenPosting): void {
   )
     throw new ApiProblem(422, 'INPUT_INVALID', 'The frozen command was modified.');
 }
-export function freezePosting<A extends Action>(descriptor: {
-  action: A;
-  workspaceId: string;
-  sourceId: string;
-  operationKey: string;
-  input: unknown;
-  operationId?: ObjectId;
-}): FrozenPosting<A> {
+export function freezePosting<A extends Action>(
+  descriptor: {
+    action: A;
+    workspaceId: string;
+    sourceId: string;
+    operationKey: string;
+    input: unknown;
+    operationId?: ObjectId;
+  },
+  identities?: DomainIdentities,
+): FrozenPosting<A> {
+  const allocate = (kind: string, key = 'source') =>
+    identities ? identities.allocate(kind, key) : domainId(kind, key);
   const action = ActionSchema.parse(descriptor.action);
   const workspaceId = IdSchema.parse(descriptor.workspaceId);
   const sourceId = IdSchema.parse(descriptor.sourceId);
@@ -130,7 +136,7 @@ export function freezePosting<A extends Action>(descriptor: {
     .update(canonicalIntentJson(intent), 'utf8')
     .digest('hex');
   // Driver identity objects remain immutable by convention; recursively freezing typed BSON buffers is invalid.
-  const operationId = descriptor.operationId ?? new ObjectId();
+  const operationId = descriptor.operationId ?? allocate('posting_operations');
   if (action === 'opening.post' && sourceId !== operationId.toHexString())
     throw new ApiProblem(
       422,
@@ -146,15 +152,25 @@ export function freezePosting<A extends Action>(descriptor: {
     intentVersion: 1,
     intentDigest,
     operationId,
-    effectIds: Object.freeze(Array.from({ length: 200 }, () => new ObjectId())),
-    balanceIds: Object.freeze(Array.from({ length: 200 }, () => new ObjectId())),
+    effectIds: Object.freeze(
+      Array.from({ length: 200 }, (_, i) => allocate('stock_movements', String(i))),
+    ),
+    balanceIds: Object.freeze(
+      Array.from({ length: 200 }, (_, i) => allocate('stock_balances', String(i))),
+    ),
     identities: Object.freeze({
-      receiptId: new ObjectId(),
-      shipmentId: new ObjectId(),
-      salesOrderEventId: new ObjectId(),
-      lineIds: Object.freeze(Array.from({ length: 100 }, () => new ObjectId())),
-      contributionIds: Object.freeze(Array.from({ length: 200 }, () => new ObjectId())),
-      reservationIds: Object.freeze(Array.from({ length: 200 }, () => new ObjectId())),
+      receiptId: allocate('receipts'),
+      shipmentId: allocate('shipments'),
+      salesOrderEventId: allocate('sales_order_events'),
+      lineIds: Object.freeze(
+        Array.from({ length: 100 }, (_, i) => allocate('embedded.line', String(i))),
+      ),
+      contributionIds: Object.freeze(
+        Array.from({ length: 200 }, (_, i) => allocate('embedded.placement', String(i))),
+      ),
+      reservationIds: Object.freeze(
+        Array.from({ length: 200 }, (_, i) => allocate('reservations', String(i))),
+      ),
     }),
   });
 }

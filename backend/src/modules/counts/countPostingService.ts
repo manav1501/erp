@@ -1,3 +1,4 @@
+import { creationSeed } from '../workspaces/domainIdentities.js';
 import { Long, ObjectId } from 'mongodb';
 import type { PostingAuthority } from '../inventory/postingAuthority.js';
 import type { FrozenPosting } from '../inventory/postingIntent.js';
@@ -81,7 +82,7 @@ const owner: CountPostingOwner<Prepared> = {
             workspaceId: c.workspaceId,
             createdAt: c.now,
             createdBy: c.actor,
-            seed: null,
+            seed: creationSeed(id),
             operationId: f.operationId,
             source: { type: 'stockCount', id: r._id, reference: r.reference },
             sourceLineId: l.lineId,

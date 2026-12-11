@@ -1,3 +1,4 @@
+import { creationSeed } from '../workspaces/domainIdentities.js';
 import type { ActionInput, PublicAction } from '@stockroom/contracts';
 import { BSON, Long, ObjectId } from 'mongodb';
 import { ApiProblem } from '../../http/apiResponse.js';
@@ -271,7 +272,7 @@ const receive: PurchasePostingOwner<'purchase.receive', PreparedReceipt> = {
       _id: receiptId,
       schemaVersion: 1,
       workspaceId: context.workspaceId,
-      seed: null,
+      seed: creationSeed(receiptId),
       createdAt: context.now,
       createdBy: context.actor,
       operationId: frozen.operationId,
@@ -339,7 +340,7 @@ const receive: PurchasePostingOwner<'purchase.receive', PreparedReceipt> = {
           _id: movementId,
           schemaVersion: 1,
           workspaceId: context.workspaceId,
-          seed: null,
+          seed: creationSeed(movementId),
           createdAt: context.now,
           createdBy: context.actor,
           operationId: frozen.operationId,

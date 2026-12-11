@@ -13,7 +13,7 @@ export type ProductRecord = {
   workspaceId: ObjectId;
   createdAt: Date;
   createdBy: StoredActor;
-  seed: { datasetKey: string; entityKey: string; version: Long } | null;
+  seed: { datasetKey: string; entityKey: string; version: number } | null;
   updatedAt: Date;
   updatedBy: StoredActor;
   revision: Long;

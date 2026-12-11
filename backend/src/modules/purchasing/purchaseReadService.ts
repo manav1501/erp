@@ -8,8 +8,10 @@ import type {
 } from '@stockroom/contracts';
 import { ObjectId, type Document } from 'mongodb';
 import { ApiProblem } from '../../http/apiResponse.js';
-import type { AccessDependencies } from '../auth/accessRoutes.js';
-import { workspaceSnapshot } from '../workspaces/workspaceAccess.js';
+import {
+  domainSnapshot as workspaceSnapshot,
+  type ReadDependencies,
+} from '../workspaces/domainSnapshot.js';
 import { eventDateRange } from '../inventory/localDay.js';
 import {
   purchaseOrders,
@@ -57,7 +59,7 @@ export function appliedReceiptHistory(input: ReceiptHistoryQuery): ReceiptHistor
   };
 }
 export function listPurchasePage(
-  deps: AccessDependencies,
+  deps: ReadDependencies,
   current: Current,
   applied: POAppliedQuery | ReceivableAppliedQuery,
 ) {
@@ -146,7 +148,7 @@ export function listPurchasePage(
   });
 }
 export function listReceiptHistory(
-  deps: AccessDependencies,
+  deps: ReadDependencies,
   current: Current,
   applied: ReceiptHistoryAppliedQuery,
 ) {
@@ -189,7 +191,7 @@ export function listReceiptHistory(
     return { rows: page.map(projectReceiptRow), totalRows };
   });
 }
-export function readPurchase(deps: AccessDependencies, current: Current, id: ObjectId) {
+export function readPurchase(deps: ReadDependencies, current: Current, id: ObjectId) {
   return workspaceSnapshot(deps, current, async (fresh, session, remaining) => {
     const row = await purchaseOrders(deps.db).findOne(
       { _id: id, workspaceId: fresh.workspace._id },
@@ -199,7 +201,7 @@ export function readPurchase(deps: AccessDependencies, current: Current, id: Obj
     return projectPO(row);
   });
 }
-export function readReceipt(deps: AccessDependencies, current: Current, id: ObjectId) {
+export function readReceipt(deps: ReadDependencies, current: Current, id: ObjectId) {
   return workspaceSnapshot(deps, current, async (fresh, session, remaining) => {
     const row = await receipts(deps.db).findOne(
       { _id: id, workspaceId: fresh.workspace._id },

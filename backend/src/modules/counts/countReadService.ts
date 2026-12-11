@@ -1,7 +1,9 @@
 import type { CountQuery, CountAppliedQuery, FloorAppliedQuery } from '@stockroom/contracts';
 import { ObjectId, type Document } from 'mongodb';
-import type { AccessDependencies } from '../auth/accessRoutes.js';
-import { workspaceSnapshot } from '../workspaces/workspaceAccess.js';
+import {
+  domainSnapshot as workspaceSnapshot,
+  type ReadDependencies,
+} from '../workspaces/domainSnapshot.js';
 import type { PostingAttempt } from '../inventory/postingAuthority.js';
 import { eventDateRange } from '../inventory/localDay.js';
 import { ApiProblem } from '../../http/apiResponse.js';
@@ -24,7 +26,7 @@ export function appliedCount(p: CountQuery): CountAppliedQuery {
     order: 'desc',
   };
 }
-export function listCounts(deps: AccessDependencies, current: Current, p: CountAppliedQuery) {
+export function listCounts(deps: ReadDependencies, current: Current, p: CountAppliedQuery) {
   return workspaceSnapshot(deps, current, async (fresh, session, remaining) => {
     const workspaceId = fresh.workspace._id,
       options = () => ({ session, timeoutMS: remaining() });
@@ -72,7 +74,7 @@ export function listCounts(deps: AccessDependencies, current: Current, p: CountA
   });
 }
 export function readCount(
-  deps: AccessDependencies,
+  deps: ReadDependencies,
   current: Current,
   id: ObjectId,
   floor?: FloorAppliedQuery,
@@ -83,7 +85,7 @@ export function readCount(
       client: deps.client,
       workspaceId: fresh.workspace._id,
       workspace: fresh.workspace,
-      actor: { kind: 'owner', userId: fresh.owner._id, displayName: fresh.owner.name },
+      actor: fresh.actor,
       now: new Date(deps.now()),
       session,
       remaining,

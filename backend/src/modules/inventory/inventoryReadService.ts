@@ -18,11 +18,13 @@ import {
 } from '@stockroom/contracts';
 import { Long, ObjectId, type ClientSession, type Document } from 'mongodb';
 import { ApiProblem } from '../../http/apiResponse.js';
-import type { AccessDependencies } from '../auth/accessRoutes.js';
 import { projectActor, qtyNumber } from '../products/productMapper.js';
 import type { ProductRecord } from '../products/productRepository.js';
 import type { BinRecord, WarehouseRecord } from '../warehouses/warehouseRepository.js';
-import { workspaceSnapshot } from '../workspaces/workspaceAccess.js';
+import {
+  domainSnapshot as workspaceSnapshot,
+  type ReadDependencies,
+} from '../workspaces/domainSnapshot.js';
 import { aggregateNumber } from './inventoryKernel.js';
 import {
   balanceRecords,
@@ -84,7 +86,7 @@ const binLabel = (row: BinRecord) => ({
 });
 export type ReadScope = {
   mode: 'private' | 'demo';
-  deps: AccessDependencies;
+  deps: ReadDependencies;
   workspaceId: ObjectId;
   session: ClientSession;
   remaining: () => number;
@@ -453,7 +455,7 @@ export async function warehouseContext(
 }
 
 export function listInventoryPage(
-  deps: AccessDependencies,
+  deps: ReadDependencies,
   current: Parameters<typeof workspaceSnapshot>[1],
   query: InventoryAppliedQuery,
 ): Promise<{
@@ -464,7 +466,7 @@ export function listInventoryPage(
 }> {
   return workspaceSnapshot(deps, current, async (fresh, session, remaining) => {
     const scope = {
-      mode: 'private' as const,
+      mode: fresh.workspace.kind === 'demo' ? ('demo' as const) : ('private' as const),
       deps,
       workspaceId: fresh.workspace._id,
       session,
@@ -610,7 +612,7 @@ export function projectMovement(row: MovementRecord): Movement {
   });
 }
 export function listMovementsPage(
-  deps: AccessDependencies,
+  deps: ReadDependencies,
   current: Parameters<typeof workspaceSnapshot>[1],
   query: MovementAppliedQuery,
 ): Promise<{
@@ -621,7 +623,7 @@ export function listMovementsPage(
 }> {
   return workspaceSnapshot(deps, current, async (fresh, session, remaining) => {
     const scope = {
-      mode: 'private' as const,
+      mode: fresh.workspace.kind === 'demo' ? ('demo' as const) : ('private' as const),
       deps,
       workspaceId: fresh.workspace._id,
       session,
@@ -758,7 +760,7 @@ export async function readMovementPage(
 }
 
 export function readMovement(
-  deps: AccessDependencies,
+  deps: ReadDependencies,
   current: Parameters<typeof workspaceSnapshot>[1],
   movementId: ObjectId,
 ): Promise<Movement> {

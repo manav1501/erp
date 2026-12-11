@@ -1,3 +1,4 @@
+import { creationSeed } from '../workspaces/domainIdentities.js';
 import type { Action } from '@stockroom/contracts';
 import type { ObjectId } from 'mongodb';
 import { Long, MongoServerError, type Document } from 'mongodb';
@@ -226,7 +227,7 @@ export async function materializeStockBalance(
     createdBy: context.actor,
     updatedAt: context.now,
     updatedBy: context.actor,
-    seed: null,
+    seed: creationSeed(prospectiveId),
     revision: Long.ONE,
     controlRevision: Long.ONE,
     onHand: Long.ZERO,
@@ -564,7 +565,7 @@ export async function createStockReservations(
       _id: allocation.reservationId,
       schemaVersion: 1,
       workspaceId: context.workspaceId,
-      seed: null,
+      seed: creationSeed(allocation.reservationId),
       createdAt: context.now,
       createdBy: context.actor,
       updatedAt: context.now,

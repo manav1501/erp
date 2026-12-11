@@ -1,3 +1,4 @@
+import { creationSeed } from '../workspaces/domainIdentities.js';
 import type { PublicAction } from '@stockroom/contracts';
 import { Long, ObjectId } from 'mongodb';
 import { ApiProblem } from '../../http/apiResponse.js';
@@ -106,7 +107,7 @@ async function movement(
       workspaceId: c.workspaceId,
       createdAt: c.now,
       createdBy: c.actor,
-      seed: null,
+      seed: creationSeed(id),
       operationId: f.operationId,
       source: { type: 'transfer', id: r._id, reference: r.reference },
       sourceLineId: line.lineId,

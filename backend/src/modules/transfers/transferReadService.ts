@@ -1,8 +1,10 @@
 import type { TransferQuery, TransferAppliedQuery } from '@stockroom/contracts';
 import { ObjectId, type Document } from 'mongodb';
 import { ApiProblem } from '../../http/apiResponse.js';
-import type { AccessDependencies } from '../auth/accessRoutes.js';
-import { workspaceSnapshot } from '../workspaces/workspaceAccess.js';
+import {
+  domainSnapshot as workspaceSnapshot,
+  type ReadDependencies,
+} from '../workspaces/domainSnapshot.js';
 import { eventDateRange } from '../inventory/localDay.js';
 import { transfers, projectTransfer, projectTransferRow } from './transferRepository.js';
 type Current = Parameters<typeof workspaceSnapshot>[1];
@@ -21,7 +23,7 @@ export function appliedTransfer(p: TransferQuery): TransferAppliedQuery {
     order: 'desc',
   };
 }
-export function listTransfers(deps: AccessDependencies, current: Current, p: TransferAppliedQuery) {
+export function listTransfers(deps: ReadDependencies, current: Current, p: TransferAppliedQuery) {
   return workspaceSnapshot(deps, current, async (fresh, session, remaining) => {
     const workspaceId = fresh.workspace._id,
       options = () => ({ session, timeoutMS: remaining() });
@@ -56,7 +58,7 @@ export function listTransfers(deps: AccessDependencies, current: Current, p: Tra
     return { rows: page.map(projectTransferRow), totalRows };
   });
 }
-export function readTransfer(deps: AccessDependencies, current: Current, id: ObjectId) {
+export function readTransfer(deps: ReadDependencies, current: Current, id: ObjectId) {
   return workspaceSnapshot(deps, current, async (fresh, session, remaining) => {
     const row = await transfers(deps.db).findOne(
       { _id: id, workspaceId: fresh.workspace._id },

@@ -1,10 +1,10 @@
+import { domainId, creationSeed } from '../workspaces/domainIdentities.js';
+import type { DomainDependencies, DomainRequest } from '../workspaces/domainExecution.js';
 import type { Assignment, POCreate, PODraftReplace } from '@stockroom/contracts';
 import { BSON, Long, ObjectId } from 'mongodb';
-import type { Request } from 'express';
 import { ApiProblem } from '../../http/apiResponse.js';
 import { assertRev } from '../../infrastructure/database/checkedPrimitives.js';
 import { CoreRetryableConflict } from '../../infrastructure/database/transactionRunner.js';
-import type { AccessDependencies } from '../auth/accessRoutes.js';
 import { acquireContactControl } from '../contacts/contactRepository.js';
 import { admitPartyReference } from '../contacts/contactService.js';
 import {
@@ -13,7 +13,10 @@ import {
   requireWorkspaceCurrency,
 } from '../products/productService.js';
 import { acquireWarehouseControl } from '../warehouses/warehouseRepository.js';
-import { workspaceMutation, type WorkspaceAttempt } from '../workspaces/workspaceAccess.js';
+import {
+  domainMutation as workspaceMutation,
+  type DomainAttempt as WorkspaceAttempt,
+} from '../workspaces/domainExecution.js';
 import { humanReference } from '../inventory/postingModels.js';
 import { canonicalIntentJson } from '../inventory/postingIntent.js';
 import { stockLong } from '../inventory/inventoryKernel.js';
@@ -79,7 +82,7 @@ function material(
   };
 }
 async function draftMaterial(
-  deps: AccessDependencies,
+  deps: DomainDependencies,
   attempt: WorkspaceAttempt,
   input: POCreate | PODraftReplace,
   original: PurchaseOrderRecord | null,
@@ -222,17 +225,17 @@ async function draftMaterial(
   return result;
 }
 export function savePurchaseDraft(
-  deps: AccessDependencies,
-  req: Request,
+  deps: DomainDependencies,
+  req: DomainRequest,
   input: POCreate | PODraftReplace,
   id?: ObjectId,
 ) {
-  const orderId = id ?? new ObjectId();
+  const orderId = id ?? domainId('purchase_orders');
   const identities = new Map<string, ObjectId>();
   const assignments: Assignment[] = [];
   for (const line of input.lines)
     if (line.clientKey) {
-      const lineId = new ObjectId();
+      const lineId = domainId('embedded.line', line.clientKey!);
       identities.set(line.clientKey, lineId);
       assignments.push({ clientKey: line.clientKey, id: lineId.toHexString() });
     }
@@ -264,7 +267,7 @@ export function savePurchaseDraft(
           _id: orderId,
           schemaVersion: 1,
           workspaceId: attempt.workspace._id,
-          seed: null,
+          seed: creationSeed(orderId),
           createdAt: now,
           createdBy: attempt.actor,
           updatedAt: now,

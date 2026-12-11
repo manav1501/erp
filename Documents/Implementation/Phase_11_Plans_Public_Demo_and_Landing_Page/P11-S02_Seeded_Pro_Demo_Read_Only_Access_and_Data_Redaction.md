@@ -18,7 +18,7 @@ Read [AGENTS](../../../AGENTS.md), [protocol](../AGENT_PROTOCOL.md), [phase](00_
 
 | Task | Implementation outcome | Status / kind | P14 qualification owner |
 | --- | --- | --- | --- |
-| [P11-S02-T001](#p11-s02-t001) | Compile the exact server-only sample manifest and identities | IN PROGRESS | [P14-S12-T016](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t016) |
+| [P11-S02-T001](#p11-s02-t001) | Compile the exact server-only sample manifest and identities | DONE | [P14-S12-T016](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t016) |
 | [P11-S02-T002](#p11-s02-t002) | Build the guarded operator target and mode entry | NOT STARTED | [P14-S12-T017](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t017) |
 | [P11-S02-T003](#p11-s02-t003) | Analyze complete known state and preserve resumable intent | NOT STARTED | [P14-S12-T018](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t018) |
 | [P11-S02-T004](#p11-s02-t004) | Integrate normal sample masters and the single opening action | NOT STARTED | [P14-S12-T019](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t019) |
@@ -43,15 +43,15 @@ Read [AGENTS](../../../AGENTS.md), [protocol](../AGENT_PROTOCOL.md), [phase](00_
 
 **Compile the exact server-only sample manifest and identities**
 
-- [ ] P11-S02-T001 complete: implementation complete and buildable; qualification tracked separately.
+- [x] P11-S02-T001 complete: implementation complete and buildable; qualification tracked separately.
 
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | IMPLEMENTATION |
-| Task status | IN PROGRESS |
+| Task status | DONE |
 | Active implementer/owner | Codex |
 | Branch/worktree/change context | codex/p11-plans-demo-landing; attached isolated worktree |
-| Execution/evidence | Server-only exact identity recipe and 34-operation key/revision registry implemented; full frozen input manifest and trusted normal-service adapters remain. Do not claim a working seed CLI or apply pipeline yet. |
+| Execution/evidence | Complete server-only v1 manifest compiles 108 ordered steps and 34 original frozen operations with deterministic server identities, original CAS inputs and retained snapshot proofs. Canonical services now accept branded ownerless seed execution and scoped ID/provenance allocation; ordinary private controls remain intact. Typecheck passed; runtime qualification remains P14-S12. |
 | Blocking condition | None assessed as an executing task; inspect the dependencies below before starting |
 | Qualification owner | [P14-S12-T016](../Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md#p14-s12-t016) |
 

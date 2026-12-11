@@ -90,7 +90,7 @@ export type MovementRecord = {
   workspaceId: ObjectId;
   createdAt: Date;
   createdBy: StoredActor;
-  seed: null;
+  seed: { datasetKey: string; entityKey: string; version: number } | null;
   operationId: ObjectId;
   source: StoredSource;
   sourceLineId: ObjectId;

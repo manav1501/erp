@@ -7,7 +7,7 @@ export type ShipmentRecord = {
   _id: ObjectId;
   schemaVersion: 1;
   workspaceId: ObjectId;
-  seed: null;
+  seed: { datasetKey: string; entityKey: string; version: number } | null;
   createdAt: Date;
   createdBy: StoredActor;
   reference: string;
