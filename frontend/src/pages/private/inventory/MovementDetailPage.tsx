@@ -156,6 +156,9 @@ export function MovementDetailPage() {
               <dt>Source</dt>
               <dd>
                 {movement.source.reference} ({movement.source.type})
+                {movement.source.type === 'stockCount' && (
+                  <Link to={`/app/counts/${movement.source.id}`}>Recorded stock count</Link>
+                )}
                 {movement.source.type === 'transfer' && (
                   <Link to={`/app/transfers/${movement.source.id}`}>Recorded transfer</Link>
                 )}

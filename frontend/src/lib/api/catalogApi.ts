@@ -1,5 +1,10 @@
 import {
   ArchivePreviewSchema,
+  StockCountSchema,
+  CountRowSchema,
+  CountAppliedQuerySchema,
+  FloorBlockerSchema,
+  FloorAppliedQuerySchema,
   TransferSchema,
   TransferRowSchema,
   TransferAppliedQuerySchema,
@@ -310,6 +315,40 @@ export function catalogApi(scope: PrivateAccess) {
       ),
     getTransfer: (id: string, signal?: AbortSignal) =>
       fetchCatalog(`/transfers/${id}`, TransferSchema, readOptions(scope, signal)),
+    getCount: (id: string, signal?: AbortSignal) =>
+      fetchCatalog(`/stock-counts/${id}`, StockCountSchema, readOptions(scope, signal)),
+    listCounts: (params: URLSearchParams, signal?: AbortSignal) =>
+      fetchList(
+        '/stock-counts' + queryString(params),
+        CountRowSchema,
+        CountAppliedQuerySchema,
+        z.null(),
+        scope,
+        signal,
+      ),
+    createCount: (body: unknown, token: string) =>
+      fetchCatalog('/stock-counts', StockCountSchema, {
+        ...write('POST', body, token),
+        created: true,
+      }),
+    saveCount: (id: string, body: unknown, token: string) =>
+      fetchCatalog(`/stock-counts/${id}`, StockCountSchema, write('PATCH', body, token)),
+    countCommand: (
+      id: string,
+      action: 'review' | 'recount' | 'cancel',
+      body: unknown,
+      token: string,
+    ) =>
+      fetchCatalog(`/stock-counts/${id}/${action}`, StockCountSchema, write('POST', body, token)),
+    listCountBlockers: (id: string, params: URLSearchParams, signal?: AbortSignal) =>
+      fetchList(
+        `/stock-counts/${id}/blockers` + queryString(params),
+        FloorBlockerSchema,
+        FloorAppliedQuerySchema,
+        z.null(),
+        scope,
+        signal,
+      ),
     listTransfers: (params: URLSearchParams, signal?: AbortSignal) =>
       fetchList(
         '/transfers' + queryString(params),

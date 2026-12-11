@@ -1,8 +1,8 @@
 # P09 - Stock Counts and Adjustments
 
-> Implementation status: NOT STARTED
+> Implementation status: DONE
 > Completion scope: IMPLEMENTATION
-> Updated: 2026-12-09 (Asia/Calcutta)
+> Updated: 2026-12-11 (Asia/Calcutta)
 
 ## 1. Phase purpose, outcomes and scope
 
@@ -20,12 +20,14 @@ Inspect actual upstream implementation and consumed interfaces before selecting 
 
 | Sprint | Active implementation tasks | Implementation status |
 | --- | --- | --- |
-| [P09-S01](P09-S01_Bin_Counts_Variance_Review_and_Stale_Balances.md) | 7 | NOT STARTED |
-| [P09-S02](P09-S02_Adjustment_Posting_Reservation_Guards_and_Audit.md) | 7 | NOT STARTED |
+| [P09-S01](P09-S01_Bin_Counts_Variance_Review_and_Stale_Balances.md) | 7 | DONE |
+| [P09-S02](P09-S02_Adjustment_Posting_Reservation_Guards_and_Audit.md) | 7 | DONE |
 
 ## 9. Phase implementation completion
 
 Every active implementation task and sprint is DONE, affected consumers are integrated, and introduced compile/type/build errors are resolved. Update brief implementation progress and handoff. This permits continuation and the authorized local phase merge; it establishes no qualification PASS or release readiness. Deferred procedure registers and legacy exits are owned only by [P14-S10](../Phase_14_Verification_Testing_and_Reconciliation/P14-S10_P09_Qualification.md).
+
+Implementation complete on 2026-12-11: all 14 active tasks are implemented and buildable. Reused canonical stock, transaction, access, master and recovery services. Workspace typecheck, production build and targeted lint PASS; the existing Vite chunk-size warning remains nonblocking. P14-S10 retains runtime, concurrency, rollback, recovery, browser/accessibility and formal qualification. No data/schema or remote actions were performed.
 
 ## 12. Downstream handoff and record updates
 
