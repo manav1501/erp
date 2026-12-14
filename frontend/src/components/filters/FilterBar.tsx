@@ -132,7 +132,11 @@ export function FilterBar({
                     <Filter className="size-3.5" aria-hidden />
                     Filters
                     {activeFilterCount > 0 ? (
-                      <Badge tone="info" className="ml-1 min-w-5 justify-center px-1.5 py-0">
+                      <Badge
+                        tone="info"
+                        icon={false}
+                        className="ml-1 min-w-5 justify-center px-1.5 py-0"
+                      >
                         {activeFilterCount}
                       </Badge>
                     ) : null}
