@@ -20,7 +20,7 @@ export const CardHeader = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivEleme
     <div
       ref={ref}
       className={cn(
-        'flex flex-col gap-1.5 p-[var(--sr-space-4)] md:p-[var(--sr-space-6)] pb-0 md:pb-0',
+        'flex flex-col gap-1.5 p-[var(--sr-space-5)] pb-0',
         className,
       )}
       {...props}
@@ -34,7 +34,7 @@ export const CardTitle = forwardRef<HTMLHeadingElement, HTMLAttributes<HTMLHeadi
     <h2
       ref={ref}
       className={cn(
-        'text-[length:var(--sr-type-section-size)] leading-[var(--sr-type-section-leading)] font-semibold tracking-[var(--sr-tracking-heading)]',
+        'text-[length:var(--sr-type-card-size)] leading-[var(--sr-type-card-leading)] font-semibold tracking-[var(--sr-tracking-heading)]',
         className,
       )}
       {...props}
@@ -61,7 +61,7 @@ export const CardContent = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElem
   ({ className, ...props }, ref) => (
     <div
       ref={ref}
-      className={cn('p-[var(--sr-space-4)] md:p-[var(--sr-space-6)]', className)}
+      className={cn('p-[var(--sr-space-5)]', className)}
       {...props}
     />
   ),
@@ -73,7 +73,7 @@ export const CardFooter = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivEleme
     <div
       ref={ref}
       className={cn(
-        'flex flex-wrap items-center gap-2 p-[var(--sr-space-4)] md:p-[var(--sr-space-6)] pt-0 md:pt-0',
+        'flex flex-wrap items-center gap-2 p-[var(--sr-space-5)] pt-0',
         className,
       )}
       {...props}
@@ -107,10 +107,10 @@ export function SectionCard({
       {...props}
     >
       {(title || description || actions) && (
-        <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--sr-color-border-subtle)] p-[var(--sr-space-4)] md:p-[var(--sr-space-6)]">
+        <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--sr-color-border-subtle)] p-[var(--sr-space-5)]">
           <div className="min-w-0 grid gap-1">
             {title && (
-              <h2 className="text-[length:var(--sr-type-section-size)] font-semibold tracking-[var(--sr-tracking-heading)]">
+              <h2 className="text-[length:var(--sr-type-section-size)] leading-[var(--sr-type-section-leading)] font-semibold tracking-[var(--sr-tracking-heading)]">
                 {title}
               </h2>
             )}
@@ -123,7 +123,7 @@ export function SectionCard({
           {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
         </div>
       )}
-      <div className="p-[var(--sr-space-4)] md:p-[var(--sr-space-6)]">{children}</div>
+      <div className="p-[var(--sr-space-5)]">{children}</div>
     </Comp>
   );
 }

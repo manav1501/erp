@@ -19,6 +19,8 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '..
 import { Badge } from '../../components/ui/badge';
 import { Button } from '../../components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '../../components/ui/card';
+import { ChartCard } from '../../components/ui/chart-card';
+import { KpiCard } from '../../components/ui/kpi-card';
 import { BreakdownDonutChart, GroupBarChart, TrendAreaChart } from '../../components/charts';
 import { cn } from '../../lib/utils';
 
@@ -156,22 +158,6 @@ const featureItemVariants = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.4, ease: EASE_STANDARD } },
 };
 
-function StatTile({ label, value, tone = 'default' }: { label: string; value: number; tone?: 'default' | 'primary' }) {
-  return (
-    <div className="rounded-[var(--sr-radius-md)] border border-[var(--sr-color-border-subtle)] bg-[var(--sr-color-surface)] px-3 py-2">
-      <p className="text-[length:var(--sr-type-caption-size)] text-[var(--sr-color-foreground-muted)]">{label}</p>
-      <p
-        className={cn(
-          'text-[length:var(--sr-type-section-size)] font-semibold tabular-nums text-[var(--sr-color-foreground)]',
-          tone === 'primary' && 'text-[var(--sr-color-primary)]',
-        )}
-      >
-        {value}
-      </p>
-    </div>
-  );
-}
-
 function StepStat({ label, value, emphasis }: { label: string; value: number; emphasis?: boolean }) {
   return (
     <span className="inline-flex items-center gap-1.5 rounded-[var(--sr-radius-sm)] border border-[var(--sr-color-border-subtle)] bg-[var(--sr-color-surface-muted)] px-2 py-1 text-[length:var(--sr-type-caption-size)]">
@@ -219,9 +205,9 @@ function HeroVisual({ reduceMotion }: { reduceMotion: boolean }) {
           </CardHeader>
           <CardContent className="grid gap-4">
             <div className="grid grid-cols-3 gap-2">
-              <StatTile label="On hand" value={snapshotRow.onHand} />
-              <StatTile label="Reserved" value={snapshotRow.reserved} />
-              <StatTile label="Available" value={snapshotRow.available} tone="primary" />
+              <KpiCard label="On hand" value={snapshotRow.onHand} className="p-3 shadow-none" />
+              <KpiCard label="Reserved" value={snapshotRow.reserved} className="p-3 shadow-none" />
+              <KpiCard label="Available" value={snapshotRow.available} className="p-3 shadow-none border-[var(--sr-color-primary)]/25" />
             </div>
             <TrendAreaChart
               data={trendChartData}
@@ -249,12 +235,15 @@ export function LandingPage() {
 
   return (
     <div className="stack gap-12 md:gap-16 landing-page">
-      <section className="sr-hero-gradient relative overflow-hidden rounded-[var(--sr-radius-xl)] border border-[var(--sr-color-border-subtle)] p-6 md:p-10 shadow-[var(--sr-shadow-sm)]">
+      <section className="sr-hero-gradient relative overflow-hidden rounded-[var(--sr-radius-lg)] border border-[var(--sr-color-border-subtle)] p-6 md:p-10 lg:p-12 shadow-[var(--sr-shadow-sm)]">
         <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
           <div>
-            <Badge tone="info" className="mb-4" icon={false}>
-              Stockroom · Inventory &amp; Warehouse Platform
-            </Badge>
+            <p className="mb-3 inline-flex items-center gap-2 text-[length:var(--sr-type-caption-size)] font-medium uppercase tracking-[var(--sr-tracking-caption)] text-[var(--sr-color-primary)]">
+              <span className="sr-brand-mark !size-7 !text-xs" aria-hidden>
+                S
+              </span>
+              Stockroom
+            </p>
             <h1 className="max-w-xl text-[length:var(--sr-type-hero-size)] leading-[var(--sr-type-hero-leading)] font-bold tracking-[var(--sr-tracking-heading)] text-[var(--sr-color-foreground)]">
               Know what is on hand, committed and ready to ship.
             </h1>
@@ -383,67 +372,64 @@ export function LandingPage() {
           </p>
         </div>
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-          <Card>
-            <CardHeader className="pb-2">
-              <div className="flex items-center gap-2">
-                <TrendingUp className="size-4 text-[var(--sr-color-primary)]" aria-hidden strokeWidth={2} />
-                <CardTitle className="text-[length:var(--sr-type-body-size)]">On hand vs. available</CardTitle>
-              </div>
-              <CardDescription>Illustrative sample data from the workflow steps above.</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <TrendAreaChart
-                data={trendChartData}
-                xKey="step"
-                series={[
-                  { key: 'onHand', label: 'On hand' },
-                  { key: 'available', label: 'Available' },
-                ]}
-                height={220}
-                ariaLabel="Illustrative on hand and available stock across workflow steps"
-                summary="Illustrative sample data showing on hand and available quantities through the receiving-to-shipping workflow."
-              />
-            </CardContent>
-          </Card>
-          <Card>
-            <CardHeader className="pb-2">
-              <div className="flex items-center gap-2">
-                <BarChart3 className="size-4 text-[var(--sr-color-primary)]" aria-hidden strokeWidth={2} />
-                <CardTitle className="text-[length:var(--sr-type-body-size)]">Reserved vs. expected supply</CardTitle>
-              </div>
-              <CardDescription>Illustrative sample data from the workflow steps above.</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <GroupBarChart
-                data={barChartData}
-                xKey="step"
-                series={[
-                  { key: 'reserved', label: 'Reserved' },
-                  { key: 'open', label: 'Open purchase qty' },
-                ]}
-                height={220}
-                ariaLabel="Illustrative reserved and open purchase quantities across workflow steps"
-                summary="Illustrative sample data comparing reserved stock against expected incoming purchase quantity."
-              />
-            </CardContent>
-          </Card>
-          <Card>
-            <CardHeader className="pb-2">
-              <div className="flex items-center gap-2">
-                <PieChart className="size-4 text-[var(--sr-color-primary)]" aria-hidden strokeWidth={2} />
-                <CardTitle className="text-[length:var(--sr-type-body-size)]">Snapshot at “Reserve 30”</CardTitle>
-              </div>
-              <CardDescription>Illustrative sample data — composition at workflow step 3.</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <BreakdownDonutChart
-                data={donutData}
-                height={220}
-                ariaLabel="Illustrative breakdown of reserved, available and expected purchase quantity"
-                summary="Illustrative sample data breaking down reserved, available and expected purchase quantity at the Reserve 30 workflow step."
-              />
-            </CardContent>
-          </Card>
+          <ChartCard
+            title={
+              <span className="inline-flex items-center gap-2">
+                <TrendingUp className="size-4 text-[var(--sr-color-primary)]" aria-hidden strokeWidth={1.5} />
+                On hand vs. available
+              </span>
+            }
+            description="Illustrative sample data from the workflow steps above."
+          >
+            <TrendAreaChart
+              data={trendChartData}
+              xKey="step"
+              series={[
+                { key: 'onHand', label: 'On hand' },
+                { key: 'available', label: 'Available' },
+              ]}
+              height={220}
+              ariaLabel="Illustrative on hand and available stock across workflow steps"
+              summary="Illustrative sample data showing on hand and available quantities through the receiving-to-shipping workflow."
+            />
+          </ChartCard>
+          <ChartCard
+            title={
+              <span className="inline-flex items-center gap-2">
+                <BarChart3 className="size-4 text-[var(--sr-color-primary)]" aria-hidden strokeWidth={1.5} />
+                Reserved vs. expected supply
+              </span>
+            }
+            description="Illustrative sample data from the workflow steps above."
+          >
+            <GroupBarChart
+              data={barChartData}
+              xKey="step"
+              series={[
+                { key: 'reserved', label: 'Reserved' },
+                { key: 'open', label: 'Open purchase qty' },
+              ]}
+              height={220}
+              ariaLabel="Illustrative reserved and open purchase quantities across workflow steps"
+              summary="Illustrative sample data comparing reserved stock against expected incoming purchase quantity."
+            />
+          </ChartCard>
+          <ChartCard
+            title={
+              <span className="inline-flex items-center gap-2">
+                <PieChart className="size-4 text-[var(--sr-color-primary)]" aria-hidden strokeWidth={1.5} />
+                Snapshot at “Reserve 30”
+              </span>
+            }
+            description="Illustrative sample data — composition at workflow step 3."
+          >
+            <BreakdownDonutChart
+              data={donutData}
+              height={220}
+              ariaLabel="Illustrative breakdown of reserved, available and expected purchase quantity"
+              summary="Illustrative sample data breaking down reserved, available and expected purchase quantity at the Reserve 30 workflow step."
+            />
+          </ChartCard>
         </div>
         <div className="grid gap-4 lg:grid-cols-2">
           <ScreenshotPlaceholder

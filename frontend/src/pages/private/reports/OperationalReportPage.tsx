@@ -19,6 +19,8 @@ import { reportPolicies, reportApiParams, reportNames } from '../../../features/
 import { InlineNotice } from '../../../components/feedback/InlineNotice';
 import { ReportHeader } from '../../../features/reports/ReportHeader';
 import { Card, CardContent } from '../../../components/ui/card';
+import { ChartCard } from '../../../components/ui/chart-card';
+import { KpiCard } from '../../../components/ui/kpi-card';
 import { Input } from '../../../components/ui/input';
 import { Label } from '../../../components/ui/label';
 import { PageHeader } from '../../../components/ui/page-header';
@@ -336,27 +338,16 @@ export function LowReportPage() {
       columns={lowColumns}
       rowId={(r) => `${r.product.productId}:${r.warehouse.warehouseId}`}
       summary={(s) => (
-        <Card>
-          <CardContent className="grid gap-4">
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div>
-                <p className="text-[length:var(--sr-type-metric-size)] font-semibold tabular-nums">
-                  {s.matchingPairs}
-                </p>
-                <p className="text-[length:var(--sr-type-small-size)] text-[var(--sr-color-foreground-muted)]">
-                  Matching product/warehouse pairs
-                </p>
-              </div>
-              <div>
-                <p className="text-[length:var(--sr-type-metric-size)] font-semibold tabular-nums">
-                  {s.distinctProducts}
-                </p>
-                <p className="text-[length:var(--sr-type-small-size)] text-[var(--sr-color-foreground-muted)]">
-                  Distinct SKUs
-                </p>
-              </div>
-            </div>
-            {s.groups.length > 0 && (
+        <div className="grid gap-4">
+          <div className="grid gap-3 sm:grid-cols-2">
+            <KpiCard label="Matching product/warehouse pairs" value={s.matchingPairs} />
+            <KpiCard label="Distinct SKUs" value={s.distinctProducts} />
+          </div>
+          {s.groups.length > 0 && (
+            <ChartCard
+              title="Low-stock by group"
+              description="Available stock for matching groups across the full filter match, not only the visible table page."
+            >
               <GroupBarChart
                 ariaLabel="Low-stock available quantities by group"
                 summary="Available stock for matching low-stock groups across the full filter match, not only the visible table page."
@@ -372,13 +363,13 @@ export function LowReportPage() {
                   { key: 'reserved', label: 'Reserved' },
                 ]}
               />
-            )}
-            <p className="text-[length:var(--sr-type-small-size)] text-[var(--sr-color-foreground-muted)]">
-              Totals for displayed groups across all matching results. Each row is one complete
-              warehouse group; expected supply is separate from available stock.
-            </p>
-          </CardContent>
-        </Card>
+            </ChartCard>
+          )}
+          <p className="text-[length:var(--sr-type-small-size)] text-[var(--sr-color-foreground-muted)]">
+            Totals for displayed groups across all matching results. Each row is one complete
+            warehouse group; expected supply is separate from available stock.
+          </p>
+        </div>
       )}
     />
   );
@@ -392,30 +383,19 @@ export function OutstandingReportPage() {
       columns={outstandingColumns}
       rowId={(r) => `${r.purchaseOrderId}:${r.purchaseOrderLineId}`}
       summary={(s) => (
-        <Card>
-          <CardContent className="grid gap-4">
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div>
-                <p className="text-[length:var(--sr-type-metric-size)] font-semibold tabular-nums">
-                  {s.matchingLines}
-                </p>
-                <p className="text-[length:var(--sr-type-small-size)] text-[var(--sr-color-foreground-muted)]">
-                  Matching PO lines
-                </p>
-              </div>
-              <div>
-                <p className="text-[length:var(--sr-type-metric-size)] font-semibold tabular-nums">
-                  {s.distinctPurchaseOrders}
-                </p>
-                <p className="text-[length:var(--sr-type-small-size)] text-[var(--sr-color-foreground-muted)]">
-                  Distinct orders
-                </p>
-              </div>
-            </div>
-            <p className="text-[length:var(--sr-type-small-size)] text-[var(--sr-color-foreground-muted)]">
-              Totals for displayed groups across all matching results.
-            </p>
-            {s.groups.length > 0 && (
+        <div className="grid gap-4">
+          <div className="grid gap-3 sm:grid-cols-2">
+            <KpiCard label="Matching PO lines" value={s.matchingLines} />
+            <KpiCard label="Distinct orders" value={s.distinctPurchaseOrders} />
+          </div>
+          <p className="text-[length:var(--sr-type-small-size)] text-[var(--sr-color-foreground-muted)]">
+            Totals for displayed groups across all matching results.
+          </p>
+          {s.groups.length > 0 && (
+            <ChartCard
+              title="Outstanding purchases by group"
+              description="Ordered versus open receivable quantities across the full filter match."
+            >
               <GroupBarChart
                 ariaLabel="Outstanding purchase quantities by group"
                 summary="Ordered versus open receivable quantities for matching outstanding purchase groups across the full filter match."
@@ -431,21 +411,21 @@ export function OutstandingReportPage() {
                   { key: 'openReceivable', label: 'Open' },
                 ]}
               />
-            )}
-            <ul className="grid gap-2">
-              {s.groups.map((g) => (
-                <li
-                  key={`${g.key.productId}:${g.key.unit}:${g.key.warehouseId}`}
-                  className="rounded-[var(--sr-radius-md)] border border-[var(--sr-color-border-subtle)] px-3 py-2 text-[length:var(--sr-type-small-size)]"
-                >
-                  Product {g.key.productId}, warehouse {g.key.warehouseId}: ordered {g.ordered},
-                  received {g.received}, closed {g.closedRemainder}, open {g.openReceivable}{' '}
-                  {g.key.unit}.
-                </li>
-              ))}
-            </ul>
-          </CardContent>
-        </Card>
+            </ChartCard>
+          )}
+          <ul className="grid gap-2">
+            {s.groups.map((g) => (
+              <li
+                key={`${g.key.productId}:${g.key.unit}:${g.key.warehouseId}`}
+                className="rounded-[var(--sr-radius-md)] border border-[var(--sr-color-border-subtle)] px-3 py-2 text-[length:var(--sr-type-small-size)]"
+              >
+                Product {g.key.productId}, warehouse {g.key.warehouseId}: ordered {g.ordered},
+                received {g.received}, closed {g.closedRemainder}, open {g.openReceivable}{' '}
+                {g.key.unit}.
+              </li>
+            ))}
+          </ul>
+        </div>
       )}
     />
   );

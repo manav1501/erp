@@ -388,26 +388,44 @@ function PrivateShellInner() {
           </div>
         </header>
         <aside className="private-aside hidden lg:flex flex-col bg-[var(--sr-color-surface)]">
-          <div className="flex items-center justify-between gap-2 border-b border-[var(--sr-color-border-subtle)] px-3 py-3">
-            {!collapsed && (
-              <span className="text-[length:var(--sr-type-small-size)] font-semibold tracking-tight">
+          <div className="flex items-center justify-between gap-2 border-b border-[var(--sr-color-border-subtle)] px-3 py-3.5">
+            {!collapsed ? (
+              <span className="inline-flex items-center gap-2 text-[length:var(--sr-type-body-size)] font-semibold tracking-tight">
+                <span className="sr-brand-mark" aria-hidden>
+                  S
+                </span>
                 Stockroom
               </span>
+            ) : (
+              <span className="sr-brand-mark mx-auto" aria-hidden>
+                S
+              </span>
             )}
-            <Button
-              type="button"
-              variant="ghost"
-              size="iconCompact"
-              aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-              onClick={() => setCollapsed((value) => !value)}
-            >
-              {collapsed ? (
-                <ChevronsRight className="size-4" aria-hidden />
-              ) : (
+            {!collapsed && (
+              <Button
+                type="button"
+                variant="ghost"
+                size="iconCompact"
+                aria-label="Collapse sidebar"
+                onClick={() => setCollapsed(true)}
+              >
                 <ChevronsLeft className="size-4" aria-hidden />
-              )}
-            </Button>
+              </Button>
+            )}
           </div>
+          {collapsed && (
+            <div className="flex justify-center border-b border-[var(--sr-color-border-subtle)] py-2">
+              <Button
+                type="button"
+                variant="ghost"
+                size="iconCompact"
+                aria-label="Expand sidebar"
+                onClick={() => setCollapsed(false)}
+              >
+                <ChevronsRight className="size-4" aria-hidden />
+              </Button>
+            </div>
+          )}
           <TooltipProvider delayDuration={200}>
             <div className="min-h-0 flex-1 overflow-auto">
               <Nav collapsed={collapsed} />

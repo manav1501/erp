@@ -132,7 +132,7 @@ export function ServerTable<Row>({
                       <th
                         key={header.id}
                         scope="col"
-                        className="border-b border-[var(--sr-color-border-subtle)] px-[var(--sr-table-cell-padding-inline)] py-[var(--sr-table-cell-padding-block)] text-left text-[length:var(--sr-type-caption-size)] font-semibold uppercase tracking-wide text-[var(--sr-color-foreground-muted)]"
+                        className="border-b border-[var(--sr-color-border-subtle)] px-[var(--sr-table-cell-padding-inline)] py-[var(--sr-table-cell-padding-block)] text-left text-[length:var(--sr-type-caption-size)] font-medium uppercase tracking-[var(--sr-tracking-caption)] text-[var(--sr-color-foreground-muted)]"
                         aria-sort={
                           sort === 'asc' ? 'ascending' : sort === 'desc' ? 'descending' : undefined
                         }
@@ -165,12 +165,12 @@ export function ServerTable<Row>({
               {table.getRowModel().rows.map((entry) => (
                 <tr
                   key={entry.id}
-                  className="border-b border-[var(--sr-color-border-subtle)] last:border-0 transition-colors hover:bg-[var(--sr-color-selection)]/50"
+                  className="border-b border-[var(--sr-color-border-subtle)] last:border-0 transition-colors hover:bg-[var(--sr-color-selection)]/60 min-h-10"
                 >
                   {entry.getVisibleCells().map((cell) => (
                     <td
                       key={cell.id}
-                      className="px-[var(--sr-table-cell-padding-inline)] py-[var(--sr-table-cell-padding-block)] align-middle"
+                      className="px-[var(--sr-table-cell-padding-inline)] py-[var(--sr-table-cell-padding-block)] align-middle font-variant-numeric tabular-nums"
                     >
                       {flexRender(cell.column.columnDef.cell, cell.getContext())}
                     </td>

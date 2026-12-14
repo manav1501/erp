@@ -46,13 +46,18 @@ export function FilterBar({
   return (
     <div
       className={cn(
-        'flex flex-wrap items-end gap-3 rounded-[var(--sr-radius-lg)] border border-[var(--sr-color-border-subtle)] bg-[var(--sr-color-surface)] p-3 shadow-[var(--sr-shadow-sm)]',
+        'flex flex-wrap items-end gap-3 rounded-[var(--sr-radius-lg)] border border-[var(--sr-color-border-subtle)] bg-[var(--sr-color-surface)] p-[var(--sr-space-4)] shadow-[var(--sr-shadow-sm)]',
         className,
       )}
     >
       {showSearch && (
         <div className="grid min-w-[12rem] flex-1 gap-1">
-          <Label htmlFor={searchId}>{searchLabel}</Label>
+          <Label
+            htmlFor={searchId}
+            className="text-[length:var(--sr-type-caption-size)] font-medium uppercase tracking-[var(--sr-tracking-caption)] text-[var(--sr-color-foreground-muted)]"
+          >
+            {searchLabel}
+          </Label>
           <div className="relative">
             <Search
               className="pointer-events-none absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-[var(--sr-color-foreground-muted)]"
@@ -72,7 +77,12 @@ export function FilterBar({
       )}
       {filters.map((filter) => (
         <div key={filter.id} className="grid min-w-[9rem] gap-1">
-          <Label htmlFor={filter.id}>{filter.label}</Label>
+          <Label
+            htmlFor={filter.id}
+            className="text-[length:var(--sr-type-caption-size)] font-medium uppercase tracking-[var(--sr-tracking-caption)] text-[var(--sr-color-foreground-muted)]"
+          >
+            {filter.label}
+          </Label>
           <Select
             id={filter.id}
             value={filter.value}

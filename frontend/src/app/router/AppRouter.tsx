@@ -8,6 +8,7 @@
 } from 'react-router-dom';
 import { PublicLayout } from '../layouts/PublicLayout';
 import { PrivateLayout } from '../layouts/PrivateLayout';
+import { AuthLayout } from '../layouts/AuthLayout';
 import { AppProviders } from '../providers/AppProviders';
 import { DemoApp } from '../../features/demo/DemoViews';
 import { LandingPage } from '../../pages/public/LandingPage';
@@ -85,7 +86,6 @@ function AccessRoutes() {
       <Routes>
         <Route element={<PublicLayout />}>
           <Route index element={<LandingPage />} />
-          <Route path="login" element={<LoginPage />} />
           <Route
             path="*"
             element={
@@ -96,6 +96,9 @@ function AccessRoutes() {
               </SectionCard>
             }
           />
+        </Route>
+        <Route element={<AuthLayout />}>
+          <Route path="login" element={<LoginPage />} />
         </Route>
         <Route path={privateHome} element={<PrivateLayout />}>
           <Route index element={<DashboardPage />} />

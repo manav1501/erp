@@ -27,6 +27,7 @@ const buttonVariants = cva(
         compact:
           'min-h-[var(--sr-control-compact-min-block)] px-2.5 py-1 text-[length:var(--sr-type-label-size)]',
         lg: 'min-h-[var(--sr-control-lg-min-block)] px-4 py-2 text-[length:var(--sr-type-body-size)]',
+        auth: 'min-h-[var(--sr-control-auth-min-block)] px-5 py-2.5 text-[length:var(--sr-type-lead-size)]',
         icon: 'size-[var(--sr-icon-button-size)] p-0',
         iconCompact: 'size-[var(--sr-control-compact-min-block)] p-0',
       },

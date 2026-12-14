@@ -7,7 +7,9 @@ import { useCatalogApi } from '../../../lib/api/useCatalogApi';
 import { MasterPicker } from '../../../components/forms/MasterPicker';
 import { dashboardParams } from '../../../features/reports/readPolicy';
 import { Button } from '../../../components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, SectionCard } from '../../../components/ui/card';
+import { SectionCard } from '../../../components/ui/card';
+import { ChartCard } from '../../../components/ui/chart-card';
+import { KpiCard } from '../../../components/ui/kpi-card';
 import { PageHeader } from '../../../components/ui/page-header';
 import { InlineNotice } from '../../../components/feedback/InlineNotice';
 import { Select } from '../../../components/ui/select';
@@ -144,63 +146,49 @@ export function DashboardPage() {
           ) : (
             <>
               <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-                <Card className="sr-lift">
-                  <CardHeader>
-                    <div className="mb-1 inline-flex size-8 items-center justify-center rounded-[var(--sr-radius-md)] bg-[var(--sr-color-warning-surface)] text-[var(--sr-color-warning-foreground)]">
-                      <AlertTriangle className="size-4" aria-hidden />
-                    </div>
-                    <CardDescription>Low-stock SKUs</CardDescription>
-                    <p className="text-[length:var(--sr-type-metric-size)] font-semibold tabular-nums">
-                      {r.lowStockSkuCount}
-                    </p>
-                  </CardHeader>
-                  <CardContent>
-                    <Button asChild variant="link" size="compact">
-                      <Link to={to('/app/reports/low-stock')}>View low-stock report</Link>
-                    </Button>
-                  </CardContent>
-                </Card>
-                <Card className="sr-lift">
-                  <CardHeader>
-                    <div className="mb-1 inline-flex size-8 items-center justify-center rounded-[var(--sr-radius-md)] bg-[var(--sr-color-info-surface)] text-[var(--sr-color-info-foreground)]">
-                      <PackageOpen className="size-4" aria-hidden />
-                    </div>
-                    <CardDescription>Open receipt orders</CardDescription>
-                    <p className="text-[length:var(--sr-type-metric-size)] font-semibold tabular-nums">
-                      {r.openReceiptOrderCount}
-                    </p>
-                  </CardHeader>
-                  <CardContent>
-                    <Button asChild variant="link" size="compact">
-                      <Link to={to('/app/receipts', { view: 'receivable' })}>View receivable queue</Link>
-                    </Button>
-                  </CardContent>
-                </Card>
-                <Card className="sr-lift">
-                  <CardHeader>
-                    <div className="mb-1 inline-flex size-8 items-center justify-center rounded-[var(--sr-radius-md)] bg-[var(--sr-color-selection)] text-[var(--sr-color-primary)]">
-                      <Truck className="size-4" aria-hidden />
-                    </div>
-                    <CardDescription>Orders awaiting dispatch</CardDescription>
-                    <p className="text-[length:var(--sr-type-metric-size)] font-semibold tabular-nums">
-                      {r.awaitingDispatchOrderCount}
-                    </p>
-                  </CardHeader>
-                  <CardContent>
-                    <Button asChild variant="link" size="compact">
-                      <Link to={`${to('/app/sales-orders', { status: 'confirmed' })}&status=picked`}>
-                        View sales orders
-                      </Link>
-                    </Button>
-                  </CardContent>
-                </Card>
+                <KpiCard
+                  label="Low-stock SKUs"
+                  value={r.lowStockSkuCount}
+                  icon={AlertTriangle}
+                  footnote={
+                    <Link className="text-[var(--sr-color-primary)] no-underline hover:underline" to={to('/app/reports/low-stock')}>
+                      View low-stock report
+                    </Link>
+                  }
+                />
+                <KpiCard
+                  label="Open receipt orders"
+                  value={r.openReceiptOrderCount}
+                  icon={PackageOpen}
+                  footnote={
+                    <Link
+                      className="text-[var(--sr-color-primary)] no-underline hover:underline"
+                      to={to('/app/receipts', { view: 'receivable' })}
+                    >
+                      View receivable queue
+                    </Link>
+                  }
+                />
+                <KpiCard
+                  label="Orders awaiting dispatch"
+                  value={r.awaitingDispatchOrderCount}
+                  icon={Truck}
+                  footnote={
+                    <Link
+                      className="text-[var(--sr-color-primary)] no-underline hover:underline"
+                      to={`${to('/app/sales-orders', { status: 'confirmed' })}&status=picked`}
+                    >
+                      View sales orders
+                    </Link>
+                  }
+                />
               </div>
 
               <div className="grid gap-4 xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
-                <SectionCard
+                <ChartCard
                   title="Operational activity"
                   description="Accepted posting actions in the selected range. Operation counts are workspace-wide (not warehouse-filtered)."
-                  actions={
+                  controls={
                     <div className="grid gap-1">
                       <Label htmlFor="dashboard-range" className="sr-only">
                         Trend range
@@ -248,8 +236,8 @@ export function DashboardPage() {
                       ]}
                     />
                   )}
-                </SectionCard>
-                <SectionCard
+                </ChartCard>
+                <ChartCard
                   title="Recent movement mix"
                   description="Breakdown of the latest 10 physical movements in this warehouse scope (not the full trend range)."
                 >
@@ -258,7 +246,7 @@ export function DashboardPage() {
                     ariaLabel="Latest ten movements by type"
                     summary="Composition of the most recent ten physical movements returned with the dashboard."
                   />
-                </SectionCard>
+                </ChartCard>
               </div>
             </>
           )}
