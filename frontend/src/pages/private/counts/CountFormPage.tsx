@@ -18,6 +18,7 @@ import { FormErrorSummary } from '../../../components/forms/FormErrors';
 import { useFormIssues } from '../../../components/forms/useFormIssues';
 import { useCatalogApi } from '../../../lib/api/useCatalogApi';
 import { countInvalidations } from '../../../features/counts/useCountRefresh';
+import { SectionCard } from '../../../components/ui/card';
 type Fields = {
   warehouse: CountCreate['warehouse'] | null;
   warehouseLabel: string;
@@ -137,7 +138,7 @@ export function CountFormPage({ mode }: { mode: 'create' | 'edit' }) {
     return parts[0];
   }
   return (
-    <section className="surface stack">
+    <SectionCard className="sr-enter stack">
       <h1>
         {mode === 'create' ? 'Capture a fixed bin count' : `Enter count ${row?.reference ?? ''}`}
       </h1>
@@ -346,6 +347,6 @@ export function CountFormPage({ mode }: { mode: 'create' | 'edit' }) {
           <Link to={`/app/counts/${row.id}/review`}>Review saved entries</Link>
         )}
       </form>
-    </section>
+    </SectionCard>
   );
 }

@@ -3,11 +3,19 @@ import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import type { ColumnDef, SortingState } from '@tanstack/react-table';
 import type { Warehouse } from '@stockroom/contracts';
+import { Plus } from 'lucide-react';
 import { useAccess } from '../../../app/providers/AccessContext';
 import { ServerTable } from '../../../components/tables/ServerTable';
 import { useCatalogApi } from '../../../lib/api/useCatalogApi';
 import { useReadList } from '../../../lib/query/useReadList';
 import { writeReadUrl } from '../../../lib/query/readUrl';
+import { Button } from '../../../components/ui/button';
+import { SectionCard } from '../../../components/ui/card';
+import { StatusBadge, Badge } from '../../../components/ui/badge';
+import { PageHeader } from '../../../components/ui/page-header';
+import { Input } from '../../../components/ui/input';
+import { Select } from '../../../components/ui/select';
+import { Label } from '../../../components/ui/label';
 
 const policy = {
   defaultSort: 'code',
@@ -16,6 +24,12 @@ const policy = {
     state: (value: string) => ['active', 'archived', 'all'].includes(value),
   },
 };
+
+function presentStatus(status: string) {
+  if (status === 'active') return 'Active';
+  if (status === 'archived') return 'Archived';
+  return status;
+}
 
 function toApiParams(applied: NonNullable<ReturnType<typeof useReadList>['applied']>) {
   const params = writeReadUrl(
@@ -45,11 +59,20 @@ export function WarehousesListPage() {
         accessorKey: 'code',
         header: 'Code',
         cell: ({ row }) => (
-          <Link to={`/app/warehouses/${row.original.id}`}>{row.original.code}</Link>
+          <Link
+            className="font-medium no-underline hover:underline"
+            to={`/app/warehouses/${row.original.id}`}
+          >
+            {row.original.code}
+          </Link>
         ),
       },
       { accessorKey: 'name', header: 'Name' },
-      { accessorKey: 'status', header: 'Status' },
+      {
+        accessorKey: 'status',
+        header: 'Status',
+        cell: ({ row }) => <StatusBadge label={presentStatus(row.original.status)} />,
+      },
     ],
     [],
   );
@@ -64,24 +87,33 @@ export function WarehousesListPage() {
     : [];
 
   return (
-    <section className="surface">
-      <header className="page-header">
-        <h1>Warehouses</h1>
-        <Link to="/app/warehouses/new">New warehouse</Link>
-      </header>
+    <SectionCard className="sr-enter">
+      <PageHeader
+        title="Warehouses"
+        description="Active warehouse usage counts toward the current plan limit."
+        actions={
+          <Button asChild className="no-underline hover:text-[var(--sr-color-on-primary)]">
+            <Link to="/app/warehouses/new">
+              <Plus className="size-4" aria-hidden />
+              New warehouse
+            </Link>
+          </Button>
+        }
+      />
       {summary && (
-        <p>
+        <Badge tone="info" className="mb-4" icon={false}>
           Active warehouses: {summary.activeWarehouses} / {summary.warehouseLimit}
-        </p>
+        </Badge>
       )}
-      <div className="list-toolbar">
-        <label>
-          Search
-          <input aria-label="Search warehouses" {...list.searchInput} />
-        </label>
-        <label>
-          Status
-          <select
+      <div className="list-toolbar mb-4">
+        <div className="grid gap-1.5 min-w-[12rem] flex-1">
+          <Label htmlFor="warehouses-search">Search</Label>
+          <Input id="warehouses-search" aria-label="Search warehouses" {...list.searchInput} />
+        </div>
+        <div className="grid gap-1.5">
+          <Label htmlFor="warehouses-status">Status</Label>
+          <Select
+            id="warehouses-status"
             value={list.applied?.filters.state ?? 'active'}
             disabled={!list.applied}
             onChange={(event) =>
@@ -91,8 +123,8 @@ export function WarehousesListPage() {
             <option value="active">Active</option>
             <option value="archived">Archived</option>
             <option value="all">All</option>
-          </select>
-        </label>
+          </Select>
+        </div>
       </div>
       <ServerTable
         caption="Warehouses"
@@ -122,6 +154,6 @@ export function WarehousesListPage() {
         }}
         retry={() => void query.refetch()}
       />
-    </section>
+    </SectionCard>
   );
 }

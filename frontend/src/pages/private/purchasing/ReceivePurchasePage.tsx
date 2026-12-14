@@ -13,6 +13,7 @@ import { ReviewDialog } from '../../../components/ui/ReviewDialog';
 import { useCatalogApi } from '../../../lib/api/useCatalogApi';
 import { usePurchaseRefresh } from '../../../features/purchasing/usePurchaseRefresh';
 import { POFacts } from '../../../features/purchasing/POFacts';
+import { SectionCard } from '../../../components/ui/card';
 
 type Placement = {
   key: string;
@@ -152,7 +153,7 @@ export function ReceivePurchasePage() {
   if (!baseline && query.isPending) return <p role="status">Loading receiving source…</p>;
   if (!baseline)
     return (
-      <section className="surface">
+      <SectionCard className="sr-enter">
         <h1>Receiving source unavailable</h1>
         <p role="alert">The purchase order could not be loaded.</p>
         <button
@@ -163,7 +164,7 @@ export function ReceivePurchasePage() {
         >
           Retry source
         </button>
-      </section>
+      </SectionCard>
     );
   const terminal = !['issued', 'partiallyReceived'].includes(baseline.status);
   const freshSource = query.data?.data;
@@ -175,7 +176,7 @@ export function ReceivePurchasePage() {
     );
   const receiptContext = latestAttempt?.problem?.problem.context;
   return (
-    <section className="surface stack">
+    <SectionCard className="sr-enter stack">
       <h1>Receive against {baseline.reference}</h1>
       <Link to={`/app/purchase-orders/${baseline.id}`}>Purchase order and progress</Link>
       <POFacts order={baseline} />
@@ -429,6 +430,6 @@ export function ReceivePurchasePage() {
           {busy ? 'Posting…' : 'Post reviewed receipt'}
         </button>
       </ReviewDialog>
-    </section>
+    </SectionCard>
   );
 }

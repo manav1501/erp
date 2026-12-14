@@ -18,6 +18,7 @@ import { useFormIssues } from '../../../components/forms/useFormIssues';
 import { FormErrorSummary, FieldError } from '../../../components/forms/FormErrors';
 import { useMasterDraft } from '../../../components/forms/useMasterDraft';
 import { ReviewDialog } from '../../../components/ui/ReviewDialog';
+import { SectionCard } from '../../../components/ui/card';
 type Review = { order: SO; preview: ConfirmationPreview | null; pickList: PickList | null };
 export function SalesActionPage({ action }: { action: 'confirm' | 'cancel' | 'pick' | 'ship' }) {
   const { salesOrderId } = useParams();
@@ -232,7 +233,7 @@ export function SalesActionPage({ action }: { action: 'confirm' | 'cancel' | 'pi
           ? row.status === 'picked'
           : ['draft', 'confirmed', 'picked'].includes(row.status));
   return (
-    <section className="surface stack">
+    <SectionCard className="sr-enter stack">
       <h1>
         {action === 'pick'
           ? 'Recorded pick list and preparation'
@@ -536,6 +537,6 @@ export function SalesActionPage({ action }: { action: 'confirm' | 'cancel' | 'pi
         </button>
         <button onClick={() => setOpen(false)}>Close review</button>
       </ReviewDialog>
-    </section>
+    </SectionCard>
   );
 }

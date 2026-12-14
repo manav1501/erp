@@ -6,10 +6,15 @@ import { WarehouseCreateSchema, WarehousePatchSchema, type Warehouse } from '@st
 import { useState, type FormEvent } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Link, useNavigate, useParams } from 'react-router-dom';
+import { ArrowLeft } from 'lucide-react';
 import { useAccess } from '../../../app/providers/AccessContext';
 import { TextField } from '../../../components/forms/TextField';
 import { DeliveryUnknown, RequestProblem } from '../../../lib/api/catalogApi';
 import { useCatalogApi } from '../../../lib/api/useCatalogApi';
+import { Button } from '../../../components/ui/button';
+import { SectionCard } from '../../../components/ui/card';
+import { PageHeader } from '../../../components/ui/page-header';
+import { InlineNotice } from '../../../components/feedback/InlineNotice';
 
 export function WarehouseFormPage({ mode }: { mode: 'create' | 'edit' }) {
   const { warehouseId } = useParams();
@@ -78,22 +83,28 @@ export function WarehouseFormPage({ mode }: { mode: 'create' | 'edit' }) {
     },
   });
 
-  if (mode === 'edit' && existing.isPending) return <p role="status">Loading warehouse…</p>;
+  if (mode === 'edit' && existing.isPending)
+    return <InlineNotice tone="info">Loading warehouse…</InlineNotice>;
   if (mode === 'edit' && existing.isError)
-    return <p role="alert">Warehouse could not be loaded.</p>;
+    return <InlineNotice tone="danger">Warehouse could not be loaded.</InlineNotice>;
 
   return (
-    <section className="surface">
-      <header className="page-header">
-        <h1>{mode === 'create' ? 'New warehouse' : `Edit ${code}`}</h1>
-        <Link to={mode === 'edit' ? `/app/warehouses/${warehouseId}` : '/app/warehouses'}>
-          Cancel
-        </Link>
-      </header>
+    <SectionCard className="sr-enter">
+      <PageHeader
+        title={mode === 'create' ? 'New warehouse' : `Edit ${code}`}
+        actions={
+          <Button asChild variant="outline" size="compact">
+            <Link to={mode === 'edit' ? `/app/warehouses/${warehouseId}` : '/app/warehouses'}>
+              <ArrowLeft className="size-4" aria-hidden />
+              Cancel
+            </Link>
+          </Button>
+        }
+      />
       {draft.baseline?.status === 'archived' && (
-        <p role="status">Archived records are read-only.</p>
+        <InlineNotice tone="neutral">Archived records are read-only.</InlineNotice>
       )}
-      {outcome && <p role="alert">{outcome}</p>}
+      {outcome && <InlineNotice tone="danger">{outcome}</InlineNotice>}
       <MasterFormFeedback
         newer={draft.newer}
         reload={() => {
@@ -109,7 +120,7 @@ export function WarehouseFormPage({ mode }: { mode: 'create' | 'edit' }) {
           )
         }
       />
-      {issues.contextMessage && <p role="alert">{issues.contextMessage}</p>}
+      {issues.contextMessage && <InlineNotice tone="danger">{issues.contextMessage}</InlineNotice>}
       {issues.issues.length > 0 && (
         <div role="alert">
           <ul>
@@ -157,14 +168,15 @@ export function WarehouseFormPage({ mode }: { mode: 'create' | 'edit' }) {
               draft.edit((value) => ({ ...value, description: event.target.value }))
             }
           />
-          <button
+          <Button
             type="submit"
+            busy={save.isPending}
             disabled={save.isPending || save.blocked || draft.baseline?.status === 'archived'}
           >
             {save.isPending ? 'Saving…' : 'Save warehouse'}
-          </button>
+          </Button>
         </fieldset>
       </form>
-    </section>
+    </SectionCard>
   );
 }

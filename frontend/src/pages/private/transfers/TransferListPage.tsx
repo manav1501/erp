@@ -12,13 +12,23 @@ import {
   transferPolicy,
   transferApiParams,
 } from '../../../features/transfers/readPolicy';
+import { Button } from '../../../components/ui/button';
+import { SectionCard } from '../../../components/ui/card';
+import { StatusBadge } from '../../../components/ui/badge';
+import { PageHeader } from '../../../components/ui/page-header';
+import { Input } from '../../../components/ui/input';
+import { Label } from '../../../components/ui/label';
+import { Plus } from 'lucide-react';
+
 const columns: ColumnDef<TransferRow>[] = [
   {
     id: 'reference',
     header: 'Reference',
     enableSorting: false,
     cell: ({ row }) => (
-      <Link to={`/app/transfers/${row.original.id}`}>{row.original.reference}</Link>
+      <Link className="font-medium no-underline hover:underline" to={`/app/transfers/${row.original.id}`}>
+        {row.original.reference}
+      </Link>
     ),
   },
   {
@@ -33,7 +43,12 @@ const columns: ColumnDef<TransferRow>[] = [
     enableSorting: false,
     cell: ({ row }) => row.original.destinationWarehouse.code,
   },
-  { accessorKey: 'status', header: 'Status', enableSorting: false },
+  {
+    accessorKey: 'status',
+    header: 'Status',
+    enableSorting: false,
+    cell: ({ row }) => <StatusBadge label={String(row.original.status)} />,
+  },
   { accessorKey: 'lineCount', header: 'Product lines', enableSorting: false },
   { accessorKey: 'createdAt', header: 'Created instant', enableSorting: false },
 ];
@@ -56,24 +71,31 @@ export function TransferListPage() {
     list.apply({ filters: next });
   };
   return (
-    <section className="surface stack">
-      <h1>Transfers</h1>
-      {access.me?.workspace.plan === 'pro' ? (
-        <Link to="/app/transfers/new">New transfer Draft</Link>
-      ) : (
-        <p>
+    <SectionCard className="sr-enter stack">
+      <PageHeader
+        title="Transfers"
+        description={`Draft and In Transit are unfinished work. Transit is unavailable at both warehouses. Created-date filters use ${access.me?.workspace.timezone}.`}
+        actions={
+          access.me?.workspace.plan === 'pro' ? (
+            <Button asChild>
+              <Link to="/app/transfers/new">
+                <Plus className="size-4" aria-hidden />
+                New transfer Draft
+              </Link>
+            </Button>
+          ) : undefined
+        }
+      />
+      {access.me?.workspace.plan !== 'pro' && (
+        <p className="text-[length:var(--sr-type-small-size)] text-[var(--sr-color-foreground-muted)]">
           New transfer work requires Pro. Existing authorized history remains readable.{' '}
           <Link to="/app/settings">Review plan</Link>
         </p>
       )}
-      <p>
-        Draft and In Transit are unfinished work. Transit is unavailable at both warehouses.
-        Created-date filters use {access.me?.workspace.timezone}.
-      </p>
-      <label>
-        Search transfer reference
-        <input {...list.searchInput} disabled={!list.applied} />
-      </label>
+      <div className="grid gap-1.5 max-w-md">
+        <Label htmlFor="transfer-search">Search transfer reference</Label>
+        <Input id="transfer-search" {...list.searchInput} disabled={!list.applied} />
+      </div>
       {list.applied && (
         <div className="list-toolbar">
           {(['sourceWarehouseId', 'destinationWarehouseId'] as const).map((side) => (
@@ -140,7 +162,9 @@ export function TransferListPage() {
           ))}
         </div>
       )}
-      <button onClick={() => navigate('/app/transfers')}>Clear filters</button>
+      <Button type="button" variant="outline" size="compact" onClick={() => navigate('/app/transfers')}>
+        Clear filters
+      </Button>
       {!params && <p role="alert">Invalid filters. Clear them to load results.</p>}
       <ServerTable
         caption="Transfers"
@@ -172,6 +196,6 @@ export function TransferListPage() {
           void query.refetch();
         }}
       />
-    </section>
+    </SectionCard>
   );
 }

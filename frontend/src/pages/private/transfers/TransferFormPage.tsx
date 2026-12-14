@@ -17,6 +17,7 @@ import { useFormIssues } from '../../../components/forms/useFormIssues';
 import { FormErrorSummary } from '../../../components/forms/FormErrors';
 import { useCatalogApi } from '../../../lib/api/useCatalogApi';
 import { transferInvalidations } from '../../../features/transfers/useTransferRefresh';
+import { SectionCard } from '../../../components/ui/card';
 type InputLine = TransferDraftReplace['lines'][number];
 type Allocation = {
   allocationId: string | null;
@@ -187,7 +188,7 @@ export function TransferFormPage({ mode }: { mode: 'create' | 'edit' }) {
     return `transfer-line-${key(l)}-${parts[2] === 'quantity' ? 'quantity' : 'product'}`;
   }
   return (
-    <section className="surface stack">
+    <SectionCard className="sr-enter stack">
       <h1>
         {mode === 'create'
           ? 'New transfer Draft'
@@ -432,6 +433,6 @@ export function TransferFormPage({ mode }: { mode: 'create' | 'edit' }) {
           <button type="submit">{save.isPending ? 'Saving Draft…' : 'Save complete Draft'}</button>
         </fieldset>
       </form>
-    </section>
+    </SectionCard>
   );
 }

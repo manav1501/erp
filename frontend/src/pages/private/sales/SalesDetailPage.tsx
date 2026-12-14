@@ -1,10 +1,17 @@
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Link, useParams } from 'react-router-dom';
+import { ArrowLeft } from 'lucide-react';
 import { useAccess } from '../../../app/providers/AccessContext';
 import { useCatalogApi } from '../../../lib/api/useCatalogApi';
 import { SOFacts } from '../../../features/sales/SOFacts';
 import { OperationHistoryPanel } from '../../../features/inventory/OperationHistoryPanel';
+import { Button } from '../../../components/ui/button';
+import { Card, SectionCard } from '../../../components/ui/card';
+import { StatusBadge } from '../../../components/ui/badge';
+import { PageHeader } from '../../../components/ui/page-header';
+import { InlineNotice } from '../../../components/feedback/InlineNotice';
+
 export function SalesDetailPage() {
   const { salesOrderId } = useParams();
   const access = useAccess(),
@@ -25,116 +32,173 @@ export function SalesDetailPage() {
   const row = order.data?.data;
   if (!row)
     return (
-      <section className="surface">
-        <h1>Sales order</h1>
-        <p role={order.isError ? 'alert' : 'status'}>
+      <SectionCard className="sr-enter">
+        <PageHeader title="Sales order" />
+        <InlineNotice tone={order.isError ? 'danger' : 'info'}>
           {order.isPaused
             ? 'Reconnect to load the sales order.'
             : order.isError
               ? 'The sales order is unavailable.'
               : 'Loading sales order…'}
-        </p>
-        <button
+        </InlineNotice>
+        <div className="mt-4 flex flex-wrap gap-2">
+          <Button
+            type="button"
+            variant="outline"
+            onClick={() => {
+              void order.refetch();
+            }}
+          >
+            Retry
+          </Button>
+          <Button asChild variant="outline">
+            <Link to="/app/sales-orders">
+              <ArrowLeft className="size-4" aria-hidden />
+              Sales orders
+            </Link>
+          </Button>
+        </div>
+      </SectionCard>
+    );
+  return (
+    <SectionCard className="sr-enter">
+      <div className="stack">
+        <PageHeader
+          title={row.reference}
+          actions={
+            <Button asChild variant="outline" size="compact">
+              <Link to="/app/sales-orders">
+                <ArrowLeft className="size-4" aria-hidden />
+                Sales orders
+              </Link>
+            </Button>
+          }
+        />
+        <StatusBadge label={row.status} />
+        {order.isError && (
+          <InlineNotice tone="danger">The last loaded record is shown; refresh failed.</InlineNotice>
+        )}
+        <Button
+          type="button"
+          variant="outline"
           onClick={() => {
             void order.refetch();
           }}
         >
-          Retry
-        </button>
-        <Link to="/app/sales-orders">Sales orders</Link>
-      </section>
-    );
-  return (
-    <section className="surface stack">
-      <h1>
-        {row.reference} · {row.status}
-      </h1>
-      <Link to="/app/sales-orders">Sales orders</Link>
-      {order.isError && <p role="alert">The last loaded record is shown; refresh failed.</p>}
-      <button
-        onClick={() => {
-          void order.refetch();
-        }}
-      >
-        Refresh current order
-      </button>
-      <SOFacts order={row} />
-      {row.status === 'draft' && (
-        <p>
-          <Link to={`/app/sales-orders/${row.id}/edit`}>Edit Draft</Link> ·{' '}
-          <Link to={`/app/sales-orders/${row.id}/confirm`}>Review confirmation</Link>
-        </p>
-      )}
-      {['draft', 'confirmed', 'picked'].includes(row.status) && (
-        <Link to={`/app/sales-orders/${row.id}/cancel`}>Review whole-order cancellation</Link>
-      )}
-      {row.confirmed && (
-        <Link to={`/app/sales-orders/${row.id}/pick-list`}>Recorded pick list / preparation</Link>
-      )}
-      {row.picked && (
-        <p>
-          Picked {row.picked.at} by {row.picked.actor.displayName}.
-        </p>
-      )}
-      {row.status === 'picked' && (
-        <Link to={`/app/sales-orders/${row.id}/ship`}>Review full shipment</Link>
-      )}
-      {row.shipmentId && <Link to={`/app/shipments/${row.shipmentId}`}>Recorded shipment</Link>}
-      <Link to={`/app/shipments?view=history&salesOrderId=${row.id}`}>
-        Shipment history for this order
-      </Link>
-      <section className="stack">
-        <h2>Recorded timeline</h2>
-        {events.isPending && <p role="status">Loading timeline…</p>}
-        {events.isError && (
-          <p role="alert">
-            {events.data
-              ? 'Last loaded events are shown; refresh failed.'
-              : 'Timeline unavailable.'}
-            <button
-              onClick={() => {
-                void events.refetch();
-              }}
-            >
-              Retry timeline
-            </button>
+          Refresh current order
+        </Button>
+        <SOFacts order={row} />
+        {row.status === 'draft' && (
+          <div className="flex flex-wrap gap-2">
+            <Button asChild variant="outline">
+              <Link to={`/app/sales-orders/${row.id}/edit`}>Edit Draft</Link>
+            </Button>
+            <Button asChild>
+              <Link to={`/app/sales-orders/${row.id}/confirm`}>Review confirmation</Link>
+            </Button>
+          </div>
+        )}
+        {['draft', 'confirmed', 'picked'].includes(row.status) && (
+          <Button asChild variant="destructive">
+            <Link to={`/app/sales-orders/${row.id}/cancel`}>Review whole-order cancellation</Link>
+          </Button>
+        )}
+        {row.confirmed && (
+          <Button asChild variant="outline">
+            <Link to={`/app/sales-orders/${row.id}/pick-list`}>
+              Recorded pick list / preparation
+            </Link>
+          </Button>
+        )}
+        {row.picked && (
+          <p>
+            Picked {row.picked.at} by {row.picked.actor.displayName}.
           </p>
         )}
-        {events.data && (
-          <>
-            <ol>
-              {events.data.data.map((e) => (
-                <li key={e.id}>
-                  {e.eventType} · revision {e.sourceRevision} · {e.createdAt} ·{' '}
-                  {e.createdBy.displayName} · reservation effect {e.reservationEffect}
-                  {e.allocations.length > 0 && (
-                    <span> · {e.allocations.length} recorded allocations</span>
-                  )}
-                  {e.operationId && (
-                    <button onClick={() => setOperation(e.operationId)}>
-                      Read accepted operation
-                    </button>
-                  )}
-                </li>
-              ))}
-            </ol>
-            {events.data.data.length === 0 && <p>No events on this page.</p>}
-            <p>
-              Page {page} · {events.data.meta.page?.totalRows} events
-            </p>
-            <button disabled={page === 1} onClick={() => setPage((p) => p - 1)}>
-              Previous events
-            </button>
-            <button
-              disabled={!events.data.meta.page?.hasNext}
-              onClick={() => setPage((p) => p + 1)}
-            >
-              Next events
-            </button>
-          </>
+        {row.status === 'picked' && (
+          <Button asChild>
+            <Link to={`/app/sales-orders/${row.id}/ship`}>Review full shipment</Link>
+          </Button>
         )}
-      </section>
-      {operation && <OperationHistoryPanel operationId={operation} />}
-    </section>
+        {row.shipmentId && (
+          <Button asChild variant="outline">
+            <Link to={`/app/shipments/${row.shipmentId}`}>Recorded shipment</Link>
+          </Button>
+        )}
+        <Button asChild variant="outline">
+          <Link to={`/app/shipments?view=history&salesOrderId=${row.id}`}>
+            Shipment history for this order
+          </Link>
+        </Button>
+        <Card className="p-[var(--sr-space-4)] stack">
+          <h2>Recorded timeline</h2>
+          {events.isPending && <InlineNotice tone="info">Loading timeline…</InlineNotice>}
+          {events.isError && (
+            <InlineNotice tone="danger">
+              {events.data ? 'Last loaded events are shown; refresh failed.' : 'Timeline unavailable.'}{' '}
+              <Button
+                type="button"
+                variant="outline"
+                size="compact"
+                onClick={() => {
+                  void events.refetch();
+                }}
+              >
+                Retry timeline
+              </Button>
+            </InlineNotice>
+          )}
+          {events.data && (
+            <>
+              <ol className="grid gap-2">
+                {events.data.data.map((e) => (
+                  <li key={e.id}>
+                    {e.eventType} · revision {e.sourceRevision} · {e.createdAt} ·{' '}
+                    {e.createdBy.displayName} · reservation effect {e.reservationEffect}
+                    {e.allocations.length > 0 && (
+                      <span> · {e.allocations.length} recorded allocations</span>
+                    )}
+                    {e.operationId && (
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="compact"
+                        className="ml-2"
+                        onClick={() => setOperation(e.operationId)}
+                      >
+                        Read accepted operation
+                      </Button>
+                    )}
+                  </li>
+                ))}
+              </ol>
+              {events.data.data.length === 0 && <p>No events on this page.</p>}
+              <p>
+                Page {page} · {events.data.meta.page?.totalRows} events
+              </p>
+              <div className="flex flex-wrap gap-2">
+                <Button
+                  type="button"
+                  variant="outline"
+                  disabled={page === 1}
+                  onClick={() => setPage((p) => p - 1)}
+                >
+                  Previous events
+                </Button>
+                <Button
+                  type="button"
+                  variant="outline"
+                  disabled={!events.data.meta.page?.hasNext}
+                  onClick={() => setPage((p) => p + 1)}
+                >
+                  Next events
+                </Button>
+              </div>
+            </>
+          )}
+        </Card>
+        {operation && <OperationHistoryPanel operationId={operation} />}
+      </div>
+    </SectionCard>
   );
 }

@@ -3,11 +3,19 @@ import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import type { ColumnDef, SortingState } from '@tanstack/react-table';
 import type { ContactRow, CustomerContactRow } from '@stockroom/contracts';
+import { Plus } from 'lucide-react';
 import { useAccess } from '../../../app/providers/AccessContext';
 import { ServerTable } from '../../../components/tables/ServerTable';
 import { useCatalogApi } from '../../../lib/api/useCatalogApi';
 import { useReadList } from '../../../lib/query/useReadList';
 import { writeReadUrl } from '../../../lib/query/readUrl';
+import { Button } from '../../../components/ui/button';
+import { SectionCard } from '../../../components/ui/card';
+import { StatusBadge } from '../../../components/ui/badge';
+import { PageHeader } from '../../../components/ui/page-header';
+import { Input } from '../../../components/ui/input';
+import { Select } from '../../../components/ui/select';
+import { Label } from '../../../components/ui/label';
 
 const policy = {
   defaultSort: 'name',
@@ -50,7 +58,12 @@ export function ContactsListPage({ family }: { family: Family }) {
         accessorKey: 'businessName',
         header: 'Business name',
         cell: ({ row }) => (
-          <Link to={`/app/${family}/${row.original.id}`}>{row.original.businessName}</Link>
+          <Link
+            className="font-medium no-underline hover:underline"
+            to={`/app/${family}/${row.original.id}`}
+          >
+            {row.original.businessName}
+          </Link>
         ),
       },
       {
@@ -63,7 +76,11 @@ export function ContactsListPage({ family }: { family: Family }) {
         header: 'Email',
         cell: ({ getValue }) => (getValue() as string | null) ?? '—',
       },
-      { accessorKey: 'status', header: 'Status' },
+      {
+        accessorKey: 'status',
+        header: 'Status',
+        cell: ({ row }) => <StatusBadge label={row.original.status} />,
+      },
       { accessorKey: 'addressCount', header: 'Addresses' },
     ],
     [family],
@@ -74,21 +91,32 @@ export function ContactsListPage({ family }: { family: Family }) {
     : [];
 
   return (
-    <section className="surface">
-      <header className="page-header">
-        <h1>{title}</h1>
-        <Link to={`/app/${family}/new`}>
-          New {family === 'suppliers' ? 'supplier' : 'customer'}
-        </Link>
-      </header>
-      <div className="list-toolbar">
-        <label>
-          Search
-          <input aria-label={`Search ${title.toLowerCase()}`} {...list.searchInput} />
-        </label>
-        <label>
-          Status
-          <select
+    <SectionCard className="sr-enter">
+      <PageHeader
+        title={title}
+        description={`Search and manage ${title.toLowerCase()}.`}
+        actions={
+          <Button asChild>
+            <Link to={`/app/${family}/new`}>
+              <Plus className="size-4" aria-hidden />
+              New {family === 'suppliers' ? 'supplier' : 'customer'}
+            </Link>
+          </Button>
+        }
+      />
+      <div className="list-toolbar mb-4">
+        <div className="grid gap-1.5 min-w-[12rem] flex-1">
+          <Label htmlFor={`${family}-search`}>Search</Label>
+          <Input
+            id={`${family}-search`}
+            aria-label={`Search ${title.toLowerCase()}`}
+            {...list.searchInput}
+          />
+        </div>
+        <div className="grid gap-1.5">
+          <Label htmlFor={`${family}-status`}>Status</Label>
+          <Select
+            id={`${family}-status`}
             value={list.applied?.filters.state ?? 'active'}
             disabled={!list.applied}
             onChange={(event) =>
@@ -98,8 +126,8 @@ export function ContactsListPage({ family }: { family: Family }) {
             <option value="active">Active</option>
             <option value="archived">Archived</option>
             <option value="all">All</option>
-          </select>
-        </label>
+          </Select>
+        </div>
       </div>
       <ServerTable
         caption={title}
@@ -129,6 +157,6 @@ export function ContactsListPage({ family }: { family: Family }) {
         }}
         retry={() => void query.refetch()}
       />
-    </section>
+    </SectionCard>
   );
 }

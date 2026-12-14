@@ -14,6 +14,14 @@ import {
 import { ReportHeader } from '../../../features/reports/ReportHeader';
 import { StockFilters } from '../../../features/inventory/StockFilters';
 import { formatQuantity } from '../../../lib/formatters';
+import { Button } from '../../../components/ui/button';
+import { SectionCard } from '../../../components/ui/card';
+import { StatusBadge } from '../../../components/ui/badge';
+import { PageHeader } from '../../../components/ui/page-header';
+import { Input } from '../../../components/ui/input';
+import { Select } from '../../../components/ui/select';
+import { Label } from '../../../components/ui/label';
+import { InlineNotice } from '../../../components/feedback/InlineNotice';
 
 const columns: ColumnDef<Movement>[] = [
   {
@@ -23,7 +31,12 @@ const columns: ColumnDef<Movement>[] = [
       <Link to={`/app/movements/${row.original.id}`}>{row.original.postedAt}</Link>
     ),
   },
-  { id: 'type', header: 'Type', enableSorting: false, accessorKey: 'type' },
+  {
+    id: 'type',
+    header: 'Type',
+    enableSorting: false,
+    cell: ({ row }) => <StatusBadge label={row.original.type} />,
+  },
   {
     id: 'product',
     header: 'Recorded product',
@@ -90,30 +103,30 @@ export function MovementsPage({ report = false }: { report?: boolean }) {
             ? 'refreshing'
             : 'ready';
   return (
-    <section className="surface stack">
-      <h1>{report ? 'Movement report' : 'Stock movements'}</h1>
+    <SectionCard className="sr-enter stack">
+      <PageHeader
+        title={report ? 'Movement report' : 'Stock movements'}
+        description={`Immutable physical stock changes. Dates use ${access.me?.workspace.timezone}; the end date includes the complete local day.`}
+      />
       {report && <ReportHeader kind="movements" params={params} />}
       {query.data?.meta.observation && (
-        <p>
+        <InlineNotice tone="info">
           Observed {query.data.meta.observation.observedAt} ({query.data.meta.observation.timezone}
           ); one response snapshot.
-        </p>
+        </InlineNotice>
       )}
-      <p>
-        Immutable physical stock changes. Dates use {access.me?.workspace.timezone}; the end date
-        includes the complete local day.
-      </p>
-      <label>
-        Search movement history
-        <input {...list.searchInput} disabled={!list.applied} />
-      </label>
+      <div className="grid gap-1.5 max-w-md">
+        <Label htmlFor="movement-search">Search movement history</Label>
+        <Input id="movement-search" {...list.searchInput} disabled={!list.applied} />
+      </div>
       {list.applied && (
         <>
           <StockFilters applied={list.applied} change={(filters) => list.apply({ filters })} />
           <div className="list-toolbar">
-            <label>
-              Movement type
-              <select
+            <div className="grid gap-1.5">
+              <Label htmlFor="movement-type">Movement type</Label>
+              <Select
+                id="movement-type"
                 multiple
                 value={list.applied.filters.movementType?.split(',') ?? []}
                 onChange={(event) =>
@@ -128,34 +141,36 @@ export function MovementsPage({ report = false }: { report?: boolean }) {
                     {type}
                   </option>
                 ))}
-              </select>
-            </label>
-            <label>
-              From
-              <input
+              </Select>
+            </div>
+            <div className="grid gap-1.5">
+              <Label htmlFor="movement-from">From</Label>
+              <Input
+                id="movement-from"
                 type="date"
                 value={list.applied.filters.from ?? ''}
                 onChange={(event) => setFilter('from', event.target.value)}
               />
-            </label>
-            <label>
-              Through
-              <input
+            </div>
+            <div className="grid gap-1.5">
+              <Label htmlFor="movement-to">Through</Label>
+              <Input
+                id="movement-to"
                 type="date"
                 value={list.applied.filters.to ?? ''}
                 onChange={(event) => setFilter('to', event.target.value)}
               />
-            </label>
+            </div>
           </div>
         </>
       )}
       {!params && (
-        <p role="alert">
+        <InlineNotice tone="danger">
           This history URL contains invalid or incompatible filters.{' '}
-          <button type="button" onClick={list.clear}>
+          <Button type="button" variant="outline" size="compact" onClick={list.clear}>
             Clear filters
-          </button>
-        </p>
+          </Button>
+        </InlineNotice>
       )}
       <ServerTable
         caption="Movement history"
@@ -200,6 +215,6 @@ export function MovementsPage({ report = false }: { report?: boolean }) {
           </ul>
         </section>
       )}
-    </section>
+    </SectionCard>
   );
 }

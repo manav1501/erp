@@ -1,5 +1,12 @@
-import * as Dialog from '@radix-ui/react-dialog';
 import type { ReactNode } from 'react';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from './dialog';
 
 type Props = {
   open: boolean;
@@ -8,9 +15,10 @@ type Props = {
   onOpenChange: (open: boolean) => void;
   returnFocus: () => HTMLElement | null;
   children: ReactNode;
+  size?: 'sm' | 'md' | 'lg';
 };
 
-// The shadcn New York dialog composition with Stockroom's semantic tokens.
+/** Stockroom review/confirm dialog — keeps the existing call-site contract. */
 export function ReviewDialog({
   open,
   title,
@@ -18,27 +26,28 @@ export function ReviewDialog({
   onOpenChange,
   returnFocus,
   children,
+  size = 'sm',
 }: Props) {
   return (
-    <Dialog.Root open={open} onOpenChange={onOpenChange}>
-      <Dialog.Portal>
-        <Dialog.Overlay className="review-overlay" />
-        <Dialog.Content
-          className="review-content"
-          onInteractOutside={(event) => event.preventDefault()}
-          onCloseAutoFocus={(event) => {
-            const target = returnFocus();
-            if (target?.isConnected) {
-              event.preventDefault();
-              target.focus();
-            }
-          }}
-        >
-          <Dialog.Title>{title}</Dialog.Title>
-          <Dialog.Description>{description}</Dialog.Description>
-          <div className="flex flex-wrap gap-2">{children}</div>
-        </Dialog.Content>
-      </Dialog.Portal>
-    </Dialog.Root>
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent
+        size={size}
+        showClose={false}
+        onInteractOutside={(event) => event.preventDefault()}
+        onCloseAutoFocus={(event) => {
+          const target = returnFocus();
+          if (target?.isConnected) {
+            event.preventDefault();
+            target.focus();
+          }
+        }}
+      >
+        <DialogHeader>
+          <DialogTitle>{title}</DialogTitle>
+          <DialogDescription>{description}</DialogDescription>
+        </DialogHeader>
+        <DialogFooter>{children}</DialogFooter>
+      </DialogContent>
+    </Dialog>
   );
 }

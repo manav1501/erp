@@ -3,12 +3,20 @@ import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import type { ColumnDef, SortingState } from '@tanstack/react-table';
 import type { Product } from '@stockroom/contracts';
+import { Plus } from 'lucide-react';
 import { useAccess } from '../../../app/providers/AccessContext';
 import { ServerTable } from '../../../components/tables/ServerTable';
 import { useCatalogApi } from '../../../lib/api/useCatalogApi';
 import { useReadList } from '../../../lib/query/useReadList';
 import { writeReadUrl } from '../../../lib/query/readUrl';
 import { formatMoney } from '../../../lib/formatters';
+import { Button } from '../../../components/ui/button';
+import { SectionCard } from '../../../components/ui/card';
+import { StatusBadge } from '../../../components/ui/badge';
+import { PageHeader } from '../../../components/ui/page-header';
+import { Input } from '../../../components/ui/input';
+import { Select } from '../../../components/ui/select';
+import { Label } from '../../../components/ui/label';
 
 const policy = {
   defaultSort: 'sku',
@@ -53,7 +61,11 @@ export function ProductsListPage() {
       {
         accessorKey: 'sku',
         header: 'SKU',
-        cell: ({ row }) => <Link to={`/app/products/${row.original.id}`}>{row.original.sku}</Link>,
+        cell: ({ row }) => (
+          <Link className="font-medium no-underline hover:underline" to={`/app/products/${row.original.id}`}>
+            {row.original.sku}
+          </Link>
+        ),
       },
       { accessorKey: 'name', header: 'Name' },
       { accessorKey: 'category', header: 'Category', cell: ({ getValue }) => getValue() ?? '—' },
@@ -63,7 +75,11 @@ export function ProductsListPage() {
         header: 'Default sale',
         cell: ({ row }) => formatMoney(row.original.defaultSalesPriceMinor, row.original.currency),
       },
-      { accessorKey: 'status', header: 'Status' },
+      {
+        accessorKey: 'status',
+        header: 'Status',
+        cell: ({ row }) => <StatusBadge label={row.original.status} />,
+      },
     ],
     [],
   );
@@ -78,19 +94,28 @@ export function ProductsListPage() {
     : [];
 
   return (
-    <section className="surface">
-      <header className="page-header">
-        <h1>Products</h1>
-        <Link to="/app/products/new">New product</Link>
-      </header>
-      <div className="list-toolbar">
-        <label>
-          Search
-          <input aria-label="Search products" {...list.searchInput} />
-        </label>
-        <label>
-          Status
-          <select
+    <SectionCard className="sr-enter">
+      <PageHeader
+        title="Products"
+        description="Search and manage the product catalog."
+        actions={
+          <Button asChild>
+            <Link to="/app/products/new">
+              <Plus className="size-4" aria-hidden />
+              New product
+            </Link>
+          </Button>
+        }
+      />
+      <div className="list-toolbar mb-4">
+        <div className="grid gap-1.5 min-w-[12rem] flex-1">
+          <Label htmlFor="products-search">Search</Label>
+          <Input id="products-search" aria-label="Search products" {...list.searchInput} />
+        </div>
+        <div className="grid gap-1.5">
+          <Label htmlFor="products-status">Status</Label>
+          <Select
+            id="products-status"
             value={list.applied?.filters.state ?? 'active'}
             disabled={!list.applied}
             onChange={(event) =>
@@ -100,8 +125,8 @@ export function ProductsListPage() {
             <option value="active">Active</option>
             <option value="archived">Archived</option>
             <option value="all">All</option>
-          </select>
-        </label>
+          </Select>
+        </div>
       </div>
       <ServerTable
         caption="Products"
@@ -131,6 +156,6 @@ export function ProductsListPage() {
         }}
         retry={() => void query.refetch()}
       />
-    </section>
+    </SectionCard>
   );
 }

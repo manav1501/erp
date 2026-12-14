@@ -288,3 +288,13 @@ These checks have not been run. Use component/API/browser checks as appropriate,
 This document selects visual direction, shared interaction rules and the WCAG 2.2 AA target, partially resolving the design/accessibility portion of Q-010. Document 26 must define exact tokens; document 27 component contracts; document 28 screen-level behavior; document 34 the supported browser/layout/assistive-technology matrix and procedures. Domain documents and 29-31 must still finalize exact allocation, count, archive, error and recovery contracts. Q-007 remains open for public demo CSV.
 
 Do not mark unverified screens, asset slots, component variants or accessibility checks complete. Preserve the [agreed documentation tree](README.md) and one-file authoring scope; this file does not authorize creation of those related artifacts.
+
+## 15. Addendum — confident visual execution (2026-12-14)
+
+| Decision | Selected rule |
+| --- | --- |
+| D08-13 | Execute the existing light blue/neutral direction with confident elevation, Lucide icons, and brand-derived gradient accents on public surfaces. Restraint means no competing palettes or decorative dashboards; it does not mean flat unstyled native controls. |
+| D08-14 | Tasteful micro-interactions are authorized: hover/focus color and lift transitions, fade-slide-in on page/section mount, animated menu/dialog open, and brief staggered list reveals. All are optional and must honor `prefers-reduced-motion: reduce` per document 26. |
+| D08-15 | Shared primitives under `frontend/src/components/ui/` (Button, Card, Badge/StatusBadge, form controls, Dialog, and related surfaces) are the required presentation path. Pages consume those primitives rather than inventing one-off visual styles. |
+
+Exact durations, easing, and token-derived gradient stops remain owned by [26_Design_Tokens.md](26_Design_Tokens.md). Component prop/state contracts remain owned by [27_Shared_Component_Spec.md](27_Shared_Component_Spec.md).

@@ -227,19 +227,33 @@ function DemoLayout() {
       <a href="#main-content" className="sr-only focus:not-sr-only">
         Skip to sample content
       </a>
-      <header className="surface">
-        <Link to="/">Stockroom</Link>
-        <h1>{demo.context.workspace.name}</h1>
-        <p role="note">
-          Demo · read-only · synthetic Pro sample. Contact and address details are omitted. No
-          changes or exports are available.
-        </p>
-        <p>
-          {demo.context.workspace.currency.code} · {demo.context.workspace.timezone} ·{' '}
-          <Link to="/login">Sign in to your workspace</Link>
+      <header className="surface shadow-[var(--sr-shadow-sm)]">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <span className="sr-brand-mark" aria-hidden>
+              S
+            </span>
+            <div>
+              <Link to="/" className="no-underline text-[var(--sr-color-foreground)] font-semibold">
+                Stockroom
+              </Link>
+              <h1 className="text-[length:var(--sr-type-section-size)]">{demo.context.workspace.name}</h1>
+            </div>
+          </div>
+          <Link to="/login" className="text-[length:var(--sr-type-small-size)]">
+            Sign in to your workspace
+          </Link>
+        </div>
+        <p
+          role="note"
+          className="mt-3 rounded-[var(--sr-radius-md)] border border-[var(--sr-color-info-border)] bg-[var(--sr-color-info-surface)] px-3 py-2 text-[length:var(--sr-type-small-size)] text-[var(--sr-color-info-foreground)]"
+        >
+          Read-only demo · Synthetic Pro sample. Contact and address details are omitted. No changes
+          or exports are available. {demo.context.workspace.currency.code} ·{' '}
+          {demo.context.workspace.timezone}
         </p>
       </header>
-      <nav className="surface flex flex-wrap gap-3" aria-label="Sample workspace">
+      <nav className="surface flex flex-wrap gap-3 shadow-[var(--sr-shadow-sm)]" aria-label="Sample workspace">
         {[
           ['', 'Dashboard'],
           ['products', 'Products'],

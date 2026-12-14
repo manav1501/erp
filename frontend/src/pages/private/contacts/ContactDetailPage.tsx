@@ -8,6 +8,7 @@ import { ReviewDialog } from '../../../components/ui/ReviewDialog';
 import { DeliveryUnknown, RequestProblem } from '../../../lib/api/catalogApi';
 import { useCatalogApi } from '../../../lib/api/useCatalogApi';
 import { formatMoney } from '../../../lib/formatters';
+import { SectionCard } from '../../../components/ui/card';
 
 type Family = 'suppliers' | 'customers';
 
@@ -97,7 +98,7 @@ export function ContactDetailPage({ family }: { family: Family }) {
   const defaultShippingId = 'defaultShippingAddressId' in row ? row.defaultShippingAddressId : null;
 
   return (
-    <section className="surface">
+    <SectionCard className="sr-enter">
       <header className="page-header">
         <h1>{row.businessName}</h1>
         <div className="actions">
@@ -401,6 +402,6 @@ export function ContactDetailPage({ family }: { family: Family }) {
           {archive.isPending ? 'Archiving…' : `Archive ${label}`}
         </button>
       </ReviewDialog>
-    </section>
+    </SectionCard>
   );
 }

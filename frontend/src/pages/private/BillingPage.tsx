@@ -15,6 +15,7 @@ import { RequestProblem } from '../../lib/api/transport';
 import { useMasterDraft } from '../../components/forms/useMasterDraft';
 import { MasterFormFeedback } from '../../components/forms/MasterFormFeedback';
 import { ReviewDialog } from '../../components/ui/ReviewDialog';
+import { SectionCard } from '../../components/ui/card';
 type Billing = z.infer<typeof BillingSchema>;
 type Draft = Billing & { id: string; revision: string };
 const fieldsOf = (r: Draft) => ({ plan: r.plan });
@@ -132,7 +133,7 @@ export function BillingPage() {
   const context = failure instanceof RequestProblem ? failure.problem.context : null;
   const blocked = save.isPending || save.blocked || !baseline;
   return (
-    <section className="surface stack">
+    <SectionCard className="sr-enter stack">
       <h1>Subscription plans</h1>
       <p>
         Simulated plans. No payment is collected. USD catalog prices are independent of your
@@ -285,6 +286,6 @@ export function BillingPage() {
           </div>
         )}
       </ReviewDialog>
-    </section>
+    </SectionCard>
   );
 }

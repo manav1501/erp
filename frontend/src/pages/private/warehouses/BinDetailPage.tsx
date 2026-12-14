@@ -3,11 +3,17 @@ import { ArchiveBlockers } from '../../../components/feedback/ArchiveBlockers';
 import { useRef, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Link, useParams } from 'react-router-dom';
+import { ArrowLeft, Pencil } from 'lucide-react';
 import { useAccess } from '../../../app/providers/AccessContext';
 import { ReviewDialog } from '../../../components/ui/ReviewDialog';
 import { StockContextSection } from '../../../features/inventory/StockContextSection';
 import { DeliveryUnknown, RequestProblem } from '../../../lib/api/catalogApi';
 import { useCatalogApi } from '../../../lib/api/useCatalogApi';
+import { Button } from '../../../components/ui/button';
+import { SectionCard } from '../../../components/ui/card';
+import { StatusBadge } from '../../../components/ui/badge';
+import { PageHeader } from '../../../components/ui/page-header';
+import { InlineNotice } from '../../../components/feedback/InlineNotice';
 
 export function BinDetailPage() {
   const { warehouseId, binId } = useParams();
@@ -47,41 +53,66 @@ export function BinDetailPage() {
     },
   });
 
-  if (bin.isPending) return <p role="status">Loading bin…</p>;
-  if (bin.isError || !bin.data) return <p role="alert">Bin could not be loaded.</p>;
+  if (bin.isPending) return <InlineNotice tone="info">Loading bin…</InlineNotice>;
+  if (bin.isError || !bin.data)
+    return <InlineNotice tone="danger">Bin could not be loaded.</InlineNotice>;
   const row = bin.data.data;
 
   return (
-    <section className="surface">
-      <header className="page-header">
-        <h1>{row.code}</h1>
-        <div className="actions">
-          <Link to={`/app/warehouses/${warehouseId}`}>Back to warehouse</Link>
-          {row.status === 'active' && (
-            <Link to={`/app/warehouses/${warehouseId}/bins/${row.id}/edit`}>Edit</Link>
-          )}
-          {row.status === 'active' && (
-            <button
-              ref={archiveButton}
-              type="button"
-              onClick={() => {
-                setReviewedRevision(row.revision);
-                setArchiveOpen(true);
-              }}
-            >
-              Archive
-            </button>
-          )}
+    <SectionCard className="sr-enter">
+      <PageHeader
+        title={row.code}
+        description={row.name ?? undefined}
+        actions={
+          <div className="flex flex-wrap gap-2">
+            <Button asChild variant="outline" size="compact">
+              <Link to={`/app/warehouses/${warehouseId}`}>
+                <ArrowLeft className="size-4" aria-hidden />
+                Back to warehouse
+              </Link>
+            </Button>
+            {row.status === 'active' && (
+              <Button asChild size="compact">
+                <Link to={`/app/warehouses/${warehouseId}/bins/${row.id}/edit`}>
+                  <Pencil className="size-4" aria-hidden />
+                  Edit
+                </Link>
+              </Button>
+            )}
+            {row.status === 'active' && (
+              <Button
+                ref={archiveButton}
+                type="button"
+                variant="destructive"
+                size="compact"
+                onClick={() => {
+                  setReviewedRevision(row.revision);
+                  setArchiveOpen(true);
+                }}
+              >
+                Archive
+              </Button>
+            )}
+          </div>
+        }
+      />
+      {message && <InlineNotice tone="danger">{message}</InlineNotice>}
+      <div className="mb-4">
+        <StatusBadge label={row.status} />
+      </div>
+      <dl className="grid gap-3 sm:grid-cols-2">
+        <div>
+          <dt className="text-[length:var(--sr-type-small-size)] text-[var(--sr-color-foreground-muted)]">
+            Name
+          </dt>
+          <dd>{row.name ?? '—'}</dd>
         </div>
-      </header>
-      {message && <p role="alert">{message}</p>}
-      <dl>
-        <dt>Name</dt>
-        <dd>{row.name ?? '—'}</dd>
-        <dt>Description</dt>
-        <dd>{row.description ?? '—'}</dd>
-        <dt>Status</dt>
-        <dd>{row.status}</dd>
+        <div>
+          <dt className="text-[length:var(--sr-type-small-size)] text-[var(--sr-color-foreground-muted)]">
+            Description
+          </dt>
+          <dd>{row.description ?? '—'}</dd>
+        </div>
       </dl>
       <StockContextSection
         warehouseId={warehouseId!}
@@ -95,37 +126,41 @@ export function BinDetailPage() {
         returnFocus={() => archiveButton.current}
         onOpenChange={setArchiveOpen}
       >
-        {preview.isPending && <p role="status">Checking archive eligibility�</p>}
+        {preview.isPending && <InlineNotice tone="info">Checking archive eligibility…</InlineNotice>}
         {preview.isError && (
-          <p role="alert">
+          <InlineNotice tone="danger">
             Archive preview failed.{' '}
-            <button type="button" onClick={() => void preview.refetch()}>
+            <Button type="button" variant="outline" size="compact" onClick={() => void preview.refetch()}>
               Retry preview
-            </button>
-          </p>
+            </Button>
+          </InlineNotice>
         )}
         {preview.data && <ArchiveBlockers preview={preview.data.data} />}
         {reviewedRevision !== row.revision && (
-          <p role="alert">
+          <InlineNotice tone="warning">
             This record changed during review. Close and reopen to review its current version.
-          </p>
+          </InlineNotice>
         )}
         {archive.blocked && (
-          <p role="alert">
+          <InlineNotice tone="warning">
             The earlier archive is unconfirmed.{' '}
-            <button
+            <Button
               type="button"
+              variant="outline"
+              size="compact"
               onClick={() => void archive.inspect(() => bin.refetch({ throwOnError: true }))}
             >
               Inspect current record
-            </button>
-          </p>
+            </Button>
+          </InlineNotice>
         )}
-        <button type="button" onClick={() => setArchiveOpen(false)}>
+        <Button type="button" variant="outline" onClick={() => setArchiveOpen(false)}>
           Cancel
-        </button>
-        <button
+        </Button>
+        <Button
           type="button"
+          variant="destructive"
+          busy={archive.isPending}
           disabled={
             archive.isPending ||
             archive.blocked ||
@@ -138,8 +173,8 @@ export function BinDetailPage() {
           onClick={() => archive.mutate()}
         >
           {archive.isPending ? 'Archiving…' : 'Archive bin'}
-        </button>
+        </Button>
       </ReviewDialog>
-    </section>
+    </SectionCard>
   );
 }

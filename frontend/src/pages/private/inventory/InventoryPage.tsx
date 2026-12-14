@@ -9,6 +9,13 @@ import { useReadList } from '../../../lib/query/useReadList';
 import { inventoryPolicy, stockApiParams } from '../../../features/inventory/readPolicy';
 import { ReportHeader } from '../../../features/reports/ReportHeader';
 import { StockFilters } from '../../../features/inventory/StockFilters';
+import { Button } from '../../../components/ui/button';
+import { SectionCard } from '../../../components/ui/card';
+import { PageHeader } from '../../../components/ui/page-header';
+import { Input } from '../../../components/ui/input';
+import { Select } from '../../../components/ui/select';
+import { Label } from '../../../components/ui/label';
+import { InlineNotice } from '../../../components/feedback/InlineNotice';
 
 const columns: ColumnDef<InventoryRow>[] = [
   {
@@ -97,30 +104,30 @@ export function InventoryPage({ report = false }: { report?: boolean }) {
             ? 'refreshing'
             : 'ready';
   return (
-    <section className="surface stack">
-      <h1>{report ? 'Current inventory report' : 'Inventory'}</h1>
+    <SectionCard className="sr-enter stack">
+      <PageHeader
+        title={report ? 'Current inventory report' : 'Inventory'}
+        description="Available = on hand − reserved. Incoming purchases and stock in transit are shown separately."
+      />
       {report && <ReportHeader kind="current-inventory" params={params} />}
       {query.data?.meta.observation && (
-        <p>
+        <InlineNotice tone="info">
           Observed {query.data.meta.observation.observedAt} ({query.data.meta.observation.timezone}
           ); one response snapshot.
-        </p>
+        </InlineNotice>
       )}
-      <p>
-        Available = on hand − reserved. Incoming purchases and stock in transit are shown
-        separately.
-      </p>
-      <label>
-        Search inventory
-        <input {...list.searchInput} disabled={!list.applied} />
-      </label>
+      <div className="grid gap-1.5 max-w-md">
+        <Label htmlFor="inventory-search">Search inventory</Label>
+        <Input id="inventory-search" {...list.searchInput} disabled={!list.applied} />
+      </div>
       {list.applied && (
         <>
           <StockFilters applied={list.applied} change={(filters) => list.apply({ filters })} />
           <div className="list-toolbar">
-            <label>
-              Status
-              <select
+            <div className="grid gap-1.5">
+              <Label htmlFor="inventory-status">Status</Label>
+              <Select
+                id="inventory-status"
                 value={list.applied.filters.state ?? 'active'}
                 onChange={(event) =>
                   list.apply({ filters: { ...list.applied!.filters, state: event.target.value } })
@@ -129,11 +136,12 @@ export function InventoryPage({ report = false }: { report?: boolean }) {
                 <option value="active">Active</option>
                 <option value="archived">Archived records</option>
                 <option value="all">All</option>
-              </select>
-            </label>
-            <label>
-              Stock level
-              <select
+              </Select>
+            </div>
+            <div className="grid gap-1.5">
+              <Label htmlFor="inventory-level">Stock level</Label>
+              <Select
+                id="inventory-level"
                 value={list.applied.filters.lowStock ?? ''}
                 onChange={(event) => {
                   const filters = { ...list.applied!.filters };
@@ -145,18 +153,18 @@ export function InventoryPage({ report = false }: { report?: boolean }) {
                 <option value="">All levels</option>
                 <option value="true">Low stock</option>
                 <option value="false">Above threshold</option>
-              </select>
-            </label>
+              </Select>
+            </div>
           </div>
         </>
       )}
       {!params && (
-        <p role="alert">
+        <InlineNotice tone="danger">
           This inventory URL contains invalid or incompatible filters.{' '}
-          <button type="button" onClick={list.clear}>
+          <Button type="button" variant="outline" size="compact" onClick={list.clear}>
             Clear filters
-          </button>
-        </p>
+          </Button>
+        </InlineNotice>
       )}
       <ServerTable
         caption="Inventory balances"
@@ -219,6 +227,6 @@ export function InventoryPage({ report = false }: { report?: boolean }) {
           </ul>
         </section>
       )}
-    </section>
+    </SectionCard>
   );
 }

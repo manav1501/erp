@@ -19,6 +19,7 @@ import { useAccess } from '../../../app/providers/AccessContext';
 import { TextField } from '../../../components/forms/TextField';
 import { DeliveryUnknown, RequestProblem } from '../../../lib/api/catalogApi';
 import { useCatalogApi } from '../../../lib/api/useCatalogApi';
+import { SectionCard } from '../../../components/ui/card';
 
 type Family = 'suppliers' | 'customers';
 const COUNTRY_CODES = CountryCodeSchema.options;
@@ -260,7 +261,7 @@ export function ContactFormPage({ family, mode }: { family: Family; mode: 'creat
   if (mode === 'edit' && existing.isError) return <p role="alert">{label} could not be loaded.</p>;
 
   return (
-    <section className="surface">
+    <SectionCard className="sr-enter">
       <header className="page-header">
         <h1>{mode === 'create' ? `New ${label}` : `Edit ${fields.businessName || label}`}</h1>
         <Link to={mode === 'edit' ? `/app/${family}/${id}` : `/app/${family}`}>Cancel</Link>
@@ -459,6 +460,6 @@ export function ContactFormPage({ family, mode }: { family: Family; mode: 'creat
           </button>
         </fieldset>
       </form>
-    </section>
+    </SectionCard>
   );
 }

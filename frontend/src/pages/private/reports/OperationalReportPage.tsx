@@ -16,6 +16,7 @@ import { MasterPicker } from '../../../components/forms/MasterPicker';
 import { ServerTable } from '../../../components/tables/ServerTable';
 import { reportPolicies, reportApiParams, reportNames } from '../../../features/reports/readPolicy';
 import { ReportHeader } from '../../../features/reports/ReportHeader';
+import { SectionCard } from '../../../components/ui/card';
 type Kind = 'low-stock' | 'outstanding-purchases';
 type Result<T, S> = {
   data: T[];
@@ -59,7 +60,7 @@ function ReportScreen<T, S>({
     list.apply({ filters: next });
   };
   return (
-    <section className="surface stack">
+    <SectionCard className="sr-enter stack">
       <h1>{reportNames[kind]}</h1>
       <ReportHeader kind={kind} params={params} />
       <p>
@@ -184,7 +185,7 @@ function ReportScreen<T, S>({
           void query.refetch();
         }}
       />
-    </section>
+    </SectionCard>
   );
 }
 const lowColumns: ColumnDef<LowRow>[] = [

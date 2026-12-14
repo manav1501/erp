@@ -366,3 +366,18 @@ Use lightweight static/compiled-style assertions where they catch meaningful ali
 | Source/stack adoption | Canonical stylesheet paths, Tailwind 4 semantic aliases and reviewed shadcn defaults without added theme/chart infrastructure. | Author actual files/configuration/imports and qualify selected acquired components/build under 03/04/27/33. |
 
 Change semantic values here before introducing incompatible component/feature overrides. Reassess dependent contrast pairs, focus/layers, density/reflow, public captures and existing evidence when values materially change; do not infer a business-state or permissions change from a visual update. This step authors only this file; existing documents, source/configuration, screenshots and implementation records remain unchanged.
+
+## 14. Addendum — confident elevation and micro-interactions (2026-12-14)
+
+| Decision | Selected rule |
+| --- | --- |
+| D26-11 | Cards, dialogs, and primary public panels use existing `--sr-shadow-sm` / `--sr-shadow-md` / `--sr-shadow-lg` with `--sr-radius-lg` / `--sr-radius-xl`. Elevation supplements borders; it does not replace focus outlines or control borders. |
+| D26-12 | Public hero and section accents may use gradients derived only from existing brand tokens (for example `--sr-color-primary` into `--sr-color-primary-hover` / `--sr-color-selection`). No new hex palette values. |
+| D26-13 | Authorized micro-interaction vocabulary (CSS only; no animation package): |
+| | • Mount: opacity + `translateY(0.5rem → 0)` over `--sr-motion-slow` with `--sr-ease-standard` (class `sr-enter`). |
+| | • Hover/focus lift on cards and default buttons: `box-shadow` / background color over `--sr-motion-fast`. |
+| | • Menu/dialog open: opacity + limited scale/translate over `--sr-motion-standard` / `--sr-motion-slow`. |
+| | • Staggered list/table row reveal: optional `--sr-motion-standard` delay steps capped so the last item starts within 300ms. |
+| D26-14 | Under `prefers-reduced-motion: reduce`, all nonessential transitions/transforms/shimmer/spinner rotation become immediate (`--sr-motion-none`). Loading/status text remains. |
+
+Utility class names (`sr-enter`, `sr-lift`, `sr-dialog-enter`) are implementation aliases for the rules above; they must reference the canonical `--sr-motion-*` tokens rather than inventing durations.

@@ -14,6 +14,8 @@ import {
   purchaseApiParams,
 } from '../../../features/purchasing/readPolicy';
 import { formatMoney } from '../../../lib/formatters';
+import { SectionCard } from '../../../components/ui/card';
+import { StatusBadge } from '../../../components/ui/badge';
 
 const orderColumns = (receivable: boolean): ColumnDef<POListRow>[] => [
   {
@@ -36,7 +38,7 @@ const orderColumns = (receivable: boolean): ColumnDef<POListRow>[] => [
     cell: ({ row }) => row.original.warehouse.code,
   },
   { id: 'expected-date', header: 'Expected date', accessorKey: 'expectedDate' },
-  { accessorKey: 'status', header: 'Status', enableSorting: false },
+  { accessorKey: 'status', header: 'Status', enableSorting: false, cell: ({ row }) => <StatusBadge label={String(row.original.status)} /> },
   { accessorKey: 'lineCount', header: 'Lines', enableSorting: false },
   {
     id: 'amount',
@@ -175,7 +177,7 @@ function PurchaseList({ view }: { view: 'orders' | 'receivable' | 'history' }) {
     },
   } as const;
   return (
-    <section className="surface stack">
+    <SectionCard className="sr-enter stack">
       <header className="page-header">
         <h1>{title}</h1>
         <Link to="/app/purchase-orders/new">New purchase Draft</Link>
@@ -326,6 +328,6 @@ function PurchaseList({ view }: { view: 'orders' | 'receivable' | 'history' }) {
           rowId={(row) => row.id}
         />
       )}
-    </section>
+    </SectionCard>
   );
 }

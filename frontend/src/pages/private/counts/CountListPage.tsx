@@ -8,6 +8,14 @@ import { useReadList } from '../../../lib/query/useReadList';
 import { ServerTable } from '../../../components/tables/ServerTable';
 import { MasterPicker } from '../../../components/forms/MasterPicker';
 import { countPolicy, countApiParams } from '../../../features/counts/readPolicy';
+import { Plus } from 'lucide-react';
+import { Button } from '../../../components/ui/button';
+import { SectionCard } from '../../../components/ui/card';
+import { StatusBadge } from '../../../components/ui/badge';
+import { PageHeader } from '../../../components/ui/page-header';
+import { Input } from '../../../components/ui/input';
+import { Label } from '../../../components/ui/label';
+import { InlineNotice } from '../../../components/feedback/InlineNotice';
 const columns: ColumnDef<CountRow>[] = [
   {
     id: 'reference',
@@ -27,7 +35,7 @@ const columns: ColumnDef<CountRow>[] = [
     enableSorting: false,
     cell: ({ row }) => row.original.bin.code,
   },
-  { accessorKey: 'status', header: 'Status', enableSorting: false },
+  { accessorKey: 'status', header: 'Status', enableSorting: false, cell: ({ row }) => <StatusBadge label={String(row.original.status)} /> },
   { accessorKey: 'lineCount', header: 'Products', enableSorting: false },
   { accessorKey: 'createdAt', header: 'Created instant', enableSorting: false },
 ];
@@ -51,17 +59,23 @@ export function CountListPage() {
     list.apply({ filters: next });
   };
   return (
-    <section className="surface stack">
-      <h1>Stock counts</h1>
-      <Link to="/app/counts/new">Capture a new fixed count</Link>
-      <p>
-        Count physical stock in one bin. Capture and review do not freeze stock. Created dates use{' '}
-        {access.me?.workspace.timezone}.
-      </p>
-      <label>
-        Search count reference
-        <input {...list.searchInput} disabled={!list.applied} />
-      </label>
+    <SectionCard className="sr-enter stack">
+      <PageHeader
+        title="Stock counts"
+        description={`Count physical stock in one bin. Capture and review do not freeze stock. Created dates use ${access.me?.workspace.timezone}.`}
+        actions={
+          <Button asChild>
+            <Link to="/app/counts/new">
+              <Plus className="size-4" aria-hidden />
+              Capture a new fixed count
+            </Link>
+          </Button>
+        }
+      />
+      <div className="grid gap-1.5 max-w-md">
+        <Label htmlFor="count-search">Search count reference</Label>
+        <Input id="count-search" {...list.searchInput} disabled={!list.applied} />
+      </div>
       {list.applied && (
         <div className="list-toolbar">
           <MasterPicker
@@ -128,8 +142,12 @@ export function CountListPage() {
           ))}
         </div>
       )}
-      <button onClick={() => navigate('/app/counts')}>Clear filters</button>
-      {!params && <p role="alert">Invalid filters. Clear them to load counts.</p>}
+      <Button type="button" variant="outline" size="compact" onClick={() => navigate('/app/counts')}>
+        Clear filters
+      </Button>
+      {!params && (
+        <InlineNotice tone="danger">Invalid filters. Clear them to load counts.</InlineNotice>
+      )}
       <ServerTable
         caption="Stock counts"
         columns={columns}
@@ -160,6 +178,6 @@ export function CountListPage() {
           void query.refetch();
         }}
       />
-    </section>
+    </SectionCard>
   );
 }

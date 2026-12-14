@@ -20,6 +20,9 @@ import { isDirty } from '../../components/forms/dirtyBaseline';
 import { IdentitySelect } from '../../components/forms/IdentitySelect';
 import { TextField } from '../../components/forms/TextField';
 import { ReviewDialog } from '../../components/ui/ReviewDialog';
+import { Button } from '../../components/ui/button';
+import { Badge } from '../../components/ui/badge';
+import { SectionCard } from '../../components/ui/card';
 
 type Settings = WorkspaceSettings;
 type Options = z.infer<typeof WorkspaceOptionsSchema>;
@@ -143,14 +146,16 @@ function SettingsData({ me }: { me: Me }) {
           />
         </>
       ) : (
-        <section className="surface" aria-labelledby="workspace-setup">
-          <h2 id="workspace-setup">Workspace</h2>
+        <SectionCard title="Workspace" aria-labelledby="workspace-setup">
+          <h2 id="workspace-setup" className="sr-only">
+            Workspace
+          </h2>
           {settings.isError || options.isError ? (
             <p role="alert">
               Workspace settings are unavailable.{' '}
-              <button type="button" onClick={retryReads}>
+              <Button type="button" variant="outline" size="compact" onClick={retryReads}>
                 Retry
-              </button>
+              </Button>
             </p>
           ) : (
             <p role="status">
@@ -164,19 +169,31 @@ function SettingsData({ me }: { me: Me }) {
             refresh={operation.refresh}
             recovery={
               operation.refresh !== 'reading' && (
-                <button type="button" onClick={() => void operation.reload()}>
+                <Button type="button" variant="outline" size="compact" onClick={() => void operation.reload()}>
                   Reload workspace
-                </button>
+                </Button>
               )
             }
           />
-        </section>
+        </SectionCard>
       )}
-      <section className="surface" aria-labelledby="current-plan">
-        <h2 id="current-plan">Subscription</h2>
-        <p>{me.workspace.plan === 'pro' ? 'Pro' : 'Starter'} · Simulated</p>
-        <Link to="/app/settings/billing">Plan details</Link>
-      </section>
+      <SectionCard
+        title="Subscription"
+        description="Simulated plan details for this workspace."
+        actions={
+          <Button asChild variant="outline" size="compact">
+            <Link to="/app/settings/billing">Plan details</Link>
+          </Button>
+        }
+        aria-labelledby="current-plan"
+      >
+        <h2 id="current-plan" className="sr-only">
+          Subscription
+        </h2>
+        <Badge tone={me.workspace.plan === 'pro' ? 'info' : 'neutral'} icon={false}>
+          {me.workspace.plan === 'pro' ? 'Pro' : 'Starter'} · Simulated
+        </Badge>
+      </SectionCard>
     </section>
   );
 }
