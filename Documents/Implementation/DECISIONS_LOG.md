@@ -498,3 +498,11 @@ D21 and D28 wording now match this guarantee. This is contract reconciliation, n
 ## DEC-025 — Defer production screenshot assets to Phase 14
 
 On 2026-12-11 the user selected “Defer production captures” and explicitly approved the Phase 11 plan with that scope. P11-S03-T007/T008 become MIGRATED routing anchors to existing P14-S12-T041/T042, which own production capture/final integration plus their original qualification. Phase 11 retains 24 active implementation tasks. Preserve original requirements, IDs, results and historical split disposition; do not create fake screenshots or claim FR-PUB-003 acceptance. Landing code uses honest unavailable-image states until the real assets are supplied. No data operations or captures are authorized in this implementation session.
+
+## P14 local execution scope — user direction, 2026-12-11
+
+The user approved available local qualification from main 0ff79ae on codex/p14-local-qualification. Final merge is explicitly deferred while required real captures and unavailable external qualification remain open. Three clearly labeled illustrative panels are permitted now; they are not real screenshots, do not replace P14-S12-T041/T042, and earn no capture/provenance/image-budget PASS. Existing DEC-023/025 ownership and product requirements remain unchanged. Synthetic fixtures/operations stay capability-owned; no private data, external publication/deployment, paid service, remote push or PR is authorized.
+
+## Original-checkout workflow override — 2026-12-14
+
+User directs Stockroom work to D:/POC/ERP only, with no worktree execution. Existing clean integration checkout detached to free main; qualification changes retained in cbd4be4 and its linked checkout detached. Original checkout now carries codex/p14-local-qualification, preserving the explicitly deferred final merge. Existing worktrees/branches are retained, not deleted. This supersedes worktree preferences for future execution without changing product or qualification requirements.

@@ -77,4 +77,4 @@ pnpm --filter @stockroom/api exec node dist/scripts/provisionOwner.js --mode ver
 
 Setup refuses to overwrite existing validators or indexes that differ from the manifest. If an older local database reports drift, retain its contents and resolve its schema through the reviewed procedure in [D35](../../Documents/35_Deployment_and_Environment_Standards.md). The automated suites use fresh isolated databases.
 
-Use a separate runtime environment with the configured binding, `STOCKROOM_SERVE_MODE=open`, the same-origin Vite URL `http://127.0.0.1:5173`, API port `3000`, and a stable session secret array generated for this environment. Start `pnpm run dev:api` and `pnpm run dev:web`, then open `/login` on the Vite origin. The Vite proxy forwards API calls to the loopback API.
+Use a separate runtime environment with the configured binding, `STOCKROOM_SERVE_MODE=open`, the same-origin Vite URL `http://127.0.0.1:5174`, API port `4000`, and a stable session secret array generated for this environment. Start `pnpm run dev:api` and `pnpm run dev:web`, then open `/login` on the Vite origin. The Vite proxy forwards API calls to the loopback API.

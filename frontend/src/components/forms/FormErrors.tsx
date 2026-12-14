@@ -5,7 +5,7 @@ export type FormIssue = { message: string; target?: string | undefined };
 export function FieldError({ id, messages }: { id: string; messages: string[] }) {
   if (!messages.length) return null;
   return (
-    <p id={id} className="text-destructive">
+    <p id={id} className="text-[length:var(--sr-type-small-size)] text-[var(--sr-color-danger-foreground)] font-normal">
       {messages.join(' ')}
     </p>
   );

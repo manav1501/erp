@@ -124,7 +124,20 @@ function detailEnvelope<T extends z.ZodType>(
   data: z.input<T>,
   options?: SuccessOptions,
 ) {
-  return accessSuccessSchema(schema).parse({
+  const envelope =
+    options?.replayed === undefined
+      ? accessSuccessSchema(schema)
+      : z.strictObject({
+          data: schema,
+          meta: createSuccessMetaSchema(z.strictObject({}), z.null()).extend({
+            page: z.null(),
+            observation: z.null(),
+            replayed: z.boolean(),
+            changed: z.null(),
+            assignments: z.tuple([]),
+          }),
+        });
+  return envelope.parse({
     data,
     meta: {
       requestId: res.locals.requestId,

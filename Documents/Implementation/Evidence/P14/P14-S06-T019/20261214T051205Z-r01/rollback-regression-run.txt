@@ -1,0 +1,13 @@
+
+ RUN  v5.1.2 D:/POC/ERP/backend
+
+Qualified receipt rollback boundaries: 22; trace: workspaces.findOneAndUpdate, products.findOneAndUpdate, products.findOneAndUpdate, suppliers.findOneAndUpdate, warehouses.findOneAndUpdate, bins.findOneAndUpdate, bins.findOneAndUpdate, stock_balances.insertOne, stock_balances.updateOne, stock_movements.insertOne, stock_balances.insertOne, stock_balances.updateOne, stock_movements.insertOne, stock_balances.insertOne, stock_balances.updateOne, stock_movements.insertOne, stock_balances.insertOne, stock_balances.updateOne, stock_movements.insertOne, receipts.insertOne, purchase_orders.updateOne, posting_operations.insertOne
+Qualified purchase.receive established-state rollback boundaries: 18; trace: workspaces.findOneAndUpdate, products.findOneAndUpdate, products.findOneAndUpdate, suppliers.findOneAndUpdate, warehouses.findOneAndUpdate, bins.findOneAndUpdate, bins.findOneAndUpdate, stock_balances.updateOne, stock_movements.insertOne, stock_balances.updateOne, stock_movements.insertOne, stock_balances.updateOne, stock_movements.insertOne, stock_balances.updateOne, stock_movements.insertOne, receipts.insertOne, purchase_orders.updateOne, posting_operations.insertOne
+Qualified purchase.close established-state rollback boundaries: 7; trace: workspaces.findOneAndUpdate, products.findOneAndUpdate, products.findOneAndUpdate, suppliers.findOneAndUpdate, warehouses.findOneAndUpdate, purchase_orders.updateOne, posting_operations.insertOne
+Qualified purchase.cancel rollback boundaries: 6; trace: workspaces.findOneAndUpdate, products.findOneAndUpdate, suppliers.findOneAndUpdate, warehouses.findOneAndUpdate, purchase_orders.updateOne, posting_operations.insertOne
+
+ Test Files  2 passed (2)
+      Tests  7 passed (7)
+   Start at  10:40:22
+   Duration  146.46s (tests 90%, transform 6%, import 4%)
+

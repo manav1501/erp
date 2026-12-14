@@ -24,22 +24,18 @@ export default defineConfig({
     },
     {
       name: 'firefox',
-      testMatch: '**/owner-settings.spec.mts',
       use: { ...devices['Desktop Firefox'] },
     },
     {
       name: 'webkit',
-      testMatch: '**/owner-settings.spec.mts',
       use: { ...devices['Desktop Safari'] },
     },
     {
       name: 'chrome',
-      testMatch: '**/owner-settings.spec.mts',
       use: { ...devices['Desktop Chrome'], channel: 'chrome' },
     },
     {
       name: 'edge',
-      testMatch: '**/owner-settings.spec.mts',
       use: { ...devices['Desktop Edge'], channel: 'msedge' },
     },
   ],

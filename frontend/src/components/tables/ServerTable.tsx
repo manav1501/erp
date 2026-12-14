@@ -8,6 +8,14 @@ import {
   type SortingState,
   type Updater,
 } from '@tanstack/react-table';
+import { ArrowDown, ArrowUp, ArrowUpDown } from 'lucide-react';
+import { Button } from '../ui/button';
+import { Skeleton } from '../ui/skeleton';
+import { Pagination } from '../ui/pagination';
+import { EmptyState } from '../feedback/EmptyState';
+import { ErrorPanel } from '../feedback/ErrorPanel';
+import { InlineNotice } from '../feedback/InlineNotice';
+import { cn } from '../../lib/utils';
 
 type State = 'gated' | 'loading' | 'paused' | 'failed' | 'ready' | 'refreshing' | 'stale';
 type Props<Row> = {
@@ -23,6 +31,7 @@ type Props<Row> = {
   onPage: (page: number, size: number) => void;
   onSort: (sorting: SortingState) => void;
   retry?: () => void;
+  className?: string;
 };
 
 export function ServerTable<Row>({
@@ -38,10 +47,10 @@ export function ServerTable<Row>({
   onPage,
   onSort,
   retry,
+  className,
 }: Props<Row>) {
   const id = useId();
   const pagination = { pageIndex: page - 1, pageSize };
-  const offset = pagination.pageIndex * pageSize;
   function changePage(update: Updater<PaginationState>) {
     const next = typeof update === 'function' ? update(pagination) : update;
     onPage(next.pageSize === pagination.pageSize ? next.pageIndex + 1 : 1, next.pageSize);
@@ -61,40 +70,60 @@ export function ServerTable<Row>({
     onSortingChange: (update) => onSort(typeof update === 'function' ? update(sorting) : update),
   });
 
-  if (state === 'gated') return <p role="status">Resolve workspace access to view {caption}.</p>;
-  if (state === 'loading') return <p role="status">Loading {caption}…</p>;
-  if (state === 'paused') return <p role="status">Reconnect to view {caption}.</p>;
-  if (state === 'failed')
+  if (state === 'gated') {
     return (
-      <div role="alert">
-        <p>{caption} could not be loaded.</p>
-        {retry && (
-          <button type="button" onClick={retry}>
-            Retry
-          </button>
-        )}
+      <InlineNotice tone="info">Resolve workspace access to view {caption}.</InlineNotice>
+    );
+  }
+  if (state === 'loading') {
+    return (
+      <div className="grid gap-2" role="status" aria-label={`Loading ${caption}`}>
+        <Skeleton className="h-9 w-full" />
+        <Skeleton className="h-9 w-full" />
+        <Skeleton className="h-9 w-full" />
+        <Skeleton className="h-9 w-3/4" />
       </div>
     );
+  }
+  if (state === 'paused') {
+    return <InlineNotice tone="warning">Reconnect to view {caption}.</InlineNotice>;
+  }
+  if (state === 'failed') {
+    return (
+      <ErrorPanel
+        title={`${caption} could not be loaded.`}
+        {...(retry ? { onRetry: retry } : {})}
+        retryLabel="Retry"
+      />
+    );
+  }
 
   return (
-    <section aria-labelledby={id}>
-      <h2 id={id}>{caption}</h2>
-      {state === 'refreshing' && <p role="status">Refreshing results…</p>}
+    <section aria-labelledby={id} className={cn('grid gap-3', className)}>
+      <h2 id={id} className="sr-only">
+        {caption}
+      </h2>
+      {state === 'refreshing' && <InlineNotice tone="info">Refreshing results…</InlineNotice>}
       {state === 'stale' && (
-        <p role="status">
+        <InlineNotice tone="warning">
           Showing saved results. Refresh failed.{' '}
           {retry && (
-            <button type="button" onClick={retry}>
+            <Button type="button" variant="outline" size="compact" onClick={retry}>
               Retry
-            </button>
+            </Button>
           )}
-        </p>
+        </InlineNotice>
       )}
       {rows.length ? (
-        <div className="overflow-auto" role="region" aria-label={caption + ' table'} tabIndex={0}>
-          <table>
+        <div
+          className="overflow-auto rounded-[var(--sr-radius-lg)] border border-[var(--sr-color-border-subtle)] bg-[var(--sr-color-surface)] shadow-[var(--sr-shadow-sm)]"
+          role="region"
+          aria-label={caption + ' table'}
+          tabIndex={0}
+        >
+          <table className="sr-table w-full border-collapse text-[length:var(--sr-type-small-size)]">
             <caption className="sr-only">{caption}</caption>
-            <thead>
+            <thead className="sticky top-0 z-[1] bg-[var(--sr-color-surface-muted)]">
               {table.getHeaderGroups().map((group) => (
                 <tr key={group.id}>
                   {group.headers.map((header) => {
@@ -103,13 +132,25 @@ export function ServerTable<Row>({
                       <th
                         key={header.id}
                         scope="col"
+                        className="border-b border-[var(--sr-color-border-subtle)] px-[var(--sr-table-cell-padding-inline)] py-[var(--sr-table-cell-padding-block)] text-left text-[length:var(--sr-type-caption-size)] font-semibold uppercase tracking-wide text-[var(--sr-color-foreground-muted)]"
                         aria-sort={
                           sort === 'asc' ? 'ascending' : sort === 'desc' ? 'descending' : undefined
                         }
                       >
                         {header.isPlaceholder ? null : header.column.getCanSort() ? (
-                          <button type="button" onClick={header.column.getToggleSortingHandler()}>
+                          <button
+                            type="button"
+                            className="inline-flex items-center gap-1.5 min-h-[var(--sr-control-compact-min-block)] rounded-[var(--sr-radius-sm)] px-1 -mx-1 hover:bg-[var(--sr-color-selection)] hover:text-[var(--sr-color-foreground)]"
+                            onClick={header.column.getToggleSortingHandler()}
+                          >
                             {flexRender(header.column.columnDef.header, header.getContext())}
+                            {sort === 'asc' ? (
+                              <ArrowUp className="size-3.5" aria-hidden />
+                            ) : sort === 'desc' ? (
+                              <ArrowDown className="size-3.5" aria-hidden />
+                            ) : (
+                              <ArrowUpDown className="size-3.5 opacity-40" aria-hidden />
+                            )}
                           </button>
                         ) : (
                           flexRender(header.column.columnDef.header, header.getContext())
@@ -122,9 +163,15 @@ export function ServerTable<Row>({
             </thead>
             <tbody>
               {table.getRowModel().rows.map((entry) => (
-                <tr key={entry.id}>
+                <tr
+                  key={entry.id}
+                  className="border-b border-[var(--sr-color-border-subtle)] last:border-0 transition-colors hover:bg-[var(--sr-color-selection)]/50"
+                >
                   {entry.getVisibleCells().map((cell) => (
-                    <td key={cell.id}>
+                    <td
+                      key={cell.id}
+                      className="px-[var(--sr-table-cell-padding-inline)] py-[var(--sr-table-cell-padding-block)] align-middle"
+                    >
                       {flexRender(cell.column.columnDef.cell, cell.getContext())}
                     </td>
                   ))}
@@ -134,39 +181,18 @@ export function ServerTable<Row>({
           </table>
         </div>
       ) : (
-        <p role="status">
-          {totalRows === 0 ? 'No matching results.' : 'This page has no results.'}
-        </p>
+        <EmptyState
+          title={totalRows === 0 ? 'No matching results.' : 'This page has no results.'}
+          description={`No rows to show for ${caption.toLowerCase()}.`}
+        />
       )}
-      <div className="flex flex-wrap items-center gap-2">
-        <p role="status">
-          {rows.length
-            ? `Showing ${offset + 1}–${offset + rows.length} of ${totalRows}`
-            : `Page ${page}`}
-        </p>
-        <p>{totalRows} matching results</p>
-        <label>
-          Rows per page{' '}
-          <select
-            value={pageSize}
-            onChange={(event) => table.setPageSize(Number(event.target.value))}
-          >
-            {[25, 50, 100].map((size) => (
-              <option key={size}>{size}</option>
-            ))}
-          </select>
-        </label>
-        <button
-          type="button"
-          disabled={!table.getCanPreviousPage()}
-          onClick={() => table.previousPage()}
-        >
-          Previous page
-        </button>
-        <button type="button" disabled={!table.getCanNextPage()} onClick={() => table.nextPage()}>
-          Next page
-        </button>
-      </div>
+      <Pagination
+        page={page}
+        pageSize={pageSize}
+        totalRows={totalRows}
+        onPage={onPage}
+        label={caption.toLowerCase()}
+      />
     </section>
   );
 }

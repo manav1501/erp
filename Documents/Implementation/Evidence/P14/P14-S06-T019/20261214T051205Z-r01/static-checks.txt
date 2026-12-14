@@ -1,0 +1,6 @@
+API test-source: pnpm --filter @stockroom/api exec tsc -p tsconfig.test.json --noEmit; exit0, no diagnostics.
+Targeted ESLint for the five new/changed support and test files: exit0, no diagnostics.
+Targeted Prettier check: exit0; All matched files use Prettier code style!
+Original-checkout only. No production build rerun for this test-only slice; historical build retains its original revision scope.
+Progress generation/check:104 PASS,2425 NOT RUN,2529 total; Errors:0. Initial validation required a per-owner evidence association for T017; added an explicit association to the shared actual run, then regenerated successfully. No additional execution is claimed by that association.
+Privacy review: runner excerpts contain only test paths, labels, counts, timing and version; no raw payload, key, session identifier, credentials or private records were copied.

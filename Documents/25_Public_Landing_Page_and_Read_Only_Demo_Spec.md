@@ -281,3 +281,14 @@ Use Vitest for appropriate public projection/link/copy policies, Supertest for b
 | Q-012 | No public owner credentials/provisioning; synthetic positive field allowlists, separate validated sample binding and unchanged owner session on browsing. | Exact binding/configuration/DTO/seed commands, guarded reset/provenance and actual privacy tests in 29/30/32/35/36. |
 
 Carry these choices into later specifications, plans and traceability when requested. Unavailable exact contracts, real screens/captures and qualification remain implementation/release dependencies. This step authors only this file; the index, earlier specifications, assets, seed data and implementation records remain unchanged.
+
+## 14. Addendum — marketing redesign and illustrative sample charts (2026-12-14)
+
+| Decision | Selected rule |
+| --- | --- |
+| D25-13 | The landing page (`/`) is restyled onto the enterprise-SaaS visual direction authorized by document 08's addendum (D08-16, D08-21) and document 26's addendum, using the shared `frontend/src/components/ui/*` primitives. This is a presentation refresh of the existing §3 section contract; it does not change required sections, copy obligations, or the Starter/Pro/FAQ meaning in §5. |
+| D25-14 | The landing page remains light-only under D08-18/D26-15: it must not mount the private `ThemeShell`, read the theme preference, or expose a `ThemeToggle`. The persistent demo shell (`/demo`) likewise stays light-only. |
+| D25-15 | Illustrative sample charts (using the shared `components/charts/*` Recharts primitives) are permitted on the landing page **only** as clearly labeled illustrative content, following the same rule as the existing receive-to-ship illustration in §4: a visible label such as "Illustrative sample data" (or equivalent), static/non-live, built from local illustrative numbers rather than a live dashboard/report query. A landing chart must not call `/api/v1/dashboard`, `/api/v1/dashboard/trends`, `/api/v1/reports/*` or any other private/demo data endpoint; it is static marketing content under §3, not a live or demo-bound data view. |
+| D25-16 | Explore Demo and Sign in remain the two required entry points at every position specified in §3/§5 (header, hero, closing/footer), and same-page anchors (benefits, screen gallery, plans, FAQ) remain intact through the redesign. A visual refresh must not drop, rename past recognizability, or relocate these entry points/anchors in a way that breaks §5's FAQ/pricing navigation expectations. |
+
+This addendum does not reopen §1–13, change the required screenshot slots in §10, or authorize any live/demo data binding on the public landing page. Real-screen capture, accessibility and browser verification of the redesigned landing page remain owned by document 34/P14 and are NOT RUN by this addendum.

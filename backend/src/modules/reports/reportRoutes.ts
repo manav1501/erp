@@ -1,6 +1,8 @@
 import {
   DashboardQuerySchema,
   DashboardSchema,
+  DashboardTrendsQuerySchema,
+  DashboardTrendsSchema,
   REPORT_KINDS,
   ReportQuerySchemas,
   ReportRowSchemas,
@@ -21,6 +23,7 @@ import {
 import type { AccessDependencies, mountAccessRoutes } from '../auth/accessRoutes.js';
 import {
   readDashboard,
+  readDashboardTrends,
   reportObservation,
   reportPage,
   normalizedReport,
@@ -39,6 +42,19 @@ export function mountReportRoutes(
     success(res, DashboardSchema, result.data, { observation: result.observation });
   };
   methods(router, '/dashboard', { GET: dashboard, HEAD: dashboard }, { allowQuery: true });
+  const dashboardTrends: RequestHandler = async (req, res) => {
+    const current = await access.privateRequest(req, res);
+    access.limiter('expensive-read', current.security.workspaceId, 30, 60_000);
+    const p = queryInput(req, DashboardTrendsQuerySchema);
+    const result = await readDashboardTrends(deps, current, p);
+    success(res, DashboardTrendsSchema, result.data, { observation: result.observation });
+  };
+  methods(
+    router,
+    '/dashboard/trends',
+    { GET: dashboardTrends, HEAD: dashboardTrends },
+    { allowQuery: true },
+  );
   for (const kind of REPORT_KINDS) {
     const list: RequestHandler = async (req, res) => {
       const current = await access.privateRequest(req, res);

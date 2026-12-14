@@ -1997,7 +1997,7 @@ Completion scope: **qualification with required evidence**.
 
 ## P14-S06
 
-- [ ] P14-S06 NOT STARTED
+- [ ] P14-S06 IN PROGRESS
 
 ### P14-S06-T001
 
@@ -2201,14 +2201,14 @@ Completion scope: **qualification with required evidence**.
 
 ### P14-S06-T017
 
-- [ ] [Qualify Implement one complete atomic partial or final receipt with explicit bin placements](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t017) — NOT STARTED
-  - [ ] P05-S02-T004-VERIFY-001 — NOT RUN
+- [ ] [Qualify Implement one complete atomic partial or final receipt with explicit bin placements](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t017) — IN PROGRESS
+  - [x] P05-S02-T004-VERIFY-001 — PASS
   - [ ] P05-S02-T004-VERIFY-002 — NOT RUN
-  - [ ] P05-S02-T004-VERIFY-003 — NOT RUN
+  - [x] P05-S02-T004-VERIFY-003 — PASS
   - [ ] P05-S02-T004-VERIFY-004 — NOT RUN
-  - [ ] P05-S02-T004-AC-001 qualification
+  - [x] P05-S02-T004-AC-001 qualification
   - [ ] P05-S02-T004-AC-002 qualification
-  - [ ] P05-S02-T004-AC-003 qualification
+  - [x] P05-S02-T004-AC-003 qualification
   - [ ] P05-S02-T004-AC-004 qualification
 
 ### P14-S06-T018
@@ -2223,15 +2223,15 @@ Completion scope: **qualification with required evidence**.
 
 ### P14-S06-T019
 
-- [ ] [Qualify real receipt and terminal races, atomic rollback and accepted identity](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t019) — NOT STARTED
+- [ ] [Qualify real receipt and terminal races, atomic rollback and accepted identity](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t019) — IN PROGRESS
   - [ ] P05-S02-T006-VERIFY-001 — NOT RUN
-  - [ ] P05-S02-T006-VERIFY-002 — NOT RUN
-  - [ ] P05-S02-T006-VERIFY-003 — NOT RUN
+  - [x] P05-S02-T006-VERIFY-002 — PASS
+  - [x] P05-S02-T006-VERIFY-003 — PASS
   - [ ] P05-S02-T006-VERIFY-004 — NOT RUN
   - [ ] P05-S02-T006-VERIFY-005 — NOT RUN
   - [ ] P05-S02-T006-AC-001 qualification
-  - [ ] P05-S02-T006-AC-002 qualification
-  - [ ] P05-S02-T006-AC-003 qualification
+  - [x] P05-S02-T006-AC-002 qualification
+  - [x] P05-S02-T006-AC-003 qualification
   - [ ] P05-S02-T006-AC-004 qualification
   - [ ] P05-S02-T006-AC-005 qualification
 
@@ -5074,16 +5074,16 @@ Completion scope: **qualification with required evidence**.
 
 ## P14-S13
 
-- [ ] P14-S13 NOT STARTED
+- [ ] P14-S13 IN PROGRESS
 
 ### P14-S13-T001
 
-- [ ] [Establish explicit qualification scope and safe independent fixtures](../Phase_14_Verification_Testing_and_Reconciliation/P14-S13_P12_Qualification.md#p14-s13-t001) — NOT STARTED
-  - [ ] P12-S01-T001-VERIFY-001 — NOT RUN
+- [ ] [Establish explicit qualification scope and safe independent fixtures](../Phase_14_Verification_Testing_and_Reconciliation/P14-S13_P12_Qualification.md#p14-s13-t001) — IN PROGRESS
+  - [x] P12-S01-T001-VERIFY-001 — PASS
   - [ ] P12-S01-T001-VERIFY-002 — NOT RUN
   - [ ] P12-S01-T001-VERIFY-003 — NOT RUN
   - [ ] P12-S01-T001-VERIFY-004 — NOT RUN
-  - [ ] P12-S01-T001-AC-001 qualification
+  - [x] P12-S01-T001-AC-001 qualification
   - [ ] P12-S01-T001-AC-002 qualification
   - [ ] P12-S01-T001-AC-003 qualification
   - [ ] P12-S01-T001-AC-004 qualification
@@ -5408,7 +5408,7 @@ Completion scope: **qualification with required evidence**.
 
 ### P14-S13-T026
 
-- [ ] [Qualify responsive layout, rendered tokens and visual regressions](../Phase_14_Verification_Testing_and_Reconciliation/P14-S13_P12_Qualification.md#p14-s13-t026) — NOT STARTED
+- [ ] [Qualify responsive layout, rendered tokens and visual regressions](../Phase_14_Verification_Testing_and_Reconciliation/P14-S13_P12_Qualification.md#p14-s13-t026) — BLOCKED
   - [ ] P12-S02-T007-VERIFY-001 — NOT RUN
   - [ ] P12-S02-T007-VERIFY-002 — NOT RUN
   - [ ] P12-S02-T007-VERIFY-003 — NOT RUN

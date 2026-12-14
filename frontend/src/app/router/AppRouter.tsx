@@ -54,15 +54,21 @@ import {
 } from '../../pages/private/reports/OperationalReportPage';
 import { ReportsIndexPage } from '../../pages/private/reports/ReportsIndexPage';
 import { BillingPage } from '../../pages/private/BillingPage';
+import { Button } from '../../components/ui/button';
+import { SectionCard } from '../../components/ui/card';
+
 const plannedRoutes: readonly (readonly [string, string])[] = [];
 
 function Unavailable({ title }: { title: string }) {
   return (
-    <section className="surface">
-      <h1>{title}</h1>
-      <p>This screen is not available yet.</p>
-      <Link to="/app">Workspace home</Link>
-    </section>
+    <SectionCard title={title}>
+      <div className="grid gap-3">
+        <p>This screen is not available yet.</p>
+        <Button asChild variant="outline" size="compact" className="w-fit">
+          <Link to="/app">Workspace home</Link>
+        </Button>
+      </div>
+    </SectionCard>
   );
 }
 
@@ -83,10 +89,11 @@ function AccessRoutes() {
           <Route
             path="*"
             element={
-              <section className="surface">
-                <h1>Page not found</h1>
-                <Link to="/">Return to site</Link>
-              </section>
+              <SectionCard title="Page not found">
+                <Button asChild variant="outline" size="compact" className="w-fit">
+                  <Link to="/">Return to site</Link>
+                </Button>
+              </SectionCard>
             }
           />
         </Route>
@@ -194,10 +201,11 @@ function AccessRoutes() {
           <Route
             path="*"
             element={
-              <section className="surface">
-                <h1>Workspace page not found</h1>
-                <Link to="/app">Workspace home</Link>
-              </section>
+              <SectionCard title="Workspace page not found">
+                <Button asChild variant="outline" size="compact" className="w-fit">
+                  <Link to="/app">Workspace home</Link>
+                </Button>
+              </SectionCard>
             }
           />
         </Route>

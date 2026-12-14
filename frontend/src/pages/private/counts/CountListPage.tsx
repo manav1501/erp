@@ -1,5 +1,6 @@
+import type { ChangeEvent } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { COUNT_STATUSES, type CountRow } from '@stockroom/contracts';
 import type { ColumnDef } from '@tanstack/react-table';
 import { useAccess } from '../../../app/providers/AccessContext';
@@ -8,12 +9,26 @@ import { useReadList } from '../../../lib/query/useReadList';
 import { ServerTable } from '../../../components/tables/ServerTable';
 import { MasterPicker } from '../../../components/forms/MasterPicker';
 import { countPolicy, countApiParams } from '../../../features/counts/readPolicy';
+import { Plus } from 'lucide-react';
+import { Button } from '../../../components/ui/button';
+import { SectionCard } from '../../../components/ui/card';
+import { StatusBadge } from '../../../components/ui/badge';
+import { PageHeader } from '../../../components/ui/page-header';
+import { Input } from '../../../components/ui/input';
+import { Label } from '../../../components/ui/label';
+import { FilterBar } from '../../../components/filters/FilterBar';
+import { InlineNotice } from '../../../components/feedback/InlineNotice';
+import { countStatusLabel } from '../../../features/counts/CountFacts';
 const columns: ColumnDef<CountRow>[] = [
   {
     id: 'reference',
     header: 'Reference',
     enableSorting: false,
-    cell: ({ row }) => <Link to={`/app/counts/${row.original.id}`}>{row.original.reference}</Link>,
+    cell: ({ row }) => (
+      <Link className="font-medium no-underline hover:underline" to={`/app/counts/${row.original.id}`}>
+        {row.original.reference}
+      </Link>
+    ),
   },
   {
     id: 'warehouse',
@@ -27,14 +42,18 @@ const columns: ColumnDef<CountRow>[] = [
     enableSorting: false,
     cell: ({ row }) => row.original.bin.code,
   },
-  { accessorKey: 'status', header: 'Status', enableSorting: false },
+  {
+    accessorKey: 'status',
+    header: 'Status',
+    enableSorting: false,
+    cell: ({ row }) => <StatusBadge label={countStatusLabel(row.original.status)} />,
+  },
   { accessorKey: 'lineCount', header: 'Products', enableSorting: false },
   { accessorKey: 'createdAt', header: 'Created instant', enableSorting: false },
 ];
 export function CountListPage() {
   const access = useAccess(),
     api = useCatalogApi(),
-    navigate = useNavigate(),
     list = useReadList(countPolicy),
     params = list.applied ? countApiParams(list.applied) : null;
   const query = useQuery({
@@ -51,17 +70,33 @@ export function CountListPage() {
     list.apply({ filters: next });
   };
   return (
-    <section className="surface stack">
-      <h1>Stock counts</h1>
-      <Link to="/app/counts/new">Capture a new fixed count</Link>
-      <p>
-        Count physical stock in one bin. Capture and review do not freeze stock. Created dates use{' '}
-        {access.me?.workspace.timezone}.
-      </p>
-      <label>
-        Search count reference
-        <input {...list.searchInput} disabled={!list.applied} />
-      </label>
+    <SectionCard className="sr-enter">
+      <div className="stack">
+      <PageHeader
+        title="Stock counts"
+        description={`Count physical stock in one bin. Capture and review do not freeze stock. Created dates use ${access.me?.workspace.timezone}.`}
+        actions={
+          <Button asChild>
+            <Link to="/app/counts/new">
+              <Plus className="size-4" aria-hidden />
+              Capture a new fixed count
+            </Link>
+          </Button>
+        }
+      />
+      <FilterBar
+        searchId="count-search"
+        searchLabel="Search count reference"
+        searchValue={list.searchInput.value}
+        searchPlaceholder="Search count reference"
+        onSearchChange={(value) =>
+          list.searchInput.onChange({
+            target: { value },
+            nativeEvent: {},
+          } as unknown as ChangeEvent<HTMLInputElement>)
+        }
+        onClear={list.clear}
+      />
       {list.applied && (
         <div className="list-toolbar">
           <MasterPicker
@@ -98,38 +133,46 @@ export function CountListPage() {
             onPick={(r) => filter('productId', r.id)}
             clear={() => filter('productId', null)}
           />
-          <fieldset>
-            <legend>Statuses</legend>
-            {COUNT_STATUSES.map((s) => (
-              <label key={s}>
-                <input
-                  type="checkbox"
-                  checked={filters.status?.split(',').includes(s) ?? false}
-                  onChange={(e) => {
-                    const set = new Set(filters.status?.split(',') ?? []);
-                    if (e.target.checked) set.add(s);
-                    else set.delete(s);
-                    filter('status', COUNT_STATUSES.filter((s) => set.has(s)).join(',') || null);
-                  }}
-                />
-                {s}
-              </label>
-            ))}
+          <fieldset className="grid gap-2">
+            <legend className="text-[length:var(--sr-type-label-size)] font-medium">Statuses</legend>
+            <div className="flex flex-wrap gap-3">
+              {COUNT_STATUSES.map((s) => (
+                <label key={s} className="inline-flex items-center gap-2">
+                  <input
+                    className="size-4 shrink-0 p-0 accent-[var(--sr-color-primary)]"
+                    type="checkbox"
+                    checked={filters.status?.split(',').includes(s) ?? false}
+                    onChange={(e) => {
+                      const set = new Set(filters.status?.split(',') ?? []);
+                      if (e.target.checked) set.add(s);
+                      else set.delete(s);
+                      filter(
+                        'status',
+                        COUNT_STATUSES.filter((status) => set.has(status)).join(',') || null,
+                      );
+                    }}
+                  />
+                  <StatusBadge label={countStatusLabel(s)} />
+                </label>
+              ))}
+            </div>
           </fieldset>
           {['from', 'to'].map((k) => (
-            <label key={k}>
-              Created date {k}
-              <input
+            <div key={k} className="grid gap-1.5">
+              <Label htmlFor={`count-created-${k}`}>Created date {k}</Label>
+              <Input
+                id={`count-created-${k}`}
                 type="date"
                 value={filters[k] ?? ''}
                 onChange={(e) => filter(k, e.target.value || null)}
               />
-            </label>
+            </div>
           ))}
         </div>
       )}
-      <button onClick={() => navigate('/app/counts')}>Clear filters</button>
-      {!params && <p role="alert">Invalid filters. Clear them to load counts.</p>}
+      {!params && (
+        <InlineNotice tone="danger">Invalid filters. Clear them to load counts.</InlineNotice>
+      )}
       <ServerTable
         caption="Stock counts"
         columns={columns}
@@ -160,6 +203,7 @@ export function CountListPage() {
           void query.refetch();
         }}
       />
-    </section>
+      </div>
+    </SectionCard>
   );
 }

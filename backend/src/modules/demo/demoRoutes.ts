@@ -72,6 +72,7 @@ import {
   reportObservation,
   reportPage,
   readDashboard,
+  readDashboardTrends,
 } from '../reports/reportReadService.js';
 
 type Reply = {
@@ -298,6 +299,15 @@ export function mountDemoRoutes(router: Router, deps: ReadDependencies, config: 
       detail(
         C.DashboardSchema,
         (await readDashboard(deps, s, queryInput(req, C.DashboardQuerySchema))).data,
+      ),
+    true,
+  );
+  get(
+    '/dashboard/trends',
+    async (req, s) =>
+      detail(
+        C.DashboardTrendsSchema,
+        (await readDashboardTrends(deps, s, queryInput(req, C.DashboardTrendsQuerySchema))).data,
       ),
     true,
   );

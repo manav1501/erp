@@ -1,6 +1,9 @@
 import { useId, type ComponentPropsWithRef } from 'react';
 import type { Currency } from '@stockroom/contracts';
 import { FieldError } from './FormErrors';
+import { Input } from '../ui/input';
+import { Label } from '../ui/label';
+import { cn } from '../../lib/utils';
 
 type Props = Omit<ComponentPropsWithRef<'input'>, 'children'> & {
   label: string;
@@ -14,6 +17,7 @@ export function TextField({
   description,
   errors = [],
   type = 'text',
+  className,
   'aria-describedby': describedBy,
   'aria-invalid': invalid,
   ...input
@@ -27,13 +31,18 @@ export function TextField({
     .join(' ');
 
   return (
-    <div className="field">
-      <label htmlFor={controlId}>{label}</label>
-      {description && <p id={descriptionId}>{description}</p>}
-      <input
+    <div className="field grid gap-[var(--sr-field-stack-gap)]">
+      <Label htmlFor={controlId}>{label}</Label>
+      {description && (
+        <p id={descriptionId} className="text-[length:var(--sr-type-small-size)] text-[var(--sr-color-foreground-muted)] font-normal">
+          {description}
+        </p>
+      )}
+      <Input
         {...input}
         id={controlId}
         type={type}
+        className={cn(className)}
         aria-describedby={references || undefined}
         aria-invalid={errors.length ? true : invalid}
       />

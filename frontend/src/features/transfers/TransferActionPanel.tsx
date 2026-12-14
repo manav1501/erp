@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ActionInputSchemas, type Transfer, type ActionInput } from '@stockroom/contracts';
 import { Link } from 'react-router-dom';
+import { Ban, PackageCheck, Plus, Truck } from 'lucide-react';
 import { ZodError } from 'zod';
 import { useAccess } from '../../app/providers/AccessContext';
 import { usePostingOperations } from '../../app/providers/postingContext';
@@ -10,6 +11,9 @@ import { QuantityField } from '../../components/forms/TextField';
 import { FormErrorSummary } from '../../components/forms/FormErrors';
 import { useFormIssues } from '../../components/forms/useFormIssues';
 import { ReviewDialog } from '../../components/ui/ReviewDialog';
+import { Button } from '../../components/ui/button';
+import { SectionCard } from '../../components/ui/card';
+import { InlineNotice } from '../../components/feedback/InlineNotice';
 import { SourceStockReview } from './SourceStockReview';
 import { TransferFacts } from './TransferFacts';
 import { useTransferRefresh } from './useTransferRefresh';
@@ -205,96 +209,116 @@ export function TransferActionPanel({ record, action }: { record: Transfer; acti
       ? `placement-${row.key}-${p[4] === 'quantity' ? 'quantity' : 'bin'}`
       : `placements-${line.lineId}`;
   }
+  const actionVariant = action === 'transfer.cancel' ? 'destructive' : 'default';
+  const ActionIcon =
+    action === 'transfer.cancel' ? Ban : action === 'transfer.receive' ? PackageCheck : Truck;
   return (
-    <section className="stack" id="transfer-operation" tabIndex={-1}>
-      <h2>{title}</h2>
-      <p>
-        Reviewed {row.reference} · revision {row.revision}.{' '}
-        <Link to={`/app/transfers/${row.id}`}>Inspect current transfer</Link>
-      </p>
+    <SectionCard
+      id="transfer-operation"
+      tabIndex={-1}
+      title={title}
+      description={
+        <>
+          Reviewed {row.reference} · revision {row.revision}.{' '}
+          <Link className="font-medium no-underline hover:underline" to={`/app/transfers/${row.id}`}>
+            Inspect current transfer
+          </Link>
+        </>
+      }
+    >
+      <div className="stack">
       {!pro && (
-        <p role="alert">
+        <InlineNotice tone="danger">
           New transfer actions require Pro. <Link to="/app/settings">Review plan</Link>. Accepted
           original-key recovery remains available above.
-        </p>
+        </InlineNotice>
       )}
       {!stateAllowed && (
-        <p role="status">
+        <InlineNotice role="status">
           The current transfer cannot perform this action. Its history remains readable.
-        </p>
+        </InlineNotice>
       )}
       {(draft.newer || rejected) && (
-        <p role="alert">
+        <InlineNotice tone="warning">
           The original revision and input remain retained. Inspect current records, then explicitly
           discard/reload before another submission.
-        </p>
+        </InlineNotice>
       )}
-      <button
-        type="button"
-        disabled={busy || pending || accepted}
-        onClick={() => {
-          draft.reset(record);
-          issues.clear();
-          setMessage(null);
-          setNeedsReview(false);
-          setSubmittedKey(null);
-        }}
-      >
-        Discard input and load current transfer
-      </button>
-      {rejected && !draft.newer && stateAllowed && (
-        <button
+      <div className="flex flex-wrap gap-2">
+        <Button
           type="button"
+          variant="outline"
           disabled={busy || pending || accepted}
           onClick={() => {
+            draft.reset(record);
+            issues.clear();
+            setMessage(null);
             setNeedsReview(false);
             setSubmittedKey(null);
-            issues.clear();
-            setMessage(
-              'Retained input is available for another deliberate review under the original source revision. Recheck changed master selections; earlier unresolved actions are never settled by this review.',
-            );
           }}
         >
-          Re-review retained input after inspecting current records
-        </button>
-      )}
+          Discard input and load current transfer
+        </Button>
+        {rejected && !draft.newer && stateAllowed && (
+          <Button
+            type="button"
+            variant="secondary"
+            disabled={busy || pending || accepted}
+            onClick={() => {
+              setNeedsReview(false);
+              setSubmittedKey(null);
+              issues.clear();
+              setMessage(
+                'Retained input is available for another deliberate review under the original source revision. Recheck changed master selections; earlier unresolved actions are never settled by this review.',
+              );
+            }}
+          >
+            Re-review retained input after inspecting current records
+          </Button>
+        )}
+      </div>
       {pending && (
-        <p role="status">
+        <InlineNotice tone="warning" role="status">
           An original posting remains unresolved. Do not repeat physical dispatch/receiving or
           create a replacement key to guess its outcome.
-        </p>
+        </InlineNotice>
       )}
       {action === 'transfer.dispatch' && !accepted && (
         <SourceStockReview transfer={row} onReady={setStockReady} />
       )}
       <TransferFacts transfer={row} />
       {action === 'transfer.dispatch' && (
-        <p>
+        <InlineNotice tone="info" role="status">
           Dispatch all saved quantities from exactly these source bins. Review current stock above;
           observations create no hold. The transaction rechecks current balances under the original
           transfer revision and never substitutes bins.
-        </p>
+        </InlineNotice>
       )}
       {action === 'transfer.cancel' && (
-        <p>
+        <InlineNotice tone="warning" role="status">
           This ends only the saved Draft plan. It moves no stock and resets no currency/unit
           history. A dispatched transfer cannot be cancelled.
-        </p>
+        </InlineNotice>
       )}
       {action === 'transfer.receive' && (
         <>
-          <p>
+          <InlineNotice tone="info" role="status">
             Enter only a complete actual arrival. Blank fields never mean receive all. Incomplete or
             damaged arrival stays In Transit for investigation; there is no partial receipt,
             reroute, write-off or after-dispatch cancellation here.
-          </p>
-          <fieldset disabled={blocked} className="stack">
-            <legend>Full destination placements in {row.destinationWarehouse.code}</legend>
+          </InlineNotice>
+          <fieldset
+            disabled={blocked}
+            className="grid gap-4 rounded-[var(--sr-radius-md)] border border-[var(--sr-color-border-subtle)] p-4"
+          >
+            <legend className="px-1 font-semibold">
+              Full destination placements in {row.destinationWarehouse.code}
+            </legend>
             {draft.fields.lines.map((l, li) => {
               const saved = row.lines.find((s) => s.lineId === l.lineId)!;
               return (
                 <fieldset
-                  className="stack"
+                  className="grid gap-3 rounded-[var(--sr-radius-md)] border border-[var(--sr-color-border-subtle)] p-3"
                   key={l.lineId}
                   id={`placements-${l.lineId}`}
                   tabIndex={-1}
@@ -303,7 +327,7 @@ export function TransferActionPanel({ record, action }: { record: Transfer; acti
                     {saved.product.sku} — full {saved.quantity} {saved.product.unit}
                   </legend>
                   {l.placements.map((p, pi) => (
-                    <div key={p.key} className="list-toolbar">
+                    <div key={p.key} className="grid gap-3 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] md:items-end">
                       <MasterPicker
                         family="bin"
                         label={`Destination bin ${pi + 1}`}
@@ -362,8 +386,10 @@ export function TransferActionPanel({ record, action }: { record: Transfer; acti
                           }))
                         }
                       />
-                      <button
+                      <Button
                         type="button"
+                        variant="outline"
+                        size="compact"
                         disabled={l.placements.length === 1}
                         onClick={() =>
                           draft.edit((v) => ({
@@ -377,11 +403,12 @@ export function TransferActionPanel({ record, action }: { record: Transfer; acti
                         }
                       >
                         Remove placement {pi + 1}
-                      </button>
+                      </Button>
                     </div>
                   ))}
-                  <button
+                  <Button
                     type="button"
+                    variant="secondary"
                     disabled={draft.fields.lines.flatMap((l) => l.placements).length >= 200}
                     onClick={() =>
                       draft.edit((v) => ({
@@ -392,31 +419,39 @@ export function TransferActionPanel({ record, action }: { record: Transfer; acti
                       }))
                     }
                   >
+                    <Plus className="size-4" aria-hidden />
                     Add destination bin
-                  </button>
+                  </Button>
                 </fieldset>
               );
             })}
           </fieldset>
         </>
       )}
-      <p>
+      <p className="text-[length:var(--sr-type-small-size)] text-[var(--sr-color-foreground-muted)]">
         A lost response does not justify repeating physical handling. Inspect the original operation
         and current transfer; closing this view never cancels or rolls back server work.
       </p>
       <FormErrorSummary
         issues={issues.issues.map((i) => ({ message: i.message, target: target(i.path) }))}
       />
-      {message && <p role="status">{message}</p>}
-      <button
+      {message && (
+        <InlineNotice tone={accepted ? 'success' : rejected ? 'warning' : 'info'} role="status">
+          {message}
+        </InlineNotice>
+      )}
+      <Button
         type="button"
+        variant={actionVariant}
         disabled={blocked || rejected || (action === 'transfer.dispatch' && !stockReady)}
         onClick={(e) => prepare(e.currentTarget)}
       >
+        <ActionIcon className="size-4" aria-hidden />
         Review {title.toLowerCase()}
-      </button>
+      </Button>
       <ReviewDialog
         open={review !== null}
+        size={action === 'transfer.receive' ? 'md' : 'sm'}
         title={title}
         description="Submit the entire frozen reviewed intent explicitly. Close review performs no business action."
         onOpenChange={(open) => {
@@ -424,50 +459,56 @@ export function TransferActionPanel({ record, action }: { record: Transfer; acti
         }}
         returnFocus={() => focus.current}
       >
-        <p>
-          {review?.record.reference} · original revision {review?.record.revision}
-        </p>
-        {action === 'transfer.receive' && review && (
-          <ul>
-            {ActionInputSchemas['transfer.receive'].parse(review.body).lines.map((l) => (
-              <li key={l.transferLineId}>
-                {review.record.lines.find((s) => s.lineId === l.transferLineId)?.product.sku}:{' '}
-                {l.placements
-                  .map(
-                    (p) =>
-                      `${review.labels[`${l.transferLineId}:${p.bin.binId}`] ?? p.bin.binId} = ${p.quantity}`,
-                  )
-                  .join('; ')}
-              </li>
-            ))}
-          </ul>
-        )}
-        {action === 'transfer.dispatch' && !stockReady && (
-          <p role="alert">
-            Source stock observations are unavailable or insufficient. Close review and refresh or
-            edit the Draft.
+        <div className="grid w-full basis-full gap-3 text-left text-[length:var(--sr-type-small-size)]">
+          <p>
+            {review?.record.reference} · original revision {review?.record.revision}
           </p>
-        )}
-        <p>
-          {action === 'transfer.receive'
-            ? 'Receive every full line into the reviewed destination bins without deducting the source again.'
-            : action === 'transfer.dispatch'
-              ? 'Decrease source on-hand, preserve reservations and establish unavailable transit.'
-              : 'Cancel the Draft without changing physical stock.'}
-        </p>
-        <button
+          {action === 'transfer.receive' && review && (
+            <ul className="grid list-disc gap-1 ps-5">
+              {ActionInputSchemas['transfer.receive'].parse(review.body).lines.map((l) => (
+                <li key={l.transferLineId}>
+                  {review.record.lines.find((s) => s.lineId === l.transferLineId)?.product.sku}:{' '}
+                  {l.placements
+                    .map(
+                      (p) =>
+                        `${review.labels[`${l.transferLineId}:${p.bin.binId}`] ?? p.bin.binId} = ${p.quantity}`,
+                    )
+                    .join('; ')}
+                </li>
+              ))}
+            </ul>
+          )}
+          {action === 'transfer.dispatch' && !stockReady && (
+            <InlineNotice tone="danger">
+              Source stock observations are unavailable or insufficient. Close review and refresh or
+              edit the Draft.
+            </InlineNotice>
+          )}
+          <p>
+            {action === 'transfer.receive'
+              ? 'Receive every full line into the reviewed destination bins without deducting the source again.'
+              : action === 'transfer.dispatch'
+                ? 'Decrease source on-hand, preserve reservations and establish unavailable transit.'
+                : 'Cancel the Draft without changing physical stock.'}
+          </p>
+        </div>
+        <Button
           type="button"
+          variant={actionVariant}
           disabled={blocked || rejected || (action === 'transfer.dispatch' && !stockReady)}
+          busy={busy}
           onClick={() => {
             void submit();
           }}
         >
+          <ActionIcon className="size-4" aria-hidden />
           Submit {title.toLowerCase()}
-        </button>
-        <button type="button" onClick={() => setReview(null)}>
+        </Button>
+        <Button type="button" variant="outline" onClick={() => setReview(null)}>
           Close review
-        </button>
+        </Button>
       </ReviewDialog>
-    </section>
+      </div>
+    </SectionCard>
   );
 }

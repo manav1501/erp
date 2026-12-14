@@ -14,7 +14,14 @@ import { useCatalogApi } from '../../lib/api/useCatalogApi';
 import { RequestProblem } from '../../lib/api/transport';
 import { useMasterDraft } from '../../components/forms/useMasterDraft';
 import { MasterFormFeedback } from '../../components/forms/MasterFormFeedback';
+import { InlineNotice } from '../../components/feedback/InlineNotice';
 import { ReviewDialog } from '../../components/ui/ReviewDialog';
+import { Badge } from '../../components/ui/badge';
+import { Button } from '../../components/ui/button';
+import { Card, CardContent, SectionCard } from '../../components/ui/card';
+import { Label } from '../../components/ui/label';
+import { PageHeader } from '../../components/ui/page-header';
+import { Select } from '../../components/ui/select';
 type Billing = z.infer<typeof BillingSchema>;
 type Draft = Billing & { id: string; revision: string };
 const fieldsOf = (r: Draft) => ({ plan: r.plan });
@@ -132,29 +139,33 @@ export function BillingPage() {
   const context = failure instanceof RequestProblem ? failure.problem.context : null;
   const blocked = save.isPending || save.blocked || !baseline;
   return (
-    <section className="surface stack">
-      <h1>Subscription plans</h1>
-      <p>
-        Simulated plans. No payment is collected. USD catalog prices are independent of your
-        workspace base currency.
-      </p>
-      <Link to="/app/settings">Workspace settings</Link>
-      {query.isPending && <p role="status">Loading current billing…</p>}
+    <section className="stack sr-enter">
+      <PageHeader
+        title="Subscription plans"
+        description="Simulated plans. No payment is collected. USD catalog prices are independent of your workspace base currency."
+        actions={
+          <Button asChild variant="outline">
+            <Link to="/app/settings">Workspace settings</Link>
+          </Button>
+        }
+      />
+      {query.isPending && <InlineNotice tone="info">Loading current billing…</InlineNotice>}
       {query.isError && (
-        <p role="alert">
+        <InlineNotice tone="danger">
           {baseline
             ? 'Refresh failed; your reviewed plan and draft are retained.'
             : 'Billing is unavailable.'}
-        </p>
+        </InlineNotice>
       )}
-      <button
+      <Button
         type="button"
+        variant="outline"
         onClick={() => {
           void query.refetch();
         }}
       >
         Refresh billing
-      </button>
+      </Button>
       <MasterFormFeedback
         newer={draft.newer}
         reload={() => {
@@ -179,27 +190,57 @@ export function BillingPage() {
           and review.
         </p>
       )}
-      {message && <p role="status">{message}</p>}
-      {context?.kind === 'blockers' && <Blockers groups={context.groups} />}
-      <div className="list-toolbar">
+      {message && (
+        <InlineNotice tone={failure ? 'warning' : 'success'} role="status">
+          {message}
+        </InlineNotice>
+      )}
+      {context?.kind === 'blockers' && (
+        <Card>
+          <CardContent>
+            <Blockers groups={context.groups} />
+          </CardContent>
+        </Card>
+      )}
+      <div className="grid gap-4 md:grid-cols-2">
         {PLAN_CATALOG.map((p) => (
-          <section key={p.plan}>
-            <h2>{p.plan === 'pro' ? 'Pro' : 'Starter'}</h2>
-            <p>
-              ${p.monthlyMinor / 100} USD/month · {p.ownerSeats} owner · up to {p.warehouseLimit}{' '}
-              active warehouse{p.warehouseLimit === 1 ? '' : 's'}
+          <SectionCard
+            key={p.plan}
+            className={baseline?.plan === p.plan ? 'border-[var(--sr-color-primary)]' : undefined}
+            title={<h2>{p.plan === 'pro' ? 'Pro' : 'Starter'}</h2>}
+            description={`${p.ownerSeats} owner · up to ${p.warehouseLimit} active warehouse${p.warehouseLimit === 1 ? '' : 's'}`}
+            actions={
+              <>
+                <Badge icon={false}>Simulated</Badge>
+                {baseline?.plan === p.plan && (
+                  <Badge tone="success" icon={false}>
+                    Current
+                  </Badge>
+                )}
+              </>
+            }
+          >
+            <p className="text-[length:var(--sr-type-metric-size)] font-semibold">
+              ${p.monthlyMinor / 100}
+              <span className="text-[length:var(--sr-type-small-size)] font-normal text-[var(--sr-color-foreground-muted)]">
+                {' '}
+                USD/month
+              </span>
             </p>
-            <p>
+            <p className="mt-3 text-[length:var(--sr-type-small-size)]">
               Core inventory, purchasing, sales, counts and four reports included.{' '}
               {p.transfers
                 ? 'Transfers and private CSV included.'
                 : 'Transfers and CSV require Pro.'}
             </p>
-          </section>
+          </SectionCard>
         ))}
       </div>
       {baseline && (
-        <>
+        <SectionCard
+          title="Reviewed plan"
+          description={`Plan revision ${baseline.planRevision}`}
+        >
           <p>
             Reviewed current plan: {baseline.plan}, plan revision {baseline.planRevision}. Active
             warehouses: {baseline.activeWarehouses}/{baseline.warehouseLimit}. Unfinished transfers:
@@ -215,18 +256,19 @@ export function BillingPage() {
           {baseline.downgrade.state === 'blocked' && (
             <Blockers groups={baseline.downgrade.blockers} />
           )}
-          <label>
-            Target plan
-            <select
+          <div className="grid max-w-xs gap-1">
+            <Label htmlFor="billing-target-plan">Target plan</Label>
+            <Select
+              id="billing-target-plan"
               value={draft.fields.plan}
               disabled={blocked}
               onChange={(e) => draft.edit({ plan: e.target.value as 'starter' | 'pro' })}
             >
               <option value="starter">Starter</option>
               <option value="pro">Pro</option>
-            </select>
-          </label>
-          <button
+            </Select>
+          </div>
+          <Button
             type="button"
             disabled={blocked}
             onClick={(e) => {
@@ -236,8 +278,8 @@ export function BillingPage() {
             }}
           >
             Review plan change
-          </button>
-        </>
+          </Button>
+        </SectionCard>
       )}
       <ReviewDialog
         open={review !== null}
@@ -260,7 +302,7 @@ export function BillingPage() {
             {review.plan === 'starter' && review.record.plan === 'pro' && (
               <Blockers groups={review.record.downgrade.blockers} />
             )}
-            <button
+            <Button
               type="button"
               disabled={
                 blocked ||
@@ -278,10 +320,10 @@ export function BillingPage() {
               }}
             >
               {save.isPending ? 'Saving…' : 'Confirm simulated plan'}
-            </button>
-            <button type="button" onClick={() => setReview(null)}>
+            </Button>
+            <Button type="button" variant="outline" onClick={() => setReview(null)}>
               Close review
-            </button>
+            </Button>
           </div>
         )}
       </ReviewDialog>

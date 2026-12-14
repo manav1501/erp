@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { InlineNotice } from './InlineNotice';
 
 export type OperationOutcome =
   | { kind: 'submitting'; message: string }
@@ -16,24 +17,29 @@ export function OperationOutcomePanel({
 }) {
   if (!outcome && refresh === 'idle') return null;
   const tone =
-    (outcome?.kind === 'unknown' && !outcome.reviewed) || refresh === 'failed' ? 'alert' : 'status';
+    (outcome?.kind === 'unknown' && !outcome.reviewed) || refresh === 'failed'
+      ? 'warning'
+      : outcome?.kind === 'accepted'
+        ? 'success'
+        : 'info';
+
   return (
-    <div>
-      <div role={tone}>
-        {outcome && <p>{outcome.message}</p>}
-        {outcome?.kind === 'unknown' && outcome.reviewed && (
-          <p>Current values were loaded. They do not confirm what happened to the earlier save.</p>
-        )}
-        {refresh === 'reading' && <p>Checking current settings…</p>}
-        {refresh === 'failed' && (
-          <p>
-            {outcome?.kind === 'accepted'
-              ? 'Saved, but the latest settings could not be refreshed.'
-              : 'Current settings could not be refreshed.'}
-          </p>
-        )}
-      </div>
-      {(outcome?.kind === 'unknown' || refresh === 'failed') && recovery}
-    </div>
+    <InlineNotice tone={tone} className="mb-4">
+      {outcome && <p>{outcome.message}</p>}
+      {outcome?.kind === 'unknown' && outcome.reviewed && (
+        <p>Current values were loaded. They do not confirm what happened to the earlier save.</p>
+      )}
+      {refresh === 'reading' && <p>Checking current settings…</p>}
+      {refresh === 'failed' && (
+        <p>
+          {outcome?.kind === 'accepted'
+            ? 'Saved, but the latest settings could not be refreshed.'
+            : 'Current settings could not be refreshed.'}
+        </p>
+      )}
+      {(outcome?.kind === 'unknown' || refresh === 'failed') && recovery && (
+        <div className="mt-2">{recovery}</div>
+      )}
+    </InlineNotice>
   );
 }

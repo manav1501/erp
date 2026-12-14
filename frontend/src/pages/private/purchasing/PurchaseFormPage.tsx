@@ -21,6 +21,16 @@ import { useFormIssues } from '../../../components/forms/useFormIssues';
 import { useCatalogApi } from '../../../lib/api/useCatalogApi';
 import { RequestProblem } from '../../../lib/api/transport';
 import { formatMoney, formatMoneyInput, parseMoney, parseQuantity } from '../../../lib/formatters';
+import { ArrowDown, ArrowUp, Plus, Trash2 } from 'lucide-react';
+import { InlineNotice } from '../../../components/feedback/InlineNotice';
+import { Button } from '../../../components/ui/button';
+import { SectionCard } from '../../../components/ui/card';
+import { Label } from '../../../components/ui/label';
+import { PageHeader } from '../../../components/ui/page-header';
+import { Select } from '../../../components/ui/select';
+import { purchaseStatusLabel } from '../../../features/purchasing/POFacts';
+
+const linkOutline = 'no-underline hover:no-underline hover:text-[var(--sr-color-foreground)]';
 
 type Line = {
   lineId: string | null;
@@ -208,18 +218,18 @@ export function PurchaseFormPage({ mode }: { mode: 'create' | 'edit' }) {
     return <p role="status">Loading purchase Draft…</p>;
   if (mode === 'edit' && !draft.baseline && existing.isError)
     return (
-      <section className="surface">
-        <h1>Purchase Draft unavailable</h1>
+      <SectionCard className="sr-enter">
+        <PageHeader title="Purchase Draft unavailable" />
         <p role="alert">The order could not be loaded.</p>
-        <button
+        <Button
           type="button"
           onClick={() => {
             void existing.refetch();
           }}
         >
           Retry
-        </button>
-      </section>
+        </Button>
+      </SectionCard>
     );
   const readOnly = mode === 'edit' && draft.baseline?.status !== 'draft';
   let total = 0n;
@@ -231,26 +241,30 @@ export function PurchaseFormPage({ mode }: { mode: 'create' | 'edit' }) {
     else total += BigInt(quantity.value) * BigInt(cost.value);
   }
   return (
-    <section className="surface stack">
-      <header className="page-header">
-        <h1>
-          {mode === 'create'
+    <SectionCard className="sr-enter"><div className="stack">
+      <PageHeader
+        title={
+          mode === 'create'
             ? 'New purchase Draft'
-            : `Edit ${draft.baseline?.reference ?? 'purchase Draft'}`}
-        </h1>
-        <Link to={path}>Back to purchase {mode === 'edit' ? 'order' : 'orders'}</Link>
-      </header>
-      <p>
-        Saving planned work creates no incoming supply or physical stock. Selected snapshots and
-        costs stay as reviewed until an explicit reselection.
-      </p>
+            : `Edit ${draft.baseline?.reference ?? 'purchase Draft'}`
+        }
+        description="Saving planned work creates no incoming supply or physical stock. Selected snapshots and costs stay as reviewed until an explicit reselection."
+        actions={
+          <Button asChild variant="outline" size="compact" className={linkOutline}>
+            <Link to={path}>Back to purchase {mode === 'edit' ? 'order' : 'orders'}</Link>
+          </Button>
+        }
+      />
       {existing.isError && draft.baseline && (
-        <p role="alert">Refresh failed; your original Draft and edits are retained.</p>
+        <InlineNotice tone="warning">
+          Refresh failed; your original Draft and edits are retained.
+        </InlineNotice>
       )}
       {readOnly && (
-        <p role="status">
-          This order is {draft.baseline?.status}. Only Draft orders can be edited.
-        </p>
+        <InlineNotice tone="info" role="status">
+          This order is {purchaseStatusLabel(draft.baseline?.status ?? '')}. Only Draft orders can
+          be edited.
+        </InlineNotice>
       )}
       <FormErrorSummary
         {...(message ? { message } : {})}
@@ -321,9 +335,10 @@ export function PurchaseFormPage({ mode }: { mode: 'create' | 'edit' }) {
               }));
             }}
           />
-          <label>
-            Optional supplier address
-            <select
+          <div className="grid max-w-xl gap-1.5">
+            <Label htmlFor="supplier-address">Optional supplier address</Label>
+            <Select
+              id="supplier-address"
               disabled={fields.supplier?.mode !== 'select'}
               value={fields.supplier?.mode === 'select' ? (fields.supplier.addressId ?? '') : ''}
               onChange={(event) => {
@@ -341,8 +356,8 @@ export function PurchaseFormPage({ mode }: { mode: 'create' | 'edit' }) {
                   {address.label} — {address.line1}, {address.city}
                 </option>
               ))}
-            </select>
-          </label>
+            </Select>
+          </div>
           {fields.supplier?.mode === 'retain' && (
             <p>
               Keeping the saved supplier and{' '}
@@ -395,7 +410,7 @@ export function PurchaseFormPage({ mode }: { mode: 'create' | 'edit' }) {
           <section id="purchase-lines" tabIndex={-1}>
             <h2>Product lines</h2>
             {fields.lines.map((line, index) => (
-              <fieldset key={lineKey(line)} className="surface stack">
+              <fieldset key={lineKey(line)} className="stack rounded-[var(--sr-radius-lg)] border border-[var(--sr-color-border-subtle)] bg-[var(--sr-color-surface)] shadow-[var(--sr-shadow-sm)] p-[var(--sr-space-4)]">
                 <legend>Line {index + 1}</legend>
                 <MasterPicker
                   family="product"
@@ -456,9 +471,11 @@ export function PurchaseFormPage({ mode }: { mode: 'create' | 'edit' }) {
                   onChange={(event) => updateLine(index, { cost: event.target.value })}
                   errors={issues.errors(`lines.${index}.unitCostMinor`)}
                 />
-                <div className="actions">
-                  <button
+                <div className="flex flex-wrap gap-2">
+                  <Button
                     type="button"
+                    variant="outline"
+                    size="compact"
                     disabled={index === 0}
                     onClick={() =>
                       draft.edit((current) => {
@@ -468,10 +485,13 @@ export function PurchaseFormPage({ mode }: { mode: 'create' | 'edit' }) {
                       })
                     }
                   >
+                    <ArrowUp className="size-4" aria-hidden />
                     Move line up
-                  </button>
-                  <button
+                  </Button>
+                  <Button
                     type="button"
+                    variant="outline"
+                    size="compact"
                     disabled={index === fields.lines.length - 1}
                     onClick={() =>
                       draft.edit((current) => {
@@ -481,10 +501,13 @@ export function PurchaseFormPage({ mode }: { mode: 'create' | 'edit' }) {
                       })
                     }
                   >
+                    <ArrowDown className="size-4" aria-hidden />
                     Move line down
-                  </button>
-                  <button
+                  </Button>
+                  <Button
                     type="button"
+                    variant="outline"
+                    size="compact"
                     onClick={() =>
                       draft.edit((current) => ({
                         ...current,
@@ -492,20 +515,23 @@ export function PurchaseFormPage({ mode }: { mode: 'create' | 'edit' }) {
                       }))
                     }
                   >
+                    <Trash2 className="size-4" aria-hidden />
                     Remove line
-                  </button>
+                  </Button>
                 </div>
               </fieldset>
             ))}
-            <button
+            <Button
               type="button"
+              variant="secondary"
               disabled={fields.lines.length >= 100}
               onClick={() =>
                 draft.edit((current) => ({ ...current, lines: [...current.lines, newLine()] }))
               }
             >
+              <Plus className="size-4" aria-hidden />
               Add product line
-            </button>
+            </Button>
           </section>
           <p>
             Order amount:{' '}
@@ -513,11 +539,11 @@ export function PurchaseFormPage({ mode }: { mode: 'create' | 'edit' }) {
               ? formatMoney(Number(total), fields.currency)
               : 'Complete valid quantities and costs within the supported money range.'}
           </p>
-          <button type="submit" disabled={selectingSupplier}>
+          <Button type="submit" disabled={selectingSupplier} busy={save.isPending}>
             {save.isPending ? 'Saving Draft…' : 'Save valid Draft'}
-          </button>
+          </Button>
         </fieldset>
       </form>
-    </section>
+    </div></SectionCard>
   );
 }

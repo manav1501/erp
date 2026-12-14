@@ -3,6 +3,7 @@ import {
   BillingSchema,
   ObservationSchema,
   DashboardSchema,
+  DashboardTrendsSchema,
   LowRowSchema,
   LowAppliedQuerySchema,
   LowSummarySchema,
@@ -81,7 +82,7 @@ async function fetchCatalog<T extends ZodType>(
   const envelope = options.created
     ? z.strictObject({ data: schema, meta: createSuccessMetaSchema(z.strictObject({}), z.null()) })
     : accessSuccessSchema(schema).refine(
-        (v) => path !== '/dashboard' || v.meta.observation !== null,
+        (v) => !path.startsWith('/dashboard') || v.meta.observation !== null,
         'The dashboard observation is required.',
       );
   return requestJson(path, envelope, { ...options, expected: options.created ? 201 : 200 });
@@ -136,6 +137,12 @@ export function catalogApi(scope: PrivateAccess) {
       fetchCatalog('/billing/change-plan', BillingSchema, write('POST', body, token)),
     getDashboard: (params: URLSearchParams, signal?: AbortSignal) =>
       fetchCatalog('/dashboard' + queryString(params), DashboardSchema, readOptions(scope, signal)),
+    getDashboardTrends: (params: URLSearchParams, signal?: AbortSignal) =>
+      fetchCatalog(
+        '/dashboard/trends' + queryString(params),
+        DashboardTrendsSchema,
+        readOptions(scope, signal),
+      ),
     listLowStock: (params: URLSearchParams, signal?: AbortSignal) =>
       fetchList(
         '/reports/low-stock' + queryString(params),

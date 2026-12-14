@@ -366,3 +366,33 @@ Use lightweight static/compiled-style assertions where they catch meaningful ali
 | Source/stack adoption | Canonical stylesheet paths, Tailwind 4 semantic aliases and reviewed shadcn defaults without added theme/chart infrastructure. | Author actual files/configuration/imports and qualify selected acquired components/build under 03/04/27/33. |
 
 Change semantic values here before introducing incompatible component/feature overrides. Reassess dependent contrast pairs, focus/layers, density/reflow, public captures and existing evidence when values materially change; do not infer a business-state or permissions change from a visual update. This step authors only this file; existing documents, source/configuration, screenshots and implementation records remain unchanged.
+
+## 14. Addendum — confident elevation and micro-interactions (2026-12-14)
+
+| Decision | Selected rule |
+| --- | --- |
+| D26-11 | Cards, dialogs, and primary public panels use existing `--sr-shadow-sm` / `--sr-shadow-md` / `--sr-shadow-lg` with `--sr-radius-lg` / `--sr-radius-xl`. Elevation supplements borders; it does not replace focus outlines or control borders. |
+| D26-12 | Public hero and section accents may use gradients derived only from existing brand tokens (for example `--sr-color-primary` into `--sr-color-primary-hover` / `--sr-color-selection`). No new hex palette values. |
+| D26-13 | Authorized micro-interaction vocabulary (CSS only; no animation package): |
+| | • Mount: opacity + `translateY(0.5rem → 0)` over `--sr-motion-slow` with `--sr-ease-standard` (class `sr-enter`). |
+| | • Hover/focus lift on cards and default buttons: `box-shadow` / background color over `--sr-motion-fast`. |
+| | • Menu/dialog open: opacity + limited scale/translate over `--sr-motion-standard` / `--sr-motion-slow`. |
+| | • Staggered list/table row reveal: optional `--sr-motion-standard` delay steps capped so the last item starts within 300ms. |
+| D26-14 | Under `prefers-reduced-motion: reduce`, all nonessential transitions/transforms/shimmer/spinner rotation become immediate (`--sr-motion-none`). Loading/status text remains. |
+
+Utility class names (`sr-enter`, `sr-lift`, `sr-dialog-enter`) are implementation aliases for the rules above; they must reference the canonical `--sr-motion-*` tokens rather than inventing durations.
+
+## 15. Addendum — full UI re-platform: light+dark, indigo brand, denser controls, charts (2026-12-14)
+
+This addendum supersedes D26-01 and D26-05 for the private workspace while preserving every other section's semantics, contrast method and verification boundary.
+
+| Decision | Selected rule (supersedes) |
+| --- | --- |
+| D26-15 | **Supersedes D26-01.** Stockroom ships a light theme and a dark theme. Both are selectable only inside the private workspace via an explicit `ThemeToggle` (`frontend/src/components/ui/theme-toggle.tsx`), backed by a `ThemeProvider`/`ThemeShell` (`frontend/src/components/providers/ThemeProvider.tsx`) that applies/removes a `.dark` class on a shell element scoped to the private app only. The public landing page, `/login` and the public `/demo` read-only shell remain light-only; they must not mount `ThemeShell` or read/write the theme preference. Choice persists client-side (`localStorage` key `sr-theme`) per browser, not per workspace record, and carries no business/authorization meaning. |
+| D26-16 | **Supersedes D26-05.** Control block-size tokens are redefined as `--sr-control-min-block: 2.25rem` (36px, new default), `--sr-control-lg-min-block: 2.5rem` (40px, `size="lg"` primary/hero actions) and `--sr-control-compact-min-block: 2rem` (32px, dense table/toolbar actions). The prior 44px/36px pair is retired for newly styled surfaces. Pointer-target exceptions and keyboard-reachable disabled-reason rules from section 6 and document 08 §10.2 still apply; compact 32px targets must keep a full accessible name and remain individually reachable. |
+| D26-17 | Brand accent is indigo: light `--sr-color-primary: #4f46e5` / hover `#4338ca` / active `#3730a3`; dark-theme `--sr-color-primary: #818cf8` / hover `#a5b4fc` / active `#6366f1`. `--sr-color-focus` and `--sr-color-selection-indicator` track the same per-theme primary value. Neutral surfaces move to the slate ramp (slate-50/100/200/900 family) in light, and an inverted slate-900/800/700 ramp in dark; both keep the opaque foreground/background pairing contract in section 3 and must be recalculated for contrast per theme before shipping new surfaces. |
+| D26-18 | New chart palette `--sr-chart-1` through `--sr-chart-6`, one defined value per theme (light: `#4f46e5, #0284c7, #059669, #d97706, #7c3aed, #e11d48`; dark: `#818cf8, #38bdf8, #34d399, #fbbf24, #a78bfa, #fb7185`). These are the only authorized colors for `components/charts/*` series; charts never invent ad hoc hex values or reuse status-family colors as series colors. |
+| D26-19 | Table density tightens with the control resize: `--sr-table-cell-padding-block` moves to `0.5rem` as the shared default (was the former compact-only value); an explicit denser variant may use `--sr-table-compact-padding-block` unchanged. `--sr-table-cell-padding-inline` is unchanged at `0.75rem`. Column headers/sort affordances and the compact-density opt-in contract in document 27 §7.1 are otherwise unchanged. |
+| D26-20 | A `.dark` surface swap is a presentation change only: it carries no new stock, authorization or plan meaning, must preserve every status-family/semantic mapping in section 9 with per-theme contrast, and must preserve the focus-visible contract in section 4 (solid outline, theme-appropriate separating gap) without regressing to a translucent ring. |
+
+Implementation status: `frontend/src/styles/tokens.css` defines the light values in `:root` and the dark overrides in `.dark`, including D26-15 through D26-19's literal values as currently authored. Component/browser contrast verification for the dark palette, and 200%/reflow/forced-colors/reduced-motion checks across both themes, remain owned by document 34/P14 and are NOT RUN by this addendum. This addendum does not reopen D26-02 through D26-04, D26-06 through D26-14 or sections 7–13; it narrows D26-01/D26-05 and adds the listed new token families only.

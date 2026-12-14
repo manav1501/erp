@@ -56,6 +56,7 @@ describe('safe login destinations', () => {
   it.each([
     '/app',
     '/app/settings',
+    '/app/reports/low-stock',
     '/app?warehouseScope=active',
     `/app?warehouseId=${warehouseId}`,
   ])('allows %s', (route) => expect(loginDestination(query(route))).toBe(route));
@@ -71,7 +72,6 @@ describe('safe login destinations', () => {
     '/app/other',
     '/app/products',
     '/app/settings/billing',
-    '/app/reports/low-stock',
     '/app/../app/settings',
     '/app?warehouseId=bad',
     '/app?warehouseScope=active&warehouseScope=active',

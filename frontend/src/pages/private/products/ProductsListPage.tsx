@@ -1,14 +1,21 @@
 import { useMemo } from 'react';
+import type { ChangeEvent } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import type { ColumnDef, SortingState } from '@tanstack/react-table';
 import type { Product } from '@stockroom/contracts';
+import { Plus } from 'lucide-react';
 import { useAccess } from '../../../app/providers/AccessContext';
 import { ServerTable } from '../../../components/tables/ServerTable';
 import { useCatalogApi } from '../../../lib/api/useCatalogApi';
 import { useReadList } from '../../../lib/query/useReadList';
 import { writeReadUrl } from '../../../lib/query/readUrl';
 import { formatMoney } from '../../../lib/formatters';
+import { Button } from '../../../components/ui/button';
+import { SectionCard } from '../../../components/ui/card';
+import { StatusBadge } from '../../../components/ui/badge';
+import { PageHeader } from '../../../components/ui/page-header';
+import { FilterBar } from '../../../components/filters/FilterBar';
 
 const policy = {
   defaultSort: 'sku',
@@ -53,7 +60,11 @@ export function ProductsListPage() {
       {
         accessorKey: 'sku',
         header: 'SKU',
-        cell: ({ row }) => <Link to={`/app/products/${row.original.id}`}>{row.original.sku}</Link>,
+        cell: ({ row }) => (
+          <Link className="font-medium no-underline hover:underline" to={`/app/products/${row.original.id}`}>
+            {row.original.sku}
+          </Link>
+        ),
       },
       { accessorKey: 'name', header: 'Name' },
       { accessorKey: 'category', header: 'Category', cell: ({ getValue }) => getValue() ?? '—' },
@@ -63,7 +74,11 @@ export function ProductsListPage() {
         header: 'Default sale',
         cell: ({ row }) => formatMoney(row.original.defaultSalesPriceMinor, row.original.currency),
       },
-      { accessorKey: 'status', header: 'Status' },
+      {
+        accessorKey: 'status',
+        header: 'Status',
+        cell: ({ row }) => <StatusBadge label={row.original.status} />,
+      },
     ],
     [],
   );
@@ -78,31 +93,49 @@ export function ProductsListPage() {
     : [];
 
   return (
-    <section className="surface">
-      <header className="page-header">
-        <h1>Products</h1>
-        <Link to="/app/products/new">New product</Link>
-      </header>
-      <div className="list-toolbar">
-        <label>
-          Search
-          <input aria-label="Search products" {...list.searchInput} />
-        </label>
-        <label>
-          Status
-          <select
-            value={list.applied?.filters.state ?? 'active'}
-            disabled={!list.applied}
-            onChange={(event) =>
-              list.apply({ filters: { ...list.applied!.filters, state: event.target.value } })
-            }
-          >
-            <option value="active">Active</option>
-            <option value="archived">Archived</option>
-            <option value="all">All</option>
-          </select>
-        </label>
-      </div>
+    <SectionCard className="sr-enter">
+      <PageHeader
+        title="Products"
+        description="Search and manage the product catalog."
+        actions={
+          <Button asChild>
+            <Link to="/app/products/new">
+              <Plus className="size-4" aria-hidden />
+              New product
+            </Link>
+          </Button>
+        }
+      />
+      <FilterBar
+        className="mb-4"
+        searchId="products-search"
+        searchLabel="Search"
+        searchValue={list.searchInput.value}
+        searchPlaceholder="Search products"
+        onSearchChange={(value) =>
+          list.searchInput.onChange({
+            target: { value },
+            nativeEvent: {},
+          } as unknown as ChangeEvent<HTMLInputElement>)
+        }
+        filters={[
+          {
+            id: 'products-status',
+            label: 'Status',
+            value: list.applied?.filters.state ?? 'active',
+            options: [
+              { value: 'active', label: 'Active' },
+              { value: 'archived', label: 'Archived' },
+              { value: 'all', label: 'All' },
+            ],
+            onChange: (value) => {
+              if (!list.applied) return;
+              list.apply({ filters: { ...list.applied.filters, state: value } });
+            },
+          },
+        ]}
+        onClear={list.clear}
+      />
       <ServerTable
         caption="Products"
         rows={query.data?.data ?? []}
@@ -131,6 +164,6 @@ export function ProductsListPage() {
         }}
         retry={() => void query.refetch()}
       />
-    </section>
+    </SectionCard>
   );
 }

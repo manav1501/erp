@@ -2,7 +2,7 @@
 
 > Implementation status: IN PROGRESS
 > Completion scope: QUALIFICATION
-> Updated: 2026-12-09 (Asia/Calcutta)
+> Updated: 2026-12-11 (Asia/Calcutta)
 > Release: OPEN
 
 ## 1. Purpose and entry
@@ -12,6 +12,8 @@ Own all deferred test authoring/execution, integration/concurrency/security chec
 Ordinary entry requires P00–P13 implementation DONE. Earlier targeted qualification is allowed only when explicitly requested by the user. Historical PASS results remain their original scoped observations; their presence does not mean this phase has begun a new runtime run. Phase IN PROGRESS reflects those carried records.
 
 P12 source owns known implementation hardening; P13 source owns deployment preparation. Required stock/security/accessibility behavior remains implemented in its source phase. P14 fixes discovered defects through those normal owners and reruns affected checks. Deployment, publication, real backup/restore/reset and external actions retain their action-specific permission and target safeguards.
+
+Current authorized pass (2026-12-11): complete available local qualification on codex/p14-local-qualification from main 0ff79ae. User deferred final merge, real portfolio captures and unavailable external gates. Dummy panels must be labeled illustrative placeholders, never capture evidence. P14 and release remain OPEN.
 
 ## 2. Reading set and migration
 

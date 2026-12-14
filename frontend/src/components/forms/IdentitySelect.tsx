@@ -157,7 +157,7 @@ export function IdentitySelect({
             id={id + '-options'}
             role="listbox"
             aria-label={label + ' options'}
-            className="surface max-h-64 overflow-auto"
+            className="max-h-64 overflow-auto rounded-[var(--sr-radius-md)] border border-[var(--sr-color-border-subtle)] bg-[var(--sr-color-surface)] shadow-[var(--sr-shadow-sm)]"
           >
             {state === 'ready' &&
               options.map((option, index) => (

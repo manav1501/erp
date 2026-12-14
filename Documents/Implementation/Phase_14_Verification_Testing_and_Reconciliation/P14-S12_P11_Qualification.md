@@ -2832,6 +2832,8 @@ Bind actual revision, procedure, environment, date, result, evidence and limitat
 
 ### P14-S12-T041
 
+User deferral (2026-12-11): real portfolio captures are deferred. Three labeled inline SVG panels are illustrative placeholders only. This task and dependent real-image qualification remain unchecked/NOT RUN; placeholder component tests establish no capture provenance.
+
 DEC-025: this owner now includes the deferred production asset work as well as its original qualification. Create/capture/integrate real sample assets before claiming its existing acceptance or checks; keep original IDs and results unchanged.
 
 **Qualify Capture and review the three real sample WebP assets**
@@ -2905,6 +2907,8 @@ Bind actual revision, procedure, environment, date, result, evidence and limitat
 | P11-S03-T007-AC-006 | Provenance/source/dataset/route/viewport/date recorded | Existing evidence identifies actual compatible app/change context/manifest/target/scope/generatedID/capture/transform/results, no invented date/commit/run/private backup; capture does not prove direct isolation or restore | V32-12 capture; AS-018-C07 | P11-S03-T007-VERIFY-006 |
 
 ### P14-S12-T042
+
+User deferral (2026-12-11): placeholder integration does not satisfy real WebP integration, capture provenance, image loading or real-image accessibility checks. These existing obligations remain open.
 
 DEC-025: this owner now includes the deferred production asset work as well as its original qualification. Create/capture/integrate real sample assets before claiming its existing acceptance or checks; keep original IDs and results unchanged.
 

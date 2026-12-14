@@ -1,16 +1,21 @@
 import { Link } from 'react-router-dom';
 import { RequestProblem } from '../../lib/api/transport';
+import { InlineNotice } from '../../components/feedback/InlineNotice';
+import { Button } from '../../components/ui/button';
+
+const recordLink = 'font-medium no-underline hover:underline';
+
 export function CountProblem({ error }: { error: unknown }) {
   const context = error instanceof RequestProblem ? error.problem.context : null;
   if (context?.kind !== 'count') return null;
   return (
-    <div role="alert">
+    <InlineNotice tone="danger">
       <p>
         Generation {context.snapshotGeneration}: {context.blockingOrderCount} distinct blocking
         orders{context.truncated ? '; the first 25 are shown' : ''}. Inspect the count’s paginated
         allocation rows for the full context.
       </p>
-      <ul>
+      <ul className="mt-2 grid list-disc gap-1 ps-5">
         {context.lines
           .filter((l) => l.stale || (l.counted !== null && l.counted < l.reserved))
           .map((l) => (
@@ -21,16 +26,20 @@ export function CountProblem({ error }: { error: unknown }) {
             </li>
           ))}
       </ul>
-      <ul>
+      <ul className="mt-2 grid list-disc gap-1 ps-5">
         {context.blockingOrders.map((o) => (
           <li key={o.id}>
-            <Link to={`/app/sales-orders/${o.id}`}>{o.reference}</Link>
+            <Link className={recordLink} to={`/app/sales-orders/${o.id}`}>
+              {o.reference}
+            </Link>
           </li>
         ))}
       </ul>
-      <Link to={`/app/counts/${context.countId}`}>
-        Inspect current count and all floor blockers
-      </Link>
-    </div>
+      <Button asChild variant="link" size="compact" className="mt-2 justify-start">
+        <Link to={`/app/counts/${context.countId}`}>
+          Inspect current count and all floor blockers
+        </Link>
+      </Button>
+    </InlineNotice>
   );
 }

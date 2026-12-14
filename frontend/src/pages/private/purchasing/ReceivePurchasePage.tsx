@@ -12,7 +12,17 @@ import { FormErrorSummary, type FormIssue } from '../../../components/forms/Form
 import { ReviewDialog } from '../../../components/ui/ReviewDialog';
 import { useCatalogApi } from '../../../lib/api/useCatalogApi';
 import { usePurchaseRefresh } from '../../../features/purchasing/usePurchaseRefresh';
-import { POFacts } from '../../../features/purchasing/POFacts';
+import { Plus, Trash2 } from 'lucide-react';
+import { POFacts, purchaseStatusLabel } from '../../../features/purchasing/POFacts';
+import { InlineNotice } from '../../../components/feedback/InlineNotice';
+import { StatusBadge } from '../../../components/ui/badge';
+import { Button } from '../../../components/ui/button';
+import { Card, SectionCard } from '../../../components/ui/card';
+import { Checkbox } from '../../../components/ui/checkbox';
+import { Label } from '../../../components/ui/label';
+import { PageHeader } from '../../../components/ui/page-header';
+
+const linkOutline = 'no-underline hover:no-underline hover:text-[var(--sr-color-foreground)]';
 
 type Placement = {
   key: string;
@@ -152,18 +162,18 @@ export function ReceivePurchasePage() {
   if (!baseline && query.isPending) return <p role="status">Loading receiving source…</p>;
   if (!baseline)
     return (
-      <section className="surface">
-        <h1>Receiving source unavailable</h1>
+      <SectionCard className="sr-enter">
+        <PageHeader title="Receiving source unavailable" />
         <p role="alert">The purchase order could not be loaded.</p>
-        <button
+        <Button
           type="button"
           onClick={() => {
             void query.refetch();
           }}
         >
           Retry source
-        </button>
-      </section>
+        </Button>
+      </SectionCard>
     );
   const terminal = !['issued', 'partiallyReceived'].includes(baseline.status);
   const freshSource = query.data?.data;
@@ -175,29 +185,44 @@ export function ReceivePurchasePage() {
     );
   const receiptContext = latestAttempt?.problem?.problem.context;
   return (
-    <section className="surface stack">
-      <h1>Receive against {baseline.reference}</h1>
-      <Link to={`/app/purchase-orders/${baseline.id}`}>Purchase order and progress</Link>
+    <SectionCard className="sr-enter stack">
+      <PageHeader
+        title={
+          <span className="inline-flex flex-wrap items-center gap-2">
+            Receive against {baseline.reference}
+            <StatusBadge label={purchaseStatusLabel(baseline.status)} />
+          </span>
+        }
+        actions={
+          <Button asChild variant="outline" size="compact" className={linkOutline}>
+            <Link to={`/app/purchase-orders/${baseline.id}`}>Purchase order and progress</Link>
+          </Button>
+        }
+      />
       <POFacts order={baseline} />
       {query.isError && (
-        <p role="alert">
+        <InlineNotice tone="warning">
           Source refresh failed. The reviewed baseline and input are retained.{' '}
-          <button
+          <Button
             type="button"
+            variant="outline"
+            size="compact"
             onClick={() => {
               void query.refetch();
             }}
           >
             Retry source
-          </button>
-        </p>
+          </Button>
+        </InlineNotice>
       )}
       {draft.newer && (
-        <p role="status">
+        <InlineNotice tone="info" role="status">
           Newer source progress is available. Your original revision, arrivals and bin choices are
           retained.{' '}
-          <button
+          <Button
             type="button"
+            variant="outline"
+            size="compact"
             disabled={busy || pending}
             onClick={() => {
               if (freshSource) {
@@ -209,30 +234,33 @@ export function ReceivePurchasePage() {
             }}
           >
             Discard arrivals and reload current source
-          </button>
-        </p>
+          </Button>
+        </InlineNotice>
       )}
-      {terminal && <p role="alert">This source is {baseline.status} and cannot receive stock.</p>}
+      {terminal && (
+        <InlineNotice tone="danger">
+          This source is {purchaseStatusLabel(baseline.status)} and cannot receive stock.
+        </InlineNotice>
+      )}
       {acceptedReceipt && (
-        <p role="status">
+        <InlineNotice tone="success" role="status">
           Receipt posted.{' '}
           <Link to={`/app/receipts/${acceptedReceipt}`}>Inspect the accepted receipt</Link>.{' '}
           <Link to={`/app/purchase-orders/${baseline.id}`}>
             Review current order progress before another receipt
           </Link>
           .
-        </p>
+        </InlineNotice>
       )}
       {pending && (
-        <p role="alert">
+        <InlineNotice tone="warning">
           The previous posting is pending or unresolved. Keep its original identity and use the
           inspection controls above. Editing or reloading cannot establish a no-effect outcome.
-        </p>
+        </InlineNotice>
       )}
       {receiptContext?.kind === 'receipt' && (
-        <div role="alert">
-          <p>Remaining quantities changed:</p>
-          <ul>
+        <InlineNotice tone="danger" title="Remaining quantities changed">
+          <ul className="grid gap-1">
             {receiptContext.lines.map((line) => (
               <li key={line.purchaseOrderLineId}>
                 {
@@ -243,7 +271,7 @@ export function ReceivePurchasePage() {
               </li>
             ))}
           </ul>
-        </div>
+        </InlineNotice>
       )}
       <FormErrorSummary {...(message ? { message } : {})} issues={issues} />
       <form onSubmit={prepare}>
@@ -260,7 +288,7 @@ export function ReceivePurchasePage() {
           {draft.fields.lines.map((line) => {
             const source = baseline.lines.find((record) => record.lineId === line.sourceLineId)!;
             return (
-              <fieldset className="surface stack" key={line.sourceLineId}>
+              <fieldset className="stack rounded-[var(--sr-radius-lg)] border border-[var(--sr-color-border-subtle)] bg-[var(--sr-color-surface)] shadow-[var(--sr-shadow-sm)] p-[var(--sr-space-4)]" key={line.sourceLineId}>
                 <legend>
                   {source.product.sku} — {source.product.name} ({source.product.unit})
                 </legend>
@@ -268,23 +296,25 @@ export function ReceivePurchasePage() {
                   Ordered {source.ordered}; previously received {source.received}; closed{' '}
                   {source.closedRemainder}; reviewed open {source.openReceivable}.
                 </p>
-                <label>
-                  <input
-                    type="checkbox"
+                <div className="flex items-center gap-2">
+                  <Checkbox
+                    id={`include-${line.sourceLineId}`}
                     checked={line.included}
-                    onChange={(event) =>
+                    onCheckedChange={(checked) =>
                       updateLine(line.sourceLineId, (old) => ({
                         ...old,
-                        included: event.target.checked,
+                        included: checked === true,
                         placements:
-                          event.target.checked && old.placements.length === 0
+                          checked === true && old.placements.length === 0
                             ? [newPlacement()]
                             : old.placements,
                       }))
                     }
-                  />{' '}
-                  Include an arrival for this line
-                </label>
+                  />
+                  <Label htmlFor={`include-${line.sourceLineId}`}>
+                    Include an arrival for this line
+                  </Label>
+                </div>
                 {line.included && (
                   <>
                     <QuantityField
@@ -299,7 +329,7 @@ export function ReceivePurchasePage() {
                       }
                     />
                     {line.placements.map((placement) => (
-                      <div key={placement.key} className="surface stack">
+                      <Card key={placement.key} className="stack rounded-[var(--sr-radius-lg)] border border-[var(--sr-color-border-subtle)] bg-[var(--sr-color-surface)] shadow-[var(--sr-shadow-sm)] p-[var(--sr-space-4)]">
                         <MasterPicker
                           key={baseline.warehouse.warehouseId}
                           family="bin"
@@ -334,8 +364,10 @@ export function ReceivePurchasePage() {
                             })
                           }
                         />
-                        <button
+                        <Button
                           type="button"
+                          variant="outline"
+                          size="compact"
                           onClick={() =>
                             updateLine(line.sourceLineId, (old) => ({
                               ...old,
@@ -345,12 +377,15 @@ export function ReceivePurchasePage() {
                             }))
                           }
                         >
+                          <Trash2 className="size-4" aria-hidden />
                           Remove placement
-                        </button>
-                      </div>
+                        </Button>
+                      </Card>
                     ))}
-                    <button
+                    <Button
                       type="button"
+                      variant="secondary"
+                      size="compact"
                       disabled={totalPlacements >= 200}
                       onClick={() =>
                         updateLine(line.sourceLineId, (old) => ({
@@ -359,8 +394,9 @@ export function ReceivePurchasePage() {
                         }))
                       }
                     >
+                      <Plus className="size-4" aria-hidden />
                       Add bin placement
-                    </button>
+                    </Button>
                   </>
                 )}
               </fieldset>
@@ -370,11 +406,12 @@ export function ReceivePurchasePage() {
             {totalPlacements} included bin placements of 200 maximum. Each line’s placements must
             exactly equal its arriving quantity.
           </p>
-          <button type="submit">Review complete receipt</button>
+          <Button type="submit">Review complete receipt</Button>
         </fieldset>
       </form>
       <ReviewDialog
         open={review !== null}
+        size="lg"
         title="Post these actual arrivals?"
         description="This posts the complete reviewed receipt atomically. It adds physical stock only in the listed bins and advances this purchase order’s progress."
         returnFocus={() => focus.current}
@@ -382,6 +419,7 @@ export function ReceivePurchasePage() {
           if (!open) setReview(null);
         }}
       >
+        <div className="grid w-full min-w-0 basis-full gap-4 text-left">
         <p>
           Reviewed source revision: {review?.input.expectedRevision}. Warehouse:{' '}
           {baseline.warehouse.code} — {baseline.warehouse.name}.
@@ -411,24 +449,28 @@ export function ReceivePurchasePage() {
           })}
         </ul>
         {draft.newer && (
-          <p role="alert">
+          <InlineNotice tone="danger">
             The source changed during review. Close this dialog and deliberately reload/review the
             source.
-          </p>
+          </InlineNotice>
         )}
-        <button type="button" onClick={() => setReview(null)}>
+        <div className="flex flex-wrap justify-end gap-2">
+        <Button type="button" variant="outline" onClick={() => setReview(null)}>
           Close review{busy || pending ? ' — posting continues' : ''}
-        </button>
-        <button
+        </Button>
+        <Button
           type="button"
-          disabled={busy || pending || draft.newer || posting.storageFailure !== null}
+          busy={busy}
+          disabled={pending || draft.newer || posting.storageFailure !== null}
           onClick={() => {
             void submit();
           }}
         >
           {busy ? 'Posting…' : 'Post reviewed receipt'}
-        </button>
+        </Button>
+        </div>
+        </div>
       </ReviewDialog>
-    </section>
+    </SectionCard>
   );
 }

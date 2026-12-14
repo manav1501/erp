@@ -10,9 +10,18 @@ import { TextField } from '../../../components/forms/TextField';
 import { FormErrorSummary } from '../../../components/forms/FormErrors';
 import { useCatalogApi } from '../../../lib/api/useCatalogApi';
 import { RequestProblem } from '../../../lib/api/transport';
-import { POFacts } from '../../../features/purchasing/POFacts';
+import { POFacts, purchaseStatusLabel } from '../../../features/purchasing/POFacts';
 import { usePurchaseRefresh } from '../../../features/purchasing/usePurchaseRefresh';
 import { OperationHistoryPanel } from '../../../features/inventory/OperationHistoryPanel';
+import { InlineNotice } from '../../../components/feedback/InlineNotice';
+import { StatusBadge } from '../../../components/ui/badge';
+import { Button } from '../../../components/ui/button';
+import { SectionCard } from '../../../components/ui/card';
+import { PageHeader } from '../../../components/ui/page-header';
+import { Ban, ChevronLeft, ChevronRight, CircleSlash, PackageCheck, Pencil } from 'lucide-react';
+
+const linkOutline = 'no-underline hover:no-underline hover:text-[var(--sr-color-foreground)]';
+const linkDefault = 'no-underline hover:no-underline hover:text-[var(--sr-color-on-primary)]';
 
 type Action = 'purchase.issue' | 'purchase.cancel' | 'purchase.close';
 export function PurchaseDetailPage() {
@@ -81,23 +90,23 @@ export function PurchaseDetailPage() {
   if (!row && order.isPending) return <p role="status">Loading purchase order…</p>;
   if (!row)
     return (
-      <section className="surface">
-        <h1>Purchase order unavailable</h1>
+      <SectionCard className="sr-enter">
+        <PageHeader title="Purchase order unavailable" />
         <p role="alert">
           {order.error instanceof RequestProblem
             ? order.error.problem.detail
             : 'The order could not be loaded.'}
         </p>
-        <button
+        <Button
           type="button"
           onClick={() => {
             void order.refetch();
           }}
         >
           Retry
-        </button>
+        </Button>
         <Link to="/app/purchase-orders">Purchase orders</Link>
-      </section>
+      </SectionCard>
     );
   const open = (action: Action, button: HTMLElement) => {
     focus.current = button;
@@ -106,64 +115,91 @@ export function PurchaseDetailPage() {
   };
   const staleReview = Boolean(review && row.revision !== review.order.revision);
   return (
-    <section className="surface stack">
-      <h1>{row.reference}</h1>
-      <Link to="/app/purchase-orders">Purchase orders</Link>
+    <SectionCard className="sr-enter"><div className="stack">
+      <PageHeader
+        title={
+          <span className="inline-flex flex-wrap items-center gap-2">
+            {row.reference}
+            <StatusBadge label={purchaseStatusLabel(row.status)} />
+          </span>
+        }
+        actions={
+          <>
+            <Button asChild variant="outline" size="compact" className={linkOutline}>
+              <Link to="/app/purchase-orders">Purchase orders</Link>
+            </Button>
+            {row.status === 'draft' && (
+              <Button asChild variant="outline" size="compact" className={linkOutline}>
+                <Link to={`/app/purchase-orders/${row.id}/edit`}>
+                  <Pencil className="size-4" aria-hidden />
+                  Edit Draft
+                </Link>
+              </Button>
+            )}
+            {row.status === 'draft' && (
+              <Button
+                type="button"
+                disabled={pending}
+                onClick={(event) => open('purchase.issue', event.currentTarget)}
+              >
+                Review issue
+              </Button>
+            )}
+            {(row.status === 'draft' || row.status === 'issued') && (
+              <Button
+                variant="destructive"
+                type="button"
+                disabled={pending}
+                onClick={(event) => open('purchase.cancel', event.currentTarget)}
+              >
+                <Ban className="size-4" aria-hidden />
+                Review whole cancellation
+              </Button>
+            )}
+            {(row.status === 'issued' || row.status === 'partiallyReceived') && (
+              <Button asChild className={linkDefault}>
+                <Link to={`/app/purchase-orders/${row.id}/receive`}>
+                  <PackageCheck className="size-4" aria-hidden />
+                  Receive arriving stock
+                </Link>
+              </Button>
+            )}
+            {row.status === 'partiallyReceived' && (
+              <Button
+                type="button"
+                variant="secondary"
+                disabled={pending}
+                onClick={(event) => open('purchase.close', event.currentTarget)}
+              >
+                <CircleSlash className="size-4" aria-hidden />
+                Review close remainder
+              </Button>
+            )}
+          </>
+        }
+      />
       {order.isError && (
-        <p role="alert">
+        <InlineNotice tone="warning">
           Refresh failed; showing the last source read.{' '}
-          <button
+          <Button
             type="button"
+            variant="outline"
+            size="compact"
             onClick={() => {
               void order.refetch();
             }}
           >
             Retry source
-          </button>
-        </p>
+          </Button>
+        </InlineNotice>
       )}
       <h2>Recorded facts and progress</h2>
       <POFacts order={row} />
-      <div className="actions">
-        {row.status === 'draft' && (
-          <>
-            <Link to={`/app/purchase-orders/${row.id}/edit`}>Edit Draft</Link>
-            <button
-              type="button"
-              disabled={pending}
-              onClick={(event) => open('purchase.issue', event.currentTarget)}
-            >
-              Review issue
-            </button>
-          </>
-        )}
-        {(row.status === 'draft' || row.status === 'issued') && (
-          <button
-            type="button"
-            disabled={pending}
-            onClick={(event) => open('purchase.cancel', event.currentTarget)}
-          >
-            Review whole cancellation
-          </button>
-        )}
-        {(row.status === 'issued' || row.status === 'partiallyReceived') && (
-          <Link to={`/app/purchase-orders/${row.id}/receive`}>Receive arriving stock</Link>
-        )}
-        {row.status === 'partiallyReceived' && (
-          <button
-            type="button"
-            disabled={pending}
-            onClick={(event) => open('purchase.close', event.currentTarget)}
-          >
-            Review close remainder
-          </button>
-        )}
-      </div>
       {pending && (
-        <p role="status">
+        <InlineNotice tone="info" role="status">
           A posting for this order is pending or unresolved. Use its authoritative inspection
           controls before another submission.
-        </p>
+        </InlineNotice>
       )}
       <section>
         <h2>Posted receipts</h2>
@@ -178,14 +214,14 @@ export function PurchaseDetailPage() {
             {history.data
               ? 'History refresh failed; showing the last read page.'
               : 'Receipt history is unavailable.'}{' '}
-            <button
+            <Button
               type="button"
               onClick={() => {
                 void history.refetch();
               }}
             >
               Retry receipts
-            </button>
+            </Button>
           </p>
         )}
         {history.data &&
@@ -206,20 +242,26 @@ export function PurchaseDetailPage() {
             <p>
               Page {receiptPage} · {history.data.meta.page.totalRows} posted receipts
             </p>
-            <button
+            <Button
               type="button"
+              variant="outline"
+              size="compact"
               disabled={!history.data.meta.page.hasPrevious || history.isFetching}
               onClick={() => setReceiptPage((page) => page - 1)}
             >
+              <ChevronLeft className="size-4" aria-hidden />
               Previous receipts
-            </button>
-            <button
+            </Button>
+            <Button
               type="button"
+              variant="outline"
+              size="compact"
               disabled={!history.data.meta.page.hasNext || history.isFetching}
               onClick={() => setReceiptPage((page) => page + 1)}
             >
               Next receipts
-            </button>
+              <ChevronRight className="size-4" aria-hidden />
+            </Button>
           </div>
         )}
       </section>
@@ -228,6 +270,7 @@ export function PurchaseDetailPage() {
       {row.closure && <OperationHistoryPanel operationId={row.closure.action.operationId} />}
       <ReviewDialog
         open={review !== null}
+        size="lg"
         title={
           review?.action === 'purchase.issue'
             ? 'Issue purchase order?'
@@ -250,49 +293,61 @@ export function PurchaseDetailPage() {
           }
         }}
       >
-        {review && <POFacts order={review.order} links={false} />}
-        {review?.action === 'purchase.close' && (
-          <TextField
-            id="close-reason"
-            label="Required reason for closing all remaining quantities"
-            maxLength={500}
-            value={reason.fields.reason}
-            disabled={busy || pending}
-            onChange={(event) => reason.edit({ reason: event.target.value })}
-          />
-        )}
-        <FormErrorSummary {...(message ? { message } : {})} />
-        {staleReview && (
-          <p role="alert">
-            The source changed during review. Close and reopen this review to inspect the current
-            source.
-          </p>
-        )}
-        <button
-          type="button"
-          onClick={() => {
-            setReview(null);
-            reason.edit({ reason: '' });
-          }}
-        >
-          Close review{busy || pending ? ' — posting continues' : ''}
-        </button>
-        <button
-          type="button"
-          disabled={
-            busy ||
-            pending ||
-            staleReview ||
-            posting.storageFailure !== null ||
-            (review?.action === 'purchase.close' && !reason.fields.reason.trim())
-          }
-          onClick={() => {
-            void submit();
-          }}
-        >
-          {busy ? 'Submitting…' : 'Confirm reviewed action'}
-        </button>
+        <div className="grid w-full min-w-0 basis-full gap-4 text-left">
+          {review && <POFacts order={review.order} links={false} />}
+          {review?.action === 'purchase.close' && (
+            <TextField
+              id="close-reason"
+              label="Required reason for closing all remaining quantities"
+              maxLength={500}
+              value={reason.fields.reason}
+              disabled={busy || pending}
+              onChange={(event) => reason.edit({ reason: event.target.value })}
+            />
+          )}
+          <FormErrorSummary {...(message ? { message } : {})} />
+          {staleReview && (
+            <InlineNotice tone="danger">
+              The source changed during review. Close and reopen this review to inspect the current
+              source.
+            </InlineNotice>
+          )}
+          <div className="flex flex-wrap justify-end gap-2">
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => {
+                setReview(null);
+                reason.edit({ reason: '' });
+              }}
+            >
+              Close review{busy || pending ? ' — posting continues' : ''}
+            </Button>
+            <Button
+              type="button"
+              variant={
+                review?.action === 'purchase.cancel'
+                  ? 'destructive'
+                  : review?.action === 'purchase.close'
+                    ? 'secondary'
+                    : 'default'
+              }
+              busy={busy}
+              disabled={
+                pending ||
+                staleReview ||
+                posting.storageFailure !== null ||
+                (review?.action === 'purchase.close' && !reason.fields.reason.trim())
+              }
+              onClick={() => {
+                void submit();
+              }}
+            >
+              {busy ? 'Submitting…' : 'Confirm reviewed action'}
+            </Button>
+          </div>
+        </div>
       </ReviewDialog>
-    </section>
+    </div></SectionCard>
   );
 }

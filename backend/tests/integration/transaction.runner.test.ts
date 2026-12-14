@@ -50,7 +50,7 @@ describe('Core transaction runner', () => {
           lost.addErrorLabel('UnknownTransactionCommitResult');
           throw lost;
         })
-        .mockRejectedValueOnce(new MongoRuntimeError('test no confirmable response'));
+        .mockRejectedValue(new MongoRuntimeError('test no confirmable response'));
       const start = vi.spyOn(client, 'startSession').mockReturnValueOnce(session);
       const body = vi.fn(async (current: typeof session) => {
         await collection.insertOne({ _id: id }, { session: current });
@@ -61,7 +61,7 @@ describe('Core transaction runner', () => {
           attempts: 1,
         });
         expect(body).toHaveBeenCalledTimes(1);
-        expect(commitSpy).toHaveBeenCalledTimes(2);
+        expect(commitSpy).toHaveBeenCalledTimes(3);
         expect(await collection.countDocuments({ _id: id })).toBe(1);
       } finally {
         start.mockRestore();

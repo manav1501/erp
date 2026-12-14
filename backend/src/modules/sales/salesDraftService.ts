@@ -29,8 +29,8 @@ import {
   type SOLineRecord,
 } from './salesRepository.js';
 
-export const salesTarget = (row: SalesOrderRecord) => ({
-  kind: 'purchaseOrder' as const,
+export const salesTarget = (row: Pick<SalesOrderRecord, '_id' | 'reference'>) => ({
+  kind: 'salesOrder' as const,
   id: row._id.toHexString(),
   reference: row.reference,
   parentId: null,

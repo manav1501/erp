@@ -1,9 +1,12 @@
 import { useContext, useEffect, useRef, useState } from 'react';
 import { ActionInputSchemas, type StockCount } from '@stockroom/contracts';
+import { ClipboardCheck } from 'lucide-react';
 import { useAccess } from '../../app/providers/AccessContext';
 import { usePostingOperations } from '../../app/providers/postingContext';
 import { MasterOperationsContext } from '../../app/providers/masterOperationsContext';
 import { ReviewDialog } from '../../components/ui/ReviewDialog';
+import { Button } from '../../components/ui/button';
+import { InlineNotice } from '../../components/feedback/InlineNotice';
 import { CountFacts } from './CountFacts';
 import { CountProblem } from './CountProblem';
 import { useCountRefresh } from './useCountRefresh';
@@ -86,8 +89,8 @@ export function PostCountPanel({ record: r }: { record: StockCount }) {
     }
   }
   return (
-    <div className="stack">
-      <button
+    <div className="grid gap-2">
+      <Button
         type="button"
         disabled={blocked}
         onClick={(e) => {
@@ -96,24 +99,30 @@ export function PostCountPanel({ record: r }: { record: StockCount }) {
           setMessage(null);
         }}
       >
+        <ClipboardCheck className="size-4" aria-hidden />
         Review Post count
-      </button>
+      </Button>
       {ordinaryBlocked && (
-        <p role="alert">
+        <InlineNotice tone="danger">
           An ordinary count command is unresolved or pending. Inspect that command’s current source
           before posting.
-        </p>
+        </InlineNotice>
       )}
       {pending && (
-        <p role="alert">
+        <InlineNotice tone="danger">
           A count posting is pending or unresolved. Use its accepted-result recovery controls before
           another dispatch.
-        </p>
+        </InlineNotice>
       )}
-      {message && <p role="status">{message}</p>}
+      {message && (
+        <InlineNotice tone={accepted ? 'success' : 'info'} role="status">
+          {message}
+        </InlineNotice>
+      )}
       <CountProblem error={outcome?.problem} />
       <ReviewDialog
         open={review !== null}
+        size="lg"
         title="Post the entire saved count"
         description="This accepts every fixed line atomically, sets physical on hand to the saved counted values and retains reservations. Zero variance still completes the count."
         onOpenChange={(open) => {
@@ -122,27 +131,29 @@ export function PostCountPanel({ record: r }: { record: StockCount }) {
         returnFocus={() => focus.current}
       >
         {review && (
-          <div className="stack">
+          <div className="grid w-full basis-full gap-3 text-left">
             <CountFacts record={review} />
-            <p>
+            <p className="text-[length:var(--sr-type-small-size)]">
               The post submits only original revision {review.revision} and snapshot generation{' '}
               {review.snapshotGeneration}. It cannot silently save edits, replace a reason or adopt
               new stock.
             </p>
-            <button
-              type="button"
-              disabled={blocked}
-              onClick={() => {
-                void submit();
-              }}
-            >
-              {busy ? 'Posting…' : 'Confirm Post count'}
-            </button>
-            <button type="button" onClick={() => setReview(null)}>
-              Close review
-            </button>
           </div>
         )}
+        <Button
+          type="button"
+          disabled={blocked}
+          busy={busy}
+          onClick={() => {
+            void submit();
+          }}
+        >
+          <ClipboardCheck className="size-4" aria-hidden />
+          {busy ? 'Posting…' : 'Confirm Post count'}
+        </Button>
+        <Button type="button" variant="outline" onClick={() => setReview(null)}>
+          Close review
+        </Button>
       </ReviewDialog>
     </div>
   );

@@ -14,6 +14,21 @@ import {
   purchaseApiParams,
 } from '../../../features/purchasing/readPolicy';
 import { formatMoney } from '../../../lib/formatters';
+import { Plus } from 'lucide-react';
+import { InlineNotice } from '../../../components/feedback/InlineNotice';
+import { StatusBadge } from '../../../components/ui/badge';
+import { Button } from '../../../components/ui/button';
+import { Checkbox } from '../../../components/ui/checkbox';
+import { Input } from '../../../components/ui/input';
+import { Label } from '../../../components/ui/label';
+import { PageHeader } from '../../../components/ui/page-header';
+import { SectionCard } from '../../../components/ui/card';
+import { FilterBar } from '../../../components/filters/FilterBar';
+import { purchaseStatusLabel } from '../../../features/purchasing/POFacts';
+import type { ChangeEvent } from 'react';
+
+const linkOutline = 'no-underline hover:no-underline hover:text-[var(--sr-color-foreground)]';
+const linkDefault = 'no-underline hover:no-underline hover:text-[var(--sr-color-on-primary)]';
 
 const orderColumns = (receivable: boolean): ColumnDef<POListRow>[] => [
   {
@@ -36,7 +51,12 @@ const orderColumns = (receivable: boolean): ColumnDef<POListRow>[] => [
     cell: ({ row }) => row.original.warehouse.code,
   },
   { id: 'expected-date', header: 'Expected date', accessorKey: 'expectedDate' },
-  { accessorKey: 'status', header: 'Status', enableSorting: false },
+  {
+    accessorKey: 'status',
+    header: 'Status',
+    enableSorting: false,
+    cell: ({ row }) => <StatusBadge label={purchaseStatusLabel(row.original.status)} />,
+  },
   { accessorKey: 'lineCount', header: 'Lines', enableSorting: false },
   {
     id: 'amount',
@@ -51,9 +71,11 @@ const orderColumns = (receivable: boolean): ColumnDef<POListRow>[] => [
           header: 'Arrival',
           enableSorting: false,
           cell: ({ row }: { row: { original: POListRow } }) => (
-            <Link to={`/app/purchase-orders/${row.original.id}/receive`}>
-              Receive arriving stock
-            </Link>
+            <Button asChild size="compact" className={linkDefault}>
+              <Link to={`/app/purchase-orders/${row.original.id}/receive`}>
+                Receive arriving stock
+              </Link>
+            </Button>
           ),
         },
       ]
@@ -67,6 +89,12 @@ const historyColumns: ColumnDef<PostedReceiptRow>[] = [
     cell: ({ row }) => (
       <Link to={`/app/receipts/${row.original.id}`}>{row.original.reference}</Link>
     ),
+  },
+  {
+    id: 'status',
+    header: 'Status',
+    enableSorting: false,
+    cell: () => <StatusBadge label="Posted" />,
   },
   {
     id: 'purchase-order',
@@ -175,27 +203,67 @@ function PurchaseList({ view }: { view: 'orders' | 'receivable' | 'history' }) {
     },
   } as const;
   return (
-    <section className="surface stack">
-      <header className="page-header">
-        <h1>{title}</h1>
-        <Link to="/app/purchase-orders/new">New purchase Draft</Link>
-      </header>
-      <nav aria-label="Purchasing views">
-        <Link to="/app/purchase-orders">Purchase orders</Link> ·{' '}
-        <Link to="/app/receipts">Receiving queue</Link> ·{' '}
-        <Link to="/app/receipts?view=history">Posted history</Link>
+    <SectionCard className="sr-enter stack">
+      <PageHeader
+        title={title}
+        description={
+          history
+            ? `Posted history is immutable. Dates use ${access.me?.workspace.timezone}.`
+            : view === 'receivable'
+              ? 'Issued and partially received orders with positive open quantities. Review actual arriving stock before posting.'
+              : 'Draft and cancelled orders do not contribute incoming supply.'
+        }
+        actions={
+          <Button asChild className={linkDefault}>
+            <Link to="/app/purchase-orders/new">
+              <Plus className="size-4" aria-hidden />
+              New purchase Draft
+            </Link>
+          </Button>
+        }
+      />
+      <nav aria-label="Purchasing views" className="flex flex-wrap gap-2">
+        {(
+          [
+            ['orders', '/app/purchase-orders', 'Purchase orders'],
+            ['receivable', '/app/receipts', 'Receiving queue'],
+            ['history', '/app/receipts?view=history', 'Posted history'],
+          ] as const
+        ).map(([id, to, label]) => (
+          <Button
+            key={id}
+            asChild
+            size="compact"
+            variant={view === id ? 'default' : 'outline'}
+            className={view === id ? linkDefault : linkOutline}
+          >
+            <Link to={to} aria-current={view === id ? 'page' : undefined}>
+              {label}
+            </Link>
+          </Button>
+        ))}
       </nav>
-      <p>
-        {history
-          ? `Posted history is immutable. Dates use ${access.me?.workspace.timezone}.`
-          : view === 'receivable'
-            ? 'Issued and partially received orders with positive open quantities. Review actual arriving stock before posting.'
-            : 'Draft and cancelled orders do not contribute incoming supply.'}
-      </p>
-      <label>
-        Search {title.toLowerCase()}
-        <input {...list.searchInput} disabled={!list.applied} />
-      </label>
+      <FilterBar
+        searchId="purchase-search"
+        searchLabel={`Search ${title.toLowerCase()}`}
+        searchValue={list.searchInput.value}
+        searchPlaceholder={`Search ${title.toLowerCase()}`}
+        onSearchChange={(value) =>
+          list.searchInput.onChange({
+            target: { value },
+            nativeEvent: {},
+          } as unknown as ChangeEvent<HTMLInputElement>)
+        }
+        onClear={() =>
+          navigate(
+            view === 'orders'
+              ? '/app/purchase-orders'
+              : history
+                ? '/app/receipts?view=history'
+                : '/app/receipts',
+          )
+        }
+      />
       {list.applied && (
         <div className="list-toolbar">
           {!history && (
@@ -227,54 +295,62 @@ function PurchaseList({ view }: { view: 'orders' | 'receivable' | 'history' }) {
             clear={() => updateFilter('warehouseId', null)}
           />
           {!history && !filters.warehouseId && (
-            <label>
-              <input
-                type="checkbox"
+            <div className="flex min-h-[var(--sr-control-min-block)] items-center gap-2">
+              <Checkbox
+                id="purchase-active-warehouses"
                 checked={filters.warehouseScope === 'active'}
-                onChange={(event) =>
-                  updateFilter('warehouseScope', event.target.checked ? 'active' : null)
+                onCheckedChange={(checked) =>
+                  updateFilter('warehouseScope', checked === true ? 'active' : null)
                 }
-              />{' '}
-              Active warehouses only
-            </label>
+              />
+              <Label htmlFor="purchase-active-warehouses">Active warehouses only</Label>
+            </div>
           )}
-          <label>
-            From
-            <input
+          <div className="grid w-full max-w-[12rem] gap-1.5">
+            <Label htmlFor="purchase-from">From</Label>
+            <Input
+              id="purchase-from"
               type="date"
               value={filters.from ?? ''}
               onChange={(event) => updateFilter('from', event.target.value || null)}
             />
-          </label>
-          <label>
-            Through
-            <input
+          </div>
+          <div className="grid w-full max-w-[12rem] gap-1.5">
+            <Label htmlFor="purchase-through">Through</Label>
+            <Input
+              id="purchase-through"
               type="date"
               value={filters.to ?? ''}
               onChange={(event) => updateFilter('to', event.target.value || null)}
             />
-          </label>
+          </div>
           {view === 'orders' && (
-            <fieldset>
-              <legend>Statuses</legend>
-              {PO_STATUSES.map((status) => (
-                <label key={status}>
-                  <input
-                    type="checkbox"
-                    checked={filters.status?.split(',').includes(status) ?? false}
-                    onChange={(event) => {
-                      const selected = new Set(filters.status?.split(',') ?? []);
-                      if (event.target.checked) selected.add(status);
-                      else selected.delete(status);
-                      updateFilter(
-                        'status',
-                        PO_STATUSES.filter((value) => selected.has(value)).join(',') || null,
-                      );
-                    }}
-                  />{' '}
-                  {status}
-                </label>
-              ))}
+            <fieldset className="grid w-full gap-2 border-0 p-0">
+              <legend className="text-[length:var(--sr-type-label-size)] font-medium">
+                Statuses
+              </legend>
+              <div className="flex flex-wrap gap-3">
+                {PO_STATUSES.map((status) => (
+                  <div key={status} className="flex items-center gap-2">
+                    <Checkbox
+                      id={`purchase-status-${status}`}
+                      checked={filters.status?.split(',').includes(status) ?? false}
+                      onCheckedChange={(checked) => {
+                        const selected = new Set(filters.status?.split(',') ?? []);
+                        if (checked === true) selected.add(status);
+                        else selected.delete(status);
+                        updateFilter(
+                          'status',
+                          PO_STATUSES.filter((value) => selected.has(value)).join(',') || null,
+                        );
+                      }}
+                    />
+                    <Label htmlFor={`purchase-status-${status}`}>
+                      <StatusBadge label={purchaseStatusLabel(status)} />
+                    </Label>
+                  </div>
+                ))}
+              </div>
             </fieldset>
           )}
           {filters.purchaseOrderId && (
@@ -283,31 +359,17 @@ function PurchaseList({ view }: { view: 'orders' | 'receivable' | 'history' }) {
               <Link to={`/app/purchase-orders/${filters.purchaseOrderId}`}>
                 this purchase order
               </Link>{' '}
-              <button type="button" onClick={() => updateFilter('purchaseOrderId', null)}>
+              <Button type="button" onClick={() => updateFilter('purchaseOrderId', null)}>
                 Remove order filter
-              </button>
+              </Button>
             </p>
           )}
         </div>
       )}
-      <button
-        type="button"
-        onClick={() =>
-          navigate(
-            view === 'orders'
-              ? '/app/purchase-orders'
-              : history
-                ? '/app/receipts?view=history'
-                : '/app/receipts',
-          )
-        }
-      >
-        Clear filters
-      </button>
       {!params && (
-        <p role="alert">
+        <InlineNotice tone="danger">
           This URL contains invalid or incompatible filters. Clear them to load results.
-        </p>
+        </InlineNotice>
       )}
       {history ? (
         <ServerTable
@@ -326,6 +388,6 @@ function PurchaseList({ view }: { view: 'orders' | 'receivable' | 'history' }) {
           rowId={(row) => row.id}
         />
       )}
-    </section>
+    </SectionCard>
   );
 }

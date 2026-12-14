@@ -4,8 +4,8 @@ import { loadConfig } from '../../src/config/env.js';
 const baseEnv = {
   NODE_ENV: 'test',
   STOCKROOM_ENVIRONMENT: 'test',
-  PORT: '3000',
-  STOCKROOM_ORIGIN: 'http://127.0.0.1:5173',
+  PORT: '4000',
+  STOCKROOM_ORIGIN: 'http://127.0.0.1:5174',
   STOCKROOM_SERVE_MODE: 'maintenance',
   STOCKROOM_LOG_LEVEL: 'error',
   STOCKROOM_TRUST_PROXY_MODE: 'off',
@@ -15,7 +15,7 @@ describe('loadConfig', () => {
   it('accepts maintenance mode without database secrets', () => {
     const config = loadConfig({ ...baseEnv });
     expect(config.STOCKROOM_SERVE_MODE).toBe('maintenance');
-    expect(config.PORT).toBe(3000);
+    expect(config.PORT).toBe(4000);
   });
 
   it('rejects open mode without MongoDB and owner bindings', () => {

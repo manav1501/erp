@@ -6,6 +6,10 @@ import { DemoContextSchema } from '@stockroom/contracts';
 import { requestJson } from '../../lib/api/transport';
 import { DemoContext, type DemoAccess } from './demoContext';
 import { demoEnvelope } from './demoResources';
+import { Button } from '../../components/ui/button';
+import { SectionCard } from '../../components/ui/card';
+import { PageHeader } from '../../components/ui/page-header';
+import { InlineNotice } from '../../components/feedback/InlineNotice';
 
 function createCache() {
   return new QueryClient({
@@ -67,31 +71,35 @@ function DemoBoundary({
   });
   if (!result.data)
     return (
-      <section className="surface">
-        <h1>{result.isPending ? 'Opening sample workspace…' : 'Demo unavailable'}</h1>
-        <p role={result.isError ? 'alert' : 'status'}>
+      <SectionCard className="sr-enter">
+        <PageHeader title={result.isPending ? 'Opening sample workspace…' : 'Demo unavailable'} />
+        <InlineNotice tone={result.isError ? 'danger' : 'info'}>
           {result.isError
             ? 'The configured sample could not be loaded. Please retry later.'
             : 'Loading the read-only synthetic workspace.'}
-        </p>
-        {result.isError && (
-          <button type="button" onClick={() => void result.refetch()}>
-            Retry sample
-          </button>
-        )}{' '}
-        <Link to="/">Return to site</Link>
-      </section>
+        </InlineNotice>
+        <div className="mt-4 flex flex-wrap gap-2">
+          {result.isError && (
+            <Button type="button" onClick={() => void result.refetch()}>
+              Retry sample
+            </Button>
+          )}
+          <Button asChild variant="outline">
+            <Link to="/">Return to site</Link>
+          </Button>
+        </div>
+      </SectionCard>
     );
   const context = DemoContextSchema.parse(result.data.data);
   return (
     <>
       {result.isError && (
-        <p role="alert">
+        <InlineNotice tone="danger" className="mb-4">
           Sample context refresh failed. Showing the previously verified workspace.{' '}
-          <button type="button" onClick={() => void result.refetch()}>
+          <Button type="button" variant="outline" size="compact" onClick={() => void result.refetch()}>
             Retry sample context
-          </button>
-        </p>
+          </Button>
+        </InlineNotice>
       )}
       <BoundDemo key={context.workspace.id} context={context}>
         {children}

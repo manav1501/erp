@@ -1,9 +1,15 @@
 import { useState, type FormEvent } from 'react';
 import { Link, Navigate, useLocation } from 'react-router-dom';
 import { LoginInputSchema } from '@stockroom/contracts';
+import { LockKeyhole, Mail } from 'lucide-react';
 import { useAccess } from '../../app/providers/AccessContext';
 import { loginDestination } from '../../app/router/privateReadRoutes';
 import { DeliveryUnknown, RequestProblem } from '../../lib/api/accessApi';
+import { Button } from '../../components/ui/button';
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '../../components/ui/card';
+import { Input } from '../../components/ui/input';
+import { Label } from '../../components/ui/label';
+import { InlineNotice } from '../../components/feedback/InlineNotice';
 
 export function LoginPage() {
   const access = useAccess();
@@ -51,61 +57,96 @@ export function LoginPage() {
   }
 
   return (
-    <section className="surface mx-auto grid max-w-md gap-5" aria-labelledby="sign-in">
-      <h1 id="sign-in">Sign in</h1>
-      {access.phase === 'signing-out' ? (
-        <p role="status">Signing out…</p>
-      ) : access.phase === 'signout-pending' ? (
-        <>
-          <p role="status">Sign-out could not be confirmed.</p>
-          <div className="flex flex-wrap gap-2">
-            <button type="button" onClick={() => void access.retry()}>
-              Check access
-            </button>
-            <button type="button" onClick={() => void access.logout()}>
-              Retry sign-out
-            </button>
+    <div className="mx-auto flex min-h-[70vh] max-w-sm items-center sr-enter">
+      <Card className="w-full shadow-[var(--sr-shadow-lg)]" aria-labelledby="sign-in">
+        <CardHeader className="items-center gap-1 pb-2 text-center">
+          <div className="mx-auto mb-1 sr-brand-mark" aria-hidden>
+            S
           </div>
-        </>
-      ) : (
-        <form className="grid gap-4" onSubmit={(event) => void submit(event)} aria-busy={busy}>
-          {access.phase === 'checking' && <p role="status">Checking access…</p>}
-          {access.phase === 'unavailable' && (
-            <p role="status">
-              Workspace access is temporarily unavailable.{' '}
-              <button type="button" onClick={() => void access.retry()}>
-                Check access
-              </button>
-            </p>
+          <CardTitle id="sign-in" className="text-[length:var(--sr-type-page-size)]">
+            Sign in
+          </CardTitle>
+          <CardDescription>
+            Sign in with the configured Owner/Admin credentials for your private workspace.
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="pt-4">
+          {access.phase === 'signing-out' ? (
+            <InlineNotice tone="info">Signing out…</InlineNotice>
+          ) : access.phase === 'signout-pending' ? (
+            <div className="grid gap-3">
+              <InlineNotice tone="warning">Sign-out could not be confirmed.</InlineNotice>
+              <div className="flex flex-wrap gap-2">
+                <Button type="button" variant="outline" onClick={() => void access.retry()}>
+                  Check access
+                </Button>
+                <Button type="button" onClick={() => void access.logout()}>
+                  Retry sign-out
+                </Button>
+              </div>
+            </div>
+          ) : (
+            <form className="grid gap-3.5" onSubmit={(event) => void submit(event)} aria-busy={busy}>
+              {access.phase === 'checking' && (
+                <InlineNotice tone="info">Checking access…</InlineNotice>
+              )}
+              {access.phase === 'unavailable' && (
+                <InlineNotice tone="warning">
+                  Workspace access is temporarily unavailable.{' '}
+                  <Button type="button" variant="link" size="compact" onClick={() => void access.retry()}>
+                    Check access
+                  </Button>
+                </InlineNotice>
+              )}
+              {error && (
+                <InlineNotice tone="danger">{error}</InlineNotice>
+              )}
+              <div className="grid gap-[var(--sr-field-stack-gap)]">
+                <Label htmlFor="login-email">Email</Label>
+                <div className="relative">
+                  <Mail
+                    className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-[var(--sr-color-foreground-muted)]"
+                    aria-hidden
+                  />
+                  <Input
+                    id="login-email"
+                    name="email"
+                    type="email"
+                    autoComplete="username"
+                    autoCapitalize="none"
+                    required
+                    className="pl-10"
+                  />
+                </div>
+              </div>
+              <div className="grid gap-[var(--sr-field-stack-gap)]">
+                <Label htmlFor="login-password">Password</Label>
+                <div className="relative">
+                  <LockKeyhole
+                    className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-[var(--sr-color-foreground-muted)]"
+                    aria-hidden
+                  />
+                  <Input
+                    id="login-password"
+                    name="password"
+                    type="password"
+                    autoComplete="current-password"
+                    required
+                    className="pl-10"
+                  />
+                </div>
+              </div>
+              <Button type="submit" size="lg" className="w-full" busy={busy} disabled={!canSubmit}>
+                {busy ? 'Signing in…' : 'Sign in'}
+              </Button>
+            </form>
           )}
-          {error && (
-            <p className="notice notice-error" role="alert">
-              {error}
-            </p>
-          )}
-          <label className="field">
-            Email{' '}
-            <input
-              name="email"
-              type="email"
-              autoComplete="username"
-              autoCapitalize="none"
-              required
-            />
-          </label>
-          <label className="field">
-            Password{' '}
-            <input name="password" type="password" autoComplete="current-password" required />
-          </label>
-          <button type="submit" className="primary" disabled={!canSubmit}>
-            {busy ? 'Signing in…' : 'Sign in'}
-          </button>
-        </form>
-      )}
-      <div className="flex flex-wrap gap-4">
-        <Link to="/">Return to site</Link>
-        <Link to="/demo">Explore demo</Link>
-      </div>
-    </section>
+        </CardContent>
+        <CardFooter className="justify-center gap-4 pt-2 text-[length:var(--sr-type-small-size)]">
+          <Link to="/">Return to site</Link>
+          <Link to="/demo">Explore demo</Link>
+        </CardFooter>
+      </Card>
+    </div>
   );
 }

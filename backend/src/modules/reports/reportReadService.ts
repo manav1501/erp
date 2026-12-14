@@ -1,6 +1,8 @@
 import {
   DashboardQuerySchema,
   DashboardSchema,
+  DashboardTrendsQuerySchema,
+  DashboardTrendsSchema,
   InventoryQuerySchema,
   MovementQuerySchema,
   LowQuerySchema,
@@ -22,6 +24,7 @@ import {
   readLowPage,
   readLowSkuCount,
   readRecentMovements,
+  readMovementTrend,
   collectInventory,
   collectMovements,
   collectLow,
@@ -35,6 +38,7 @@ import {
 } from '../purchasing/purchasing.public.js';
 import { readAwaitingDispatchCount } from '../sales/sales.public.js';
 import { ApiProblem } from '../../http/apiResponse.js';
+import { readOperationTrend } from './trendReadService.js';
 type Current = Parameters<typeof workspaceSnapshot>[1];
 export function normalizedReport(kind: ReportKind, raw: unknown) {
   if (kind === 'current-inventory')
@@ -184,6 +188,66 @@ export function readDashboard(deps: ReadDependencies, current: Current, raw: unk
         openReceiptOrderCount,
         awaitingDispatchOrderCount,
         recentMovements,
+      }),
+      observation: readObservation(scope),
+    };
+  });
+}
+
+export function readDashboardTrends(deps: ReadDependencies, current: Current, raw: unknown) {
+  const p = DashboardTrendsQuerySchema.parse(raw);
+  const rangeDays = Number(p.range ?? '14') as 7 | 14 | 30 | 90;
+  return reportObservation(deps, current, async (scope) => {
+    const options = { session: scope.session, timeoutMS: scope.remaining() };
+    const selected = p.warehouseId
+      ? await deps.db
+          .collection('warehouses')
+          .findOne({ _id: new ObjectId(p.warehouseId), workspaceId: scope.workspaceId }, options)
+      : null;
+    if (p.warehouseId && !selected)
+      throw new ApiProblem(404, 'NOT_FOUND', 'The dashboard warehouse was not found.');
+    if (selected && selected.status !== 'active')
+      throw new ApiProblem(
+        409,
+        'FILTER_CONTEXT_CHANGED',
+        'The selected warehouse is no longer active.',
+      );
+    const warehouses = selected
+      ? [selected]
+      : await deps.db
+          .collection('warehouses')
+          .find(
+            { workspaceId: scope.workspaceId, status: 'active' },
+            { session: scope.session, timeoutMS: scope.remaining(), projection: { _id: 1 } },
+          )
+          .limit(4)
+          .toArray();
+    if (warehouses.length > 3)
+      throw new ApiProblem(
+        503,
+        'DATA_INTEGRITY',
+        'The active warehouse set exceeds the supported limit.',
+      );
+    const ids = warehouses.map((w) => w._id);
+    const movementSeries = await readMovementTrend(scope, ids, rangeDays);
+    const operationSeries = await readOperationTrend(
+      deps.db,
+      scope.workspaceId,
+      scope.timezone,
+      scope.observedAt,
+      rangeDays,
+      scope.session,
+      scope.remaining,
+    );
+    return {
+      data: DashboardTrendsSchema.parse({
+        warehouseScope: {
+          kind: p.warehouseId ? 'single' : 'allActive',
+          warehouseIds: ids.map((id) => id.toHexString()),
+        },
+        rangeDays,
+        movementSeries,
+        operationSeries,
       }),
       observation: readObservation(scope),
     };

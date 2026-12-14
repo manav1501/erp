@@ -19,6 +19,13 @@ import {
   type ReadRecord,
   type DemoResource,
 } from './demoResources';
+import { InlineNotice } from '../../components/feedback/InlineNotice';
+import { Badge } from '../../components/ui/badge';
+import { Button } from '../../components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader } from '../../components/ui/card';
+import { Input } from '../../components/ui/input';
+import { Label } from '../../components/ui/label';
+import { Select } from '../../components/ui/select';
 
 const label = (key: string) =>
   ({
@@ -203,16 +210,16 @@ function ReadStatus({
   retry: () => void;
 }) {
   return pending ? (
-    <p role="status">Loading sample records…</p>
+    <InlineNotice tone="info">Loading sample records…</InlineNotice>
   ) : error ? (
-    <p role="alert">
+    <InlineNotice tone="danger">
       This sample view is unavailable.{' '}
-      <button type="button" onClick={retry}>
+      <Button variant="outline" size="compact" type="button" onClick={retry}>
         Retry
-      </button>
-    </p>
+      </Button>
+    </InlineNotice>
   ) : refreshing ? (
-    <p role="status">Refreshing sample records…</p>
+    <InlineNotice tone="info">Refreshing sample records…</InlineNotice>
   ) : null;
 }
 function DemoLayout() {
@@ -227,19 +234,38 @@ function DemoLayout() {
       <a href="#main-content" className="sr-only focus:not-sr-only">
         Skip to sample content
       </a>
-      <header className="surface">
-        <Link to="/">Stockroom</Link>
-        <h1>{demo.context.workspace.name}</h1>
-        <p role="note">
+      <header className="shadow-[var(--sr-shadow-sm)] rounded-[var(--sr-radius-lg)] border border-[var(--sr-color-border-subtle)] bg-[var(--sr-color-surface)] p-[var(--sr-space-4)] sr-enter">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <span className="sr-brand-mark" aria-hidden>
+              S
+            </span>
+            <div>
+              <Link to="/" className="no-underline text-[var(--sr-color-foreground)] font-semibold">
+                Stockroom
+              </Link>
+              <h1 className="text-[length:var(--sr-type-section-size)]">{demo.context.workspace.name}</h1>
+            </div>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <Badge tone="info">Read-only</Badge>
+            <Link to="/login" className="text-[length:var(--sr-type-small-size)]">
+              Sign in to your workspace
+            </Link>
+          </div>
+        </div>
+        <p
+          role="note"
+          className="mt-3 rounded-[var(--sr-radius-md)] border border-[var(--sr-color-info-border)] bg-[var(--sr-color-info-surface)] px-3 py-2 text-[length:var(--sr-type-small-size)] text-[var(--sr-color-info-foreground)]"
+        >
           Demo · read-only · synthetic Pro sample. Contact and address details are omitted. No
           changes or exports are available.
         </p>
-        <p>
-          {demo.context.workspace.currency.code} · {demo.context.workspace.timezone} ·{' '}
-          <Link to="/login">Sign in to your workspace</Link>
+        <p className="mt-2 text-[length:var(--sr-type-small-size)] text-[var(--sr-color-foreground-muted)]">
+          {demo.context.workspace.currency.code} · {demo.context.workspace.timezone}
         </p>
       </header>
-      <nav className="surface flex flex-wrap gap-3" aria-label="Sample workspace">
+      <nav className="flex flex-wrap gap-3 shadow-[var(--sr-shadow-sm)] rounded-[var(--sr-radius-lg)] border border-[var(--sr-color-border-subtle)] bg-[var(--sr-color-surface)] p-[var(--sr-space-4)]" aria-label="Sample workspace">
         {[
           ['', 'Dashboard'],
           ['products', 'Products'],
@@ -258,12 +284,23 @@ function DemoLayout() {
           ['settings', 'Workspace'],
           ['settings/billing', 'Plans'],
         ].map(([path, title]) => (
-          <NavLink key={path} to={`/demo${path ? '/' + path : ''}`} end>
+          <NavLink
+            key={path}
+            to={`/demo${path ? '/' + path : ''}`}
+            end
+            className={({ isActive }) =>
+              `inline-flex items-center rounded-full border px-3 py-1 text-[length:var(--sr-type-small-size)] !no-underline ${
+                isActive
+                  ? 'border-[var(--sr-color-primary)] bg-[var(--sr-color-selection)] text-[var(--sr-color-selection-foreground)]'
+                  : 'border-[var(--sr-color-border-subtle)]'
+              }`
+            }
+          >
             {title}
           </NavLink>
         ))}
       </nav>
-      <main ref={main} id="main-content" className="surface" tabIndex={-1}>
+      <main ref={main} id="main-content" className="rounded-[var(--sr-radius-lg)] border border-[var(--sr-color-border-subtle)] bg-[var(--sr-color-surface)] shadow-[var(--sr-shadow-sm)] p-[var(--sr-space-4)] sr-enter" tabIndex={-1}>
         <Outlet />
       </main>
     </div>
@@ -508,16 +545,17 @@ function DemoList({ resource: baseResource }: { resource: string }) {
         </p>
       ) : null}
       {!valid ? (
-        <p role="alert">
+        <InlineNotice tone="danger">
           These filters are invalid.{' '}
-          <button type="button" onClick={list.clear}>
+          <Button variant="outline" size="compact" type="button" onClick={list.clear}>
             Clear filters
-          </button>
-        </p>
+          </Button>
+        </InlineNotice>
       ) : null}
-      <label>
-        Search published sample records <input type="search" {...list.searchInput} />
-      </label>
+      <div className="grid max-w-md gap-1">
+        <Label htmlFor={`demo-search-${resource}`}>Search published sample records</Label>
+        <Input id={`demo-search-${resource}`} type="search" {...list.searchInput} />
+      </div>
       <div className="grid gap-3 sm:grid-cols-3">
         {config.filters
           .filter((f) => f !== 'view')
@@ -533,18 +571,20 @@ function DemoList({ resource: baseResource }: { resource: string }) {
                 choose={(id) => setFilter(f, id)}
               />
             ) : f === 'from' || f === 'to' ? (
-              <label key={f}>
-                {label(f)} (workspace dates)
-                <input
+              <div key={f} className="grid gap-1">
+                <Label htmlFor={`demo-filter-${resource}-${f}`}>{label(f)} (workspace dates)</Label>
+                <Input
+                  id={`demo-filter-${resource}-${f}`}
                   type="date"
                   value={list.applied?.filters[f] ?? ''}
                   onChange={(e) => setFilter(f, e.target.value || null)}
                 />
-              </label>
+              </div>
             ) : (
-              <label key={f}>
-                {label(f)}
-                <select
+              <div key={f} className="grid gap-1">
+                <Label htmlFor={`demo-filter-${resource}-${f}`}>{label(f)}</Label>
+                <Select
+                  id={`demo-filter-${resource}-${f}`}
                   value={list.applied?.filters[f] ?? ''}
                   onChange={(e) => setFilter(f, e.target.value || null)}
                 >
@@ -565,14 +605,15 @@ function DemoList({ resource: baseResource }: { resource: string }) {
                       {label(v)}
                     </option>
                   ))}
-                </select>
-              </label>
+                </Select>
+              </div>
             ),
           )}
       </div>
-      <label>
-        Sort{' '}
-        <select
+      <div className="grid max-w-md gap-1">
+        <Label htmlFor={`demo-sort-${resource}`}>Sort</Label>
+        <Select
+          id={`demo-sort-${resource}`}
           value={list.applied?.sort ?? ''}
           onChange={(e) => list.apply({ sort: e.target.value })}
         >
@@ -581,11 +622,11 @@ function DemoList({ resource: baseResource }: { resource: string }) {
               {label(s.replace(/^-/, ''))} · {s.startsWith('-') ? 'descending' : 'ascending'}
             </option>
           ))}
-        </select>
-      </label>{' '}
-      <button type="button" onClick={list.clear}>
+        </Select>
+      </div>{' '}
+      <Button variant="outline" type="button" onClick={list.clear}>
         Clear filters
-      </button>
+      </Button>
       {result.data?.meta.observation ? (
         <p>
           Observed {result.data.meta.observation.observedAt} ·{' '}
@@ -660,10 +701,10 @@ function DemoRecord({
     <section>
       <h2>{config?.title ?? label(path)}</h2>
       {path === 'billing' ? (
-        <p>
+        <InlineNotice tone="info">
           Simulated private plans. USD prices are illustrative; no payment is collected. Public
           visitors cannot change plans or export CSV.
-        </p>
+        </InlineNotice>
       ) : null}
       <ReadStatus
         pending={result.isPending}
@@ -672,12 +713,12 @@ function DemoRecord({
         retry={() => void result.refetch()}
       />
       {result.isError && result.data ? (
-        <p role="status">
+        <InlineNotice tone="warning" role="status">
           Showing earlier results; refresh failed.{' '}
-          <button type="button" onClick={() => void result.refetch()}>
+          <Button type="button" variant="outline" size="compact" onClick={() => void result.refetch()}>
             Retry
-          </button>
-        </p>
+          </Button>
+        </InlineNotice>
       ) : null}
       {result.data ? (
         <>
@@ -819,25 +860,41 @@ function Dashboard() {
               ['openReceiptOrderCount', 'Orders awaiting receipt', 'receipts'],
               ['awaitingDispatchOrderCount', 'Sales awaiting dispatch', 'sales-orders'],
             ].map(([key, title, path]) => (
-              <Link
-                className="surface"
-                key={key}
-                to={`/demo/${path}?${new URLSearchParams([
-                  ...(warehouse ? [['warehouseId', warehouse]] : []),
-                  ...(key === 'awaitingDispatchOrderCount'
-                    ? [
-                        ['status', 'confirmed'],
-                        ['status', 'picked'],
-                      ]
-                    : []),
-                ])}`}
-              >
-                <strong>{String(data[key!])}</strong> {title}
-              </Link>
+              <Card key={key}>
+                <CardHeader>
+                  <p className="text-[length:var(--sr-type-metric-size)] font-semibold tabular-nums">
+                    {String(data[key!])}
+                  </p>
+                  <CardDescription>{title}</CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <Button asChild variant="link" size="compact">
+                    <Link
+                      to={`/demo/${path}?${new URLSearchParams([
+                        ...(warehouse ? [['warehouseId', warehouse]] : []),
+                        ...(key === 'awaitingDispatchOrderCount'
+                          ? [
+                              ['status', 'confirmed'],
+                              ['status', 'picked'],
+                            ]
+                          : []),
+                      ])}`}
+                    >
+                      View {title}
+                    </Link>
+                  </Button>
+                </CardContent>
+              </Card>
             ))}
           </div>
-          <h3>Recent movements (latest 10 at most)</h3>
-          <Facts value={data.recentMovements} />
+          <Card>
+            <CardHeader>
+              <h3>Recent movements (latest 10 at most)</h3>
+            </CardHeader>
+            <CardContent>
+              <Facts value={data.recentMovements} />
+            </CardContent>
+          </Card>
         </>
       ) : null}
     </section>
@@ -845,16 +902,20 @@ function Dashboard() {
 }
 function Reports() {
   return (
-    <section>
+    <section className="stack">
       <h2>Sample reports</h2>
-      <p>Read-only JSON views. CSV is unavailable in the public sample.</p>
-      <ul>
+      <InlineNotice tone="info">
+        Read-only JSON views. CSV is unavailable in the public sample.
+      </InlineNotice>
+      <div className="grid gap-3 sm:grid-cols-2">
         {C.REPORT_KINDS.map((k) => (
-          <li key={k}>
-            <Link to={`/demo/reports/${k}`}>{demoResources[`reports/${k}`]!.title}</Link>
-          </li>
+          <Card key={k}>
+            <CardContent>
+              <Link to={`/demo/reports/${k}`}>{demoResources[`reports/${k}`]!.title}</Link>
+            </CardContent>
+          </Card>
         ))}
-      </ul>
+      </div>
     </section>
   );
 }
@@ -897,9 +958,11 @@ export function DemoApp() {
           <Route
             path="*"
             element={
-              <section>
+              <section className="stack">
                 <h2>Sample page not found</h2>
-                <Link to="/demo">Sample dashboard</Link>
+                <Button asChild variant="outline">
+                  <Link to="/demo">Sample dashboard</Link>
+                </Button>
               </section>
             }
           />

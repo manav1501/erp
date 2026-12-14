@@ -111,7 +111,10 @@ function stubFetch(
 }
 
 async function showSettings() {
-  window.history.replaceState({}, '', '/app/settings');
+  await act(async () => {
+    window.history.replaceState({}, '', '/app/settings');
+    window.dispatchEvent(new PopStateEvent('popstate'));
+  });
   render(<AppRouter />);
   await screen.findByLabelText('Workspace name');
 }
@@ -199,7 +202,7 @@ describe('private access boundaries', () => {
       );
     }
     render(
-      <MemoryRouter>
+      <MemoryRouter initialEntries={['/app/settings']}>
         <AppProviders>
           <Probe />
         </AppProviders>

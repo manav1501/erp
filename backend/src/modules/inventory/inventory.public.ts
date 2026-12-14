@@ -11,4 +11,4 @@ export {
   appliedMovementQuery,
 } from './inventoryReadService.js';
 export type { ReadScope } from './inventoryReadService.js';
-export { readRecentMovements } from './inventoryReadService.js';
+export { readRecentMovements, readMovementTrend } from './inventoryReadService.js';

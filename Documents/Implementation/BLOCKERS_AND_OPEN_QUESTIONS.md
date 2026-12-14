@@ -1,5 +1,7 @@
 # Stockroom Blockers and Open Questions
 
+**Local P14 scope (2026-12-11):** User authorized available local qualification and labeled dummy panels, while deferring final merge and leaving real captures/external gates open. No reviewed hosted/recovery custody context is bound; age/Database Tools/NVDA were not found on PATH (not proof they are absent elsewhere). No actual-host, native backup/restore, custody or manual-AT proof is inferred. Existing BLK-005/006/007 remain OPEN.
+
 **Current routing (DEC-023):** Qualification-only blockers (including browser/AT, evidence binding, actual host and recovery proof) now belong to P14 and do not block independent P00–P13 implementation. Use [migration index](Phase_14_Verification_Testing_and_Reconciliation/MIGRATION_INDEX.md) for exact source-task/register owners. Real missing production capabilities/contracts or before-action target safeguards still constrain their affected implementation/action. BLK-005/006/007 remain OPEN qualification obligations, not development closure gates.
 
 > Reconciled: 2026-12-09 (Asia/Calcutta)\
@@ -165,3 +167,9 @@ Keep stable BLK IDs. Each future update records disposition/date, exact conditio
 ## 10. Current continuation
 
 Resume through HANDOFF on the actual current branch. Select actual unmet development work after reading its canonical task and existing source. Keep all missing qualification open and retain source/evidence history. The complete authored plan tree and planned bindings no longer constitute an absence blocker.
+
+### BLK-008 — observed landing reflow regression, 2026-12-14
+
+RESOLVED for the specific landing defect only: P14-S13-T026 / source P12-S02-T007-VERIFY-001. Actual 320px browser viewport yielded document scrollWidth 361 because the illustrative workflow table overflowed its container. Source now uses a labeled focusable horizontal-scroll region; frontend rebuild and actual browser rerun are required, and all other route/state branches remain unqualified. No body-wide clipping or weakened assertion is permitted. Evidence: Evidence/P14/P14-S13-T001/20261214T040824Z-r01/README.md.
+
+BLK-008 update: original-checkout build and five-lane landing rerun PASS at the tested 320–1440 widths. Initial FAIL remains in evidence. The broader all-route/state assertion is NOT RUN, not PASS; T026 remains incomplete. Original interrupted browser targets are retained, and the separate original-checkout Edge lifecycle rerun passed.

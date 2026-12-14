@@ -9,8 +9,8 @@ describe('createApp', () => {
     const config = loadConfig({
       NODE_ENV: 'test',
       STOCKROOM_ENVIRONMENT: 'test',
-      PORT: '3000',
-      STOCKROOM_ORIGIN: 'http://127.0.0.1:5173',
+      PORT: '4000',
+      STOCKROOM_ORIGIN: 'http://127.0.0.1:5174',
       STOCKROOM_SERVE_MODE: 'maintenance',
       STOCKROOM_LOG_LEVEL: 'error',
       STOCKROOM_TRUST_PROXY_MODE: 'off',

@@ -81,9 +81,20 @@ export async function withOwnerBrowser(
       server.on('request', app);
       await work({ origin, email, password });
     } finally {
-      await new Promise<void>((resolve, reject) =>
-        server.close((error) => (error ? reject(error) : resolve())),
-      );
+      await new Promise<void>((resolve, reject) => {
+        const deadline = setTimeout(() => {
+          server.closeAllConnections();
+          // Reject so the outer capability-owned harness retains the target and
+          // drains database work; forced HTTP closure cannot establish rollback.
+          reject(new Error('Browser fixture shutdown did not settle; retain the owned target'));
+        }, 5_000);
+        server.close((error) => {
+          clearTimeout(deadline);
+          if (error) reject(error);
+          else resolve();
+        });
+        server.closeIdleConnections();
+      });
     }
   });
 }

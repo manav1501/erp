@@ -1,6 +1,6 @@
-import { randomBytes } from 'node:crypto';
+import { randomBytes, randomUUID } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
-import { Long, ObjectId } from 'mongodb';
+import { ObjectId } from 'mongodb';
 import request from 'supertest';
 import { createApp } from '../../src/app.js';
 import { loadConfig } from '../../src/config/env.js';
@@ -12,20 +12,20 @@ import { provisionOwner } from '../../src/modules/auth/provisionOwner.js';
 import { setupVerifiedSchema } from '../../src/scripts/database/setupDatabase.js';
 import { withRawClient } from '../support/replicaSet.js';
 
-const origin = 'http://127.0.0.1:5173';
+const origin = 'http://127.0.0.1:5174';
 const csrf = 'X-CSRF-Token';
 
 async function setupAuthedAgent(
   client: Parameters<typeof provisionOwner>[0],
   db: Parameters<typeof provisionOwner>[1],
   target: { ownerUserId: string; privateWorkspaceId: string },
+  email = 'owner@example.test',
 ) {
   await setupVerifiedSchema(db, 'apply');
   const binding = {
     userId: new ObjectId(target.ownerUserId),
     workspaceId: new ObjectId(target.privateWorkspaceId),
   };
-  const email = 'owner@example.test';
   const password = randomBytes(24).toString('base64url');
   await provisionOwner(
     client,
@@ -43,7 +43,7 @@ async function setupAuthedAgent(
   const config = loadConfig({
     NODE_ENV: 'test',
     STOCKROOM_ENVIRONMENT: 'test',
-    PORT: '3000',
+    PORT: '4000',
     STOCKROOM_ORIGIN: origin,
     STOCKROOM_SERVE_MODE: 'open',
     STOCKROOM_MONGODB_URI: LOCAL_REPLICA_URI,
@@ -182,32 +182,31 @@ describe('Phase 03 catalog, contacts, locations, and canonical reads on real rep
           .expect(409);
 
         // Foreign workspace isolation check
-        const foreignId = new ObjectId();
-        await db.collection('products').insertOne({
-          _id: foreignId,
-          schemaVersion: 1,
-          workspaceId: new ObjectId(),
-          createdAt: new Date(),
-          createdBy: { kind: 'owner', displayName: 'Foreign' },
-          seed: null,
-          updatedAt: new Date(),
-          updatedBy: { kind: 'owner', displayName: 'Foreign' },
-          revision: Long.ONE,
-          sku: 'FOR-1',
-          name: 'Foreign',
-          nameKey: 'foreign',
-          category: null,
-          categoryKey: null,
-          unit: 'pcs',
-          lowStockThreshold: Long.ZERO,
-          defaultPurchaseCostMinor: null,
-          defaultSalesPriceMinor: null,
-          currency: { code: 'INR', minorUnit: 2 },
-          unitLocked: false,
-          status: 'active',
-          archived: null,
-          eligibilityRevision: Long.ONE,
-        });
+        const foreign = await setupAuthedAgent(
+          client,
+          db,
+          {
+            ownerUserId: new ObjectId().toHexString(),
+            privateWorkspaceId: new ObjectId().toHexString(),
+          },
+          'foreign-owner@example.test',
+        );
+        const foreignProduct = await foreign.agent
+          .post('/api/v1/products')
+          .set('Origin', origin)
+          .set(csrf, foreign.token)
+          .send({
+            sku: 'FOR-1',
+            name: 'Foreign',
+            category: null,
+            unit: 'pcs',
+            lowStockThreshold: '0',
+            defaultPurchaseCostMinor: '0',
+            defaultSalesPriceMinor: '0',
+            currency: { code: 'INR', minorUnit: 2 },
+          })
+          .expect(201);
+        const foreignId = new ObjectId(foreignProduct.body.data.id);
         await agent.get(`/api/v1/products/${foreignId.toHexString()}`).expect(404);
         expect(binding.workspaceId).toBeDefined();
       } finally {
@@ -319,48 +318,93 @@ describe('Phase 03 catalog, contacts, locations, and canonical reads on real rep
           .expect(201);
         const customerId = custRes.body.data.id as string;
 
-        // Seed an open PO snapshot for supplier -> archive-preview & archive must block on openPurchaseOrders
-        const now = new Date();
-        const actor = { kind: 'owner', displayName: 'Synthetic Owner' };
-        const poId = new ObjectId();
-        const whId = new ObjectId();
-        const prodId = new ObjectId();
-        await db.collection('purchase_orders').insertOne({
-          _id: poId,
-          schemaVersion: 1,
-          workspaceId: binding.workspaceId,
-          createdAt: now,
-          createdBy: actor,
-          seed: null,
-          updatedAt: now,
-          updatedBy: actor,
-          revision: Long.ONE,
-          reference: 'PO-2026-0001',
-          status: 'issued',
-          supplier: {
-            partyId: ObjectId.createFromHexString(supplierId),
-            businessName: 'Surat Paper Co',
-          },
-          supplierAddress: null,
-          warehouse: { warehouseId: whId, code: 'WH-1', name: 'Main' },
-          expectedDate: '2026-12-20',
-          currency: { code: 'INR', minorUnit: 2 },
-          lines: [
-            {
-              lineId: new ObjectId(),
-              product: { productId: prodId, sku: 'PEN-1', name: 'Pen', unit: 'box' },
-              ordered: Long.fromNumber(10),
-              unitCostMinor: Long.fromNumber(100),
-              lineAmountMinor: Long.fromNumber(1000),
-              received: Long.ZERO,
-              closedRemainder: Long.ZERO,
+        // Build the open dependency through the same public contracts as an owner.
+        const wh = await agent
+          .post('/api/v1/warehouses')
+          .set('Origin', origin)
+          .set(csrf, token)
+          .send({ code: 'WH-1', name: 'Main', description: null })
+          .expect(201);
+        const product = await agent
+          .post('/api/v1/products')
+          .set('Origin', origin)
+          .set(csrf, token)
+          .send({
+            sku: 'PEN-1',
+            name: 'Pen',
+            category: null,
+            unit: 'box',
+            lowStockThreshold: '0',
+            defaultPurchaseCostMinor: '100',
+            defaultSalesPriceMinor: '150',
+            currency: { code: 'INR', minorUnit: 2 },
+          })
+          .expect(201);
+        const supplier = await agent.get(`/api/v1/suppliers/${supplierId}`).expect(200);
+        const draft = await agent
+          .post('/api/v1/purchase-orders')
+          .set('Origin', origin)
+          .set(csrf, token)
+          .send({
+            supplier: {
+              mode: 'select',
+              partyId: supplierId,
+              expectedRevision: supplier.body.data.revision,
+              addressId: null,
             },
-          ],
-          issued: { operationId: new ObjectId(), at: now, actor },
-          cancelled: null,
-          closure: null,
-        });
-
+            warehouse: {
+              mode: 'select',
+              warehouseId: wh.body.data.id,
+              expectedRevision: wh.body.data.revision,
+            },
+            expectedDate: '2026-12-20',
+            currency: { code: 'INR', minorUnit: 2 },
+            lines: [
+              {
+                lineId: null,
+                clientKey: randomUUID(),
+                product: {
+                  mode: 'select',
+                  productId: product.body.data.id,
+                  expectedRevision: product.body.data.revision,
+                },
+                ordered: '10',
+                unitCostMinor: '100',
+              },
+            ],
+          })
+          .expect(201);
+        const poId = new ObjectId(draft.body.data.id);
+        const operationKey = randomUUID();
+        const issued = await agent
+          .post(`/api/v1/purchase-orders/${poId.toHexString()}/issue`)
+          .set('Origin', origin)
+          .set(csrf, token)
+          .set('Idempotency-Key', operationKey)
+          .send({ expectedRevision: draft.body.data.revision })
+          .expect(200);
+        expect(issued.body.meta.replayed).toBe(false);
+        expect(issued.headers['idempotency-replayed']).toBe('false');
+        const replay = await agent
+          .post(`/api/v1/purchase-orders/${poId.toHexString()}/issue`)
+          .set('Origin', origin)
+          .set(csrf, token)
+          .set('Idempotency-Key', operationKey)
+          .send({ expectedRevision: draft.body.data.revision })
+          .expect(200);
+        expect(replay.body.meta.replayed).toBe(true);
+        expect(replay.headers['idempotency-replayed']).toBe('true');
+        expect(replay.body.data).toEqual(issued.body.data);
+        expect(
+          await db
+            .collection('posting_operations')
+            .countDocuments({ workspaceId: binding.workspaceId }),
+        ).toBe(1);
+        expect(
+          await db
+            .collection('stock_movements')
+            .countDocuments({ workspaceId: binding.workspaceId }),
+        ).toBe(0);
         const supPreview = await agent
           .get(`/api/v1/suppliers/${supplierId}/archive-preview`)
           .expect(200);
@@ -379,7 +423,7 @@ describe('Phase 03 catalog, contacts, locations, and canonical reads on real rep
           .get(`/api/v1/purchase-orders?supplierId=${supplierId}`)
           .expect(200);
         expect(poList.body.data).toHaveLength(1);
-        expect(poList.body.data[0].reference).toBe('PO-2026-0001');
+        expect(poList.body.data[0].reference).toBe(draft.body.data.reference);
         expect(poList.body.data[0].openReceivableTotal).toBe(10);
 
         const recList = await agent

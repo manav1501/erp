@@ -149,7 +149,7 @@ Do not log the entire parsed config or Zod input on failure. Emit the key name a
 | NODE_ENV | development, test or production | All Node entry points; validate pair with environment |
 | NODE_VERSION | Exact 24.22.1 (DEC-020/022 current repository/candidate pin) | Provider build selection; compare actual executable |
 | STOCKROOM_ENVIRONMENT | local, test, staging or production | Every server/operator entry point; no default |
-| PORT | Canonical integer 1..65535 | Deployed provider value; local API selects 3000 explicitly |
+| PORT | Canonical integer 1..65535 | Deployed provider value; local API selects 4000 explicitly |
 | STOCKROOM_ORIGIN | One canonical origin with no user info, path, query, fragment or trailing slash | Runtime; HTTPS for staging/production; local HTTP only loopback at the selected web port |
 | STOCKROOM_SERVE_MODE | open or maintenance | Runtime; explicit, never an API/body toggle |
 | STOCKROOM_MONGODB_URI | Authenticated connection URI; secret | Runtime/operator profile; never exposed to browser/logs |
@@ -215,7 +215,7 @@ Initialize the new, empty, verified local set explicitly through an operator set
 
 The future ops/local/ procedure must state exact native Windows and qualified Linux setup/start/stop commands for the chosen installation, verified data-directory path, auth choice and logs. Do not introduce Docker Desktop as an assumed installed requirement. A later reviewed container equivalent must pin 8.0.38 and its verified image digest and preserve loopback/replica-set behavior; no invented image digest is supplied here.
 
-Select Vite 127.0.0.1:5173 with strictPort=true and the API 127.0.0.1:3000. Browse the same selected host spelling consistently; localhost and 127.0.0.1 are different cookie/origin contexts. The browser origin is http://127.0.0.1:5173. Vite proxies /api to the loopback API while retaining /api/v1 paths and browser Origin. API validates that configured web origin, not its internal port. Do not enable credential CORS to bypass a broken proxy.
+Select Vite 127.0.0.1:5174 with strictPort=true and the API 127.0.0.1:4000. Browse the same selected host spelling consistently; localhost and 127.0.0.1 are different cookie/origin contexts. The browser origin is http://127.0.0.1:5174. Vite proxies /api to the loopback API while retaining /api/v1 paths and browser Origin. API validates that configured web origin, not its internal port. Do not enable credential CORS to bypass a broken proxy.
 
 Local cookies use 12's stockroom.sid with Secure=false only in this explicit loopback HTTP profile. Session expiration, CSRF, workspace isolation, entitlements and transactions remain enforced. Vite/HMR gets a development-only resource policy; it is not the deployed CSP. Local runtime does not automatically provision or seed when dev:api starts.
 

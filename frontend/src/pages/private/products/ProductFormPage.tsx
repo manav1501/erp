@@ -5,12 +5,17 @@ import { formatMoneyInput, parseMoney } from '../../../lib/formatters';
 import { useState, type FormEvent } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Link, useNavigate, useParams } from 'react-router-dom';
+import { ArrowLeft } from 'lucide-react';
 import { ProductCreateSchema, ProductPatchSchema, type Product } from '@stockroom/contracts';
 import { useAccess } from '../../../app/providers/AccessContext';
 import { FormErrorSummary, type FormIssue } from '../../../components/forms/FormErrors';
 import { MoneyField, QuantityField, TextField } from '../../../components/forms/TextField';
 import { DeliveryUnknown, RequestProblem } from '../../../lib/api/catalogApi';
 import { useCatalogApi } from '../../../lib/api/useCatalogApi';
+import { Button } from '../../../components/ui/button';
+import { SectionCard } from '../../../components/ui/card';
+import { PageHeader } from '../../../components/ui/page-header';
+import { InlineNotice } from '../../../components/feedback/InlineNotice';
 
 type Fields = {
   sku: string;
@@ -170,19 +175,28 @@ export function ProductFormPage({ mode }: { mode: 'create' | 'edit' }) {
     save.mutate();
   }
 
-  if (mode === 'edit' && existing.isPending) return <p role="status">Loading product…</p>;
-  if (mode === 'edit' && existing.isError) return <p role="alert">Product could not be loaded.</p>;
+  if (mode === 'edit' && existing.isPending)
+    return <InlineNotice tone="info">Loading product…</InlineNotice>;
+  if (mode === 'edit' && existing.isError)
+    return <InlineNotice tone="danger">Product could not be loaded.</InlineNotice>;
 
   return (
-    <section className="surface">
-      <header className="page-header">
-        <h1>{mode === 'create' ? 'New product' : `Edit ${baseline?.sku ?? 'product'}`}</h1>
-        <Link to={mode === 'edit' ? `/app/products/${productId}` : '/app/products'}>Cancel</Link>
-      </header>
+    <SectionCard className="sr-enter">
+      <PageHeader
+        title={mode === 'create' ? 'New product' : `Edit ${baseline?.sku ?? 'product'}`}
+        actions={
+          <Button asChild variant="outline" size="compact">
+            <Link to={mode === 'edit' ? `/app/products/${productId}` : '/app/products'}>
+              <ArrowLeft className="size-4" aria-hidden />
+              Cancel
+            </Link>
+          </Button>
+        }
+      />
       {draft.baseline?.status === 'archived' && (
-        <p role="status">Archived records are read-only.</p>
+        <InlineNotice tone="neutral">Archived records are read-only.</InlineNotice>
       )}
-      {outcome && <p role="alert">{outcome}</p>}
+      {outcome && <InlineNotice tone="danger">{outcome}</InlineNotice>}
       <FormErrorSummary issues={issues} />
       <MasterFormFeedback
         newer={draft.newer}
@@ -202,7 +216,10 @@ export function ProductFormPage({ mode }: { mode: 'create' | 'edit' }) {
         }
       />
       <form onSubmit={submit}>
-        <fieldset disabled={save.isPending || baseline?.status === 'archived'}>
+        <fieldset
+          className="grid min-w-0 gap-[var(--sr-space-4)] border-0 p-0"
+          disabled={save.isPending || baseline?.status === 'archived'}
+        >
           <TextField
             label="SKU"
             id="sku"
@@ -278,14 +295,15 @@ export function ProductFormPage({ mode }: { mode: 'create' | 'edit' }) {
               setFields((value) => ({ ...value, defaultSalesPriceMinor: event.target.value }))
             }
           />
-          <button
+          <Button
             type="submit"
+            busy={save.isPending}
             disabled={save.isPending || save.blocked || baseline?.status === 'archived'}
           >
             {save.isPending ? 'Saving…' : 'Save product'}
-          </button>
+          </Button>
         </fieldset>
       </form>
-    </section>
+    </SectionCard>
   );
 }

@@ -1,15 +1,28 @@
 import { useMasterMutation } from '../../../app/providers/useMasterMutation';
 import { ArchiveBlockers } from '../../../components/feedback/ArchiveBlockers';
+import { InlineNotice } from '../../../components/feedback/InlineNotice';
 import { useRef, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Link, useParams } from 'react-router-dom';
+import { ArrowLeft, Pencil } from 'lucide-react';
 import { useAccess } from '../../../app/providers/AccessContext';
+import { Badge, StatusBadge } from '../../../components/ui/badge';
+import { Button } from '../../../components/ui/button';
+import { SectionCard } from '../../../components/ui/card';
+import { PageHeader } from '../../../components/ui/page-header';
 import { ReviewDialog } from '../../../components/ui/ReviewDialog';
 import { DeliveryUnknown, RequestProblem } from '../../../lib/api/catalogApi';
 import { useCatalogApi } from '../../../lib/api/useCatalogApi';
 import { formatMoney } from '../../../lib/formatters';
 
 type Family = 'suppliers' | 'customers';
+
+const thClass =
+  'border-b border-[var(--sr-color-border-subtle)] bg-[var(--sr-color-surface-muted)] px-[var(--sr-table-cell-padding-inline)] py-[var(--sr-table-cell-padding-block)] text-left font-medium text-[var(--sr-color-foreground-muted)]';
+const tdClass =
+  'border-b border-[var(--sr-color-border-subtle)] px-[var(--sr-table-cell-padding-inline)] py-[var(--sr-table-cell-padding-block)] align-middle group-last:border-b-0';
+const factLabel =
+  'text-[length:var(--sr-type-label-size)] font-medium text-[var(--sr-color-foreground-muted)]';
 
 export function ContactDetailPage({ family }: { family: Family }) {
   const params = useParams();
@@ -91,261 +104,411 @@ export function ContactDetailPage({ family }: { family: Family }) {
     },
   });
 
-  if (detail.isPending) return <p role="status">Loading {label}…</p>;
-  if (detail.isError || !detail.data) return <p role="alert">{label} could not be loaded.</p>;
+  if (detail.isPending) return <InlineNotice tone="info">Loading {label}…</InlineNotice>;
+  if (detail.isError || !detail.data)
+    return <InlineNotice tone="danger">{label} could not be loaded.</InlineNotice>;
   const row = detail.data.data;
   const defaultShippingId = 'defaultShippingAddressId' in row ? row.defaultShippingAddressId : null;
 
   return (
-    <section className="surface">
-      <header className="page-header">
-        <h1>{row.businessName}</h1>
-        <div className="actions">
-          <Link to={`/app/${family}`}>Back</Link>
-          {row.status === 'active' && <Link to={`/app/${family}/${row.id}/edit`}>Edit</Link>}
-          {row.status === 'active' && (
-            <button
-              ref={archiveButton}
-              type="button"
-              onClick={() => {
-                setReviewedRevision(row.revision);
-                setArchiveOpen(true);
-              }}
-            >
-              Archive
-            </button>
+    <div className="grid gap-[var(--sr-space-4)]">
+      <PageHeader
+        title={row.businessName}
+        actions={
+          <>
+            <Button variant="outline" size="compact" asChild>
+              <Link to={`/app/${family}`}>
+                <ArrowLeft className="size-[var(--sr-icon-sm)]" aria-hidden />
+                Back
+              </Link>
+            </Button>
+            {row.status === 'active' && (
+              <Button size="compact" asChild>
+                <Link to={`/app/${family}/${row.id}/edit`}>
+                  <Pencil className="size-[var(--sr-icon-sm)]" aria-hidden />
+                  Edit
+                </Link>
+              </Button>
+            )}
+            {row.status === 'active' && (
+              <Button
+                ref={archiveButton}
+                type="button"
+                variant="destructive"
+                size="compact"
+                onClick={() => {
+                  setReviewedRevision(row.revision);
+                  setArchiveOpen(true);
+                }}
+              >
+                Archive
+              </Button>
+            )}
+          </>
+        }
+      />
+      {message && <InlineNotice tone="danger">{message}</InlineNotice>}
+      <SectionCard
+        className="sr-enter"
+        title={family === 'suppliers' ? 'Supplier' : 'Customer'}
+        actions={<StatusBadge label={row.status} />}
+      >
+        <dl className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-1">
+            <dt className={factLabel}>Contact</dt>
+            <dd>{row.contactName ?? '—'}</dd>
+          </div>
+          <div className="grid gap-1">
+            <dt className={factLabel}>Email</dt>
+            <dd>{row.email ?? '—'}</dd>
+          </div>
+          <div className="grid gap-1">
+            <dt className={factLabel}>Phone</dt>
+            <dd>{row.phone ?? '—'}</dd>
+          </div>
+        </dl>
+        <div className="mt-6 grid gap-3">
+          <h2 className="text-[length:var(--sr-type-section-size)] font-semibold tracking-[var(--sr-tracking-heading)]">
+            Current address book
+          </h2>
+          {row.addresses.length === 0 ? (
+            <p className="text-[var(--sr-color-foreground-muted)]">None</p>
+          ) : (
+            <ul className="grid gap-3">
+              {row.addresses.map((address) => (
+                <li
+                  key={address.addressId}
+                  className="rounded-[var(--sr-radius-md)] border border-[var(--sr-color-border-subtle)] bg-[var(--sr-color-surface-muted)]/50 p-3"
+                >
+                  <div className="flex flex-wrap items-center gap-2">
+                    <strong>{address.label}</strong>
+                    {row.primaryAddressId === address.addressId && (
+                      <Badge tone="info">Primary</Badge>
+                    )}
+                    {defaultShippingId === address.addressId && (
+                      <Badge tone="info">Default shipping</Badge>
+                    )}
+                  </div>
+                  <p className="mt-1 text-[length:var(--sr-type-small-size)] text-[var(--sr-color-foreground-muted)]">
+                    {address.line1}
+                    {address.city ? `, ${address.city}` : ''}, {address.country}
+                  </p>
+                </li>
+              ))}
+            </ul>
           )}
         </div>
-      </header>
-      {message && <p role="alert">{message}</p>}
-      <dl>
-        <dt>Contact</dt>
-        <dd>{row.contactName ?? '—'}</dd>
-        <dt>Email</dt>
-        <dd>{row.email ?? '—'}</dd>
-        <dt>Phone</dt>
-        <dd>{row.phone ?? '—'}</dd>
-        <dt>Status</dt>
-        <dd>{row.status}</dd>
-        <dt>Current address book</dt>
-        <dd>
-          {row.addresses.length === 0
-            ? 'None'
-            : row.addresses.map((address) => {
-                const tags: string[] = [];
-                if (row.primaryAddressId === address.addressId) tags.push('Primary');
-                if (defaultShippingId === address.addressId) tags.push('Default shipping');
-                return (
-                  <div key={address.addressId}>
-                    <strong>{address.label}</strong>
-                    {tags.length > 0 ? ` (${tags.join(', ')})` : ''}: {address.line1}
-                    {address.city ? `, ${address.city}` : ''}, {address.country}
-                  </div>
-                );
-              })}
-        </dd>
-      </dl>
+      </SectionCard>
 
       {family === 'suppliers' && (
-        <section aria-label="Related purchase orders">
-          <h2>Purchase orders (recorded snapshots)</h2>
+        <SectionCard
+          className="sr-enter"
+          aria-label="Related purchase orders"
+          title={
+            <h2 className="text-[length:inherit] font-[inherit] leading-[inherit]">
+              Purchase orders (recorded snapshots)
+            </h2>
+          }
+        >
           {purchaseOrders.isPending && <p role="status">Loading purchase orders…</p>}
           {purchaseOrders.isError && (
-            <p role="alert">
+            <InlineNotice tone="danger" className="mb-3">
               {purchaseOrders.data
                 ? 'Purchase refresh failed; showing the last read page.'
                 : 'Purchase orders could not be loaded.'}{' '}
-              <button
+              <Button
                 type="button"
+                variant="outline"
+                size="compact"
                 onClick={() => {
                   void purchaseOrders.refetch();
                 }}
               >
                 Retry purchase orders
-              </button>
-            </p>
+              </Button>
+            </InlineNotice>
           )}
           {purchaseOrders.data && purchaseOrders.data.data.length === 0 && (
-            <p>No purchase orders recorded for this supplier yet.</p>
+            <p className="text-[var(--sr-color-foreground-muted)]">
+              No purchase orders recorded for this supplier yet.
+            </p>
           )}
           {purchaseOrders.data && purchaseOrders.data.data.length > 0 && (
             <>
-              <table>
-                <thead>
-                  <tr>
-                    <th>Reference</th>
-                    <th>Status</th>
-                    <th>Warehouse</th>
-                    <th>Expected date</th>
-                    <th>Product lines</th>
-                    <th>Total</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {purchaseOrders.data.data.map((po) => (
-                    <tr key={po.id}>
-                      <td>
-                        <Link to={`/app/purchase-orders/${po.id}`}>{po.reference}</Link>
-                      </td>
-                      <td>{po.status}</td>
-                      <td>{po.warehouse.code}</td>
-                      <td>{po.expectedDate}</td>
-                      <td>{po.lineCount}</td>
-                      <td>{formatMoney(po.totalAmountMinor, po.currency)}</td>
+              <div className="overflow-auto rounded-[var(--sr-radius-md)] border border-[var(--sr-color-border-subtle)]">
+                <table className="sr-table w-full border-collapse text-[length:var(--sr-type-small-size)]">
+                  <thead>
+                    <tr>
+                      <th className={thClass} scope="col">
+                        Reference
+                      </th>
+                      <th className={thClass} scope="col">
+                        Status
+                      </th>
+                      <th className={thClass} scope="col">
+                        Warehouse
+                      </th>
+                      <th className={thClass} scope="col">
+                        Expected date
+                      </th>
+                      <th className={thClass} scope="col">
+                        Product lines
+                      </th>
+                      <th className={thClass} scope="col">
+                        Total
+                      </th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody>
+                    {purchaseOrders.data.data.map((po) => (
+                      <tr key={po.id} className="group hover:bg-[var(--sr-color-selection)]/60">
+                        <td className={tdClass}>
+                          <Link
+                            className="font-medium text-[var(--sr-color-primary)] no-underline hover:underline"
+                            to={`/app/purchase-orders/${po.id}`}
+                          >
+                            {po.reference}
+                          </Link>
+                        </td>
+                        <td className={tdClass}>
+                          <StatusBadge label={po.status} />
+                        </td>
+                        <td className={tdClass}>{po.warehouse.code}</td>
+                        <td className={tdClass}>{po.expectedDate}</td>
+                        <td className={tdClass}>{po.lineCount}</td>
+                        <td className={`${tdClass} tabular-nums`}>
+                          {formatMoney(po.totalAmountMinor, po.currency)}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
               {purchaseOrders.data.meta.page &&
                 (purchaseOrders.data.meta.page.totalPages > 1 || orderPage > 1) && (
-                  <div className="actions">
-                    <button
+                  <div className="mt-3 flex flex-wrap items-center gap-2">
+                    <Button
                       type="button"
+                      variant="outline"
+                      size="compact"
                       disabled={orderPage <= 1}
                       onClick={() => setOrderPage((p) => Math.max(1, p - 1))}
                     >
                       Previous
-                    </button>
-                    <span>
+                    </Button>
+                    <span className="text-[length:var(--sr-type-small-size)] text-[var(--sr-color-foreground-muted)]">
                       Page {orderPage} of {purchaseOrders.data.meta.page.totalPages}
                     </span>
-                    <button
+                    <Button
                       type="button"
+                      variant="outline"
+                      size="compact"
                       disabled={orderPage >= purchaseOrders.data.meta.page.totalPages}
                       onClick={() => setOrderPage((p) => p + 1)}
                     >
                       Next
-                    </button>
+                    </Button>
                   </div>
                 )}
             </>
           )}
-        </section>
+        </SectionCard>
       )}
 
       {family === 'customers' && (
         <>
-          <section aria-label="Related sales orders">
-            <h2>Sales orders (recorded snapshots)</h2>
+          <SectionCard
+            className="sr-enter"
+            aria-label="Related sales orders"
+            title={
+              <h2 className="text-[length:inherit] font-[inherit] leading-[inherit]">
+                Sales orders (recorded snapshots)
+              </h2>
+            }
+          >
             {salesOrders.isPending && <p role="status">Loading sales orders…</p>}
-            {salesOrders.isError && <p role="alert">Sales orders could not be loaded.</p>}
+            {salesOrders.isError && (
+              <InlineNotice tone="danger">Sales orders could not be loaded.</InlineNotice>
+            )}
             {salesOrders.data && salesOrders.data.data.length === 0 && (
-              <p>No sales orders recorded for this customer yet.</p>
+              <p className="text-[var(--sr-color-foreground-muted)]">
+                No sales orders recorded for this customer yet.
+              </p>
             )}
             {salesOrders.data && salesOrders.data.data.length > 0 && (
               <>
-                <table>
-                  <thead>
-                    <tr>
-                      <th>Reference</th>
-                      <th>Status</th>
-                      <th>Warehouse</th>
-                      <th>Ship date</th>
-                      <th>Total</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {salesOrders.data.data.map((so) => (
-                      <tr key={so.id}>
-                        <td>
-                          <Link to={`/app/sales-orders/${so.id}`}>{so.reference}</Link>
-                        </td>
-                        <td>{so.status}</td>
-                        <td>{so.warehouse.code}</td>
-                        <td>{so.shipDate}</td>
-                        <td>{formatMoney(so.totalAmountMinor, so.currency)}</td>
+                <div className="overflow-auto rounded-[var(--sr-radius-md)] border border-[var(--sr-color-border-subtle)]">
+                  <table className="sr-table w-full border-collapse text-[length:var(--sr-type-small-size)]">
+                    <thead>
+                      <tr>
+                        <th className={thClass} scope="col">
+                          Reference
+                        </th>
+                        <th className={thClass} scope="col">
+                          Status
+                        </th>
+                        <th className={thClass} scope="col">
+                          Warehouse
+                        </th>
+                        <th className={thClass} scope="col">
+                          Ship date
+                        </th>
+                        <th className={thClass} scope="col">
+                          Total
+                        </th>
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
+                    </thead>
+                    <tbody>
+                      {salesOrders.data.data.map((so) => (
+                        <tr key={so.id} className="group hover:bg-[var(--sr-color-selection)]/60">
+                          <td className={tdClass}>
+                            <Link
+                              className="font-medium text-[var(--sr-color-primary)] no-underline hover:underline"
+                              to={`/app/sales-orders/${so.id}`}
+                            >
+                              {so.reference}
+                            </Link>
+                          </td>
+                          <td className={tdClass}>
+                            <StatusBadge label={so.status} />
+                          </td>
+                          <td className={tdClass}>{so.warehouse.code}</td>
+                          <td className={tdClass}>{so.shipDate}</td>
+                          <td className={`${tdClass} tabular-nums`}>
+                            {formatMoney(so.totalAmountMinor, so.currency)}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
                 {salesOrders.data.meta.page &&
                   (salesOrders.data.meta.page.totalPages > 1 || orderPage > 1) && (
-                    <div className="actions">
-                      <button
+                    <div className="mt-3 flex flex-wrap items-center gap-2">
+                      <Button
                         type="button"
+                        variant="outline"
+                        size="compact"
                         disabled={orderPage <= 1}
                         onClick={() => setOrderPage((p) => Math.max(1, p - 1))}
                       >
                         Previous
-                      </button>
-                      <span>
+                      </Button>
+                      <span className="text-[length:var(--sr-type-small-size)] text-[var(--sr-color-foreground-muted)]">
                         Page {orderPage} of {salesOrders.data.meta.page.totalPages}
                       </span>
-                      <button
+                      <Button
                         type="button"
+                        variant="outline"
+                        size="compact"
                         disabled={orderPage >= salesOrders.data.meta.page.totalPages}
                         onClick={() => setOrderPage((p) => p + 1)}
                       >
                         Next
-                      </button>
+                      </Button>
                     </div>
                   )}
               </>
             )}
-          </section>
+          </SectionCard>
 
-          <section aria-label="Related shipments">
-            <h2>Shipment history (recorded destinations)</h2>
+          <SectionCard
+            className="sr-enter"
+            aria-label="Related shipments"
+            title={
+              <h2 className="text-[length:inherit] font-[inherit] leading-[inherit]">
+                Shipment history (recorded destinations)
+              </h2>
+            }
+          >
             {shipments.isPending && <p role="status">Loading shipments…</p>}
-            {shipments.isError && <p role="alert">Shipment history could not be loaded.</p>}
+            {shipments.isError && (
+              <InlineNotice tone="danger">Shipment history could not be loaded.</InlineNotice>
+            )}
             {shipments.data && shipments.data.data.length === 0 && (
-              <p>No posted shipments recorded for this customer yet.</p>
+              <p className="text-[var(--sr-color-foreground-muted)]">
+                No posted shipments recorded for this customer yet.
+              </p>
             )}
             {shipments.data && shipments.data.data.length > 0 && (
               <>
-                <table>
-                  <thead>
-                    <tr>
-                      <th>Reference</th>
-                      <th>Order</th>
-                      <th>Warehouse</th>
-                      <th>Tracking</th>
-                      <th>Posted</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {shipments.data.data.map((sh) => (
-                      <tr key={sh.id}>
-                        <td>
-                          <Link to={`/app/shipments/${sh.id}`}>{sh.reference}</Link>
-                        </td>
-                        <td>
-                          <Link to={`/app/sales-orders/${sh.salesOrderId}`}>
-                            {sh.salesOrderReference}
-                          </Link>
-                        </td>
-                        <td>{sh.warehouse.code}</td>
-                        <td>{sh.trackingReference ?? '—'}</td>
-                        <td>{sh.postedAt}</td>
+                <div className="overflow-auto rounded-[var(--sr-radius-md)] border border-[var(--sr-color-border-subtle)]">
+                  <table className="sr-table w-full border-collapse text-[length:var(--sr-type-small-size)]">
+                    <thead>
+                      <tr>
+                        <th className={thClass} scope="col">
+                          Reference
+                        </th>
+                        <th className={thClass} scope="col">
+                          Order
+                        </th>
+                        <th className={thClass} scope="col">
+                          Warehouse
+                        </th>
+                        <th className={thClass} scope="col">
+                          Tracking
+                        </th>
+                        <th className={thClass} scope="col">
+                          Posted
+                        </th>
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
+                    </thead>
+                    <tbody>
+                      {shipments.data.data.map((sh) => (
+                        <tr key={sh.id} className="group hover:bg-[var(--sr-color-selection)]/60">
+                          <td className={tdClass}>
+                            <Link
+                              className="font-medium text-[var(--sr-color-primary)] no-underline hover:underline"
+                              to={`/app/shipments/${sh.id}`}
+                            >
+                              {sh.reference}
+                            </Link>
+                          </td>
+                          <td className={tdClass}>
+                            <Link
+                              className="font-medium text-[var(--sr-color-primary)] no-underline hover:underline"
+                              to={`/app/sales-orders/${sh.salesOrderId}`}
+                            >
+                              {sh.salesOrderReference}
+                            </Link>
+                          </td>
+                          <td className={tdClass}>{sh.warehouse.code}</td>
+                          <td className={tdClass}>{sh.trackingReference ?? '—'}</td>
+                          <td className={tdClass}>{sh.postedAt}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
                 {shipments.data.meta.page &&
                   (shipments.data.meta.page.totalPages > 1 || shipmentPage > 1) && (
-                    <div className="actions">
-                      <button
+                    <div className="mt-3 flex flex-wrap items-center gap-2">
+                      <Button
                         type="button"
+                        variant="outline"
+                        size="compact"
                         disabled={shipmentPage <= 1}
                         onClick={() => setShipmentPage((p) => Math.max(1, p - 1))}
                       >
                         Previous
-                      </button>
-                      <span>
+                      </Button>
+                      <span className="text-[length:var(--sr-type-small-size)] text-[var(--sr-color-foreground-muted)]">
                         Page {shipmentPage} of {shipments.data.meta.page.totalPages}
                       </span>
-                      <button
+                      <Button
                         type="button"
+                        variant="outline"
+                        size="compact"
                         disabled={shipmentPage >= shipments.data.meta.page.totalPages}
                         onClick={() => setShipmentPage((p) => p + 1)}
                       >
                         Next
-                      </button>
+                      </Button>
                     </div>
                   )}
               </>
             )}
-          </section>
+          </SectionCard>
         </>
       )}
 
@@ -356,37 +519,48 @@ export function ContactDetailPage({ family }: { family: Family }) {
         returnFocus={() => archiveButton.current}
         onOpenChange={setArchiveOpen}
       >
-        {preview.isPending && <p role="status">Checking archive eligibility�</p>}
-        {preview.isError && (
-          <p role="alert">
-            Archive preview failed.{' '}
-            <button type="button" onClick={() => void preview.refetch()}>
-              Retry preview
-            </button>
-          </p>
-        )}
-        {preview.data && <ArchiveBlockers preview={preview.data.data} />}
-        {reviewedRevision !== row.revision && (
-          <p role="alert">
-            This record changed during review. Close and reopen to review its current version.
-          </p>
-        )}
-        {archive.blocked && (
-          <p role="alert">
-            The earlier archive is unconfirmed.{' '}
-            <button
-              type="button"
-              onClick={() => void archive.inspect(() => detail.refetch({ throwOnError: true }))}
-            >
-              Inspect current record
-            </button>
-          </p>
-        )}
-        <button type="button" onClick={() => setArchiveOpen(false)}>
+        <div className="grid w-full basis-full gap-3 text-left">
+          {preview.isPending && <p role="status">Checking archive eligibility…</p>}
+          {preview.isError && (
+            <p role="alert">
+              Archive preview failed.{' '}
+              <Button
+                type="button"
+                variant="outline"
+                size="compact"
+                onClick={() => void preview.refetch()}
+              >
+                Retry preview
+              </Button>
+            </p>
+          )}
+          {preview.data && <ArchiveBlockers preview={preview.data.data} />}
+          {reviewedRevision !== row.revision && (
+            <InlineNotice tone="warning">
+              This record changed during review. Close and reopen to review its current version.
+            </InlineNotice>
+          )}
+          {archive.blocked && (
+            <InlineNotice tone="warning">
+              The earlier archive is unconfirmed.{' '}
+              <Button
+                type="button"
+                variant="outline"
+                size="compact"
+                onClick={() => void archive.inspect(() => detail.refetch({ throwOnError: true }))}
+              >
+                Inspect current record
+              </Button>
+            </InlineNotice>
+          )}
+        </div>
+        <Button type="button" variant="outline" onClick={() => setArchiveOpen(false)}>
           Cancel
-        </button>
-        <button
+        </Button>
+        <Button
           type="button"
+          variant="destructive"
+          busy={archive.isPending}
           disabled={
             archive.isPending ||
             archive.blocked ||
@@ -399,8 +573,8 @@ export function ContactDetailPage({ family }: { family: Family }) {
           onClick={() => archive.mutate()}
         >
           {archive.isPending ? 'Archiving…' : `Archive ${label}`}
-        </button>
+        </Button>
       </ReviewDialog>
-    </section>
+    </div>
   );
 }

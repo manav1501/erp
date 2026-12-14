@@ -6,10 +6,15 @@ import { BinCreateSchema, BinPatchSchema, type Bin } from '@stockroom/contracts'
 import { useState, type FormEvent } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Link, useNavigate, useParams } from 'react-router-dom';
+import { ArrowLeft } from 'lucide-react';
 import { useAccess } from '../../../app/providers/AccessContext';
 import { TextField } from '../../../components/forms/TextField';
 import { DeliveryUnknown, RequestProblem } from '../../../lib/api/catalogApi';
 import { useCatalogApi } from '../../../lib/api/useCatalogApi';
+import { Button } from '../../../components/ui/button';
+import { SectionCard } from '../../../components/ui/card';
+import { PageHeader } from '../../../components/ui/page-header';
+import { InlineNotice } from '../../../components/feedback/InlineNotice';
 
 export function BinFormPage({ mode }: { mode: 'create' | 'edit' }) {
   const { warehouseId, binId } = useParams();
@@ -78,27 +83,40 @@ export function BinFormPage({ mode }: { mode: 'create' | 'edit' }) {
     },
   });
 
-  if (mode === 'edit' && existing.isPending) return <p role="status">Loading bin…</p>;
-  if (mode === 'edit' && existing.isError) return <p role="alert">Bin could not be loaded.</p>;
+  if (mode === 'edit' && existing.isPending)
+    return <InlineNotice tone="info">Loading bin…</InlineNotice>;
+  if (mode === 'edit' && existing.isError)
+    return <InlineNotice tone="danger">Bin could not be loaded.</InlineNotice>;
 
   return (
-    <section className="surface">
-      <header className="page-header">
-        <h1>{mode === 'create' ? 'New bin' : `Edit ${code}`}</h1>
-        <Link
-          to={
-            mode === 'edit'
-              ? `/app/warehouses/${warehouseId}/bins/${binId}`
-              : `/app/warehouses/${warehouseId}`
-          }
-        >
-          Cancel
-        </Link>
-      </header>
+    <SectionCard>
+      <div className="grid gap-4">
+      <PageHeader
+        title={mode === 'create' ? 'New bin' : `Edit ${code}`}
+        actions={
+          <Button
+            asChild
+            variant="outline"
+            size="compact"
+            className="no-underline hover:text-[var(--sr-color-foreground)]"
+          >
+            <Link
+              to={
+                mode === 'edit'
+                  ? `/app/warehouses/${warehouseId}/bins/${binId}`
+                  : `/app/warehouses/${warehouseId}`
+              }
+            >
+              <ArrowLeft className="size-4" aria-hidden />
+              Cancel
+            </Link>
+          </Button>
+        }
+      />
       {draft.baseline?.status === 'archived' && (
-        <p role="status">Archived records are read-only.</p>
+        <InlineNotice tone="neutral">Archived records are read-only.</InlineNotice>
       )}
-      {outcome && <p role="alert">{outcome}</p>}
+      {outcome && <InlineNotice tone="danger">{outcome}</InlineNotice>}
       <MasterFormFeedback
         newer={draft.newer}
         reload={() => {
@@ -118,29 +136,29 @@ export function BinFormPage({ mode }: { mode: 'create' | 'edit' }) {
           )
         }
       />
-      {issues.contextMessage && <p role="alert">{issues.contextMessage}</p>}
+      {issues.contextMessage && <InlineNotice tone="danger">{issues.contextMessage}</InlineNotice>}
       {issues.issues.length > 0 && (
-        <div role="alert">
-          <ul>
+        <InlineNotice tone="danger" role="alert">
+          <ul className="list-disc ps-4">
             {issues.issues.map((issue, index) => (
               <li key={index}>
                 {issue.path}: {issue.message}
               </li>
             ))}
           </ul>
-        </div>
+        </InlineNotice>
       )}
-      {parent.isPending && <p role="status">Checking warehouse�</p>}
+      {parent.isPending && <InlineNotice tone="info">Checking warehouse…</InlineNotice>}
       {parent.isError && (
-        <p role="alert">
+        <InlineNotice tone="danger">
           Warehouse could not be loaded.{' '}
-          <button type="button" onClick={() => void parent.refetch()}>
+          <Button type="button" variant="outline" size="compact" onClick={() => void parent.refetch()}>
             Retry warehouse
-          </button>
-        </p>
+          </Button>
+        </InlineNotice>
       )}
       {parent.data?.data.status === 'archived' && (
-        <p role="alert">This warehouse is archived. Bins cannot be changed.</p>
+        <InlineNotice tone="danger">This warehouse is archived. Bins cannot be changed.</InlineNotice>
       )}
 
       <form
@@ -149,7 +167,10 @@ export function BinFormPage({ mode }: { mode: 'create' | 'edit' }) {
           save.mutate();
         }}
       >
-        <fieldset disabled={save.isPending || draft.baseline?.status === 'archived'}>
+        <fieldset
+          className="m-0 grid min-w-0 gap-4 border-0 p-0"
+          disabled={save.isPending || draft.baseline?.status === 'archived'}
+        >
           <TextField
             label="Code"
             value={code}
@@ -177,8 +198,9 @@ export function BinFormPage({ mode }: { mode: 'create' | 'edit' }) {
               draft.edit((value) => ({ ...value, description: event.target.value }))
             }
           />
-          <button
+          <Button
             type="submit"
+            busy={save.isPending}
             disabled={
               save.isPending ||
               save.blocked ||
@@ -187,9 +209,10 @@ export function BinFormPage({ mode }: { mode: 'create' | 'edit' }) {
             }
           >
             {save.isPending ? 'Saving…' : 'Save bin'}
-          </button>
+          </Button>
         </fieldset>
       </form>
-    </section>
+      </div>
+    </SectionCard>
   );
 }

@@ -57,7 +57,11 @@ export async function withRawClient<T>(
   });
   const capability = randomBytes(32).toString('hex');
   const fingerprint = targetFingerprint(target);
-  const client = new MongoClient(LOCAL_REPLICA_URI, STOCKROOM_MONGO_CLIENT_OPTIONS);
+  // Test listeners inspect command timing without recording command payloads.
+  const client = new MongoClient(LOCAL_REPLICA_URI, {
+    ...STOCKROOM_MONGO_CLIENT_OPTIONS,
+    monitorCommands: true,
+  });
   const db = client.db(target.database);
   const resources: Array<() => Promise<void>> = [];
   let retained = false;

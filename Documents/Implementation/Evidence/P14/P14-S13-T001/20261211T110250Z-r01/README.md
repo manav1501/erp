@@ -1,0 +1,20 @@
+# P14 local qualification baseline and scope
+
+Date: 2026-12-11T11:02:50.871332+00:00 (UTC); user-facing date 2026-12-11 Asia/Calcutta.
+Candidate: main 0ff79ae plus the evolving local qualification patch on codex/p14-local-qualification. These diagnostic runs are not a pinned final-candidate certification. Original failed outputs remain outside Git; the accompanying excerpts retain exact runner summaries without DOM dumps, credentials, session material or private payloads.
+
+Authorized scope: available local qualification, synthetic fixture setup/postings/seeding/cleanup, evidence and normal defect fixes. Three explicitly labeled dummy panels replace unavailable portfolio screenshots. Real captures, external host/custody/security, unavailable manual AT and release acceptance remain open; final merge is deferred. Original checkout and all branches are preserved. No attachment tool was available.
+
+Environment: Windows/PowerShell, Node 24.22.1 / pnpm 10.34.5 project pins, frozen-lockfile install, existing stockroom-local MongoDB replica-set container. Tests use withRawClient fresh random stockroom_test_* databases, independently fingerprinted capability markers and loopback target checks. No private or deployed target was used. The helper preserves failed or uncertain targets; retained synthetic database names in the excerpts are not cleanup authorization. Driver commit-acknowledgment suppression is simulated after an actual commit; this is not a real network/failover claim.
+
+Observed runs:
+- Baseline production build PASS, existing Vite large-chunk warning; not a workload measurement.
+- Contract baseline: 15 PASS / 1 FAIL (stale scalar-status assertion). Corrected status-array/duplicate-rejection vectors: 16 PASS.
+- Existing API unit baseline: 11 PASS. Expanded canonical intent, lossless BSON, dates/DST/skipped-day and CSV formula unit corpus: 36 PASS.
+- Frontend baseline including the new placeholder test: 30 PASS / 8 FAIL (stale route fixture, missing provider, outdated response shape). Corrected existing fixture corpus: 38 PASS. Separate marker capacity/privacy/corruption/storage-denial corpus: 8 PASS.
+- Existing integration baseline: 16 PASS / 4 FAIL. Initial sample workflow construction: PASS against literal counts 34 accepted operations / 30 movements / 23 balances and independent stock/report expectations.
+- Expanded integration rerun: 19 PASS / 2 FAIL; sample same-key replay/reinspection passed. One test expectation was accidentally changed in both commit cases and subsequently scoped correctly (successful retry needs two calls, exhausted ambiguity needs three). The other failure exposed a production HTTP defect: accepted keyed actions were encoded with ordinary access metadata requiring replayed=null. The canonical HTTP response helper now uses a finite keyed envelope. Targeted private purchase issue/replay and transaction-runner regression rerun: 11 PASS. Issue/replay creates one accepted record and no stock movements.
+
+Commands: pnpm build; pnpm test:unit; pnpm --filter @stockroom/api test:unit; pnpm --filter @stockroom/web test; pnpm --filter @stockroom/contracts test; integration runs use vitest --config vitest.config.ts --project integration --maxWorkers=1 with the named existing/new integration files. Exact subset names/results are in runner-summaries.txt. Retries were not enabled. Later pinned full runs and per-assertion mappings are still needed.
+
+Scope assertions supported here: explicit user assignment and exclusions; actual built producer/test inventory with precise defects and missing external contexts identified; verified harness ownership/cleanup rules and executed existing wrong-target/uncertainty guard cases. The fourth fixture criterion remains open until owned browser fixture execution is reconciled. No entire domain task, screenshot capture, real transport fault, host/native recovery or release gate is marked PASS from these aggregate runs. New assertion bindings must cite the actual test, independent oracle and layer.
