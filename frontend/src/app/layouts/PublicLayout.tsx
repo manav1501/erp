@@ -15,13 +15,13 @@ export function PublicLayout() {
           <nav aria-label="Public navigation" className="flex flex-wrap items-center gap-3">
             <div className="hidden sm:flex flex-wrap items-center gap-3 text-[length:var(--sr-type-small-size)]">
               <a href="/#workflow" className="no-underline text-[var(--sr-color-foreground-muted)] hover:text-[var(--sr-color-primary)]">
-                Workflow
+                How it works
               </a>
               <a href="/#screens" className="no-underline text-[var(--sr-color-foreground-muted)] hover:text-[var(--sr-color-primary)]">
-                Application views
+                Product
               </a>
               <a href="/#plans" className="no-underline text-[var(--sr-color-foreground-muted)] hover:text-[var(--sr-color-primary)]">
-                Plans
+                Pricing
               </a>
               <a href="/#faq" className="no-underline text-[var(--sr-color-foreground-muted)] hover:text-[var(--sr-color-primary)]">
                 FAQ
@@ -33,9 +33,9 @@ export function PublicLayout() {
               </summary>
               <div className="absolute right-0 z-20 mt-2 grid min-w-44 gap-1 rounded-[var(--sr-radius-md)] border border-[var(--sr-color-border-subtle)] bg-[var(--sr-color-surface-raised)] p-2 shadow-[var(--sr-shadow-md)]">
                 {[
-                  ['Workflow', '/#workflow'],
-                  ['Application views', '/#screens'],
-                  ['Plans', '/#plans'],
+                  ['How it works', '/#workflow'],
+                  ['Product', '/#screens'],
+                  ['Pricing', '/#plans'],
                   ['FAQ', '/#faq'],
                 ].map(([label, href]) => (
                   <a

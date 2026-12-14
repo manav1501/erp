@@ -57,10 +57,10 @@ export function LoginPage() {
   }
 
   return (
-    <div className="mx-auto flex min-h-[70vh] max-w-md items-center sr-enter">
-      <Card className="w-full shadow-[var(--sr-shadow-md)]" aria-labelledby="sign-in">
-        <CardHeader className="text-center">
-          <div className="mx-auto mb-2 sr-brand-mark" aria-hidden>
+    <div className="mx-auto flex min-h-[70vh] max-w-sm items-center sr-enter">
+      <Card className="w-full shadow-[var(--sr-shadow-lg)]" aria-labelledby="sign-in">
+        <CardHeader className="items-center gap-1 pb-2 text-center">
+          <div className="mx-auto mb-1 sr-brand-mark" aria-hidden>
             S
           </div>
           <CardTitle id="sign-in" className="text-[length:var(--sr-type-page-size)]">
@@ -70,7 +70,7 @@ export function LoginPage() {
             Sign in with the configured Owner/Admin credentials for your private workspace.
           </CardDescription>
         </CardHeader>
-        <CardContent>
+        <CardContent className="pt-4">
           {access.phase === 'signing-out' ? (
             <InlineNotice tone="info">Signing out…</InlineNotice>
           ) : access.phase === 'signout-pending' ? (
@@ -86,7 +86,7 @@ export function LoginPage() {
               </div>
             </div>
           ) : (
-            <form className="grid gap-4" onSubmit={(event) => void submit(event)} aria-busy={busy}>
+            <form className="grid gap-3.5" onSubmit={(event) => void submit(event)} aria-busy={busy}>
               {access.phase === 'checking' && (
                 <InlineNotice tone="info">Checking access…</InlineNotice>
               )}
@@ -136,13 +136,13 @@ export function LoginPage() {
                   />
                 </div>
               </div>
-              <Button type="submit" className="w-full" busy={busy} disabled={!canSubmit}>
+              <Button type="submit" size="lg" className="w-full" busy={busy} disabled={!canSubmit}>
                 {busy ? 'Signing in…' : 'Sign in'}
               </Button>
             </form>
           )}
         </CardContent>
-        <CardFooter className="justify-center gap-4 text-[length:var(--sr-type-small-size)]">
+        <CardFooter className="justify-center gap-4 pt-2 text-[length:var(--sr-type-small-size)]">
           <Link to="/">Return to site</Link>
           <Link to="/demo">Explore demo</Link>
         </CardFooter>
