@@ -277,4 +277,8 @@ These are required future assertions, not executed results. Document 34 owns saf
 
 Before dependent implementation, documents 12/13/29-31 must finalize session/CSRF bootstrap and lifecycles, exact resource/error/header schemas, allowed action states, revision binding, operation-key scope/fingerprint/retention, replay/lookup behavior and bounded retries. Documents 17/23/24/25/30 must finalize report metrics, date/query semantics, export bounds, concurrent eligibility and demo download policy. Documents 34/35 must set actual safe targets, limits, browser/workload checks and hosting/proxy configuration.
 
+## Addendum — dashboard trends child path (2026-12-14)
+
+The `/dashboard` family in section 3's resource table additionally includes `GET /dashboard/trends` (and its `/demo/dashboard/trends` read counterpart), an additive read-only child path alongside the existing `/dashboard` summary. It follows this document's existing JSON envelope, no-store, `expensive-read` rate-limit class and pagination/observation conventions; it introduces no new resource family or write method. Exact query/response schema ownership remains document 23's companion addendum and, when updated, document 30.
+
 This file partially resolves Q-003/Q-006/Q-012 by choosing pagination/transport/error and revision/idempotency conventions; it does not claim their remaining exact contracts are settled. It does not choose the allocation algorithm, close Q-007 or change deferred scope. The agreed file inventory and existing documents remain unchanged by authoring this file.

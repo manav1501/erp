@@ -512,3 +512,7 @@ Run meaningful Vitest/schema/unit and Supertest request tests, real isolated rep
 | Q-010 through Q-012 | Explicit resource/admission/client budgets, same-origin/session/CSRF formats, safe contracts and required evidence boundaries. | Actual runtime/proxy/limiter/session-race/browser/backup procedures and measured qualification in 31-37. |
 
 Carry this contract into later transaction/seed/implementation records when requested. It does not create endpoints or certify any guarantee. Only this file is authored at this step; existing specifications/index, source/configuration, assets, databases and implementation records remain unchanged.
+
+## Addendum — dashboard trends endpoint (2026-12-14)
+
+Section 12's `GET /dashboard` row additionally has a sibling: `GET /dashboard/trends` (P; `DashboardTrendsQuery = { warehouseId?, range?: '7'|'14'|'30'|'90' }`) returns `200 DashboardTrends = { warehouseScope, rangeDays, movementSeries: DashboardTrendsDay[0..90], operationSeries: DashboardOperationsDay[0..90] }`, using the same warehouse-scope resolution/errors (404 unknown, 409 FILTER_CONTEXT_CHANGED on an archived single selection) as `DashboardQuery`. `movementSeries` days are warehouse-scoped like the existing dashboard; `operationSeries` days are workspace-wide regardless of `warehouseId`, per document 23's companion addendum. Section 15's demo read register gains the matching `/dashboard/trends` entry alongside the existing `/dashboard` row. This is additive; it changes no existing `Dashboard`/`DashboardQuery` field or behavior.
