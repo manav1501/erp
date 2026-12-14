@@ -1,16 +1,10 @@
 import { Filter, Search, X } from 'lucide-react';
-import {
-  useId,
-  useRef,
-  useState,
-  type InputHTMLAttributes,
-  type ReactNode,
-  type RefObject,
-} from 'react';
+import { useId, useState, type InputHTMLAttributes, type ReactNode } from 'react';
 import { Button } from '../ui/button';
 import { Badge } from '../ui/badge';
 import { Input } from '../ui/input';
 import { Label } from '../ui/label';
+import { PopoverTrigger } from '../ui/popover';
 import { cn } from '../../lib/utils';
 import { FilterModal } from './FilterModal';
 
@@ -28,7 +22,7 @@ type Props = {
   onSearchChange?: (value: string) => void;
   /** Prefer this when wiring useReadList().searchInput (composition-aware). */
   searchInputProps?: InputHTMLAttributes<HTMLInputElement>;
-  /** Non-search filter controls rendered inside the draft modal. */
+  /** Non-search filter controls rendered inside the draft popup. */
   filterContent?: ReactNode;
   /** Count of applied non-search filters for the badge. */
   activeFilterCount?: number;
@@ -48,7 +42,7 @@ type Props = {
 };
 
 /**
- * List toolbar: search on the left (URL-live), filter icon opening a draft modal on the right.
+ * List toolbar: search on the left (URL-live), filter icon opening a draft popup on the right.
  */
 export function FilterBar({
   searchId = 'filter-search',
@@ -72,10 +66,10 @@ export function FilterBar({
   showFilterButton = true,
 }: Props) {
   const generatedId = useId();
-  const filterButtonRef = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
   const showSearch = typeof onSearchChange === 'function' || Boolean(searchInputProps);
-  const canOpenFilters = showFilterButton && Boolean(filterContent) && typeof onApplyFilters === 'function';
+  const canOpenFilters =
+    showFilterButton && Boolean(filterContent) && typeof onApplyFilters === 'function';
 
   return (
     <div className={cn('grid gap-2', className)}>
@@ -111,27 +105,43 @@ export function FilterBar({
         )}
         <div className="flex flex-wrap items-center gap-2 pb-0.5">
           {canOpenFilters && (
-            <Button
-              ref={filterButtonRef}
-              type="button"
-              variant="outline"
-              size="compact"
-              aria-haspopup="dialog"
-              aria-expanded={open}
-              aria-controls={`${generatedId}-filter-dialog`}
-              onClick={() => {
-                onOpenFilters?.();
-                setOpen(true);
+            <FilterModal
+              open={open}
+              onOpenChange={(next) => {
+                if (next) onOpenFilters?.();
+                setOpen(next);
               }}
+              {...(filterTitle ? { title: filterTitle } : {})}
+              {...(filterDescription ? { description: filterDescription } : {})}
+              size={filterModalSize}
+              onApply={onApplyFilters!}
+              onClear={() => {
+                onClearFilters?.();
+              }}
+              trigger={
+                <PopoverTrigger asChild>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="compact"
+                    aria-haspopup="dialog"
+                    aria-expanded={open}
+                    aria-controls={`${generatedId}-filter-popup`}
+                    id={`${generatedId}-filter-trigger`}
+                  >
+                    <Filter className="size-3.5" aria-hidden />
+                    Filters
+                    {activeFilterCount > 0 ? (
+                      <Badge tone="info" className="ml-1 min-w-5 justify-center px-1.5 py-0">
+                        {activeFilterCount}
+                      </Badge>
+                    ) : null}
+                  </Button>
+                </PopoverTrigger>
+              }
             >
-              <Filter className="size-3.5" aria-hidden />
-              Filters
-              {activeFilterCount > 0 ? (
-                <Badge tone="info" className="ml-1 min-w-5 justify-center px-1.5 py-0">
-                  {activeFilterCount}
-                </Badge>
-              ) : null}
-            </Button>
+              <div id={`${generatedId}-filter-popup`}>{filterContent}</div>
+            </FilterModal>
           )}
           {onClearFilters && (
             <Button
@@ -166,25 +176,6 @@ export function FilterBar({
               ) : null}
             </Badge>
           ))}
-        </div>
-      )}
-
-      {canOpenFilters && (
-        <div id={`${generatedId}-filter-dialog`}>
-          <FilterModal
-            open={open}
-            onOpenChange={setOpen}
-            {...(filterTitle ? { title: filterTitle } : {})}
-            {...(filterDescription ? { description: filterDescription } : {})}
-            size={filterModalSize}
-            onApply={onApplyFilters!}
-            onClear={() => {
-              onClearFilters?.();
-            }}
-            returnFocusRef={filterButtonRef as RefObject<HTMLElement | null>}
-          >
-            {filterContent}
-          </FilterModal>
         </div>
       )}
     </div>
