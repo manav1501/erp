@@ -40,7 +40,7 @@ Next exact action: extend the purchasing fixture to the required60/41/40 oracle 
 
 ## 2026-12-14 UI redesign (presentation-only)
 
-Authorized visual upgrade on the existing blue/neutral token system (docs 08/26 addenda D08-13–15, D26-11–14). Built `frontend/src/components/ui/` primitives (Button, Card/SectionCard, Badge/StatusBadge, form controls, Dialog, Accordion, etc.), upgraded ServerTable/feedback, restyled public landing/login/shells, and raised private page chrome via SectionCard/PageHeader/StatusBadge plus richer `.surface` styles. No API/route/business-logic changes. P14 qualification state is unchanged; visual/browser re-checks remain P14.
+Authorized visual upgrade on the existing blue/neutral token system (docs 08/26 addenda D08-13–15, D26-11–14). Built `frontend/src/components/ui/` primitives (Button, Card/SectionCard, Badge/StatusBadge, form controls, Dialog, Accordion, etc.), upgraded ServerTable/feedback, restyled public landing/login/shells, and restyled private domain pages (products, contacts, warehouses/bins, inventory/movements, purchasing, sales/fulfillment, transfers, counts, dashboard/reports, settings/billing, demo) onto that kit. No API/route/business-logic changes. `pnpm --filter @stockroom/web typecheck` and `build` PASS after follow-up commits `c186e2e` / `af672aa`. P14 qualification state is unchanged; visual/browser/AT re-checks remain P14.
 
 
 ## 2026-12-14 controlled receiving race and rollback completion
