@@ -41,6 +41,11 @@ function storyId(root: string, kind: string, entityKey: string): ObjectId {
   );
 }
 
+function rowKey(root: string, key: string): string {
+  const h = createHash('sha256').update(`stockroom-seed-row:${root}:${key}`).digest('hex');
+  return `${h.slice(0, 8)}-${h.slice(8, 12)}-4${h.slice(13, 16)}-8${h.slice(17, 20)}-${h.slice(20, 32)}`;
+}
+
 function identitiesFor(root: string, declared: Map<string, { id: ObjectId; entityKey: string }>): DomainIdentities {
   return {
     allocate: (kind, slot = 'source') => {
@@ -158,6 +163,8 @@ async function main() {
       return id;
     }
 
+    const currency = { code: 'INR', minorUnit: 2 } as const;
+
     async function ensureWarehouse(code: string, name: string, city: string) {
       const entityKey = `warehouse.${code.toLowerCase()}`;
       const id = declare('warehouses', entityKey);
@@ -169,17 +176,7 @@ async function main() {
           C.WarehouseCreateSchema.parse({
             code,
             name,
-            status: 'active',
-            address: {
-              label: 'Main',
-              recipient: null,
-              line1: `${city} sample street`,
-              line2: null,
-              city,
-              region: 'Gujarat',
-              postalCode: null,
-              country: 'IN',
-            },
+            description: `Sample ${city} distribution warehouse`,
           }),
         );
       });
@@ -189,8 +186,13 @@ async function main() {
     const srt = await ensureWarehouse('SRT', 'Surat Warehouse', 'Surat');
     const amd = await ensureWarehouse('AMD', 'Ahmedabad Warehouse', 'Ahmedabad');
 
-    async function ensureBin(warehouseId: ObjectId, code: string, name: string) {
-      const entityKey = `bin.${code.toLowerCase()}`;
+    async function ensureBin(
+      warehouseId: ObjectId,
+      warehouseCode: string,
+      code: string,
+      name: string,
+    ) {
+      const entityKey = `bin.${warehouseCode.toLowerCase()}.${code.toLowerCase()}`;
       const id = declare('bins', entityKey);
       if (await authority.db.collection('bins').findOne({ _id: id })) return id;
       await withDomainIdentities(factory, async () => {
@@ -198,15 +200,19 @@ async function main() {
           deps,
           request,
           warehouseId,
-          C.BinCreateSchema.parse({ code, name, status: 'active' }),
+          C.BinCreateSchema.parse({
+            code,
+            name,
+            description: 'Synthetic sample bin',
+          }),
         );
       });
       return id;
     }
 
-    await ensureBin(srt, 'SRT-A01', 'Surat Aisle A');
-    await ensureBin(srt, 'SRT-B01', 'Surat Aisle B');
-    await ensureBin(amd, 'AMD-A01', 'Ahmedabad Aisle A');
+    await ensureBin(srt, 'SRT', 'A-01', 'Surat Aisle A');
+    await ensureBin(srt, 'SRT', 'B-01', 'Surat Aisle B');
+    await ensureBin(amd, 'AMD', 'A-01', 'Ahmedabad Aisle A');
 
     const catalog = [
       ['PEN-BLUE', 'Blue Ballpoint Pen Pack', 'Stationery', 'pack', 10, 1200, 1800],
@@ -229,9 +235,10 @@ async function main() {
             name,
             category,
             unit,
-            lowStockThreshold: threshold,
-            defaultCostMinor: cost,
-            defaultPriceMinor: price,
+            lowStockThreshold: String(threshold),
+            defaultPurchaseCostMinor: String(cost),
+            defaultSalesPriceMinor: String(price),
+            currency,
           }),
         );
       });
@@ -247,6 +254,7 @@ async function main() {
       const entityKey = `supplier.${key}`;
       const id = declare('suppliers', entityKey);
       if (await authority.db.collection('suppliers').findOne({ _id: id })) return id;
+      const clientKey = rowKey(root, `supplier.${key}.main`);
       await withDomainIdentities(factory, async () => {
         await createSupplier(
           deps,
@@ -256,9 +264,10 @@ async function main() {
             contactName,
             email,
             phone: null,
-            status: 'active',
             addresses: [
               {
+                addressId: null,
+                clientKey,
                 label: 'Sample destination',
                 recipient: contactName,
                 line1: 'Sample address - not deliverable',
@@ -269,7 +278,7 @@ async function main() {
                 country: 'IN',
               },
             ],
-            primaryAddressId: null,
+            primaryAddressRef: { kind: 'new', clientKey },
           }),
         );
       });
@@ -286,6 +295,8 @@ async function main() {
       const entityKey = `customer.${key}`;
       const id = declare('customers', entityKey);
       if (await authority.db.collection('customers').findOne({ _id: id })) return id;
+      const clientKey = rowKey(root, `customer.${key}.main`);
+      const ref = { kind: 'new' as const, clientKey };
       await withDomainIdentities(factory, async () => {
         await createCustomer(
           deps,
@@ -295,9 +306,10 @@ async function main() {
             contactName,
             email,
             phone: null,
-            status: 'active',
             addresses: [
               {
+                addressId: null,
+                clientKey,
                 label: 'Sample destination',
                 recipient: contactName,
                 line1: 'Sample address - not deliverable',
@@ -308,7 +320,8 @@ async function main() {
                 country: 'IN',
               },
             ],
-            defaultShippingAddressId: null,
+            primaryAddressRef: ref,
+            defaultShippingAddressRef: ref,
           }),
         );
       });

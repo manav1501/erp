@@ -18,7 +18,7 @@ export type RoleUserInput = {
   assignedWarehouseIds?: string[];
 };
 
-export type RoleUserOutcome = 'created' | 'unchanged';
+export type RoleUserOutcome = 'created' | 'updated' | 'unchanged';
 
 export class RoleUserConflict extends Error {
   constructor(message: string) {
@@ -57,7 +57,41 @@ export async function provisionRoleUser(
       existing.status === 'active' &&
       existing.membership.status === 'active'
     ) {
-      return 'unchanged';
+      const nextAssignments =
+        input.assignedWarehouseIds !== undefined
+          ? assignedWarehouseIds
+          : existing.membership.assignedWarehouseIds;
+      const result = await runCoreTransaction(client, async (session, remaining) => {
+        await users.updateOne(
+          {
+            _id: existing._id,
+            workspaceId: binding.workspaceId,
+            status: 'active',
+            'membership.role': input.role,
+            'membership.status': 'active',
+          },
+          {
+            $set: {
+              name,
+              passwordHash,
+              'membership.assignedWarehouseIds': nextAssignments,
+              updatedAt: new Date(),
+              updatedBy: actor(),
+            },
+            $inc: {
+              authVersion: Long.ONE,
+              revision: Long.ONE,
+              eligibilityRevision: Long.ONE,
+            },
+          },
+          { session, timeoutMS: remaining() },
+        );
+        return 'updated' as const;
+      });
+      if (result.status === 'committed') return result.value;
+      if (result.status === 'unknown')
+        throw new Error('Role-user update outcome is uncertain. Verify the configured binding.');
+      throw result.error;
     }
     throw new RoleUserConflict(`Email ${email} is already bound to a different membership.`);
   }

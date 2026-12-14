@@ -48,8 +48,12 @@ export async function domainMutation<T>(
     throw new Error('Domain authority target mismatch');
   const result = await runCoreTransaction(deps.client, async (session, remaining) => {
     const c = await postingAttempt(a, session, remaining, true);
-    if (c.workspace.kind !== 'demo' || c.actor.kind !== 'seed' || c.actor.userId !== null)
-      throw new Error('Ownerless sample authority required');
+    if (
+      (c.workspace.kind !== 'private' && c.workspace.kind !== 'demo') ||
+      c.actor.kind !== 'seed' ||
+      c.actor.userId !== null
+    )
+      throw new Error('Ownerless seed authority required');
     await acquirePostingControls(c, control ? { [control]: true } : {});
     return work({
       workspace: c.workspace,

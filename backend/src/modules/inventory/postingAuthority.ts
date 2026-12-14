@@ -125,6 +125,52 @@ export function privatePostingAuthority(
   };
 }
 
+/** Local POC seed authority bound to the runtime private workspace (no operator descriptor). */
+export async function createLocalSeedAuthority(input: {
+  client: MongoClient;
+  db: Db;
+  workspaceId: ObjectId;
+  displayName: string;
+}): Promise<PostingAuthority> {
+  await setupVerifiedSchema(input.db, 'verify');
+  const actor: StoredActor = {
+    kind: 'seed',
+    userId: null,
+    displayName: normalizedText(120).parse(input.displayName),
+  };
+  const workspaceId = input.workspaceId;
+  return {
+    [trusted]: true,
+    actorKind: 'seed',
+    client: input.client,
+    db: input.db,
+    workspaceId,
+    now: Date.now,
+    authorize: async (session, remaining, mutation) => {
+      const filter = {
+        _id: workspaceId,
+        kind: 'private' as const,
+        status: 'active' as const,
+      };
+      const collection = ownerCollections(input.db).workspaces;
+      const workspace = mutation
+        ? await collection.findOneAndUpdate(
+            { ...filter, eligibilityRevision: revisions },
+            { $inc: { eligibilityRevision: Long.ONE } },
+            { session, timeoutMS: remaining(), returnDocument: 'after' },
+          )
+        : await collection.findOne(filter, { session, timeoutMS: remaining() });
+      if (!workspace)
+        throw new ApiProblem(
+          503,
+          'SERVICE_UNAVAILABLE',
+          'The designated workspace is unavailable.',
+        );
+      return { workspace, actor };
+    },
+  };
+}
+
 /** Operator/seed construction validates the independently reviewed target, never an HTTP flag. */
 export async function createTrustedOpeningAuthority(input: {
   client: MongoClient;
