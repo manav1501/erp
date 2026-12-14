@@ -110,9 +110,9 @@ export function SectionCard({
         <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--sr-color-border-subtle)] p-[var(--sr-space-4)] md:p-[var(--sr-space-6)]">
           <div className="min-w-0 grid gap-1">
             {title && (
-              <div className="text-[length:var(--sr-type-section-size)] font-semibold tracking-[var(--sr-tracking-heading)]">
+              <h2 className="text-[length:var(--sr-type-section-size)] font-semibold tracking-[var(--sr-tracking-heading)]">
                 {title}
-              </div>
+              </h2>
             )}
             {description && (
               <p className="text-[length:var(--sr-type-small-size)] text-[var(--sr-color-foreground-muted)]">
