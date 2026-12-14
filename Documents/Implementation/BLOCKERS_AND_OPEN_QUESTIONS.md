@@ -170,4 +170,6 @@ Resume through HANDOFF on the actual current branch. Select actual unmet develop
 
 ### BLK-008 — observed landing reflow regression, 2026-12-14
 
-OPEN: P14-S13-T026 / source P12-S02-T007-VERIFY-001. Actual 320px browser viewport yielded document scrollWidth 361 because the illustrative workflow table overflowed its container. Source now uses a labeled focusable horizontal-scroll region; frontend rebuild and actual browser rerun are required, and all other route/state branches remain unqualified. No body-wide clipping or weakened assertion is permitted. Evidence: Evidence/P14/P14-S13-T001/20261214T040824Z-r01/README.md.
+RESOLVED for the specific landing defect only: P14-S13-T026 / source P12-S02-T007-VERIFY-001. Actual 320px browser viewport yielded document scrollWidth 361 because the illustrative workflow table overflowed its container. Source now uses a labeled focusable horizontal-scroll region; frontend rebuild and actual browser rerun are required, and all other route/state branches remain unqualified. No body-wide clipping or weakened assertion is permitted. Evidence: Evidence/P14/P14-S13-T001/20261214T040824Z-r01/README.md.
+
+BLK-008 update: original-checkout build and five-lane landing rerun PASS at the tested 320–1440 widths. Initial FAIL remains in evidence. The broader all-route/state assertion is NOT RUN, not PASS; T026 remains incomplete. Original interrupted browser targets are retained, and the separate original-checkout Edge lifecycle rerun passed.

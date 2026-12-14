@@ -32,7 +32,7 @@ The 2026-12-09 user-approved split is recorded in DEC-023. The P14 migration ind
 
 | Qualification checks | Total | PASS | NOT RUN | FAIL |
 | --- | --- | --- | --- | --- |
-| Result-bearing checks | 2529 | 100 | 2428 | 1 |
+| Result-bearing checks | 2529 | 100 | 2429 | 0 |
 
 Implementation DONE does not imply qualification PASS or release readiness. Migrated routing entries are excluded from active totals. Existing results retain their original revision and scope.
 <!-- END:TOTALS -->

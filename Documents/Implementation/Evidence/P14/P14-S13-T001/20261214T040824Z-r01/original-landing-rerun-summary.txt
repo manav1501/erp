@@ -1,0 +1,12 @@
+Running 5 tests using 1 worker
+P14 browser context {"project":"chromium","browserVersion":"159.0.8154.6","platform":"win32","arch":"x64","viewport":{"width":1440,"height":900},"dpr":1,"locale":"en-US","timezone":"Asia/Calcutta"}
+ok 1 [chromium] › tests\e2e\foundation-bootstrap.spec.ts:5:3 › current public bootstrap and illustrative panels › loads the landing without private reads and preserves narrow/desktop layout (2.1s)
+P14 browser context {"project":"firefox","browserVersion":"159.0","platform":"win32","arch":"x64","viewport":{"width":1440,"height":900},"dpr":1,"locale":"en-US","timezone":"Asia/Kolkata"}
+ok 2 [firefox] › tests\e2e\foundation-bootstrap.spec.ts:5:3 › current public bootstrap and illustrative panels › loads the landing without private reads and preserves narrow/desktop layout (12.3s)
+P14 browser context {"project":"webkit","browserVersion":"27.2","platform":"win32","arch":"x64","viewport":{"width":1440,"height":900},"dpr":2,"locale":"en-US","timezone":"Asia/Kolkata"}
+ok 3 [webkit] › tests\e2e\foundation-bootstrap.spec.ts:5:3 › current public bootstrap and illustrative panels › loads the landing without private reads and preserves narrow/desktop layout (4.4s)
+P14 browser context {"project":"chrome","browserVersion":"158.0.8127.108","platform":"win32","arch":"x64","viewport":{"width":1440,"height":900},"dpr":1,"locale":"en-US","timezone":"Asia/Calcutta"}
+ok 4 [chrome] › tests\e2e\foundation-bootstrap.spec.ts:5:3 › current public bootstrap and illustrative panels › loads the landing without private reads and preserves narrow/desktop layout (3.1s)
+P14 browser context {"project":"edge","browserVersion":"159.0.4402.55","platform":"win32","arch":"x64","viewport":{"width":1440,"height":900},"dpr":1,"locale":"en-US","timezone":"Asia/Calcutta"}
+ok 5 [edge] › tests\e2e\foundation-bootstrap.spec.ts:5:3 › current public bootstrap and illustrative panels › loads the landing without private reads and preserves narrow/desktop layout (3.2s)
+5 passed (1.7m)
