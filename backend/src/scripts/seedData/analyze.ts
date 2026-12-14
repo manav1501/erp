@@ -194,14 +194,19 @@ export function analyzeRecords(m: DemoManifest, rows: SampleRecords): SeedState 
     }
     if (!firstMissing && done) completed++;
     else if (!done) {
+      // Only classify blockers for the first incomplete step. Later unfinished
+      // steps (including the final P01 price edit) must not poison an earlier prefix.
+      const atHead = !firstMissing;
       firstMissing = true;
       if (
+        atHead &&
         actual &&
         s.command === 'price' &&
         !matches(actual, { revision: 2, defaultSalesPriceMinor: 1800 })
       )
         issues.push(`${s.key}: historical save is unproven; preserve the current value.`);
       else if (
+        atHead &&
         actual &&
         [
           'root',
