@@ -12,7 +12,7 @@ import { provisionOwner } from '../../src/modules/auth/provisionOwner.js';
 import { setupVerifiedSchema } from '../../src/scripts/database/setupDatabase.js';
 import { withRawClient } from '../support/replicaSet.js';
 
-const origin = 'http://127.0.0.1:5173';
+const origin = 'http://127.0.0.1:5174';
 const csrf = 'X-CSRF-Token';
 
 async function setupAuthedAgent(
@@ -43,7 +43,7 @@ async function setupAuthedAgent(
   const config = loadConfig({
     NODE_ENV: 'test',
     STOCKROOM_ENVIRONMENT: 'test',
-    PORT: '3000',
+    PORT: '4000',
     STOCKROOM_ORIGIN: origin,
     STOCKROOM_SERVE_MODE: 'open',
     STOCKROOM_MONGODB_URI: LOCAL_REPLICA_URI,
