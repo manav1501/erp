@@ -3,7 +3,6 @@ import {
   Dialog,
   DialogContent,
   DialogDescription,
-  DialogFooter,
   DialogHeader,
   DialogTitle,
 } from './dialog';
@@ -46,7 +45,7 @@ export function ReviewDialog({
           <DialogTitle>{title}</DialogTitle>
           <DialogDescription>{description}</DialogDescription>
         </DialogHeader>
-        <DialogFooter>{children}</DialogFooter>
+        <div className="grid min-w-0 gap-3 text-left">{children}</div>
       </DialogContent>
     </Dialog>
   );
