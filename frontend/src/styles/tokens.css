@@ -1,31 +1,31 @@
 /* Canonical Stockroom tokens — Design System v2 (2026-12-14).
-   Numbered teal primary + warm ink neutrals; semantic tokens alias onto the ramps. */
+   Numbered indigo primary + cool slate-leaning ink neutrals; semantic tokens alias onto the ramps. */
 :root {
-  /* ---- Brand ramp (Tailwind teal) ---- */
-  --sr-primary-50: #f0fdfa;
-  --sr-primary-100: #ccfbf1;
-  --sr-primary-200: #99f6e4;
-  --sr-primary-300: #5eead4;
-  --sr-primary-400: #2dd4bf;
-  --sr-primary-500: #14b8a6;
-  --sr-primary-600: #0d9488;
-  --sr-primary-700: #0f766e;
-  --sr-primary-800: #115e59;
-  --sr-primary-900: #134e4a;
-  --sr-primary-950: #042f2e;
+  /* ---- Brand ramp (Tailwind indigo) ---- */
+  --sr-primary-50: #eef2ff;
+  --sr-primary-100: #e0e7ff;
+  --sr-primary-200: #c7d2fe;
+  --sr-primary-300: #a5b4fc;
+  --sr-primary-400: #818cf8;
+  --sr-primary-500: #6366f1;
+  --sr-primary-600: #4f46e5;
+  --sr-primary-700: #4338ca;
+  --sr-primary-800: #3730a3;
+  --sr-primary-900: #312e81;
+  --sr-primary-950: #1e1b4b;
 
-  /* ---- Warm ink neutrals (teal undertone) ---- */
+  /* ---- Cool ink neutrals (slate-leaning) ---- */
   --sr-ink-0: #ffffff;
-  --sr-ink-25: #fafbfa;
-  --sr-ink-50: #f5f7f6;
-  --sr-ink-100: #ecefef;
-  --sr-ink-200: #d8dedc;
-  --sr-ink-300: #b8c2bf;
-  --sr-ink-400: #8f9c99;
-  --sr-ink-500: #6b7875;
-  --sr-ink-600: #53605d;
-  --sr-ink-800: #2a3230;
-  --sr-ink-900: #161c1a;
+  --sr-ink-25: #fafafa;
+  --sr-ink-50: #f8fafc;
+  --sr-ink-100: #f1f5f9;
+  --sr-ink-200: #e2e8f0;
+  --sr-ink-300: #cbd5e1;
+  --sr-ink-400: #94a3b8;
+  --sr-ink-500: #64748b;
+  --sr-ink-600: #475569;
+  --sr-ink-800: #1e293b;
+  --sr-ink-900: #0f172a;
 
   /* ---- Semantic surfaces / text (alias the ramps) ---- */
   --sr-color-canvas: var(--sr-ink-50);
@@ -108,10 +108,10 @@
 
   /* ---- Elevation ---- */
   --sr-shadow-none: none;
-  --sr-shadow-sm: 0 1px 2px rgb(22 28 26 / 0.05);
-  --sr-shadow-md: 0 4px 12px rgb(22 28 26 / 0.08);
-  --sr-shadow-lg: 0 12px 32px rgb(22 28 26 / 0.14);
-  --sr-color-overlay: rgb(22 28 26 / 0.45);
+  --sr-shadow-sm: 0 1px 2px rgb(15 23 42 / 0.05);
+  --sr-shadow-md: 0 4px 12px rgb(15 23 42 / 0.08);
+  --sr-shadow-lg: 0 12px 32px rgb(15 23 42 / 0.14);
+  --sr-color-overlay: rgb(15 23 42 / 0.45);
 
   /* ---- Motion ---- */
   --sr-motion-none: 0ms;
@@ -126,9 +126,9 @@
   --sr-color-neutral-foreground: var(--sr-ink-600);
   --sr-color-neutral-surface: var(--sr-ink-50);
   --sr-color-neutral-border: var(--sr-ink-200);
-  --sr-color-info-foreground: #1d4ed8;
-  --sr-color-info-surface: #eff6ff;
-  --sr-color-info-border: #93c5fd;
+  --sr-color-info-foreground: #0284c7;
+  --sr-color-info-surface: #f0f9ff;
+  --sr-color-info-border: #7dd3fc;
   --sr-color-success-foreground: #047857;
   --sr-color-success-surface: #ecfdf5;
   --sr-color-success-border: #059669;
@@ -145,10 +145,10 @@
 
   /* ---- Chart palette (ordered: primary, secondary, comparison, warning, contrast, success) ---- */
   --sr-chart-1: var(--sr-primary-600);
-  --sr-chart-2: #2dd4bf;
+  --sr-chart-2: #0284c7;
   --sr-chart-3: var(--sr-ink-500);
   --sr-chart-4: #d97706;
-  --sr-chart-5: #2563eb;
+  --sr-chart-5: #7c3aed;
   --sr-chart-6: #15803d;
 
   /* ---- Type scale ---- */
@@ -216,42 +216,42 @@
   --sr-z-tooltip: 70;
 }
 
-/* Dark theme — applied on the private shell root only. */
+/* Dark theme — darker charcoal surfaces; indigo brand accents only. */
 .dark {
   color-scheme: dark;
-  --sr-color-canvas: #04120f;
-  --sr-color-surface: #0a1a17;
-  --sr-color-surface-raised: #122924;
-  --sr-color-surface-muted: #122924;
-  --sr-color-foreground: #e8efed;
-  --sr-color-foreground-muted: #8f9c99;
-  --sr-color-border-subtle: #1a332e;
-  --sr-color-border-control: #2a4540;
-  --sr-color-primary: #2dd4bf;
-  --sr-color-primary-hover: #5eead4;
-  --sr-color-primary-active: #14b8a6;
-  --sr-color-on-primary: #042f2e;
-  --sr-color-selection: #0f2f2a;
-  --sr-color-selection-foreground: #ccfbf1;
-  --sr-color-selection-indicator: #2dd4bf;
-  --sr-color-disabled-surface: #122924;
-  --sr-color-disabled-foreground: #6b7875;
-  --sr-color-disabled-border: #2a4540;
-  --sr-color-focus: #2dd4bf;
-  --sr-color-focus-gap: #0a1a17;
+  --sr-color-canvas: #0b0f14;
+  --sr-color-surface: #111827;
+  --sr-color-surface-raised: #1a2332;
+  --sr-color-surface-muted: #151c28;
+  --sr-color-foreground: #eef2f7;
+  --sr-color-foreground-muted: #94a3b8;
+  --sr-color-border-subtle: #243044;
+  --sr-color-border-control: #334155;
+  --sr-color-primary: #818cf8;
+  --sr-color-primary-hover: #a5b4fc;
+  --sr-color-primary-active: #6366f1;
+  --sr-color-on-primary: #1e1b4b;
+  --sr-color-selection: #1a1f3a;
+  --sr-color-selection-foreground: #c7d2fe;
+  --sr-color-selection-indicator: #818cf8;
+  --sr-color-disabled-surface: #151c28;
+  --sr-color-disabled-foreground: #64748b;
+  --sr-color-disabled-border: #243044;
+  --sr-color-focus: #818cf8;
+  --sr-color-focus-gap: #111827;
   --sr-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.35);
   --sr-shadow-md: 0 4px 12px rgb(0 0 0 / 0.4);
   --sr-shadow-lg: 0 12px 32px rgb(0 0 0 / 0.5);
-  --sr-color-overlay: rgb(4 18 15 / 0.7);
-  --sr-skeleton-surface: #122924;
-  --sr-color-neutral-foreground: #b8c2bf;
-  --sr-color-neutral-surface: #122924;
-  --sr-color-neutral-border: #2a4540;
-  --sr-color-info-foreground: #93c5fd;
-  --sr-color-info-surface: #1e3a5f;
-  --sr-color-info-border: #3b82f6;
+  --sr-color-overlay: rgb(8 10 14 / 0.72);
+  --sr-skeleton-surface: #151c28;
+  --sr-color-neutral-foreground: #cbd5e1;
+  --sr-color-neutral-surface: #151c28;
+  --sr-color-neutral-border: #243044;
+  --sr-color-info-foreground: #7dd3fc;
+  --sr-color-info-surface: #0c4a6e;
+  --sr-color-info-border: #38bdf8;
   --sr-color-success-foreground: #6ee7b7;
-  --sr-color-success-surface: #064e3b;
+  --sr-color-success-surface: #0f2e24;
   --sr-color-success-border: #059669;
   --sr-color-warning-foreground: #fcd34d;
   --sr-color-warning-surface: #78350f;
@@ -262,12 +262,12 @@
   --sr-color-destructive: #fb7185;
   --sr-color-destructive-hover: #fda4af;
   --sr-color-destructive-active: #e11d48;
-  --sr-color-on-destructive: #042f2e;
-  --sr-chart-1: #2dd4bf;
-  --sr-chart-2: #5eead4;
-  --sr-chart-3: #8f9c99;
+  --sr-color-on-destructive: #111827;
+  --sr-chart-1: #818cf8;
+  --sr-chart-2: #38bdf8;
+  --sr-chart-3: #94a3b8;
   --sr-chart-4: #fbbf24;
-  --sr-chart-5: #60a5fa;
+  --sr-chart-5: #a78bfa;
   --sr-chart-6: #34d399;
 }
 

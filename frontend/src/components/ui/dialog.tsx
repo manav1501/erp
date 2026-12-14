@@ -1,6 +1,7 @@
 import * as DialogPrimitive from '@radix-ui/react-dialog';
 import { X } from 'lucide-react';
 import { forwardRef, type ComponentPropsWithoutRef, type HTMLAttributes } from 'react';
+import { useThemePortalContainer } from '../providers/ThemeProvider';
 import { cn } from '../../lib/utils';
 
 export const Dialog = DialogPrimitive.Root;
@@ -30,6 +31,7 @@ export const DialogContent = forwardRef<
     showClose?: boolean;
   }
 >(({ className, children, size = 'sm', showClose = true, ...props }, ref) => {
+  const portalContainer = useThemePortalContainer();
   const maxWidth =
     size === 'lg'
       ? 'var(--sr-layout-dialog-lg)'
@@ -37,7 +39,7 @@ export const DialogContent = forwardRef<
         ? 'var(--sr-layout-dialog-md)'
         : 'var(--sr-layout-dialog-sm)';
   return (
-    <DialogPortal>
+    <DialogPortal container={portalContainer ?? undefined}>
       <DialogOverlay />
       <DialogPrimitive.Content
         ref={ref}

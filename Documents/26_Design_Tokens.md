@@ -411,3 +411,15 @@ This addendum supersedes the indigo/slate literal values and 36px default contro
 | D26-26 | Info status family moves to royal blue (`#1d4ed8` / `#eff6ff` / `#93c5fd`) so it stays distinct from the teal brand. Private `.dark` overrides remain presentation-only per D26-20; public/login stay light-only per D26-15. |
 
 Implementation status: authored in `frontend/src/styles/tokens.css` with fonts imported from `frontend/src/main.tsx`. Contrast/AT/browser verification remains P14/document 34 and is NOT RUN by this addendum.
+
+## 17. Addendum — indigo brand restore, cool ink neutrals, sky info (2026-12-14)
+
+This addendum restores an indigo brand after the teal v2 experiment while keeping private-app-only dark theme (D26-15), focus contracts (D26-20), and charcoal-neutral dark surfaces (not brand-washed).
+
+| Decision | Selected rule (supersedes) |
+| --- | --- |
+| D26-27 | **Supersedes D26-21.** Brand accent is Tailwind indigo. Light: numbered `--sr-primary-50`…`--sr-primary-950` with semantic `--sr-color-primary` → `--sr-primary-700` (`#4338ca`), hover → `--sr-primary-800`, active → `--sr-primary-900`. Dark: `--sr-color-primary` → `#818cf8` / hover `#a5b4fc` / active `#6366f1`; `--sr-color-on-primary` → `#1e1b4b`. Neutrals are a cool slate-leaning ink ramp (`--sr-ink-0`…`--sr-ink-900`); dark canvas/surface remain neutral charcoal (not indigo-washed). Danger/destructive remains rose; success remains green. |
+| D26-28 | **Supersedes D26-23.** Chart palette `--sr-chart-1..6` is indigo-led: primary indigo, secondary sky, muted comparison, amber warning, violet contrast, success green. Series still must use only these tokens. |
+| D26-29 | **Supersedes D26-26.** Info status family moves to sky (`#0284c7` / `#f0f9ff` / `#7dd3fc` light; `#7dd3fc` / `#0c4a6e` / `#38bdf8` dark) so it stays distinct from the indigo brand. Private `.dark` remains presentation-only per D26-20; public/login stay light-only per D26-15. |
+
+Implementation status: authored in `frontend/src/styles/tokens.css`. Contrast/AT/browser verification remains P14/document 34 and is NOT RUN by this addendum.

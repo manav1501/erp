@@ -4,6 +4,7 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from 'react';
@@ -16,8 +17,13 @@ type ThemeContextValue = {
   toggleTheme: () => void;
 };
 
+type ThemePortalContextValue = {
+  container: HTMLElement | null;
+};
+
 const STORAGE_KEY = 'sr-theme';
 const ThemeContext = createContext<ThemeContextValue | null>(null);
+const ThemePortalContext = createContext<ThemePortalContextValue>({ container: null });
 
 function readStoredTheme(): ThemeMode {
   try {
@@ -27,6 +33,18 @@ function readStoredTheme(): ThemeMode {
     /* ignore */
   }
   return 'light';
+}
+
+function applyDocumentTheme(theme: ThemeMode) {
+  const root = document.documentElement;
+  root.dataset.srTheme = theme;
+  root.classList.toggle('dark', theme === 'dark');
+}
+
+function clearDocumentTheme() {
+  const root = document.documentElement;
+  delete root.dataset.srTheme;
+  root.classList.remove('dark');
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
@@ -61,7 +79,15 @@ export function useTheme() {
   return ctx;
 }
 
-/** Applies `.dark` on a shell element based on theme. Mount only in the private app. */
+/** Portal mount target for Radix overlays so they inherit private-shell theme tokens. */
+export function useThemePortalContainer() {
+  return useContext(ThemePortalContext).container;
+}
+
+/**
+ * Applies `.dark` on the private shell and on `document.documentElement` while mounted.
+ * Clears document theme on unmount so public/login routes stay light-only (D26-15).
+ */
 export function ThemeShell({
   children,
   className,
@@ -70,12 +96,30 @@ export function ThemeShell({
   className?: string;
 }) {
   const { theme } = useTheme();
+  const shellRef = useRef<HTMLDivElement>(null);
+  const [container, setContainer] = useState<HTMLElement | null>(null);
+
   useEffect(() => {
-    document.documentElement.dataset.srTheme = theme;
+    setContainer(shellRef.current);
+  }, []);
+
+  useEffect(() => {
+    applyDocumentTheme(theme);
+    return () => {
+      clearDocumentTheme();
+    };
   }, [theme]);
+
+  const portalValue = useMemo(() => ({ container }), [container]);
+
   return (
-    <div className={[theme === 'dark' ? 'dark' : '', className].filter(Boolean).join(' ')}>
-      {children}
-    </div>
+    <ThemePortalContext.Provider value={portalValue}>
+      <div
+        ref={shellRef}
+        className={[theme === 'dark' ? 'dark' : '', className].filter(Boolean).join(' ')}
+      >
+        {children}
+      </div>
+    </ThemePortalContext.Provider>
   );
 }

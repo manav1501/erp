@@ -5,7 +5,7 @@ export function PublicLayout() {
   return (
     <div className="min-h-screen bg-[var(--sr-color-canvas)]">
       <header className="public-header">
-        <div className="mx-auto flex max-w-[var(--sr-layout-public-max)] flex-wrap items-center justify-between gap-4 px-[var(--sr-layout-gutter-narrow)] py-3 md:px-[var(--sr-layout-gutter-wide)]">
+        <div className="flex w-full flex-wrap items-center justify-between gap-4 px-[var(--sr-layout-gutter-wide)] py-3">
           <Link to="/" className="inline-flex items-center gap-2 no-underline text-[var(--sr-color-foreground)]">
             <span className="sr-brand-mark" aria-hidden>
               S
@@ -55,7 +55,7 @@ export function PublicLayout() {
           </nav>
         </div>
       </header>
-      <main className="mx-auto max-w-[var(--sr-layout-public-max)] px-[var(--sr-layout-gutter-narrow)] py-8 md:px-[var(--sr-layout-gutter-wide)] md:py-12">
+      <main className="w-full px-[var(--sr-layout-gutter-wide)] py-[var(--sr-layout-gutter-wide)] md:py-8">
         <Outlet />
       </main>
     </div>

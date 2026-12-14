@@ -1,4 +1,4 @@
-/** Ordered teal-led data-viz palette (primary, secondary, comparison, warning, contrast, success). */
+/** Ordered indigo-led data-viz palette (primary, secondary, comparison, warning, contrast, success). */
 export const chartColors = [
   'var(--sr-chart-1)',
   'var(--sr-chart-2)',

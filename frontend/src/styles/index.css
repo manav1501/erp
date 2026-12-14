@@ -201,7 +201,20 @@ h2 {
   border-color: var(--sr-color-danger-border);
 }
 .private-shell {
-  min-block-size: 100dvh;
+  display: flex;
+  flex-direction: column;
+  block-size: 100dvh;
+  max-block-size: 100dvh;
+  overflow: hidden;
+  background: var(--sr-color-canvas);
+  color: var(--sr-color-foreground);
+}
+/* Theme-aware chevron; stroke tracks foreground-muted in light and dark. */
+.sr-select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+.dark .sr-select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
 }
 .private-header {
   display: flex;
@@ -209,6 +222,7 @@ h2 {
   align-items: center;
   justify-content: space-between;
   gap: var(--sr-space-2);
+  flex-shrink: 0;
   padding: var(--sr-space-3) var(--sr-layout-gutter-narrow);
   min-block-size: var(--sr-layout-header-min-block);
   border-block-end: 1px solid var(--sr-color-border-subtle);
@@ -219,9 +233,14 @@ h2 {
   color: var(--sr-color-foreground-muted);
 }
 .private-shell main {
+  flex: 1 1 auto;
+  inline-size: 100%;
   min-inline-size: 0;
-  padding: var(--sr-layout-gutter-narrow);
-  max-inline-size: var(--sr-layout-operational-max);
+  min-block-size: 0;
+  overflow: auto;
+  padding: var(--sr-layout-gutter-wide);
+  max-inline-size: none;
+  box-sizing: border-box;
 }
 .workspace-nav {
   display: grid;
@@ -319,14 +338,11 @@ dialog::backdrop {
   .surface {
     padding: var(--sr-space-6);
   }
-  .private-shell main {
-    padding: var(--sr-layout-gutter-wide);
-  }
 }
 @media (min-width: 64rem) {
   .private-shell {
     display: grid;
-    grid-template: auto 1fr / var(--sr-layout-sidebar-inline) minmax(0, 1fr);
+    grid-template: auto minmax(0, 1fr) / var(--sr-layout-sidebar-inline) minmax(0, 1fr);
   }
   .private-shell.private-shell--collapsed {
     grid-template-columns: var(--sr-layout-sidebar-collapsed) minmax(0, 1fr);
@@ -338,7 +354,13 @@ dialog::backdrop {
   .private-aside {
     border-inline-end: 1px solid var(--sr-color-border-subtle);
     background: var(--sr-color-surface);
-    min-height: 0;
+    min-block-size: 0;
+    overflow: hidden;
+  }
+  .private-shell main {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: stretch;
   }
 }
 @media (forced-colors: active) {
