@@ -5,7 +5,7 @@ import { forwardRef, type ButtonHTMLAttributes } from 'react';
 import { cn } from '../../lib/utils';
 
 const buttonVariants = cva(
-  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-[var(--sr-radius-sm)] text-[length:var(--sr-type-body-size)] font-medium transition-[background-color,color,box-shadow,border-color] duration-[var(--sr-motion-fast)] ease-[var(--sr-ease-standard)] focus-visible:outline focus-visible:outline-[length:var(--sr-focus-width)] focus-visible:outline-offset-[var(--sr-focus-offset)] focus-visible:outline-[var(--sr-color-focus)] disabled:pointer-events-none disabled:bg-[var(--sr-color-disabled-surface)] disabled:text-[var(--sr-color-disabled-foreground)] disabled:border-[var(--sr-color-disabled-border)] [&_svg]:pointer-events-none [&_svg]:shrink-0',
+  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-[var(--sr-radius-sm)] text-[length:var(--sr-type-body-size)] font-medium no-underline transition-[background-color,color,box-shadow,border-color] duration-[var(--sr-motion-fast)] ease-[var(--sr-ease-standard)] focus-visible:outline focus-visible:outline-[length:var(--sr-focus-width)] focus-visible:outline-offset-[var(--sr-focus-offset)] focus-visible:outline-[var(--sr-color-focus)] disabled:pointer-events-none disabled:bg-[var(--sr-color-disabled-surface)] disabled:text-[var(--sr-color-disabled-foreground)] disabled:border-[var(--sr-color-disabled-border)] [&_svg]:pointer-events-none [&_svg]:shrink-0',
   {
     variants: {
       variant: {

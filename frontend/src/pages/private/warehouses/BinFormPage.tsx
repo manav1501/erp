@@ -89,11 +89,17 @@ export function BinFormPage({ mode }: { mode: 'create' | 'edit' }) {
     return <InlineNotice tone="danger">Bin could not be loaded.</InlineNotice>;
 
   return (
-    <SectionCard className="sr-enter">
+    <SectionCard>
+      <div className="grid gap-4">
       <PageHeader
         title={mode === 'create' ? 'New bin' : `Edit ${code}`}
         actions={
-          <Button asChild variant="outline" size="compact">
+          <Button
+            asChild
+            variant="outline"
+            size="compact"
+            className="no-underline hover:text-[var(--sr-color-foreground)]"
+          >
             <Link
               to={
                 mode === 'edit'
@@ -132,15 +138,15 @@ export function BinFormPage({ mode }: { mode: 'create' | 'edit' }) {
       />
       {issues.contextMessage && <InlineNotice tone="danger">{issues.contextMessage}</InlineNotice>}
       {issues.issues.length > 0 && (
-        <div role="alert">
-          <ul>
+        <InlineNotice tone="danger" role="alert">
+          <ul className="list-disc ps-4">
             {issues.issues.map((issue, index) => (
               <li key={index}>
                 {issue.path}: {issue.message}
               </li>
             ))}
           </ul>
-        </div>
+        </InlineNotice>
       )}
       {parent.isPending && <InlineNotice tone="info">Checking warehouse…</InlineNotice>}
       {parent.isError && (
@@ -161,7 +167,10 @@ export function BinFormPage({ mode }: { mode: 'create' | 'edit' }) {
           save.mutate();
         }}
       >
-        <fieldset disabled={save.isPending || draft.baseline?.status === 'archived'}>
+        <fieldset
+          className="m-0 grid min-w-0 gap-4 border-0 p-0"
+          disabled={save.isPending || draft.baseline?.status === 'archived'}
+        >
           <TextField
             label="Code"
             value={code}
@@ -203,6 +212,7 @@ export function BinFormPage({ mode }: { mode: 'create' | 'edit' }) {
           </Button>
         </fieldset>
       </form>
+      </div>
     </SectionCard>
   );
 }

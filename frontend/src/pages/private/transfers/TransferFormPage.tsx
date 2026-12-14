@@ -17,7 +17,13 @@ import { useFormIssues } from '../../../components/forms/useFormIssues';
 import { FormErrorSummary } from '../../../components/forms/FormErrors';
 import { useCatalogApi } from '../../../lib/api/useCatalogApi';
 import { transferInvalidations } from '../../../features/transfers/useTransferRefresh';
+import { transferStatusLabel } from '../../../features/transfers/TransferFacts';
 import { SectionCard } from '../../../components/ui/card';
+import { Button } from '../../../components/ui/button';
+import { PageHeader } from '../../../components/ui/page-header';
+import { StatusBadge } from '../../../components/ui/badge';
+import { InlineNotice } from '../../../components/feedback/InlineNotice';
+import { ArrowLeft, Plus } from 'lucide-react';
 type InputLine = TransferDraftReplace['lines'][number];
 type Allocation = {
   allocationId: string | null;
@@ -188,41 +194,55 @@ export function TransferFormPage({ mode }: { mode: 'create' | 'edit' }) {
     return `transfer-line-${key(l)}-${parts[2] === 'quantity' ? 'quantity' : 'product'}`;
   }
   return (
-    <SectionCard className="sr-enter stack">
-      <h1>
-        {mode === 'create'
-          ? 'New transfer Draft'
-          : `Edit ${draft.baseline?.reference ?? 'transfer Draft'}`}
-      </h1>
-      <Link to={path}>Back to transfers</Link>
-      <p>
-        Saving this explicit plan holds no stock. Source allocations may exceed current
-        availability; dispatch rechecks the complete saved plan. Product units remain locked after
-        use.
-      </p>
+    <SectionCard className="sr-enter">
+      <div className="stack">
+      <PageHeader
+        title={
+          mode === 'create'
+            ? 'New transfer Draft'
+            : `Edit ${draft.baseline?.reference ?? 'transfer Draft'}`
+        }
+        description="Saving this explicit plan holds no stock. Source allocations may exceed current availability; dispatch rechecks the complete saved plan. Product units remain locked after use."
+        actions={
+          <Button asChild variant="outline" size="compact">
+            <Link to={path}>
+              <ArrowLeft className="size-4" aria-hidden />
+              Back to transfers
+            </Link>
+          </Button>
+        }
+      />
       {access.me?.workspace.plan !== 'pro' && (
-        <p role="alert">
+        <InlineNotice tone="danger">
           Transfers require Pro for every new mutation. Existing history remains readable.{' '}
           <Link to="/app/settings">Review workspace plan</Link>
-        </p>
+        </InlineNotice>
       )}
-      {mode === 'edit' && existing.isPending && <p role="status">Loading Draft…</p>}
+      {mode === 'edit' && existing.isPending && (
+        <InlineNotice role="status">Loading Draft…</InlineNotice>
+      )}
       {existing.isError && (
-        <p role="alert">
+        <InlineNotice tone="danger">
           {draft.baseline
             ? 'Refresh failed; original values and edits are retained.'
-            : 'The transfer is unavailable.'}
-          <button
+            : 'The transfer is unavailable.'}{' '}
+          <Button
+            type="button"
+            variant="outline"
+            size="compact"
             onClick={() => {
               void existing.refetch();
             }}
           >
             Retry
-          </button>
-        </p>
+          </Button>
+        </InlineNotice>
       )}
       {draft.baseline && draft.baseline.status !== 'draft' && (
-        <p role="status">This transfer is {draft.baseline.status}; only Drafts can be edited.</p>
+        <InlineNotice role="status">
+          This transfer is <StatusBadge label={transferStatusLabel(draft.baseline.status)} />; only
+          Drafts can be edited.
+        </InlineNotice>
       )}
       <FormErrorSummary
         {...(message ? { message } : {})}
@@ -288,8 +308,11 @@ export function TransferFormPage({ mode }: { mode: 'create' | 'edit' }) {
           <section id="transfer-lines" className="stack" tabIndex={-1}>
             <h2>Products and manual source allocations</h2>
             {fields.lines.map((l, index) => (
-              <fieldset key={key(l)} className="stack">
-                <legend>Product line {index + 1}</legend>
+              <fieldset
+                key={key(l)}
+                className="grid gap-3 rounded-[var(--sr-radius-md)] border border-[var(--sr-color-border-subtle)] p-4"
+              >
+                <legend className="px-1 font-semibold">Product line {index + 1}</legend>
                 <MasterPicker
                   family="product"
                   label="Product — select or deliberately refresh"
@@ -329,7 +352,10 @@ export function TransferFormPage({ mode }: { mode: 'create' | 'edit' }) {
                 />
                 <div id={`allocations-${key(l)}`} tabIndex={-1} className="stack">
                   {l.allocations.map((a, ai) => (
-                    <div key={key(a)} className="list-toolbar">
+                    <div
+                      key={key(a)}
+                      className="grid gap-3 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] md:items-end"
+                    >
                       <MasterPicker
                         family="bin"
                         label={`Source bin ${ai + 1}`}
@@ -382,8 +408,10 @@ export function TransferFormPage({ mode }: { mode: 'create' | 'edit' }) {
                           }))
                         }
                       />
-                      <button
+                      <Button
                         type="button"
+                        variant="outline"
+                        size="compact"
                         disabled={l.allocations.length === 1}
                         onClick={() =>
                           editLine(index, (l) => ({
@@ -393,12 +421,13 @@ export function TransferFormPage({ mode }: { mode: 'create' | 'edit' }) {
                         }
                       >
                         Remove source allocation {ai + 1}
-                      </button>
+                      </Button>
                     </div>
                   ))}
                 </div>
-                <button
+                <Button
                   type="button"
+                  variant="secondary"
                   disabled={fields.lines.flatMap((l) => l.allocations).length >= 200}
                   onClick={() =>
                     editLine(index, (l) => ({
@@ -407,32 +436,39 @@ export function TransferFormPage({ mode }: { mode: 'create' | 'edit' }) {
                     }))
                   }
                 >
+                  <Plus className="size-4" aria-hidden />
                   Add source bin
-                </button>
-                <button
+                </Button>
+                <Button
                   type="button"
+                  variant="outline"
                   disabled={fields.lines.length === 1}
                   onClick={() =>
                     draft.edit((v) => ({ ...v, lines: v.lines.filter((_, i) => i !== index) }))
                   }
                 >
                   Remove product line {index + 1}
-                </button>
+                </Button>
               </fieldset>
             ))}
           </section>
-          <button
+          <Button
             type="button"
+            variant="secondary"
             disabled={
               fields.lines.length >= 100 || fields.lines.flatMap((l) => l.allocations).length >= 200
             }
             onClick={() => draft.edit((v) => ({ ...v, lines: [...v.lines, line()] }))}
           >
+            <Plus className="size-4" aria-hidden />
             Add product line
-          </button>
-          <button type="submit">{save.isPending ? 'Saving Draft…' : 'Save complete Draft'}</button>
+          </Button>
+          <Button type="submit" busy={save.isPending}>
+            {save.isPending ? 'Saving Draft…' : 'Save complete Draft'}
+          </Button>
         </fieldset>
       </form>
+      </div>
     </SectionCard>
   );
 }

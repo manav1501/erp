@@ -237,7 +237,10 @@ export function BillingPage() {
         ))}
       </div>
       {baseline && (
-        <>
+        <SectionCard
+          title="Reviewed plan"
+          description={`Plan revision ${baseline.planRevision}`}
+        >
           <p>
             Reviewed current plan: {baseline.plan}, plan revision {baseline.planRevision}. Active
             warehouses: {baseline.activeWarehouses}/{baseline.warehouseLimit}. Unfinished transfers:
@@ -276,7 +279,7 @@ export function BillingPage() {
           >
             Review plan change
           </Button>
-        </>
+        </SectionCard>
       )}
       <ReviewDialog
         open={review !== null}

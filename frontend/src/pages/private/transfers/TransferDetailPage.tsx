@@ -1,9 +1,9 @@
 import { useQuery } from '@tanstack/react-query';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, PackageCheck, RefreshCw, Truck } from 'lucide-react';
 import { useAccess } from '../../../app/providers/AccessContext';
 import { useCatalogApi } from '../../../lib/api/useCatalogApi';
-import { TransferFacts } from '../../../features/transfers/TransferFacts';
+import { TransferFacts, transferStatusLabel } from '../../../features/transfers/TransferFacts';
 import { SourceStockReview } from '../../../features/transfers/SourceStockReview';
 import { TransferActionPanel } from '../../../features/transfers/TransferActionPanel';
 import { OperationHistoryPanel } from '../../../features/inventory/OperationHistoryPanel';
@@ -28,7 +28,12 @@ export function TransferDetailPage() {
     <SectionCard className="sr-enter">
       <div className="stack">
         <PageHeader
-          title={r?.reference ?? 'Transfer'}
+          title={
+            <span className="inline-flex flex-wrap items-center gap-3">
+              {r?.reference ?? 'Transfer'}
+              {r && <StatusBadge label={transferStatusLabel(r.status)} />}
+            </span>
+          }
           actions={
             <Button asChild variant="outline" size="compact">
               <Link to="/app/transfers">
@@ -38,7 +43,6 @@ export function TransferDetailPage() {
             </Button>
           }
         />
-        {r && <StatusBadge label={r.status} />}
         {query.isPending && (
           <InlineNotice tone="info">
             {query.isPaused ? 'Reconnect to load the transfer.' : 'Loading transfer…'}
@@ -52,10 +56,12 @@ export function TransferDetailPage() {
         <Button
           type="button"
           variant="outline"
+          className="w-fit"
           onClick={() => {
             void query.refetch();
           }}
         >
+          <RefreshCw className="size-4" aria-hidden />
           Refresh current transfer
         </Button>
         {r && (
@@ -78,7 +84,10 @@ export function TransferDetailPage() {
                       <Link to={`/app/transfers/${r.id}/edit`}>Edit Draft</Link>
                     </Button>
                     <Button asChild>
-                      <Link to={`/app/transfers/${r.id}/dispatch`}>Review dispatch</Link>
+                      <Link to={`/app/transfers/${r.id}/dispatch`}>
+                        <Truck className="size-4" aria-hidden />
+                        Review dispatch
+                      </Link>
                     </Button>
                   </div>
                 )}
@@ -93,7 +102,10 @@ export function TransferDetailPage() {
                 </InlineNotice>
                 {pro && (
                   <Button asChild>
-                    <Link to={`/app/transfers/${r.id}/receive`}>Receive the complete arrival</Link>
+                    <Link to={`/app/transfers/${r.id}/receive`}>
+                      <PackageCheck className="size-4" aria-hidden />
+                      Receive the complete arrival
+                    </Link>
                   </Button>
                 )}
               </>

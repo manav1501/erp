@@ -59,20 +59,30 @@ export function BinDetailPage() {
   const row = bin.data.data;
 
   return (
-    <SectionCard className="sr-enter">
+    <SectionCard>
+      <div className="grid gap-4">
       <PageHeader
         title={row.code}
         description={row.name ?? undefined}
         actions={
           <div className="flex flex-wrap gap-2">
-            <Button asChild variant="outline" size="compact">
+            <Button
+              asChild
+              variant="outline"
+              size="compact"
+              className="no-underline hover:text-[var(--sr-color-foreground)]"
+            >
               <Link to={`/app/warehouses/${warehouseId}`}>
                 <ArrowLeft className="size-4" aria-hidden />
                 Back to warehouse
               </Link>
             </Button>
             {row.status === 'active' && (
-              <Button asChild size="compact">
+              <Button
+                asChild
+                size="compact"
+                className="no-underline hover:text-[var(--sr-color-on-primary)]"
+              >
                 <Link to={`/app/warehouses/${warehouseId}/bins/${row.id}/edit`}>
                   <Pencil className="size-4" aria-hidden />
                   Edit
@@ -98,7 +108,11 @@ export function BinDetailPage() {
       />
       {message && <InlineNotice tone="danger">{message}</InlineNotice>}
       <div className="mb-4">
-        <StatusBadge label={row.status} />
+        <StatusBadge
+          label={
+            row.status === 'active' ? 'Active' : row.status === 'archived' ? 'Archived' : row.status
+          }
+        />
       </div>
       <dl className="grid gap-3 sm:grid-cols-2">
         <div>
@@ -126,6 +140,7 @@ export function BinDetailPage() {
         returnFocus={() => archiveButton.current}
         onOpenChange={setArchiveOpen}
       >
+        <div className="grid w-full gap-3 text-left">
         {preview.isPending && <InlineNotice tone="info">Checking archive eligibility…</InlineNotice>}
         {preview.isError && (
           <InlineNotice tone="danger">
@@ -154,6 +169,7 @@ export function BinDetailPage() {
             </Button>
           </InlineNotice>
         )}
+        <div className="flex flex-wrap justify-end gap-2">
         <Button type="button" variant="outline" onClick={() => setArchiveOpen(false)}>
           Cancel
         </Button>
@@ -174,7 +190,10 @@ export function BinDetailPage() {
         >
           {archive.isPending ? 'Archiving…' : 'Archive bin'}
         </Button>
+        </div>
+        </div>
       </ReviewDialog>
+      </div>
     </SectionCard>
   );
 }

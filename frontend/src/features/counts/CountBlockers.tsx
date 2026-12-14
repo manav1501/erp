@@ -6,6 +6,9 @@ import type { ColumnDef } from '@tanstack/react-table';
 import { useAccess } from '../../app/providers/AccessContext';
 import { useCatalogApi } from '../../lib/api/useCatalogApi';
 import { ServerTable } from '../../components/tables/ServerTable';
+import { SectionCard } from '../../components/ui/card';
+import { Label } from '../../components/ui/label';
+import { Select } from '../../components/ui/select';
 const columns: ColumnDef<FloorBlocker>[] = [
   {
     id: 'product',
@@ -18,7 +21,12 @@ const columns: ColumnDef<FloorBlocker>[] = [
     header: 'Blocking order',
     enableSorting: false,
     cell: ({ row }) => (
-      <Link to={`/app/sales-orders/${row.original.salesOrderId}`}>{row.original.reference}</Link>
+      <Link
+        className="font-medium no-underline hover:underline"
+        to={`/app/sales-orders/${row.original.salesOrderId}`}
+      >
+        {row.original.reference}
+      </Link>
     ),
   },
   { accessorKey: 'allocationId', header: 'Allocation', enableSorting: false },
@@ -45,43 +53,45 @@ export function CountBlockers({ record: r }: { record: StockCount }) {
     queryFn: ({ signal }) => api.listCountBlockers(r.id, params, signal),
   });
   return (
-    <section className="stack">
-      <h2>Current reservation-floor blockers</h2>
-      <p>
-        The total counts allocation rows across all matching active commitments, rather than
-        distinct orders. Stock may change after this observation. Resolve reservations through the
-        owning orders; this screen cannot force or clamp a count.
-      </p>
-      <label>
-        Count line
-        <select
-          value={line}
-          onChange={(e) => {
-            setLine(e.target.value);
-            setPage(1);
-          }}
-        >
-          <option value="">All fixed lines</option>
-          {r.lines.map((l) => (
-            <option key={l.lineId} value={l.lineId}>
-              {l.product.sku}
-            </option>
-          ))}
-        </select>
-      </label>
-      <label>
-        Order reference sort
-        <select
-          value={order}
-          onChange={(e) => {
-            setOrder(e.target.value as 'asc' | 'desc');
-            setPage(1);
-          }}
-        >
-          <option value="asc">Ascending</option>
-          <option value="desc">Descending</option>
-        </select>
-      </label>
+    <SectionCard
+      title="Current reservation-floor blockers"
+      description="The total counts allocation rows across all matching active commitments, rather than distinct orders. Stock may change after this observation. Resolve reservations through the owning orders; this screen cannot force or clamp a count."
+    >
+      <div className="stack">
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid gap-1.5">
+          <Label htmlFor="count-blocker-line">Count line</Label>
+          <Select
+            id="count-blocker-line"
+            value={line}
+            onChange={(e) => {
+              setLine(e.target.value);
+              setPage(1);
+            }}
+          >
+            <option value="">All fixed lines</option>
+            {r.lines.map((l) => (
+              <option key={l.lineId} value={l.lineId}>
+                {l.product.sku}
+              </option>
+            ))}
+          </Select>
+        </div>
+        <div className="grid gap-1.5">
+          <Label htmlFor="count-blocker-order">Order reference sort</Label>
+          <Select
+            id="count-blocker-order"
+            value={order}
+            onChange={(e) => {
+              setOrder(e.target.value as 'asc' | 'desc');
+              setPage(1);
+            }}
+          >
+            <option value="asc">Ascending</option>
+            <option value="desc">Descending</option>
+          </Select>
+        </div>
+      </div>
       <ServerTable
         caption="Reservation floor allocation rows"
         columns={columns}
@@ -113,6 +123,7 @@ export function CountBlockers({ record: r }: { record: StockCount }) {
           void query.refetch();
         }}
       />
-    </section>
+      </div>
+    </SectionCard>
   );
 }

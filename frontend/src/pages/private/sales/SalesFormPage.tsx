@@ -20,7 +20,14 @@ import { FormErrorSummary } from '../../../components/forms/FormErrors';
 import { useFormIssues } from '../../../components/forms/useFormIssues';
 import { useCatalogApi } from '../../../lib/api/useCatalogApi';
 import { RequestProblem } from '../../../lib/api/transport';
+import { ArrowDown, ArrowUp, Plus, RefreshCw } from 'lucide-react';
 import { formatMoney, formatMoneyInput, parseMoney, parseQuantity } from '../../../lib/formatters';
+import { Button } from '../../../components/ui/button';
+import { PageHeader } from '../../../components/ui/page-header';
+import { Select } from '../../../components/ui/select';
+import { Label } from '../../../components/ui/label';
+import { InlineNotice } from '../../../components/feedback/InlineNotice';
+import { StatusBadge } from '../../../components/ui/badge';
 
 type Line = {
   lineId: string | null;
@@ -213,21 +220,29 @@ export function SalesFormPage({ mode }: { mode: 'create' | 'edit' }) {
       : 'sales-lines';
   };
   if (mode === 'edit' && !draft.baseline && existing.isPending)
-    return <p role="status">Loading sales Draft…</p>;
+    return (
+      <div className="stack sr-enter">
+        <PageHeader title="Edit sales Draft" />
+        <InlineNotice tone="info">Loading sales Draft…</InlineNotice>
+      </div>
+    );
   if (mode === 'edit' && !draft.baseline && existing.isError)
     return (
-      <section className="surface">
-        <h1>Sales Draft unavailable</h1>
-        <p role="alert">The order could not be loaded.</p>
-        <button
+      <div className="stack sr-enter">
+        <PageHeader title="Sales Draft unavailable" />
+        <InlineNotice tone="danger">The order could not be loaded.</InlineNotice>
+        <Button
           type="button"
+          variant="outline"
+          className="w-fit"
           onClick={() => {
             void existing.refetch();
           }}
         >
+          <RefreshCw className="size-4" aria-hidden />
           Retry
-        </button>
-      </section>
+        </Button>
+      </div>
     );
   const readOnly = mode === 'edit' && draft.baseline?.status !== 'draft';
   let total = 0n;
@@ -239,26 +254,36 @@ export function SalesFormPage({ mode }: { mode: 'create' | 'edit' }) {
     else total += BigInt(quantity.value) * BigInt(cost.value);
   }
   return (
-    <section className="surface stack">
-      <header className="page-header">
-        <h1>
-          {mode === 'create'
-            ? 'New sales Draft'
-            : `Edit ${draft.baseline?.reference ?? 'sales Draft'}`}
-        </h1>
-        <Link to={path}>Back to sales {mode === 'edit' ? 'order' : 'orders'}</Link>
-      </header>
-      <p>
-        Saving planned work creates no reservations or physical stock. Selected snapshots and prices
-        stay as reviewed until an explicit reselection.
-      </p>
+    <div className="stack sr-enter">
+      <PageHeader
+        title={
+          mode === 'create' ? (
+            'New sales Draft'
+          ) : (
+            <span className="inline-flex flex-wrap items-center gap-2">
+              Edit {draft.baseline?.reference ?? 'sales Draft'}
+              {draft.baseline?.status && (
+                <StatusBadge label={draft.baseline.status} className="capitalize" />
+              )}
+            </span>
+          )
+        }
+        description="Saving planned work creates no reservations or physical stock. Selected snapshots and prices stay as reviewed until an explicit reselection."
+        actions={
+          <Button asChild variant="outline" size="compact">
+            <Link to={path}>Back to sales {mode === 'edit' ? 'order' : 'orders'}</Link>
+          </Button>
+        }
+      />
       {existing.isError && draft.baseline && (
-        <p role="alert">Refresh failed; your original Draft and edits are retained.</p>
+        <InlineNotice tone="danger">
+          Refresh failed; your original Draft and edits are retained.
+        </InlineNotice>
       )}
       {readOnly && (
-        <p role="status">
+        <InlineNotice tone="warning" role="status">
           This order is {draft.baseline?.status}. Only Draft orders can be edited.
-        </p>
+        </InlineNotice>
       )}
       <FormErrorSummary
         {...(message ? { message } : {})}
@@ -287,8 +312,13 @@ export function SalesFormPage({ mode }: { mode: 'create' | 'edit' }) {
         }
       />
       <form onSubmit={submit}>
-        <fieldset disabled={save.isPending || readOnly || save.blocked} className="stack">
-          <legend>Sales Draft</legend>
+        <fieldset
+          disabled={save.isPending || readOnly || save.blocked}
+          className="m-0 grid min-w-0 gap-[var(--sr-space-4)] border-0 p-0"
+        >
+          <legend className="text-[length:var(--sr-type-section-size)] font-semibold">
+            Sales Draft
+          </legend>
           <MasterPicker
             family="customer"
             inputId="customer"
@@ -329,9 +359,10 @@ export function SalesFormPage({ mode }: { mode: 'create' | 'edit' }) {
               }));
             }}
           />
-          <label>
-            Shipping address (optional for Draft)
-            <select
+          <div className="grid max-w-xl gap-1.5">
+            <Label htmlFor="shipping-address">Shipping address (optional for Draft)</Label>
+            <Select
+              id="shipping-address"
               disabled={fields.customer?.mode !== 'select'}
               value={fields.customer?.mode === 'select' ? (fields.customer.addressId ?? '') : ''}
               onChange={(event) => {
@@ -349,8 +380,8 @@ export function SalesFormPage({ mode }: { mode: 'create' | 'edit' }) {
                   {address.label} — {address.line1}, {address.city}
                 </option>
               ))}
-            </select>
-          </label>
+            </Select>
+          </div>
           <p>
             Reviewed shipping destination:{' '}
             {shipping
@@ -416,11 +447,14 @@ export function SalesFormPage({ mode }: { mode: 'create' | 'edit' }) {
             Reviewed currency: {fields.currency.code}. Later catalog defaults do not reprice saved
             or dirty lines.
           </p>
-          <section id="sales-lines" tabIndex={-1}>
+          <section id="sales-lines" tabIndex={-1} className="grid gap-3">
             <h2>Product lines</h2>
             {fields.lines.map((line, index) => (
-              <fieldset key={lineKey(line)} className="surface stack">
-                <legend>Line {index + 1}</legend>
+              <fieldset
+                key={lineKey(line)}
+                className="grid gap-3 rounded-[var(--sr-radius-md)] border border-[var(--sr-color-border-subtle)] bg-[var(--sr-color-surface)] p-4"
+              >
+                <legend className="px-1 font-semibold">Line {index + 1}</legend>
                 <MasterPicker
                   family="product"
                   inputId={`sales-line-${lineKey(line)}-product`}
@@ -480,9 +514,11 @@ export function SalesFormPage({ mode }: { mode: 'create' | 'edit' }) {
                   onChange={(event) => updateLine(index, { cost: event.target.value })}
                   errors={issues.errors(`lines.${index}.unitPriceMinor`)}
                 />
-                <div className="actions">
-                  <button
+                <div className="flex flex-wrap gap-2">
+                  <Button
                     type="button"
+                    variant="outline"
+                    size="compact"
                     disabled={index === 0}
                     onClick={() =>
                       draft.edit((current) => {
@@ -492,10 +528,13 @@ export function SalesFormPage({ mode }: { mode: 'create' | 'edit' }) {
                       })
                     }
                   >
+                    <ArrowUp className="size-4" aria-hidden />
                     Move line up
-                  </button>
-                  <button
+                  </Button>
+                  <Button
                     type="button"
+                    variant="outline"
+                    size="compact"
                     disabled={index === fields.lines.length - 1}
                     onClick={() =>
                       draft.edit((current) => {
@@ -505,10 +544,13 @@ export function SalesFormPage({ mode }: { mode: 'create' | 'edit' }) {
                       })
                     }
                   >
+                    <ArrowDown className="size-4" aria-hidden />
                     Move line down
-                  </button>
-                  <button
+                  </Button>
+                  <Button
                     type="button"
+                    variant="destructive"
+                    size="compact"
                     onClick={() =>
                       draft.edit((current) => ({
                         ...current,
@@ -517,31 +559,33 @@ export function SalesFormPage({ mode }: { mode: 'create' | 'edit' }) {
                     }
                   >
                     Remove line
-                  </button>
+                  </Button>
                 </div>
               </fieldset>
             ))}
-            <button
+            <Button
               type="button"
+              variant="secondary"
               disabled={fields.lines.length >= 100}
               onClick={() =>
                 draft.edit((current) => ({ ...current, lines: [...current.lines, newLine()] }))
               }
             >
+              <Plus className="size-4" aria-hidden />
               Add product line
-            </button>
+            </Button>
           </section>
-          <p>
+          <p className="rounded-[var(--sr-radius-md)] bg-[var(--sr-color-surface-muted)] px-4 py-3 font-medium">
             Order amount:{' '}
             {validTotal && total <= 9_000_000_000_000n
               ? formatMoney(Number(total), fields.currency)
               : 'Complete valid quantities and prices within the supported money range.'}
           </p>
-          <button type="submit" disabled={selectingCustomer}>
+          <Button type="submit" disabled={selectingCustomer} busy={save.isPending} className="w-fit">
             {save.isPending ? 'Saving Draft…' : 'Save valid Draft'}
-          </button>
+          </Button>
         </fieldset>
       </form>
-    </section>
+    </div>
   );
 }

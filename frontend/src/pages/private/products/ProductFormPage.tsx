@@ -216,7 +216,10 @@ export function ProductFormPage({ mode }: { mode: 'create' | 'edit' }) {
         }
       />
       <form onSubmit={submit}>
-        <fieldset disabled={save.isPending || baseline?.status === 'archived'}>
+        <fieldset
+          className="grid min-w-0 gap-[var(--sr-space-4)] border-0 p-0"
+          disabled={save.isPending || baseline?.status === 'archived'}
+        >
           <TextField
             label="SKU"
             id="sku"

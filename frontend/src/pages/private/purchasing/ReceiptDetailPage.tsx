@@ -9,7 +9,10 @@ import { formatMoney } from '../../../lib/formatters';
 import { Button } from '../../../components/ui/button';
 import { Card, SectionCard } from '../../../components/ui/card';
 import { PageHeader } from '../../../components/ui/page-header';
+import { StatusBadge } from '../../../components/ui/badge';
 import { InlineNotice } from '../../../components/feedback/InlineNotice';
+
+const linkOutline = 'no-underline hover:no-underline hover:text-[var(--sr-color-foreground)]';
 
 export function ReceiptDetailPage() {
   const { receiptId } = useParams();
@@ -25,9 +28,19 @@ export function ReceiptDetailPage() {
     <SectionCard className="sr-enter">
       <div className="stack">
         <PageHeader
-          title={row?.reference ?? 'Posted receipt'}
+          title={
+            <span className="inline-flex flex-wrap items-center gap-2">
+              {row?.reference ?? 'Posted receipt'}
+              {row && <StatusBadge label="Posted" />}
+            </span>
+          }
+          description={
+            row
+              ? 'This immutable record contains accepted arrivals. It cannot be edited or deleted.'
+              : undefined
+          }
           actions={
-            <Button asChild variant="outline" size="compact">
+            <Button asChild variant="outline" size="compact" className={linkOutline}>
               <Link to="/app/receipts?view=history">
                 <ArrowLeft className="size-4" aria-hidden />
                 Posted receipt history
@@ -57,7 +70,6 @@ export function ReceiptDetailPage() {
         )}
         {row && (
           <>
-            <p>This immutable record contains accepted arrivals. It cannot be edited or deleted.</p>
             <dl className="grid gap-3 sm:grid-cols-2">
               <div>
                 <dt className="text-[length:var(--sr-type-small-size)] text-[var(--sr-color-foreground-muted)]">

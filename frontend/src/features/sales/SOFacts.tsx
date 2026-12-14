@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
 import type { SO } from '@stockroom/contracts';
 import { formatMoney } from '../../lib/formatters';
-import { StatusBadge } from '../../components/ui/badge';
 
 const th =
   'border-b border-[var(--sr-color-border-subtle)] bg-[var(--sr-color-surface-muted)] px-[var(--sr-table-cell-padding-inline)] py-[var(--sr-table-cell-padding-block)] text-left font-medium text-[var(--sr-color-foreground-muted)]';
@@ -12,7 +11,6 @@ export function SOFacts({ order }: { order: SO }) {
   const address = order.shippingAddress;
   return (
     <div className="grid gap-[var(--sr-space-4)]">
-      <StatusBadge label={order.status} className="capitalize w-fit" />
       <dl className="grid gap-4 sm:grid-cols-2">
         <div className="grid gap-1">
           <dt className="text-[length:var(--sr-type-label-size)] font-medium text-[var(--sr-color-foreground-muted)]">

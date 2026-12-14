@@ -16,26 +16,58 @@ import { StockFilters } from '../../../features/inventory/StockFilters';
 import { formatQuantity } from '../../../lib/formatters';
 import { Button } from '../../../components/ui/button';
 import { SectionCard } from '../../../components/ui/card';
-import { StatusBadge } from '../../../components/ui/badge';
+import { StatusBadge, type BadgeTone } from '../../../components/ui/badge';
 import { PageHeader } from '../../../components/ui/page-header';
 import { Input } from '../../../components/ui/input';
 import { Select } from '../../../components/ui/select';
 import { Label } from '../../../components/ui/label';
 import { InlineNotice } from '../../../components/feedback/InlineNotice';
 
+const recordLink = 'font-medium no-underline hover:underline';
+const summaryItem =
+  'rounded-[var(--sr-radius-md)] border border-[var(--sr-color-border-subtle)] bg-[var(--sr-color-surface-muted)] px-3 py-2';
+
+const movementPresentation: Record<string, { label: string; tone: BadgeTone }> = {
+  opening: { label: 'Opening', tone: 'neutral' },
+  purchaseReceipt: { label: 'Purchase receipt', tone: 'success' },
+  salesShipment: { label: 'Sales shipment', tone: 'info' },
+  transferDispatch: { label: 'Transfer dispatch', tone: 'info' },
+  transferReceipt: { label: 'Transfer receipt', tone: 'success' },
+  countAdjustment: { label: 'Count adjustment', tone: 'warning' },
+};
+
+const movementFilterLabel: Record<string, string> = {
+  opening: 'Opening',
+  'purchase-receipt': 'Purchase receipt',
+  'sales-shipment': 'Sales shipment',
+  'transfer-dispatch': 'Transfer dispatch',
+  'transfer-receipt': 'Transfer receipt',
+  'count-adjustment': 'Count adjustment',
+};
+
 const columns: ColumnDef<Movement>[] = [
   {
     id: 'posted-at',
     header: 'Posted',
     cell: ({ row }) => (
-      <Link to={`/app/movements/${row.original.id}`}>{row.original.postedAt}</Link>
+      <Link className={recordLink} to={`/app/movements/${row.original.id}`}>
+        {row.original.postedAt}
+      </Link>
     ),
   },
   {
     id: 'type',
     header: 'Type',
     enableSorting: false,
-    cell: ({ row }) => <StatusBadge label={row.original.type} />,
+    cell: ({ row }) => {
+      const presentation = movementPresentation[row.original.type];
+      return (
+        <StatusBadge
+          label={presentation?.label ?? row.original.type}
+          {...(presentation ? { tone: presentation.tone } : {})}
+        />
+      );
+    },
   },
   {
     id: 'product',
@@ -103,7 +135,7 @@ export function MovementsPage({ report = false }: { report?: boolean }) {
             ? 'refreshing'
             : 'ready';
   return (
-    <SectionCard className="sr-enter stack">
+    <div className="grid gap-[var(--sr-space-4)]">
       <PageHeader
         title={report ? 'Movement report' : 'Stock movements'}
         description={`Immutable physical stock changes. Dates use ${access.me?.workspace.timezone}; the end date includes the complete local day.`}
@@ -115,89 +147,93 @@ export function MovementsPage({ report = false }: { report?: boolean }) {
           ); one response snapshot.
         </InlineNotice>
       )}
-      <div className="grid gap-1.5 max-w-md">
-        <Label htmlFor="movement-search">Search movement history</Label>
-        <Input id="movement-search" {...list.searchInput} disabled={!list.applied} />
-      </div>
-      {list.applied && (
-        <>
-          <StockFilters applied={list.applied} change={(filters) => list.apply({ filters })} />
-          <div className="list-toolbar">
-            <div className="grid gap-1.5">
-              <Label htmlFor="movement-type">Movement type</Label>
-              <Select
-                id="movement-type"
-                multiple
-                value={list.applied.filters.movementType?.split(',') ?? []}
-                onChange={(event) =>
-                  setFilter(
-                    'movementType',
-                    Array.from(event.target.selectedOptions, (o) => o.value).join(','),
-                  )
-                }
-              >
-                {MOVEMENT_SLUGS.map((type) => (
-                  <option key={type} value={type}>
-                    {type}
-                  </option>
-                ))}
-              </Select>
-            </div>
-            <div className="grid gap-1.5">
-              <Label htmlFor="movement-from">From</Label>
-              <Input
-                id="movement-from"
-                type="date"
-                value={list.applied.filters.from ?? ''}
-                onChange={(event) => setFilter('from', event.target.value)}
-              />
-            </div>
-            <div className="grid gap-1.5">
-              <Label htmlFor="movement-to">Through</Label>
-              <Input
-                id="movement-to"
-                type="date"
-                value={list.applied.filters.to ?? ''}
-                onChange={(event) => setFilter('to', event.target.value)}
-              />
-            </div>
+      <SectionCard title="History">
+        <div className="grid gap-4">
+          <div className="grid max-w-md gap-1.5">
+            <Label htmlFor="movement-search">Search movement history</Label>
+            <Input id="movement-search" {...list.searchInput} disabled={!list.applied} />
           </div>
-        </>
-      )}
-      {!params && (
-        <InlineNotice tone="danger">
-          This history URL contains invalid or incompatible filters.{' '}
-          <Button type="button" variant="outline" size="compact" onClick={list.clear}>
-            Clear filters
-          </Button>
-        </InlineNotice>
-      )}
-      <ServerTable
-        caption="Movement history"
-        rows={query.data?.data ?? []}
-        columns={columns}
-        rowId={(row) => row.id}
-        state={state}
-        page={list.applied?.page ?? 1}
-        pageSize={list.applied?.pageSize ?? 25}
-        totalRows={query.data?.meta.page?.totalRows ?? 0}
-        sorting={list.applied ? [{ id: 'posted-at', desc: list.applied.sort.startsWith('-') }] : []}
-        onPage={(page, size) => list.apply({ page, pageSize: size as 25 | 50 | 100 })}
-        onSort={(next) => {
-          if (next[0]) list.apply({ sort: next[0].desc ? '-posted-at' : 'posted-at' });
-        }}
-        retry={() => {
-          void query.refetch();
-        }}
-      />
+          {list.applied && (
+            <>
+              <StockFilters applied={list.applied} change={(filters) => list.apply({ filters })} />
+              <div className="list-toolbar">
+                <div className="grid min-w-[14rem] flex-1 gap-1.5">
+                  <Label htmlFor="movement-type">Movement type</Label>
+                  <Select
+                    id="movement-type"
+                    className="min-h-28"
+                    multiple
+                    value={list.applied.filters.movementType?.split(',') ?? []}
+                    onChange={(event) =>
+                      setFilter(
+                        'movementType',
+                        Array.from(event.target.selectedOptions, (o) => o.value).join(','),
+                      )
+                    }
+                  >
+                    {MOVEMENT_SLUGS.map((type) => (
+                      <option key={type} value={type}>
+                        {movementFilterLabel[type] ?? type}
+                      </option>
+                    ))}
+                  </Select>
+                </div>
+                <div className="grid gap-1.5">
+                  <Label htmlFor="movement-from">From</Label>
+                  <Input
+                    id="movement-from"
+                    type="date"
+                    value={list.applied.filters.from ?? ''}
+                    onChange={(event) => setFilter('from', event.target.value)}
+                  />
+                </div>
+                <div className="grid gap-1.5">
+                  <Label htmlFor="movement-to">Through</Label>
+                  <Input
+                    id="movement-to"
+                    type="date"
+                    value={list.applied.filters.to ?? ''}
+                    onChange={(event) => setFilter('to', event.target.value)}
+                  />
+                </div>
+              </div>
+            </>
+          )}
+          {!params && (
+            <InlineNotice tone="danger">
+              This history URL contains invalid or incompatible filters.{' '}
+              <Button type="button" variant="outline" size="compact" onClick={list.clear}>
+                Clear filters
+              </Button>
+            </InlineNotice>
+          )}
+          <ServerTable
+            caption="Movement history"
+            rows={query.data?.data ?? []}
+            columns={columns}
+            rowId={(row) => row.id}
+            state={state}
+            page={list.applied?.page ?? 1}
+            pageSize={list.applied?.pageSize ?? 25}
+            totalRows={query.data?.meta.page?.totalRows ?? 0}
+            sorting={list.applied ? [{ id: 'posted-at', desc: list.applied.sort.startsWith('-') }] : []}
+            onPage={(page, size) => list.apply({ page, pageSize: size as 25 | 50 | 100 })}
+            onSort={(next) => {
+              if (next[0]) list.apply({ sort: next[0].desc ? '-posted-at' : 'posted-at' });
+            }}
+            retry={() => {
+              void query.refetch();
+            }}
+          />
+        </div>
+      </SectionCard>
       {query.data?.meta.summary && (
-        <section>
-          <h2>Net changes for groups on this page</h2>
-          <p>
+        <SectionCard title="Net changes for groups on this page">
+          <p className="mb-3 text-[length:var(--sr-type-small-size)] text-[var(--sr-color-foreground-muted)]">
             Totals include all matching pages, grouped by recorded product, unit and affected
             warehouse.
           </p>
-          <ul>
+          <ul className="grid gap-2">
             {query.data.meta.summary.groups.map((group) => {
               const row = query.data!.data.find(
                 (movement) =>
@@ -206,15 +242,18 @@ export function MovementsPage({ report = false }: { report?: boolean }) {
                   movement.warehouse.warehouseId === group.key.warehouseId,
               );
               return (
-                <li key={`${group.key.productId}:${group.key.unit}:${group.key.warehouseId}`}>
+                <li
+                  key={`${group.key.productId}:${group.key.unit}:${group.key.warehouseId}`}
+                  className={summaryItem}
+                >
                   {row?.product.sku} / {row?.warehouse.code}: {group.netChange > 0 ? '+' : ''}
                   {group.netChange} {group.key.unit}
                 </li>
               );
             })}
           </ul>
-        </section>
+        </SectionCard>
       )}
-    </SectionCard>
+    </div>
   );
 }

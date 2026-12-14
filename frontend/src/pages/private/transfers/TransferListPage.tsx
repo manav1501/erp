@@ -19,6 +19,8 @@ import { PageHeader } from '../../../components/ui/page-header';
 import { Input } from '../../../components/ui/input';
 import { Label } from '../../../components/ui/label';
 import { Plus } from 'lucide-react';
+import { InlineNotice } from '../../../components/feedback/InlineNotice';
+import { transferStatusLabel } from '../../../features/transfers/TransferFacts';
 
 const columns: ColumnDef<TransferRow>[] = [
   {
@@ -47,7 +49,7 @@ const columns: ColumnDef<TransferRow>[] = [
     accessorKey: 'status',
     header: 'Status',
     enableSorting: false,
-    cell: ({ row }) => <StatusBadge label={String(row.original.status)} />,
+    cell: ({ row }) => <StatusBadge label={transferStatusLabel(row.original.status)} />,
   },
   { accessorKey: 'lineCount', header: 'Product lines', enableSorting: false },
   { accessorKey: 'createdAt', header: 'Created instant', enableSorting: false },
@@ -71,7 +73,8 @@ export function TransferListPage() {
     list.apply({ filters: next });
   };
   return (
-    <SectionCard className="sr-enter stack">
+    <SectionCard className="sr-enter">
+      <div className="stack">
       <PageHeader
         title="Transfers"
         description={`Draft and In Transit are unfinished work. Transit is unavailable at both warehouses. Created-date filters use ${access.me?.workspace.timezone}.`}
@@ -87,10 +90,10 @@ export function TransferListPage() {
         }
       />
       {access.me?.workspace.plan !== 'pro' && (
-        <p className="text-[length:var(--sr-type-small-size)] text-[var(--sr-color-foreground-muted)]">
+        <InlineNotice tone="info">
           New transfer work requires Pro. Existing authorized history remains readable.{' '}
           <Link to="/app/settings">Review plan</Link>
-        </p>
+        </InlineNotice>
       )}
       <div className="grid gap-1.5 max-w-md">
         <Label htmlFor="transfer-search">Search transfer reference</Label>
@@ -129,43 +132,50 @@ export function TransferListPage() {
             onPick={(r) => filter('productId', r.id)}
             clear={() => filter('productId', null)}
           />
-          <fieldset>
-            <legend>Statuses</legend>
-            {TRANSFER_FILTER_STATUSES.map((s) => (
-              <label key={s}>
-                <input
-                  type="checkbox"
-                  checked={filters.status?.split(',').includes(s) ?? false}
-                  onChange={(e) => {
-                    const set = new Set(filters.status?.split(',') ?? []);
-                    if (e.target.checked) set.add(s);
-                    else set.delete(s);
-                    filter(
-                      'status',
-                      TRANSFER_FILTER_STATUSES.filter((s) => set.has(s)).join(',') || null,
-                    );
-                  }}
-                />
-                {s}
-              </label>
-            ))}
+          <fieldset className="grid gap-2">
+            <legend className="text-[length:var(--sr-type-label-size)] font-medium">Statuses</legend>
+            <div className="flex flex-wrap gap-3">
+              {TRANSFER_FILTER_STATUSES.map((s) => (
+                <label key={s} className="inline-flex items-center gap-2">
+                  <input
+                    className="size-4 shrink-0 p-0 accent-[var(--sr-color-primary)]"
+                    type="checkbox"
+                    checked={filters.status?.split(',').includes(s) ?? false}
+                    onChange={(e) => {
+                      const set = new Set(filters.status?.split(',') ?? []);
+                      if (e.target.checked) set.add(s);
+                      else set.delete(s);
+                      filter(
+                        'status',
+                        TRANSFER_FILTER_STATUSES.filter((status) => set.has(status)).join(',') ||
+                          null,
+                      );
+                    }}
+                  />
+                  <StatusBadge label={transferStatusLabel(s)} />
+                </label>
+              ))}
+            </div>
           </fieldset>
           {['from', 'to'].map((key) => (
-            <label key={key}>
-              Created date {key}
-              <input
+            <div key={key} className="grid gap-1.5">
+              <Label htmlFor={`transfer-created-${key}`}>Created date {key}</Label>
+              <Input
+                id={`transfer-created-${key}`}
                 type="date"
                 value={filters[key] ?? ''}
                 onChange={(e) => filter(key, e.target.value || null)}
               />
-            </label>
+            </div>
           ))}
         </div>
       )}
       <Button type="button" variant="outline" size="compact" onClick={() => navigate('/app/transfers')}>
         Clear filters
       </Button>
-      {!params && <p role="alert">Invalid filters. Clear them to load results.</p>}
+      {!params && (
+        <InlineNotice tone="danger">Invalid filters. Clear them to load results.</InlineNotice>
+      )}
       <ServerTable
         caption="Transfers"
         columns={columns}
@@ -196,6 +206,7 @@ export function TransferListPage() {
           void query.refetch();
         }}
       />
+      </div>
     </SectionCard>
   );
 }

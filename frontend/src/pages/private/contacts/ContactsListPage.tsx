@@ -113,7 +113,7 @@ export function ContactsListPage({ family }: { family: Family }) {
             {...list.searchInput}
           />
         </div>
-        <div className="grid gap-1.5">
+        <div className="grid w-44 gap-1.5">
           <Label htmlFor={`${family}-status`}>Status</Label>
           <Select
             id={`${family}-status`}

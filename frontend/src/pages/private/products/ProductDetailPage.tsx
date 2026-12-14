@@ -150,34 +150,41 @@ export function ProductDetailPage() {
         returnFocus={() => archiveButton.current}
         onOpenChange={setArchiveOpen}
       >
-        {preview.isPending && <p role="status">Checking archive eligibility…</p>}
-        {preview.isError && (
-          <p role="alert">
-            Archive preview failed.{' '}
-            <Button type="button" variant="outline" size="compact" onClick={() => void preview.refetch()}>
-              Retry preview
-            </Button>
-          </p>
-        )}
-        {preview.data && <ArchiveBlockers preview={preview.data.data} />}
-        {reviewedRevision !== row.revision && (
-          <InlineNotice tone="warning">
-            This record changed during review. Close and reopen to review its current version.
-          </InlineNotice>
-        )}
-        {archive.blocked && (
-          <InlineNotice tone="warning">
-            The earlier archive is unconfirmed.{' '}
-            <Button
-              type="button"
-              variant="outline"
-              size="compact"
-              onClick={() => void archive.inspect(() => product.refetch({ throwOnError: true }))}
-            >
-              Inspect current record
-            </Button>
-          </InlineNotice>
-        )}
+        <div className="grid w-full basis-full gap-3 text-left">
+          {preview.isPending && <p role="status">Checking archive eligibility…</p>}
+          {preview.isError && (
+            <p role="alert">
+              Archive preview failed.{' '}
+              <Button
+                type="button"
+                variant="outline"
+                size="compact"
+                onClick={() => void preview.refetch()}
+              >
+                Retry preview
+              </Button>
+            </p>
+          )}
+          {preview.data && <ArchiveBlockers preview={preview.data.data} />}
+          {reviewedRevision !== row.revision && (
+            <InlineNotice tone="warning">
+              This record changed during review. Close and reopen to review its current version.
+            </InlineNotice>
+          )}
+          {archive.blocked && (
+            <InlineNotice tone="warning">
+              The earlier archive is unconfirmed.{' '}
+              <Button
+                type="button"
+                variant="outline"
+                size="compact"
+                onClick={() => void archive.inspect(() => product.refetch({ throwOnError: true }))}
+              >
+                Inspect current record
+              </Button>
+            </InlineNotice>
+          )}
+        </div>
         <Button type="button" variant="outline" onClick={() => setArchiveOpen(false)}>
           Cancel
         </Button>

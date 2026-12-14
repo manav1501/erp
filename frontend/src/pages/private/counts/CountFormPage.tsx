@@ -18,7 +18,13 @@ import { FormErrorSummary } from '../../../components/forms/FormErrors';
 import { useFormIssues } from '../../../components/forms/useFormIssues';
 import { useCatalogApi } from '../../../lib/api/useCatalogApi';
 import { countInvalidations } from '../../../features/counts/useCountRefresh';
+import { countStatusLabel } from '../../../features/counts/CountFacts';
 import { SectionCard } from '../../../components/ui/card';
+import { Button } from '../../../components/ui/button';
+import { PageHeader } from '../../../components/ui/page-header';
+import { StatusBadge } from '../../../components/ui/badge';
+import { InlineNotice } from '../../../components/feedback/InlineNotice';
+import { ArrowLeft, Plus } from 'lucide-react';
 type Fields = {
   warehouse: CountCreate['warehouse'] | null;
   warehouseLabel: string;
@@ -138,26 +144,42 @@ export function CountFormPage({ mode }: { mode: 'create' | 'edit' }) {
     return parts[0];
   }
   return (
-    <SectionCard className="sr-enter stack">
-      <h1>
-        {mode === 'create' ? 'Capture a fixed bin count' : `Enter count ${row?.reference ?? ''}`}
-      </h1>
-      <p>
-        Physically count every selected product. Prepared, unshipped goods remain assigned to their
-        original bins: coordinate or restore handled goods before counting.
-      </p>
-      {mode === 'edit' && existing.isPending && <p role="status">Loading count…</p>}
+    <SectionCard className="sr-enter">
+      <div className="stack">
+      <PageHeader
+        title={
+          <span className="inline-flex flex-wrap items-center gap-3">
+            {mode === 'create' ? 'Capture a fixed bin count' : `Enter count ${row?.reference ?? ''}`}
+            {row && <StatusBadge label={countStatusLabel(row.status)} />}
+          </span>
+        }
+        description="Physically count every selected product. Prepared, unshipped goods remain assigned to their original bins: coordinate or restore handled goods before counting."
+        actions={
+          <Button asChild variant="outline" size="compact">
+            <Link to={path}>
+              <ArrowLeft className="size-4" aria-hidden />
+              Back to {mode === 'create' ? 'counts' : 'count detail'}
+            </Link>
+          </Button>
+        }
+      />
+      {mode === 'edit' && existing.isPending && (
+        <InlineNotice role="status">Loading count…</InlineNotice>
+      )}
       {existing.isError && (
-        <p role="alert">
-          {row ? 'Refresh failed; original values and edits are retained.' : 'Count unavailable.'}
-          <button
+        <InlineNotice tone="danger">
+          {row ? 'Refresh failed; original values and edits are retained.' : 'Count unavailable.'}{' '}
+          <Button
+            type="button"
+            variant="outline"
+            size="compact"
             onClick={() => {
               void existing.refetch();
             }}
           >
             Retry
-          </button>
-        </p>
+          </Button>
+        </InlineNotice>
       )}
       <MasterFormFeedback
         newer={draft.newer}
@@ -175,15 +197,15 @@ export function CountFormPage({ mode }: { mode: 'create' | 'edit' }) {
         path={path}
       />
       {row && !['draft', 'reviewed'].includes(row.status) && (
-        <p role="alert">
+        <InlineNotice tone="danger">
           This count is terminal and read only. <Link to={path}>View recorded history</Link>
-        </p>
+        </InlineNotice>
       )}
       <form className="stack" onSubmit={submit}>
         <FormErrorSummary
           issues={issues.issues.map((i) => ({ message: i.message, target: target(i.path) }))}
         />
-        {message && <p role="alert">{message}</p>}
+        {message && <InlineNotice tone="danger">{message}</InlineNotice>}
         {mode === 'create' ? (
           <>
             <p>
@@ -259,8 +281,10 @@ export function CountFormPage({ mode }: { mode: 'create' | 'edit' }) {
                       }))
                     }
                   />
-                  <button
+                  <Button
                     type="button"
+                    variant="outline"
+                    size="compact"
                     disabled={fields.products.length === 1}
                     onClick={() =>
                       draft.edit((v) => ({
@@ -270,18 +294,20 @@ export function CountFormPage({ mode }: { mode: 'create' | 'edit' }) {
                     }
                   >
                     Remove product {i + 1}
-                  </button>
+                  </Button>
                 </div>
               ))}
-              <button
+              <Button
                 type="button"
+                variant="secondary"
                 disabled={fields.products.length >= 100}
                 onClick={() =>
                   draft.edit((v) => ({ ...v, products: [...v.products, newProduct()] }))
                 }
               >
+                <Plus className="size-4" aria-hidden />
                 Add product
-              </button>
+              </Button>
             </fieldset>
           </>
         ) : (
@@ -293,10 +319,10 @@ export function CountFormPage({ mode }: { mode: 'create' | 'edit' }) {
                 only when physically observed.
               </p>
               {row.eligibility && !row.eligibility.fresh && (
-                <p role="alert">
+                <InlineNotice tone="danger">
                   Stock changed since capture. Your entries are retained. Use explicit whole recount
                   from detail, then physically count again.
-                </p>
+                </InlineNotice>
               )}
               {row.lines.map((l, i) => (
                 <div key={l.lineId}>
@@ -331,22 +357,26 @@ export function CountFormPage({ mode }: { mode: 'create' | 'edit' }) {
                 onChange={(e) => draft.edit((v) => ({ ...v, reason: e.target.value }))}
               />
               {row.status === 'reviewed' && (
-                <p>
+                <InlineNotice role="status">
                   Changing a quantity or reason clears review. Save and deliberately review the
                   saved values again.
-                </p>
+                </InlineNotice>
               )}
             </>
           )
         )}
-        <button type="submit" disabled={blocked}>
-          {save.isPending ? 'Saving…' : mode === 'create' ? 'Capture fixed scope' : 'Save entries'}
-        </button>
-        <Link to={path}>Back to {mode === 'create' ? 'counts' : 'count detail'}</Link>
-        {mode === 'edit' && row && (
-          <Link to={`/app/counts/${row.id}/review`}>Review saved entries</Link>
-        )}
+        <div className="flex flex-wrap gap-2">
+          <Button type="submit" disabled={blocked} busy={save.isPending}>
+            {save.isPending ? 'Saving…' : mode === 'create' ? 'Capture fixed scope' : 'Save entries'}
+          </Button>
+          {mode === 'edit' && row && (
+            <Button asChild variant="secondary">
+              <Link to={`/app/counts/${row.id}/review`}>Review saved entries</Link>
+            </Button>
+          )}
+        </div>
       </form>
+      </div>
     </SectionCard>
   );
 }

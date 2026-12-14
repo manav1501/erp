@@ -1,7 +1,16 @@
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft } from 'lucide-react';
+import {
+  ArrowLeft,
+  Ban,
+  CheckCircle2,
+  ClipboardList,
+  Package,
+  Pencil,
+  RefreshCw,
+  Truck,
+} from 'lucide-react';
 import { useAccess } from '../../../app/providers/AccessContext';
 import { useCatalogApi } from '../../../lib/api/useCatalogApi';
 import { SOFacts } from '../../../features/sales/SOFacts';
@@ -64,72 +73,98 @@ export function SalesDetailPage() {
     <SectionCard className="sr-enter">
       <div className="stack">
         <PageHeader
-          title={row.reference}
+          title={
+            <span className="inline-flex flex-wrap items-center gap-2">
+              {row.reference}
+              <StatusBadge label={row.status} className="capitalize" />
+            </span>
+          }
           actions={
-            <Button asChild variant="outline" size="compact">
-              <Link to="/app/sales-orders">
-                <ArrowLeft className="size-4" aria-hidden />
-                Sales orders
-              </Link>
-            </Button>
+            <>
+              <Button
+                type="button"
+                variant="outline"
+                size="compact"
+                onClick={() => {
+                  void order.refetch();
+                }}
+              >
+                <RefreshCw className="size-4" aria-hidden />
+                Refresh current order
+              </Button>
+              <Button asChild variant="outline" size="compact">
+                <Link to="/app/sales-orders">
+                  <ArrowLeft className="size-4" aria-hidden />
+                  Sales orders
+                </Link>
+              </Button>
+            </>
           }
         />
-        <StatusBadge label={row.status} />
         {order.isError && (
           <InlineNotice tone="danger">The last loaded record is shown; refresh failed.</InlineNotice>
         )}
-        <Button
-          type="button"
-          variant="outline"
-          onClick={() => {
-            void order.refetch();
-          }}
-        >
-          Refresh current order
-        </Button>
         <SOFacts order={row} />
-        {row.status === 'draft' && (
-          <div className="flex flex-wrap gap-2">
-            <Button asChild variant="outline">
-              <Link to={`/app/sales-orders/${row.id}/edit`}>Edit Draft</Link>
+        <div className="flex flex-wrap gap-2">
+          {row.status === 'draft' && (
+            <>
+              <Button asChild variant="outline">
+                <Link to={`/app/sales-orders/${row.id}/edit`}>
+                  <Pencil className="size-4" aria-hidden />
+                  Edit Draft
+                </Link>
+              </Button>
+              <Button asChild>
+                <Link to={`/app/sales-orders/${row.id}/confirm`}>
+                  <CheckCircle2 className="size-4" aria-hidden />
+                  Review confirmation
+                </Link>
+              </Button>
+            </>
+          )}
+          {['draft', 'confirmed', 'picked'].includes(row.status) && (
+            <Button asChild variant="destructive">
+              <Link to={`/app/sales-orders/${row.id}/cancel`}>
+                <Ban className="size-4" aria-hidden />
+                Review whole-order cancellation
+              </Link>
             </Button>
+          )}
+          {row.confirmed && (
+            <Button asChild variant="secondary">
+              <Link to={`/app/sales-orders/${row.id}/pick-list`}>
+                <ClipboardList className="size-4" aria-hidden />
+                Recorded pick list / preparation
+              </Link>
+            </Button>
+          )}
+          {row.status === 'picked' && (
             <Button asChild>
-              <Link to={`/app/sales-orders/${row.id}/confirm`}>Review confirmation</Link>
+              <Link to={`/app/sales-orders/${row.id}/ship`}>
+                <Truck className="size-4" aria-hidden />
+                Review full shipment
+              </Link>
             </Button>
-          </div>
-        )}
-        {['draft', 'confirmed', 'picked'].includes(row.status) && (
-          <Button asChild variant="destructive">
-            <Link to={`/app/sales-orders/${row.id}/cancel`}>Review whole-order cancellation</Link>
-          </Button>
-        )}
-        {row.confirmed && (
-          <Button asChild variant="outline">
-            <Link to={`/app/sales-orders/${row.id}/pick-list`}>
-              Recorded pick list / preparation
+          )}
+          {row.shipmentId && (
+            <Button asChild variant="outline">
+              <Link to={`/app/shipments/${row.shipmentId}`}>
+                <Package className="size-4" aria-hidden />
+                Recorded shipment
+              </Link>
+            </Button>
+          )}
+          <Button asChild variant="link" size="compact">
+            <Link to={`/app/shipments?view=history&salesOrderId=${row.id}`}>
+              Shipment history for this order
             </Link>
           </Button>
-        )}
+        </div>
         {row.picked && (
-          <p>
+          <p className="text-[length:var(--sr-type-small-size)] text-[var(--sr-color-foreground-muted)]">
             Picked {row.picked.at} by {row.picked.actor.displayName}.
           </p>
         )}
-        {row.status === 'picked' && (
-          <Button asChild>
-            <Link to={`/app/sales-orders/${row.id}/ship`}>Review full shipment</Link>
-          </Button>
-        )}
-        {row.shipmentId && (
-          <Button asChild variant="outline">
-            <Link to={`/app/shipments/${row.shipmentId}`}>Recorded shipment</Link>
-          </Button>
-        )}
-        <Button asChild variant="outline">
-          <Link to={`/app/shipments?view=history&salesOrderId=${row.id}`}>
-            Shipment history for this order
-          </Link>
-        </Button>
         <Card className="p-[var(--sr-space-4)] stack">
           <h2>Recorded timeline</h2>
           {events.isPending && <InlineNotice tone="info">Loading timeline…</InlineNotice>}

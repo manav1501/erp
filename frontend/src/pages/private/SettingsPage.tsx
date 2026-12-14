@@ -19,10 +19,14 @@ import { FieldError, FormErrorSummary, type FormIssue } from '../../components/f
 import { isDirty } from '../../components/forms/dirtyBaseline';
 import { IdentitySelect } from '../../components/forms/IdentitySelect';
 import { TextField } from '../../components/forms/TextField';
+import { InlineNotice } from '../../components/feedback/InlineNotice';
 import { ReviewDialog } from '../../components/ui/ReviewDialog';
 import { Button } from '../../components/ui/button';
 import { Badge } from '../../components/ui/badge';
 import { SectionCard } from '../../components/ui/card';
+import { Label } from '../../components/ui/label';
+import { PageHeader } from '../../components/ui/page-header';
+import { Select } from '../../components/ui/select';
 
 type Settings = WorkspaceSettings;
 type Options = z.infer<typeof WorkspaceOptionsSchema>;
@@ -127,17 +131,17 @@ function SettingsData({ me }: { me: Me }) {
 
   return (
     <section className="settings-page">
-      <h1>Settings</h1>
+      <PageHeader title="Settings" />
       <OwnerCard me={me} onDirty={setOwnerDirty} />
       {settings.data && options.data ? (
         <>
           {(options.isError || (settings.isError && operation.refresh !== 'failed')) && (
-            <p role="status">
+            <InlineNotice tone="warning" role="status">
               Showing the last loaded workspace settings. Refresh failed.{' '}
-              <button type="button" onClick={retryReads}>
+              <Button type="button" variant="outline" size="compact" onClick={retryReads}>
                 Retry refresh
-              </button>
-            </p>
+              </Button>
+            </InlineNotice>
           )}
           <WorkspaceCard
             settings={settings.data.data}
@@ -244,13 +248,14 @@ function OwnerCard({ me, onDirty }: { me: Me; onDirty: (dirty: boolean) => void 
   const refreshOnly = attempt?.kind === 'accepted' && !stale;
   return (
     <form
-      className="surface settings-form"
+      className="settings-form"
       onSubmit={save}
       noValidate
       aria-labelledby="owner-settings"
       aria-busy={busy}
     >
-      <h2 id="owner-settings">Owner profile</h2>
+      <SectionCard as="div" title={<h2 id="owner-settings">Owner profile</h2>}>
+      <div className="grid gap-4">
       <dl>
         <div>
           <dt>Email</dt>
@@ -258,11 +263,19 @@ function OwnerCard({ me, onDirty }: { me: Me; onDirty: (dirty: boolean) => void 
         </div>
         <div>
           <dt>Role</dt>
-          <dd>Owner</dd>
+          <dd>
+            <Badge tone="info" icon={false}>
+              Owner
+            </Badge>
+          </dd>
         </div>
         <div>
           <dt>Status</dt>
-          <dd>Active</dd>
+          <dd>
+            <Badge tone="success" icon={false}>
+              Active
+            </Badge>
+          </dd>
         </div>
       </dl>
       <TextField
@@ -278,11 +291,15 @@ function OwnerCard({ me, onDirty }: { me: Me; onDirty: (dirty: boolean) => void 
         required
         disabled={busy}
       />
-      {dirty && <p>Unsaved profile changes are local to this page.</p>}
+      {dirty && (
+        <InlineNotice tone="info" role="status">
+          Unsaved profile changes are local to this page.
+        </InlineNotice>
+      )}
       {stale && (
-        <p role="status">
+        <InlineNotice tone="warning" role="status">
           The profile changed on the server. Reload to review current values before saving.
-        </p>
+        </InlineNotice>
       )}
       <FormErrorSummary
         message={rejected !== correcting ? rejected?.message : undefined}
@@ -293,12 +310,13 @@ function OwnerCard({ me, onDirty }: { me: Me; onDirty: (dirty: boolean) => void 
         refresh={refresh}
       />
       <div className="flex flex-wrap gap-2">
-        <button className="primary" type="submit" disabled={blocked || !dirty}>
+        <Button type="submit" disabled={blocked || !dirty}>
           Save profile
-        </button>
+        </Button>
         {(stale || (attempt?.kind === 'unknown' && !attempt.reviewed) || refresh === 'failed') && (
-          <button
+          <Button
             type="button"
+            variant="outline"
             disabled={busy}
             onClick={() => {
               if (refreshOnly) void operation.reload();
@@ -306,9 +324,11 @@ function OwnerCard({ me, onDirty }: { me: Me; onDirty: (dirty: boolean) => void 
             }}
           >
             {refreshOnly ? 'Retry profile refresh' : 'Reload profile'}
-          </button>
+          </Button>
         )}
       </div>
+      </div>
+      </SectionCard>
     </form>
   );
 }
@@ -468,13 +488,14 @@ function WorkspaceCard({
   );
   return (
     <form
-      className="surface settings-form"
+      className="settings-form"
       onSubmit={submit}
       noValidate
       aria-labelledby="workspace-settings"
       aria-busy={busy}
     >
-      <h2 id="workspace-settings">Workspace</h2>
+      <SectionCard as="div" title={<h2 id="workspace-settings">Workspace</h2>}>
+      <div className="grid gap-4">
       <TextField
         id={workspaceTargets.name}
         label="Workspace name"
@@ -502,9 +523,9 @@ function WorkspaceCard({
           : {})}
       />
       <FieldError id={`${workspaceTargets.timezone}-error`} messages={timezoneErrors} />
-      <div className="field">
-        <label htmlFor={workspaceTargets.currency}>Base currency</label>
-        <select
+      <div className="grid gap-[var(--sr-field-stack-gap)]">
+        <Label htmlFor={workspaceTargets.currency}>Base currency</Label>
+        <Select
           id={workspaceTargets.currency}
           aria-invalid={currencyErrors.length > 0 || currencyBlocked}
           aria-describedby={
@@ -520,7 +541,7 @@ function WorkspaceCard({
           {options.currencies.map((entry) => (
             <option key={entry.code}>{entry.code}</option>
           ))}
-        </select>
+        </Select>
       </div>
       <FieldError id={`${workspaceTargets.currency}-error`} messages={currencyErrors} />
       <div id="currency-help">
@@ -535,12 +556,16 @@ function WorkspaceCard({
           <p>Choose the base currency before entering monetary data.</p>
         )}
       </div>
-      {dirty && <p>Unsaved workspace changes are local to this page.</p>}
+      {dirty && (
+        <InlineNotice tone="info" role="status">
+          Unsaved workspace changes are local to this page.
+        </InlineNotice>
+      )}
       {stale && (
-        <p role="status">
+        <InlineNotice tone="warning" role="status">
           Workspace settings or currency eligibility changed. Reload to review current values before
           saving.
-        </p>
+        </InlineNotice>
       )}
       <FormErrorSummary
         message={rejected !== correcting ? rejected?.message : undefined}
@@ -551,25 +576,27 @@ function WorkspaceCard({
         refresh={refresh}
       />
       <div className="flex flex-wrap gap-2">
-        <button ref={reviewTrigger} className="primary" type="submit" disabled={blocked || !dirty}>
+        <Button ref={reviewTrigger} type="submit" disabled={blocked || !dirty}>
           Save workspace
-        </button>
+        </Button>
         {currencyBlocked && (
-          <button
+          <Button
             type="button"
+            variant="outline"
             disabled={busy}
             onClick={() => change({ ...fields, code: baseline.currency.code })}
           >
             Revert currency change
-          </button>
+          </Button>
         )}
         {(stale ||
           currencyBlocked ||
           currencyConflict ||
           (attempt?.kind === 'unknown' && !attempt.reviewed) ||
           refresh === 'failed') && (
-          <button
+          <Button
             type="button"
+            variant="outline"
             disabled={busy}
             onClick={() => {
               if (refreshOnly) void operation.reload();
@@ -577,7 +604,7 @@ function WorkspaceCard({
             }}
           >
             {refreshOnly ? 'Retry workspace refresh' : 'Reload workspace'}
-          </button>
+          </Button>
         )}
       </div>
       <ReviewDialog
@@ -592,12 +619,11 @@ function WorkspaceCard({
         }
         returnFocus={() => reviewTrigger.current}
       >
-        <button type="button" onClick={() => setDraft(null)}>
+        <Button type="button" variant="outline" onClick={() => setDraft(null)}>
           Back to editing
-        </button>
-        <button
+        </Button>
+        <Button
           type="button"
-          className="primary"
           disabled={blocked}
           onClick={() => {
             if (draft && !blocked) {
@@ -607,8 +633,10 @@ function WorkspaceCard({
           }}
         >
           Confirm change
-        </button>
+        </Button>
       </ReviewDialog>
+      </div>
+      </SectionCard>
     </form>
   );
 }

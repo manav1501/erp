@@ -10,6 +10,7 @@ import { inventoryPolicy, stockApiParams } from '../../../features/inventory/rea
 import { ReportHeader } from '../../../features/reports/ReportHeader';
 import { StockFilters } from '../../../features/inventory/StockFilters';
 import { Button } from '../../../components/ui/button';
+import { Badge } from '../../../components/ui/badge';
 import { SectionCard } from '../../../components/ui/card';
 import { PageHeader } from '../../../components/ui/page-header';
 import { Input } from '../../../components/ui/input';
@@ -17,12 +18,18 @@ import { Select } from '../../../components/ui/select';
 import { Label } from '../../../components/ui/label';
 import { InlineNotice } from '../../../components/feedback/InlineNotice';
 
+const recordLink = 'font-medium no-underline hover:underline';
+const summaryItem =
+  'rounded-[var(--sr-radius-md)] border border-[var(--sr-color-border-subtle)] bg-[var(--sr-color-surface-muted)] px-3 py-2';
+
 const columns: ColumnDef<InventoryRow>[] = [
   {
     id: 'sku',
     header: 'SKU',
     cell: ({ row }) => (
-      <Link to={`/app/products/${row.original.product.productId}`}>{row.original.product.sku}</Link>
+      <Link className={recordLink} to={`/app/products/${row.original.product.productId}`}>
+        {row.original.product.sku}
+      </Link>
     ),
   },
   { id: 'name', header: 'Product', cell: ({ row }) => row.original.product.name },
@@ -30,7 +37,7 @@ const columns: ColumnDef<InventoryRow>[] = [
     id: 'warehouse',
     header: 'Warehouse',
     cell: ({ row }) => (
-      <Link to={`/app/warehouses/${row.original.warehouse.warehouseId}`}>
+      <Link className={recordLink} to={`/app/warehouses/${row.original.warehouse.warehouseId}`}>
         {row.original.warehouse.code}
       </Link>
     ),
@@ -41,12 +48,13 @@ const columns: ColumnDef<InventoryRow>[] = [
     cell: ({ row }) =>
       row.original.bin ? (
         <Link
+          className={recordLink}
           to={`/app/warehouses/${row.original.warehouse.warehouseId}/bins/${row.original.bin.binId}`}
         >
           {row.original.bin.code}
         </Link>
       ) : (
-        'No bin balances'
+        <span className="text-[var(--sr-color-foreground-muted)]">No bin balances</span>
       ),
   },
   { id: 'on-hand', accessorKey: 'onHand', header: 'On hand' },
@@ -63,14 +71,19 @@ const columns: ColumnDef<InventoryRow>[] = [
     header: 'History',
     enableSorting: false,
     cell: ({ row }) => (
-      <>
-        <span>{row.original.kind !== 'balance' ? 'Known zero · ' : ''}</span>
+      <span className="inline-flex flex-wrap items-center gap-2">
+        {row.original.kind !== 'balance' && (
+          <Badge tone="neutral" icon={false}>
+            Known zero
+          </Badge>
+        )}
         <Link
+          className={recordLink}
           to={`/app/movements?${new URLSearchParams({ productId: row.original.product.productId, warehouseId: row.original.warehouse.warehouseId, ...(row.original.bin ? { binId: row.original.bin.binId } : {}) })}`}
         >
           Movements
         </Link>
-      </>
+      </span>
     ),
   },
 ];
@@ -104,7 +117,7 @@ export function InventoryPage({ report = false }: { report?: boolean }) {
             ? 'refreshing'
             : 'ready';
   return (
-    <SectionCard className="sr-enter stack">
+    <div className="grid gap-[var(--sr-space-4)]">
       <PageHeader
         title={report ? 'Current inventory report' : 'Inventory'}
         description="Available = on hand − reserved. Incoming purchases and stock in transit are shown separately."
@@ -116,88 +129,91 @@ export function InventoryPage({ report = false }: { report?: boolean }) {
           ); one response snapshot.
         </InlineNotice>
       )}
-      <div className="grid gap-1.5 max-w-md">
-        <Label htmlFor="inventory-search">Search inventory</Label>
-        <Input id="inventory-search" {...list.searchInput} disabled={!list.applied} />
-      </div>
-      {list.applied && (
-        <>
-          <StockFilters applied={list.applied} change={(filters) => list.apply({ filters })} />
-          <div className="list-toolbar">
-            <div className="grid gap-1.5">
-              <Label htmlFor="inventory-status">Status</Label>
-              <Select
-                id="inventory-status"
-                value={list.applied.filters.state ?? 'active'}
-                onChange={(event) =>
-                  list.apply({ filters: { ...list.applied!.filters, state: event.target.value } })
-                }
-              >
-                <option value="active">Active</option>
-                <option value="archived">Archived records</option>
-                <option value="all">All</option>
-              </Select>
-            </div>
-            <div className="grid gap-1.5">
-              <Label htmlFor="inventory-level">Stock level</Label>
-              <Select
-                id="inventory-level"
-                value={list.applied.filters.lowStock ?? ''}
-                onChange={(event) => {
-                  const filters = { ...list.applied!.filters };
-                  if (event.target.value) filters.lowStock = event.target.value;
-                  else delete filters.lowStock;
-                  list.apply({ filters });
-                }}
-              >
-                <option value="">All levels</option>
-                <option value="true">Low stock</option>
-                <option value="false">Above threshold</option>
-              </Select>
-            </div>
+      <SectionCard title="Balances">
+        <div className="grid gap-4">
+          <div className="grid max-w-md gap-1.5">
+            <Label htmlFor="inventory-search">Search inventory</Label>
+            <Input id="inventory-search" {...list.searchInput} disabled={!list.applied} />
           </div>
-        </>
-      )}
-      {!params && (
-        <InlineNotice tone="danger">
-          This inventory URL contains invalid or incompatible filters.{' '}
-          <Button type="button" variant="outline" size="compact" onClick={list.clear}>
-            Clear filters
-          </Button>
-        </InlineNotice>
-      )}
-      <ServerTable
-        caption="Inventory balances"
-        rows={query.data?.data ?? []}
-        columns={columns}
-        rowId={(row) => row.displayKey}
-        state={state}
-        page={list.applied?.page ?? 1}
-        pageSize={list.applied?.pageSize ?? 25}
-        totalRows={query.data?.meta.page?.totalRows ?? 0}
-        sorting={
-          list.applied
-            ? [{ id: list.applied.sort.replace(/^-/, ''), desc: list.applied.sort.startsWith('-') }]
-            : []
-        }
-        onPage={(page, size) => list.apply({ page, pageSize: size as 25 | 50 | 100 })}
-        onSort={(next) => {
-          if (next[0]) list.apply({ sort: `${next[0].desc ? '-' : ''}${next[0].id}` });
-        }}
-        retry={() => {
-          void query.refetch();
-        }}
-      />
+          {list.applied && (
+            <>
+              <StockFilters applied={list.applied} change={(filters) => list.apply({ filters })} />
+              <div className="list-toolbar">
+                <div className="grid gap-1.5">
+                  <Label htmlFor="inventory-status">Status</Label>
+                  <Select
+                    id="inventory-status"
+                    value={list.applied.filters.state ?? 'active'}
+                    onChange={(event) =>
+                      list.apply({ filters: { ...list.applied!.filters, state: event.target.value } })
+                    }
+                  >
+                    <option value="active">Active</option>
+                    <option value="archived">Archived records</option>
+                    <option value="all">All</option>
+                  </Select>
+                </div>
+                <div className="grid gap-1.5">
+                  <Label htmlFor="inventory-level">Stock level</Label>
+                  <Select
+                    id="inventory-level"
+                    value={list.applied.filters.lowStock ?? ''}
+                    onChange={(event) => {
+                      const filters = { ...list.applied!.filters };
+                      if (event.target.value) filters.lowStock = event.target.value;
+                      else delete filters.lowStock;
+                      list.apply({ filters });
+                    }}
+                  >
+                    <option value="">All levels</option>
+                    <option value="true">Low stock</option>
+                    <option value="false">Above threshold</option>
+                  </Select>
+                </div>
+              </div>
+            </>
+          )}
+          {!params && (
+            <InlineNotice tone="danger">
+              This inventory URL contains invalid or incompatible filters.{' '}
+              <Button type="button" variant="outline" size="compact" onClick={list.clear}>
+                Clear filters
+              </Button>
+            </InlineNotice>
+          )}
+          <ServerTable
+            caption="Inventory balances"
+            rows={query.data?.data ?? []}
+            columns={columns}
+            rowId={(row) => row.displayKey}
+            state={state}
+            page={list.applied?.page ?? 1}
+            pageSize={list.applied?.pageSize ?? 25}
+            totalRows={query.data?.meta.page?.totalRows ?? 0}
+            sorting={
+              list.applied
+                ? [{ id: list.applied.sort.replace(/^-/, ''), desc: list.applied.sort.startsWith('-') }]
+                : []
+            }
+            onPage={(page, size) => list.apply({ page, pageSize: size as 25 | 50 | 100 })}
+            onSort={(next) => {
+              if (next[0]) list.apply({ sort: `${next[0].desc ? '-' : ''}${next[0].id}` });
+            }}
+            retry={() => {
+              void query.refetch();
+            }}
+          />
+        </div>
+      </SectionCard>
       {query.data?.meta.summary && (
-        <section>
-          <h2>Totals for products on this page</h2>
-          <p>
+        <SectionCard title="Totals for products on this page">
+          <p className="mb-3 text-[length:var(--sr-type-small-size)] text-[var(--sr-color-foreground-muted)]">
             {query.data.meta.summary.distinctProducts} matching products. Each total covers all
             matching pages for that product and unit.
           </p>
-          <ul>
+          <ul className="grid gap-2">
             {query.data.meta.summary.groups.map((group) => (
-              <li key={`${group.key.productId}:${group.key.unit}`}>
+              <li key={`${group.key.productId}:${group.key.unit}`} className={summaryItem}>
                 {
                   query.data!.data.find((row) => row.product.productId === group.key.productId)
                     ?.product.sku
@@ -207,9 +223,14 @@ export function InventoryPage({ report = false }: { report?: boolean }) {
               </li>
             ))}
           </ul>
-          <h2>Warehouse context</h2>
-          <p>Product and warehouse totals; these quantities are not bin stock.</p>
-          <ul>
+        </SectionCard>
+      )}
+      {query.data?.meta.summary && (
+        <SectionCard
+          title="Warehouse context"
+          description="Product and warehouse totals; these quantities are not bin stock."
+        >
+          <ul className="grid gap-2">
             {query.data.meta.summary.warehouseContext.map((context) => {
               const row = query.data!.data.find(
                 (item) =>
@@ -217,7 +238,7 @@ export function InventoryPage({ report = false }: { report?: boolean }) {
                   item.warehouse.warehouseId === context.warehouseId,
               );
               return (
-                <li key={`${context.productId}:${context.warehouseId}`}>
+                <li key={`${context.productId}:${context.warehouseId}`} className={summaryItem}>
                   {row?.product.sku} / {row?.warehouse.code}: incoming purchases{' '}
                   {context.incomingPurchases}; transit inbound {context.inboundTransit}, outbound{' '}
                   {context.outboundTransit}
@@ -225,8 +246,8 @@ export function InventoryPage({ report = false }: { report?: boolean }) {
               );
             })}
           </ul>
-        </section>
+        </SectionCard>
       )}
-    </SectionCard>
+    </div>
   );
 }

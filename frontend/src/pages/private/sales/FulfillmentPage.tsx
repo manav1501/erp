@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import type { ColumnDef } from '@tanstack/react-table';
+import { Ban, ClipboardList, Truck } from 'lucide-react';
 import { useAccess } from '../../../app/providers/AccessContext';
 import { useCatalogApi } from '../../../lib/api/useCatalogApi';
 import { useReadList } from '../../../lib/query/useReadList';
@@ -11,6 +12,14 @@ import {
   fulfillmentApiParams,
   type FulfillmentView,
 } from '../../../features/sales/fulfillmentPolicy';
+import { Button } from '../../../components/ui/button';
+import { SectionCard } from '../../../components/ui/card';
+import { StatusBadge } from '../../../components/ui/badge';
+import { PageHeader } from '../../../components/ui/page-header';
+import { Input } from '../../../components/ui/input';
+import { Label } from '../../../components/ui/label';
+import { InlineNotice } from '../../../components/feedback/InlineNotice';
+
 type Row = {
   id: string;
   reference: string;
@@ -21,19 +30,23 @@ type Row = {
   sourceReference: string;
   tracking: string | null;
 };
+
 export function FulfillmentPage() {
   const location = useLocation();
   const raw = new URLSearchParams(location.search).get('view') ?? 'to-pick';
   if (!['to-pick', 'ready-to-ship', 'history'].includes(raw))
     return (
-      <section className="surface">
-        <h1>Fulfillment</h1>
-        <p role="alert">Invalid fulfillment view.</p>
-        <Link to="/app/shipments">Clear filters</Link>
-      </section>
+      <div className="stack sr-enter">
+        <PageHeader title="Fulfillment" />
+        <InlineNotice tone="danger">Invalid fulfillment view.</InlineNotice>
+        <Button asChild variant="outline" className="w-fit">
+          <Link to="/app/shipments">Clear filters</Link>
+        </Button>
+      </div>
     );
   return <FulfillmentList key={raw} view={raw as FulfillmentView} />;
 }
+
 function FulfillmentList({ view }: { view: FulfillmentView }) {
   const access = useAccess(),
     api = useCatalogApi(),
@@ -49,31 +62,35 @@ function FulfillmentList({ view }: { view: FulfillmentView }) {
         const result = await api.listShipments(params!, signal);
         return {
           meta: result.meta,
-          rows: result.data.map((r): Row => ({
-            id: r.id,
-            reference: r.reference,
-            customer: r.customer.businessName,
-            warehouse: r.warehouse.code,
-            date: r.postedAt,
-            sourceId: r.salesOrderId,
-            sourceReference: r.salesOrderReference,
-            tracking: r.trackingReference,
-          })),
+          rows: result.data.map(
+            (r): Row => ({
+              id: r.id,
+              reference: r.reference,
+              customer: r.customer.businessName,
+              warehouse: r.warehouse.code,
+              date: r.postedAt,
+              sourceId: r.salesOrderId,
+              sourceReference: r.salesOrderReference,
+              tracking: r.trackingReference,
+            }),
+          ),
         };
       }
       const result = await api.listFulfillment(params!, signal);
       return {
         meta: result.meta,
-        rows: result.data.map((r): Row => ({
-          id: r.id,
-          reference: r.reference,
-          customer: r.customer.businessName,
-          warehouse: r.warehouse.code,
-          date: r.shipDate,
-          sourceId: r.id,
-          sourceReference: r.reference,
-          tracking: null,
-        })),
+        rows: result.data.map(
+          (r): Row => ({
+            id: r.id,
+            reference: r.reference,
+            customer: r.customer.businessName,
+            warehouse: r.warehouse.code,
+            date: r.shipDate,
+            sourceId: r.id,
+            sourceReference: r.reference,
+            tracking: null,
+          }),
+        ),
       };
     },
   });
@@ -91,9 +108,8 @@ function FulfillmentList({ view }: { view: FulfillmentView }) {
       enableSorting: false,
       cell: ({ row }) => (
         <Link
-          to={
-            history ? `/app/shipments/${row.original.id}` : `/app/sales-orders/${row.original.id}`
-          }
+          className="font-medium no-underline hover:underline"
+          to={history ? `/app/shipments/${row.original.id}` : `/app/sales-orders/${row.original.id}`}
         >
           {row.original.reference}
         </Link>
@@ -113,6 +129,17 @@ function FulfillmentList({ view }: { view: FulfillmentView }) {
       enableSorting: false,
     },
     {
+      id: 'status',
+      header: 'Status',
+      enableSorting: false,
+      cell: () => (
+        <StatusBadge
+          label={history ? 'shipped' : view === 'to-pick' ? 'confirmed' : 'picked'}
+          className="capitalize"
+        />
+      ),
+    },
+    {
       id: 'context',
       header: history ? 'Source / tracking' : 'Preparation',
       enableSorting: false,
@@ -125,94 +152,150 @@ function FulfillmentList({ view }: { view: FulfillmentView }) {
             · {row.original.tracking ?? 'No tracking reference'}
           </>
         ) : (
-          <>
-            <Link
-              to={`/app/sales-orders/${row.original.id}/${view === 'to-pick' ? 'pick-list' : 'ship'}`}
-            >
-              {view === 'to-pick' ? 'Open full pick list' : 'Review full shipment'}
-            </Link>{' '}
-            · <Link to={`/app/sales-orders/${row.original.id}/cancel`}>Cancellation review</Link>
-          </>
+          <div className="flex flex-wrap gap-2">
+            <Button asChild size="compact" variant={view === 'to-pick' ? 'secondary' : 'default'}>
+              <Link
+                to={`/app/sales-orders/${row.original.id}/${view === 'to-pick' ? 'pick-list' : 'ship'}`}
+              >
+                {view === 'to-pick' ? (
+                  <ClipboardList className="size-4" aria-hidden />
+                ) : (
+                  <Truck className="size-4" aria-hidden />
+                )}
+                {view === 'to-pick' ? 'Open full pick list' : 'Review full shipment'}
+              </Link>
+            </Button>
+            <Button asChild size="compact" variant="destructive">
+              <Link to={`/app/sales-orders/${row.original.id}/cancel`}>
+                <Ban className="size-4" aria-hidden />
+                Cancellation review
+              </Link>
+            </Button>
+          </div>
         ),
     },
   ];
+  const title = history ? 'Posted shipment history' : view === 'to-pick' ? 'To pick' : 'Ready to ship';
   return (
-    <section className="surface stack">
-      <h1>
-        {history ? 'Posted shipment history' : view === 'to-pick' ? 'To pick' : 'Ready to ship'}
-      </h1>
-      <nav aria-label="Fulfillment views">
-        <Link to="/app/shipments">To pick</Link> ·{' '}
-        <Link to="/app/shipments?view=ready-to-ship">Ready to ship</Link> ·{' '}
-        <Link to="/app/shipments?view=history">Posted history</Link>
-      </nav>
-      <p>
-        {history
-          ? `Immutable shipment facts. Date filters use ${access.me?.workspace.timezone}.`
-          : 'Queues reflect current order state. Loading a queue holds no stock and performs no physical handling.'}
-      </p>
-      <label>
-        Search{' '}
-        {history
-          ? 'shipment or sales-order reference'
-          : 'sales-order reference or recorded customer'}
-        <input {...list.searchInput} disabled={!list.applied} />
-      </label>
-      {list.applied && (
-        <div className="list-toolbar">
-          <MasterPicker
-            family="customer"
-            label="Customer filter"
-            inputId="fulfillment-customer"
-            state="all"
-            selection={
-              filters.customerId
-                ? { id: filters.customerId, label: `Customer ${filters.customerId}` }
-                : null
-            }
-            onPick={(r) => filter('customerId', r.id)}
-            clear={() => filter('customerId', null)}
-          />
-          <MasterPicker
-            family="warehouse"
-            label="Warehouse filter"
-            inputId="fulfillment-warehouse"
-            state="all"
-            selection={
-              filters.warehouseId
-                ? { id: filters.warehouseId, label: `Warehouse ${filters.warehouseId}` }
-                : null
-            }
-            onPick={(r) => filter('warehouseId', r.id)}
-            clear={() => filter('warehouseId', null)}
-          />
-          {['from', 'to'].map((key) => (
-            <label key={key}>
-              {history ? 'Posted date' : 'Ship date'} {key}
-              <input
-                type="date"
-                value={filters[key] ?? ''}
-                onChange={(e) => filter(key, e.target.value || null)}
-              />
-            </label>
-          ))}
-          {filters.salesOrderId && (
-            <p>
-              History for{' '}
-              <Link to={`/app/sales-orders/${filters.salesOrderId}`}>this sales order</Link>
-              <button onClick={() => filter('salesOrderId', null)}>Remove order filter</button>
-            </p>
-          )}
-        </div>
-      )}
-      <button
-        onClick={() =>
-          navigate(view === 'to-pick' ? '/app/shipments' : `/app/shipments?view=${view}`)
+    <div className="stack sr-enter">
+      <PageHeader
+        title={title}
+        description={
+          history
+            ? `Immutable shipment facts. Date filters use ${access.me?.workspace.timezone}.`
+            : 'Queues reflect current order state. Loading a queue holds no stock and performs no physical handling.'
         }
-      >
-        Clear filters
-      </button>
-      {!params && <p role="alert">Invalid or incompatible filters. Clear them to load results.</p>}
+      />
+      <nav aria-label="Fulfillment views" className="flex flex-wrap gap-2">
+        <Button asChild variant={view === 'to-pick' ? 'secondary' : 'outline'} size="compact">
+          <Link to="/app/shipments" aria-current={view === 'to-pick' ? 'page' : undefined}>
+            To pick
+          </Link>
+        </Button>
+        <Button asChild variant={view === 'ready-to-ship' ? 'secondary' : 'outline'} size="compact">
+          <Link
+            to="/app/shipments?view=ready-to-ship"
+            aria-current={view === 'ready-to-ship' ? 'page' : undefined}
+          >
+            Ready to ship
+          </Link>
+        </Button>
+        <Button asChild variant={history ? 'secondary' : 'outline'} size="compact">
+          <Link
+            to="/app/shipments?view=history"
+            aria-current={history ? 'page' : undefined}
+          >
+            Posted history
+          </Link>
+        </Button>
+      </nav>
+      <SectionCard title="Filters" description="Search the current fulfillment view.">
+        <div className="grid gap-[var(--sr-space-4)]">
+          <div className="grid max-w-md gap-1.5">
+            <Label htmlFor="fulfillment-search">
+              Search{' '}
+              {history
+                ? 'shipment or sales-order reference'
+                : 'sales-order reference or recorded customer'}
+            </Label>
+            <Input id="fulfillment-search" {...list.searchInput} disabled={!list.applied} />
+          </div>
+          {list.applied && (
+            <div className="list-toolbar">
+              <MasterPicker
+                family="customer"
+                label="Customer filter"
+                inputId="fulfillment-customer"
+                state="all"
+                selection={
+                  filters.customerId
+                    ? { id: filters.customerId, label: `Customer ${filters.customerId}` }
+                    : null
+                }
+                onPick={(r) => filter('customerId', r.id)}
+                clear={() => filter('customerId', null)}
+              />
+              <MasterPicker
+                family="warehouse"
+                label="Warehouse filter"
+                inputId="fulfillment-warehouse"
+                state="all"
+                selection={
+                  filters.warehouseId
+                    ? { id: filters.warehouseId, label: `Warehouse ${filters.warehouseId}` }
+                    : null
+                }
+                onPick={(r) => filter('warehouseId', r.id)}
+                clear={() => filter('warehouseId', null)}
+              />
+              {['from', 'to'].map((key) => (
+                <div key={key} className="grid gap-1.5">
+                  <Label htmlFor={`fulfillment-date-${key}`}>
+                    {history ? 'Posted date' : 'Ship date'} {key}
+                  </Label>
+                  <Input
+                    id={`fulfillment-date-${key}`}
+                    type="date"
+                    className="w-auto"
+                    value={filters[key] ?? ''}
+                    onChange={(e) => filter(key, e.target.value || null)}
+                  />
+                </div>
+              ))}
+              {filters.salesOrderId && (
+                <p className="flex flex-wrap items-center gap-2">
+                  History for{' '}
+                  <Link to={`/app/sales-orders/${filters.salesOrderId}`}>this sales order</Link>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="compact"
+                    onClick={() => filter('salesOrderId', null)}
+                  >
+                    Remove order filter
+                  </Button>
+                </p>
+              )}
+            </div>
+          )}
+          <Button
+            type="button"
+            variant="ghost"
+            size="compact"
+            className="w-fit"
+            onClick={() =>
+              navigate(view === 'to-pick' ? '/app/shipments' : `/app/shipments?view=${view}`)
+            }
+          >
+            Clear filters
+          </Button>
+        </div>
+      </SectionCard>
+      {!params && (
+        <InlineNotice tone="danger">
+          Invalid or incompatible filters. Clear them to load results.
+        </InlineNotice>
+      )}
       <ServerTable
         caption={
           history
@@ -249,6 +332,6 @@ function FulfillmentList({ view }: { view: FulfillmentView }) {
           void query.refetch();
         }}
       />
-    </section>
+    </div>
   );
 }

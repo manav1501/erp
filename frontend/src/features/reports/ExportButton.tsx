@@ -8,6 +8,8 @@ import {
 import { Link } from 'react-router-dom';
 import { useAccess } from '../../app/providers/AccessContext';
 import { RequestProblem } from '../../lib/api/transport';
+import { InlineNotice } from '../../components/feedback/InlineNotice';
+import { Button } from '../../components/ui/button';
 async function boundedBytes(response: Response, max: number, check: () => void) {
   const reader = response.body?.getReader();
   if (!reader) throw new Error('The download body is unavailable.');
@@ -196,33 +198,36 @@ export function ExportButton({
   }
   if (access.me?.workspace.plan !== 'pro')
     return (
-      <p>
+      <InlineNotice tone="info">
         CSV requires simulated Pro; all report views remain available.{' '}
         <Link to="/app/settings">Review plan</Link>
-      </p>
+      </InlineNotice>
     );
   return (
-    <div className="stack">
-      <p>
+    <div className="grid gap-3">
+      <p className="text-[length:var(--sr-type-small-size)] text-[var(--sr-color-foreground-muted)]">
         Export all matching rows at a new observation, including rows on other pages. Limits: 10,000
         data rows and 10 MiB. Text formula prefixes are protected; import identifier columns as text
         to preserve leading zeroes.
       </p>
-      <button
-        type="button"
-        disabled={busy || !params}
-        onClick={() => {
-          void download();
-        }}
-      >
-        {busy ? 'Preparing complete CSV…' : 'Export all matching rows as CSV'}
-      </button>
-      {busy && (
-        <button type="button" onClick={() => controller.current?.abort()}>
-          Cancel download
-        </button>
-      )}
-      {message && <p role="status">{message}</p>}
+      <div className="flex flex-wrap gap-2">
+        <Button
+          type="button"
+          disabled={busy || !params}
+          busy={busy}
+          onClick={() => {
+            void download();
+          }}
+        >
+          {busy ? 'Preparing complete CSV…' : 'Export all matching rows as CSV'}
+        </Button>
+        {busy && (
+          <Button type="button" variant="outline" onClick={() => controller.current?.abort()}>
+            Cancel download
+          </Button>
+        )}
+      </div>
+      {message && <InlineNotice tone="info">{message}</InlineNotice>}
     </div>
   );
 }

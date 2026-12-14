@@ -2,11 +2,14 @@ import { useRef, useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import type { StockCount } from '@stockroom/contracts';
 import { Link } from 'react-router-dom';
+import { Ban, ClipboardCheck, RotateCcw } from 'lucide-react';
 import { useAccess } from '../../app/providers/AccessContext';
 import { useMasterMutation } from '../../app/providers/useMasterMutation';
 import { useCatalogApi } from '../../lib/api/useCatalogApi';
 import { MasterFormFeedback } from '../../components/forms/MasterFormFeedback';
 import { ReviewDialog } from '../../components/ui/ReviewDialog';
+import { Button } from '../../components/ui/button';
+import { InlineNotice } from '../../components/feedback/InlineNotice';
 import { CountProblem } from './CountProblem';
 import { usePostingOperations } from '../../app/providers/postingContext';
 import { countInvalidations } from './useCountRefresh';
@@ -54,10 +57,13 @@ export function CountCommands({ record: r, action }: { record: StockCount; actio
       (e) => e.marker.sourceId === r.id && ['submitting', 'unresolved'].includes(e.state),
     ) ||
     (action === 'review' && (!r.eligibility?.complete || !r.eligibility.fresh));
+  const variant = action === 'cancel' ? 'destructive' : action === 'recount' ? 'secondary' : 'default';
+  const Icon = action === 'cancel' ? Ban : action === 'recount' ? RotateCcw : ClipboardCheck;
   return (
-    <div>
-      <button
+    <div className="grid gap-2">
+      <Button
         type="button"
+        variant={variant}
         disabled={blocked}
         onClick={(e) => {
           focus.current = e.currentTarget;
@@ -65,8 +71,9 @@ export function CountCommands({ record: r, action }: { record: StockCount; actio
           setMessage(null);
         }}
       >
+        <Icon className="size-4" aria-hidden />
         {labels[action]}
-      </button>
+      </Button>
       <MasterFormFeedback
         newer={false}
         reload={() => {}}
@@ -74,7 +81,7 @@ export function CountCommands({ record: r, action }: { record: StockCount; actio
         inspect={() => save.inspect(() => api.getCount(r.id))}
         path={`/app/counts/${r.id}`}
       />
-      {message && <p role="status">{message}</p>}
+      {message && <InlineNotice role="status">{message}</InlineNotice>}
       <CountProblem error={problem} />
       <ReviewDialog
         open={review !== null}
@@ -90,9 +97,10 @@ export function CountCommands({ record: r, action }: { record: StockCount; actio
           if (!open) setReview(null);
         }}
         returnFocus={() => focus.current}
+        size={action === 'review' ? 'md' : 'sm'}
       >
         {review && (
-          <div className="stack">
+          <div className="grid w-full basis-full gap-3 text-left text-[length:var(--sr-type-small-size)]">
             <p>
               {review.reference}, original source revision {review.revision}, generation{' '}
               {review.snapshotGeneration}.
@@ -103,7 +111,7 @@ export function CountCommands({ record: r, action }: { record: StockCount; actio
                   Every saved quantity is explicit. Floor blockers and a missing adjustment reason
                   may still prevent posting.
                 </p>
-                <ul>
+                <ul className="grid list-disc gap-1 ps-5">
                   {review.lines.map((l) => (
                     <li key={l.lineId}>
                       {l.product.sku}: expected {l.snapshot.onHand}, reserved {l.snapshot.reserved},
@@ -125,22 +133,29 @@ export function CountCommands({ record: r, action }: { record: StockCount; actio
                 Cancellation is terminal. The fixed snapshots and durable zero identities remain.
               </p>
             )}
-            <button
-              type="button"
-              disabled={blocked}
-              onClick={() => {
-                if (!review || blocked) return;
-                const frozen = { expectedRevision: review.revision };
-                void save.mutate((token) => api.countCommand(r.id, action, frozen, token));
-              }}
-            >
-              {save.isPending ? 'Saving…' : `Confirm: ${labels[action]}`}
-            </button>
-            <button type="button" onClick={() => setReview(null)}>
-              Close review
-            </button>
-            {action === 'recount' && <Link to={`/app/counts/${r.id}/edit`}>Return to entries</Link>}
           </div>
+        )}
+        <Button
+          type="button"
+          variant={variant}
+          disabled={blocked}
+          busy={save.isPending}
+          onClick={() => {
+            if (!review || blocked) return;
+            const frozen = { expectedRevision: review.revision };
+            void save.mutate((token) => api.countCommand(r.id, action, frozen, token));
+          }}
+        >
+          <Icon className="size-4" aria-hidden />
+          {save.isPending ? 'Saving…' : `Confirm: ${labels[action]}`}
+        </Button>
+        <Button type="button" variant="outline" onClick={() => setReview(null)}>
+          Close review
+        </Button>
+        {action === 'recount' && (
+          <Button variant="link" asChild>
+            <Link to={`/app/counts/${r.id}/edit`}>Return to entries</Link>
+          </Button>
         )}
       </ReviewDialog>
     </div>

@@ -17,8 +17,22 @@ import { useSalesRefresh } from '../../../features/sales/useSalesRefresh';
 import { useFormIssues } from '../../../components/forms/useFormIssues';
 import { FormErrorSummary, FieldError } from '../../../components/forms/FormErrors';
 import { useMasterDraft } from '../../../components/forms/useMasterDraft';
+import { Ban, CheckCircle2, ClipboardCheck, RefreshCw, Truck } from 'lucide-react';
 import { ReviewDialog } from '../../../components/ui/ReviewDialog';
+import { Button } from '../../../components/ui/button';
 import { SectionCard } from '../../../components/ui/card';
+import { StatusBadge } from '../../../components/ui/badge';
+import { PageHeader } from '../../../components/ui/page-header';
+import { Input } from '../../../components/ui/input';
+import { Label } from '../../../components/ui/label';
+import { InlineNotice } from '../../../components/feedback/InlineNotice';
+
+const th =
+  'border-b border-[var(--sr-color-border-subtle)] bg-[var(--sr-color-surface-muted)] px-[var(--sr-table-cell-padding-inline)] py-[var(--sr-table-cell-padding-block)] text-left font-medium text-[var(--sr-color-foreground-muted)]';
+const td =
+  'border-b border-[var(--sr-color-border-subtle)] px-[var(--sr-table-cell-padding-inline)] py-[var(--sr-table-cell-padding-block)] align-top';
+const note =
+  'rounded-[var(--sr-radius-md)] border border-[var(--sr-color-info-border)] bg-[var(--sr-color-info-surface)] p-3 text-[length:var(--sr-type-small-size)] text-[var(--sr-color-info-foreground)]';
 type Review = { order: SO; preview: ConfirmationPreview | null; pickList: PickList | null };
 export function SalesActionPage({ action }: { action: 'confirm' | 'cancel' | 'pick' | 'ship' }) {
   const { salesOrderId } = useParams();
@@ -232,116 +246,151 @@ export function SalesActionPage({ action }: { action: 'confirm' | 'cancel' | 'pi
         : action === 'ship'
           ? row.status === 'picked'
           : ['draft', 'confirmed', 'picked'].includes(row.status));
+  const actionVariant =
+    action === 'cancel' ? 'destructive' : action === 'pick' ? 'secondary' : 'default';
+  const ActionIcon =
+    action === 'cancel' ? Ban : action === 'pick' ? ClipboardCheck : action === 'ship' ? Truck : CheckCircle2;
   return (
-    <SectionCard className="sr-enter stack">
-      <h1>
-        {action === 'pick'
-          ? 'Recorded pick list and preparation'
-          : action === 'ship'
-            ? 'Ship the complete order'
-            : action === 'confirm'
-              ? 'Confirm sales order'
-              : 'Cancel whole sales order'}
-      </h1>
-      <Link to={`/app/sales-orders/${salesOrderId}`}>Inspect current order</Link>
+    <div className="stack sr-enter">
+      <PageHeader
+        title={
+          <span className="inline-flex flex-wrap items-center gap-2">
+            {action === 'pick'
+              ? 'Recorded pick list and preparation'
+              : action === 'ship'
+                ? 'Ship the complete order'
+                : action === 'confirm'
+                  ? 'Confirm sales order'
+                  : 'Cancel whole sales order'}
+            {row && <StatusBadge label={row.status} className="capitalize" />}
+          </span>
+        }
+        actions={
+          <Button asChild variant="outline" size="compact">
+            <Link to={`/app/sales-orders/${salesOrderId}`}>Inspect current order</Link>
+          </Button>
+        }
+      />
       {!row && (
-        <p role={order.isError ? 'alert' : 'status'}>
+        <InlineNotice
+          tone={order.isError ? 'danger' : order.isPaused ? 'warning' : 'info'}
+          role={order.isError ? 'alert' : 'status'}
+        >
           {order.isError
             ? 'Order unavailable.'
             : order.isPaused
               ? 'Reconnect to load the order.'
               : 'Loading order…'}
-        </p>
+        </InlineNotice>
       )}
       {row && (
-        <>
+        <SectionCard title="Recorded order">
           <SOFacts order={row} />
           {action === 'confirm' && !row.shippingAddress && (
-            <Link to={`/app/sales-orders/${row.id}/edit`}>Set the Draft shipping address</Link>
+            <div className="mt-3">
+              <Button asChild variant="outline" size="compact">
+                <Link to={`/app/sales-orders/${row.id}/edit`}>Set the Draft shipping address</Link>
+              </Button>
+            </div>
           )}
           {!eligible && (
-            <p>This state cannot perform this action here. Inspect the current order.</p>
+            <p className="mt-3 rounded-[var(--sr-radius-md)] border border-[var(--sr-color-warning-border)] bg-[var(--sr-color-warning-surface)] p-3 text-[length:var(--sr-type-small-size)] text-[var(--sr-color-warning-foreground)]">
+              This state cannot perform this action here. Inspect the current order.
+            </p>
           )}
-        </>
+        </SectionCard>
       )}
       {action === 'pick' && !review && <RecordedPickListPanel id={salesOrderId!} />}
       {pending && (
-        <p role="status">
+        <InlineNotice tone="warning" role="status">
           An original posting outcome remains unresolved. Inspect the operation above and current
           records; do not repeat physical handling or start another posting.
-        </p>
+        </InlineNotice>
       )}
       {order.isError && row && (
-        <p role="alert">The last loaded source is shown; current refresh failed.</p>
+        <InlineNotice tone="danger">The last loaded source is shown; current refresh failed.</InlineNotice>
       )}
       {review && order.data && BigInt(order.data.data.revision) > BigInt(review.order.revision) && (
-        <p role="alert">
+        <InlineNotice tone="danger">
           A newer source is available. The reviewed revision remains unchanged; load a fresh review.
-        </p>
+        </InlineNotice>
       )}
-      <button
+      <Button
+        type="button"
+        variant="outline"
+        className="w-fit"
         disabled={busy || pending || accepted || (action === 'pick' ? !row?.confirmed : !eligible)}
         onClick={() => {
           void loadReview();
         }}
       >
+        <RefreshCw className="size-4" aria-hidden />
         {review ? 'Discard checklist/input and reload complete review' : 'Load complete review'}
-      </button>
+      </Button>
       {action === 'confirm' && (
-        <p>
+        <p className={note}>
           Preview reserves nothing. Confirming requires the whole order and the exact reviewed bin
           plan.
         </p>
       )}
       {preview && (
-        <div className="overflow-auto" role="region" aria-label="Allocation preview" tabIndex={0}>
-          <table>
-            <caption>Requested stock and current eligible availability</caption>
+        <div
+          className="grid gap-3 overflow-auto rounded-[var(--sr-radius-md)] border border-[var(--sr-color-border-subtle)]"
+          role="region"
+          aria-label="Allocation preview"
+          tabIndex={0}
+        >
+          <table className="sr-table w-full border-collapse text-[length:var(--sr-type-small-size)]">
+            <caption className="border-b border-[var(--sr-color-border-subtle)] px-[var(--sr-table-cell-padding-inline)] py-2 text-left font-medium">
+              Requested stock and current eligible availability
+            </caption>
             <thead>
               <tr>
-                <th>SKU / unit</th>
-                <th>Requested</th>
-                <th>Available</th>
-                <th>Shortage</th>
+                <th className={th}>SKU / unit</th>
+                <th className={th}>Requested</th>
+                <th className={th}>Available</th>
+                <th className={th}>Shortage</th>
               </tr>
             </thead>
             <tbody>
               {preview.lines.map((l) => (
-                <tr key={l.lineId}>
-                  <td>
+                <tr key={l.lineId} className="last:[&_td]:border-b-0">
+                  <td className={td}>
                     {l.product.sku} ({l.product.unit})
                   </td>
-                  <td>{l.requested}</td>
-                  <td>{l.available}</td>
-                  <td>{l.shortage}</td>
+                  <td className={`${td} tabular-nums`}>{l.requested}</td>
+                  <td className={`${td} tabular-nums`}>{l.available}</td>
+                  <td className={`${td} tabular-nums`}>{l.shortage}</td>
                 </tr>
               ))}
             </tbody>
           </table>
           {preview.kind === 'shortage' ? (
-            <p role="alert">
+            <InlineNotice tone="danger">
               The whole order stays Draft. Resolve shortages, then load a fresh review.
-            </p>
+            </InlineNotice>
           ) : (
-            <table>
-              <caption>Complete proposed bin plan — revision {preview.expectedRevision}</caption>
+            <table className="sr-table w-full border-collapse text-[length:var(--sr-type-small-size)]">
+              <caption className="border-b border-[var(--sr-color-border-subtle)] px-[var(--sr-table-cell-padding-inline)] py-2 text-left font-medium">
+                Complete proposed bin plan — revision {preview.expectedRevision}
+              </caption>
               <thead>
                 <tr>
-                  <th>SKU</th>
-                  <th>Bin</th>
-                  <th>Quantity</th>
-                  <th>Reviewed bin / balance revision</th>
+                  <th className={th}>SKU</th>
+                  <th className={th}>Bin</th>
+                  <th className={th}>Quantity</th>
+                  <th className={th}>Reviewed bin / balance revision</th>
                 </tr>
               </thead>
               <tbody>
                 {preview.allocations.map((a) => (
-                  <tr key={a.salesOrderLineId + ':' + a.bin.binId}>
-                    <td>
+                  <tr key={a.salesOrderLineId + ':' + a.bin.binId} className="last:[&_td]:border-b-0">
+                    <td className={td}>
                       {preview.lines.find((l) => l.lineId === a.salesOrderLineId)?.product.sku}
                     </td>
-                    <td>{a.bin.code}</td>
-                    <td>{a.quantity}</td>
-                    <td>
+                    <td className={td}>{a.bin.code}</td>
+                    <td className={`${td} tabular-nums`}>{a.quantity}</td>
+                    <td className={`${td} tabular-nums`}>
                       {a.binRevision} / {a.balanceRevision}
                     </td>
                   </tr>
@@ -353,40 +402,43 @@ export function SalesActionPage({ action }: { action: 'confirm' | 'cancel' | 'pi
       )}
       {review?.pickList && (
         <div
-          className="overflow-auto"
+          className="overflow-auto rounded-[var(--sr-radius-md)] border border-[var(--sr-color-border-subtle)]"
           role="region"
           aria-label="Recorded walking list"
           tabIndex={0}
         >
-          <table>
-            <caption>Recorded allocations in bin/SKU order — {review.pickList.status}</caption>
+          <table className="sr-table w-full border-collapse text-[length:var(--sr-type-small-size)]">
+            <caption className="border-b border-[var(--sr-color-border-subtle)] px-[var(--sr-table-cell-padding-inline)] py-2 text-left font-medium">
+              Recorded allocations in bin/SKU order — {review.pickList.status}
+            </caption>
             <thead>
               <tr>
-                <th>SKU / unit</th>
-                <th>Original warehouse / bin</th>
-                <th>Full quantity</th>
+                <th className={th}>SKU / unit</th>
+                <th className={th}>Original warehouse / bin</th>
+                <th className={th}>Full quantity</th>
                 {action !== 'ship' &&
                   !(action === 'pick' && review.order.status !== 'confirmed') && (
-                    <th>Owner acknowledgement</th>
+                    <th className={th}>Owner acknowledgement</th>
                   )}
               </tr>
             </thead>
             <tbody>
               {review.pickList.allocations.map((a) => (
-                <tr key={a.allocationId}>
-                  <td>
+                <tr key={a.allocationId} className="last:[&_td]:border-b-0">
+                  <td className={td}>
                     {a.product.sku} — {a.product.name} ({a.product.unit})
                   </td>
-                  <td>
+                  <td className={td}>
                     {review.pickList!.warehouse.code} / {a.bin.code}
                   </td>
-                  <td>{a.quantity}</td>
+                  <td className={`${td} tabular-nums`}>{a.quantity}</td>
                   {action !== 'ship' &&
                     !(action === 'pick' && review.order.status !== 'confirmed') && (
-                      <td>
-                        <label>
+                      <td className={td}>
+                        <label className="flex items-start gap-2">
                           <input
                             type="checkbox"
+                            className="mt-1 size-4 shrink-0 p-0 accent-[var(--sr-color-primary)]"
                             disabled={busy || pending || accepted}
                             checked={fields.fields.checked.includes(a.allocationId)}
                             onChange={(e) =>
@@ -411,7 +463,7 @@ export function SalesActionPage({ action }: { action: 'confirm' | 'cancel' | 'pi
         </div>
       )}
       {action === 'pick' && row?.status === 'confirmed' && (
-        <p>
+        <p className={note}>
           Prepare every allocation from its assigned bin before acknowledging it. These checkboxes
           record your attestation; they do not move or verify goods. If preparation is incomplete,
           keep the order Confirmed and return handled goods to the assigned bins before abandoning
@@ -419,7 +471,7 @@ export function SalesActionPage({ action }: { action: 'confirm' | 'cancel' | 'pi
         </p>
       )}
       {action === 'cancel' && review?.order.status === 'picked' && (
-        <p>
+        <p className={note}>
           Physically return all goods to the original assigned bins before checking every row.
           Software records your attestation and releases commitments; it creates no positive return
           movement. Coordinate physical handling across tabs. An uncertain result requires
@@ -427,16 +479,18 @@ export function SalesActionPage({ action }: { action: 'confirm' | 'cancel' | 'pi
         </p>
       )}
       {action === 'ship' && (
-        <p>
+        <p className={note}>
           Review the full recorded shipment before dispatch. If the response is uncertain, inspect
           the original operation and source; do not send goods again, return them or create a
           replacement posting to guess the outcome.
         </p>
       )}
       {action === 'ship' && review && (
-        <label>
-          Optional tracking reference (plain text, up to 120 characters)
-          <input
+        <div className="grid max-w-lg gap-1.5">
+          <Label htmlFor="trackingReference">
+            Optional tracking reference (plain text, up to 120 characters)
+          </Label>
+          <Input
             id="trackingReference"
             aria-invalid={issues.errors('trackingReference').length > 0}
             aria-describedby="tracking-error"
@@ -444,10 +498,10 @@ export function SalesActionPage({ action }: { action: 'confirm' | 'cancel' | 'pi
             value={fields.fields.tracking}
             onChange={(e) => fields.edit((v) => ({ ...v, tracking: e.target.value }))}
           />
-        </label>
+        </div>
       )}
       {action === 'cancel' && review && (
-        <p>
+        <p className={note}>
           {review.order.status === 'draft'
             ? 'This ends planned work with no stock effect.'
             : 'This releases only this order’s complete commitments. Physical on-hand and other orders remain unchanged. Restore any unfinished physical preparation to the assigned bins before cancelling.'}{' '}
@@ -461,15 +515,25 @@ export function SalesActionPage({ action }: { action: 'confirm' | 'cancel' | 'pi
         }))}
       />
       <FieldError id="tracking-error" messages={issues.errors('trackingReference')} />
-      {message && <p role="status">{message}</p>}
+      {message && (
+        <InlineNotice
+          tone={message.startsWith('Accepted') ? 'success' : 'info'}
+          role="status"
+        >
+          {message}
+        </InlineNotice>
+      )}
       {(needsReview || liveOutcome?.state === 'rejected') && (
-        <p>
+        <p className="rounded-[var(--sr-radius-md)] border border-[var(--sr-color-warning-border)] bg-[var(--sr-color-warning-surface)] p-3 text-[length:var(--sr-type-small-size)] text-[var(--sr-color-warning-foreground)]">
           Inspect the current source and load a new review before another deliberate submission.
           This rejection does not settle any earlier unresolved action.
         </p>
       )}
       {review && eligible && (
-        <button
+        <Button
+          type="button"
+          variant={actionVariant}
+          className="w-fit"
           disabled={
             busy ||
             pending ||
@@ -485,6 +549,7 @@ export function SalesActionPage({ action }: { action: 'confirm' | 'cancel' | 'pi
             setOpen(true);
           }}
         >
+          <ActionIcon className="size-4" aria-hidden />
           Review final{' '}
           {action === 'pick'
             ? 'Mark picked'
@@ -493,7 +558,7 @@ export function SalesActionPage({ action }: { action: 'confirm' | 'cancel' | 'pi
               : action === 'confirm'
                 ? 'confirmation'
                 : 'cancellation'}
-        </button>
+        </Button>
       )}
       <ReviewDialog
         open={open}
@@ -510,7 +575,7 @@ export function SalesActionPage({ action }: { action: 'confirm' | 'cancel' | 'pi
         onOpenChange={setOpen}
         returnFocus={() => focus.current}
       >
-        <p>
+        <p className="basis-full text-left text-[length:var(--sr-type-small-size)]">
           {review?.order.reference} · revision {review?.order.revision}.{' '}
           {action === 'pick'
             ? 'Record completion of every acknowledged allocation without changing stock.'
@@ -520,12 +585,15 @@ export function SalesActionPage({ action }: { action: 'confirm' | 'cancel' | 'pi
                 ? 'Reserve every reviewed line.'
                 : 'End the whole order and release its own commitments.'}
         </p>
-        <button
+        <Button
+          type="button"
+          variant={actionVariant}
           disabled={busy || pending || accepted || needsReview || liveOutcome?.state === 'rejected'}
           onClick={() => {
             void submit();
           }}
         >
+          <ActionIcon className="size-4" aria-hidden />
           Submit{' '}
           {action === 'pick'
             ? 'Mark picked'
@@ -534,9 +602,11 @@ export function SalesActionPage({ action }: { action: 'confirm' | 'cancel' | 'pi
               : action === 'confirm'
                 ? 'confirmation'
                 : 'cancellation'}
-        </button>
-        <button onClick={() => setOpen(false)}>Close review</button>
+        </Button>
+        <Button type="button" variant="outline" onClick={() => setOpen(false)}>
+          Close review
+        </Button>
       </ReviewDialog>
-    </SectionCard>
+    </div>
   );
 }

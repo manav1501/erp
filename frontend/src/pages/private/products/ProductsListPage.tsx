@@ -112,7 +112,7 @@ export function ProductsListPage() {
           <Label htmlFor="products-search">Search</Label>
           <Input id="products-search" aria-label="Search products" {...list.searchInput} />
         </div>
-        <div className="grid gap-1.5">
+        <div className="grid w-44 gap-1.5">
           <Label htmlFor="products-status">Status</Label>
           <Select
             id="products-status"

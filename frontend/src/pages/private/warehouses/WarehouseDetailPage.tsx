@@ -60,19 +60,30 @@ export function WarehouseDetailPage() {
   const row = warehouse.data.data;
 
   return (
-    <SectionCard className="sr-enter">
+    <SectionCard>
+      <div className="grid gap-4">
       <PageHeader
         title={`${row.code} — ${row.name}`}
         actions={
           <div className="flex flex-wrap gap-2">
-            <Button asChild variant="outline" size="compact">
+            <Button
+              asChild
+              variant="outline"
+              size="compact"
+              className="no-underline hover:text-[var(--sr-color-foreground)]"
+            >
               <Link to="/app/warehouses">
                 <ArrowLeft className="size-4" aria-hidden />
                 Back
               </Link>
             </Button>
             {row.status === 'active' && (
-              <Button asChild variant="outline" size="compact">
+              <Button
+              asChild
+              variant="outline"
+              size="compact"
+              className="no-underline hover:text-[var(--sr-color-foreground)]"
+            >
                 <Link to={`/app/warehouses/${row.id}/edit`}>
                   <Pencil className="size-4" aria-hidden />
                   Edit
@@ -80,7 +91,11 @@ export function WarehouseDetailPage() {
               </Button>
             )}
             {row.status === 'active' && (
-              <Button asChild size="compact">
+              <Button
+                asChild
+                size="compact"
+                className="no-underline hover:text-[var(--sr-color-on-primary)]"
+              >
                 <Link to={`/app/warehouses/${row.id}/bins/new`}>
                   <Plus className="size-4" aria-hidden />
                   Add bin
@@ -106,7 +121,11 @@ export function WarehouseDetailPage() {
       />
       {message && <InlineNotice tone="danger">{message}</InlineNotice>}
       <div className="mb-4">
-        <StatusBadge label={row.status} />
+        <StatusBadge
+          label={
+            row.status === 'active' ? 'Active' : row.status === 'archived' ? 'Archived' : row.status
+          }
+        />
       </div>
       <dl className="grid gap-3 sm:grid-cols-2">
         <div>
@@ -117,11 +136,32 @@ export function WarehouseDetailPage() {
         </div>
       </dl>
       <BinsList warehouseId={row.id} />
-      <p>
-        <Link to={`/app/purchase-orders?warehouseId=${row.id}`}>Related purchase orders</Link> ·{' '}
-        <Link to={`/app/receipts?warehouseId=${row.id}`}>Receiving queue</Link> ·{' '}
-        <Link to={`/app/receipts?view=history&warehouseId=${row.id}`}>Posted receipt history</Link>
-      </p>
+      <div className="flex flex-wrap gap-2">
+        <Button
+          asChild
+          variant="outline"
+          size="compact"
+          className="no-underline hover:text-[var(--sr-color-foreground)]"
+        >
+          <Link to={`/app/purchase-orders?warehouseId=${row.id}`}>Related purchase orders</Link>
+        </Button>
+        <Button
+          asChild
+          variant="outline"
+          size="compact"
+          className="no-underline hover:text-[var(--sr-color-foreground)]"
+        >
+          <Link to={`/app/receipts?warehouseId=${row.id}`}>Receiving queue</Link>
+        </Button>
+        <Button
+          asChild
+          variant="outline"
+          size="compact"
+          className="no-underline hover:text-[var(--sr-color-foreground)]"
+        >
+          <Link to={`/app/receipts?view=history&warehouseId=${row.id}`}>Posted receipt history</Link>
+        </Button>
+      </div>
       <StockContextSection
         warehouseId={row.id}
         emptySetupHint="No active products or stock balances in this warehouse yet."
@@ -133,6 +173,7 @@ export function WarehouseDetailPage() {
         returnFocus={() => archiveButton.current}
         onOpenChange={setArchiveOpen}
       >
+        <div className="grid w-full gap-3 text-left">
         {preview.isPending && <InlineNotice tone="info">Checking archive eligibility…</InlineNotice>}
         {preview.isError && (
           <InlineNotice tone="danger">
@@ -161,6 +202,7 @@ export function WarehouseDetailPage() {
             </Button>
           </InlineNotice>
         )}
+        <div className="flex flex-wrap justify-end gap-2">
         <Button type="button" variant="outline" onClick={() => setArchiveOpen(false)}>
           Cancel
         </Button>
@@ -181,7 +223,10 @@ export function WarehouseDetailPage() {
         >
           {archive.isPending ? 'Archiving…' : 'Archive warehouse'}
         </Button>
+        </div>
+        </div>
       </ReviewDialog>
+      </div>
     </SectionCard>
   );
 }

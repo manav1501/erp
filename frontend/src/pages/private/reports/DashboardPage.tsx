@@ -6,7 +6,7 @@ import { useCatalogApi } from '../../../lib/api/useCatalogApi';
 import { MasterPicker } from '../../../components/forms/MasterPicker';
 import { dashboardParams } from '../../../features/reports/readPolicy';
 import { Button } from '../../../components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle, SectionCard } from '../../../components/ui/card';
+import { Card, CardContent, CardDescription, CardHeader, SectionCard } from '../../../components/ui/card';
 import { PageHeader } from '../../../components/ui/page-header';
 import { InlineNotice } from '../../../components/feedback/InlineNotice';
 
@@ -112,9 +112,9 @@ export function DashboardPage() {
                       <AlertTriangle className="size-4" aria-hidden />
                     </div>
                     <CardDescription>Low-stock SKUs</CardDescription>
-                    <CardTitle className="text-[length:var(--sr-type-metric-size)] tabular-nums">
+                    <p className="text-[length:var(--sr-type-metric-size)] font-semibold tabular-nums">
                       {r.lowStockSkuCount}
-                    </CardTitle>
+                    </p>
                   </CardHeader>
                   <CardContent>
                     <Button asChild variant="link" size="compact">
@@ -128,9 +128,9 @@ export function DashboardPage() {
                       <PackageOpen className="size-4" aria-hidden />
                     </div>
                     <CardDescription>Open receipt orders</CardDescription>
-                    <CardTitle className="text-[length:var(--sr-type-metric-size)] tabular-nums">
+                    <p className="text-[length:var(--sr-type-metric-size)] font-semibold tabular-nums">
                       {r.openReceiptOrderCount}
-                    </CardTitle>
+                    </p>
                   </CardHeader>
                   <CardContent>
                     <Button asChild variant="link" size="compact">
@@ -144,9 +144,9 @@ export function DashboardPage() {
                       <Truck className="size-4" aria-hidden />
                     </div>
                     <CardDescription>Orders awaiting dispatch</CardDescription>
-                    <CardTitle className="text-[length:var(--sr-type-metric-size)] tabular-nums">
+                    <p className="text-[length:var(--sr-type-metric-size)] font-semibold tabular-nums">
                       {r.awaitingDispatchOrderCount}
-                    </CardTitle>
+                    </p>
                   </CardHeader>
                   <CardContent>
                     <Button asChild variant="link" size="compact">

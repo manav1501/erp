@@ -2,6 +2,7 @@ import { useMasterMutation } from '../../../app/providers/useMasterMutation';
 import { useMasterDraft } from '../../../components/forms/useMasterDraft';
 import { MasterFormFeedback } from '../../../components/forms/MasterFormFeedback';
 import { useFormIssues } from '../../../components/forms/useFormIssues';
+import { InlineNotice } from '../../../components/feedback/InlineNotice';
 import { useState, type FormEvent } from 'react';
 import {
   CountryCodeSchema,
@@ -15,11 +16,16 @@ import {
 } from '@stockroom/contracts';
 import { useQuery } from '@tanstack/react-query';
 import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Plus } from 'lucide-react';
 import { useAccess } from '../../../app/providers/AccessContext';
 import { TextField } from '../../../components/forms/TextField';
 import { DeliveryUnknown, RequestProblem } from '../../../lib/api/catalogApi';
 import { useCatalogApi } from '../../../lib/api/useCatalogApi';
-import { SectionCard } from '../../../components/ui/card';
+import { Button } from '../../../components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle, SectionCard } from '../../../components/ui/card';
+import { Label } from '../../../components/ui/label';
+import { PageHeader } from '../../../components/ui/page-header';
+import { Select } from '../../../components/ui/select';
 
 type Family = 'suppliers' | 'customers';
 const COUNTRY_CODES = CountryCodeSchema.options;
@@ -257,19 +263,25 @@ export function ContactFormPage({ family, mode }: { family: Family; mode: 'creat
     },
   });
 
-  if (mode === 'edit' && existing.isPending) return <p role="status">Loading {label}…</p>;
-  if (mode === 'edit' && existing.isError) return <p role="alert">{label} could not be loaded.</p>;
+  if (mode === 'edit' && existing.isPending)
+    return <InlineNotice tone="info">Loading {label}…</InlineNotice>;
+  if (mode === 'edit' && existing.isError)
+    return <InlineNotice tone="danger">{label} could not be loaded.</InlineNotice>;
 
   return (
-    <SectionCard className="sr-enter">
-      <header className="page-header">
-        <h1>{mode === 'create' ? `New ${label}` : `Edit ${fields.businessName || label}`}</h1>
-        <Link to={mode === 'edit' ? `/app/${family}/${id}` : `/app/${family}`}>Cancel</Link>
-      </header>
+    <div className="grid max-w-[var(--sr-layout-form-max)] gap-[var(--sr-space-4)]">
+      <PageHeader
+        title={mode === 'create' ? `New ${label}` : `Edit ${fields.businessName || label}`}
+        actions={
+          <Button variant="outline" size="compact" asChild>
+            <Link to={mode === 'edit' ? `/app/${family}/${id}` : `/app/${family}`}>Cancel</Link>
+          </Button>
+        }
+      />
       {draft.baseline?.status === 'archived' && (
-        <p role="status">Archived records are read-only.</p>
+        <InlineNotice tone="neutral">Archived records are read-only.</InlineNotice>
       )}
-      {outcome && <p role="alert">{outcome}</p>}
+      {outcome && <InlineNotice tone="danger">{outcome}</InlineNotice>}
       <MasterFormFeedback
         newer={draft.newer}
         reload={() => {
@@ -289,154 +301,166 @@ export function ContactFormPage({ family, mode }: { family: Family; mode: 'creat
           )
         }
       />
-      {issues.contextMessage && <p role="alert">{issues.contextMessage}</p>}
+      {issues.contextMessage && (
+        <InlineNotice tone="danger">{issues.contextMessage}</InlineNotice>
+      )}
       {issues.issues.length > 0 && (
-        <div role="alert">
-          <ul>
+        <InlineNotice tone="danger">
+          <ul className="list-disc pl-5">
             {issues.issues.map((issue, index) => (
               <li key={index}>
                 {issue.path}: {issue.message}
               </li>
             ))}
           </ul>
-        </div>
+        </InlineNotice>
       )}
 
-      <form
-        onSubmit={(event: FormEvent) => {
-          event.preventDefault();
-          save.mutate();
-        }}
-      >
-        <fieldset disabled={save.isPending || draft.baseline?.status === 'archived'}>
-          <TextField
-            label="Business name"
-            value={fields.businessName}
-            errors={issues.errors('businessName')}
-            required
-            onChange={(event) =>
-              setFields((value) => ({ ...value, businessName: event.target.value }))
-            }
-          />
-          <TextField
-            label="Contact name"
-            value={fields.contactName}
-            errors={issues.errors('contactName')}
-            onChange={(event) =>
-              setFields((value) => ({ ...value, contactName: event.target.value }))
-            }
-          />
-          <TextField
-            label="Email"
-            value={fields.email}
-            errors={issues.errors('email')}
-            onChange={(event) => setFields((value) => ({ ...value, email: event.target.value }))}
-          />
-          <TextField
-            label="Phone"
-            value={fields.phone}
-            errors={issues.errors('phone')}
-            onChange={(event) => setFields((value) => ({ ...value, phone: event.target.value }))}
-          />
+      <SectionCard className="sr-enter" title={mode === 'create' ? 'Details' : 'Edit details'}>
+        <form
+          onSubmit={(event: FormEvent) => {
+            event.preventDefault();
+            save.mutate();
+          }}
+        >
+          <fieldset
+            className="grid min-w-0 gap-[var(--sr-space-4)] border-0 p-0"
+            disabled={save.isPending || draft.baseline?.status === 'archived'}
+          >
+            <TextField
+              label="Business name"
+              value={fields.businessName}
+              errors={issues.errors('businessName')}
+              required
+              onChange={(event) =>
+                setFields((value) => ({ ...value, businessName: event.target.value }))
+              }
+            />
+            <TextField
+              label="Contact name"
+              value={fields.contactName}
+              errors={issues.errors('contactName')}
+              onChange={(event) =>
+                setFields((value) => ({ ...value, contactName: event.target.value }))
+              }
+            />
+            <TextField
+              label="Email"
+              value={fields.email}
+              errors={issues.errors('email')}
+              onChange={(event) => setFields((value) => ({ ...value, email: event.target.value }))}
+            />
+            <TextField
+              label="Phone"
+              value={fields.phone}
+              errors={issues.errors('phone')}
+              onChange={(event) => setFields((value) => ({ ...value, phone: event.target.value }))}
+            />
 
-          <fieldset>
-            <legend>Addresses ({fields.addresses.length} / 10)</legend>
-            {fields.addresses.map((addr, index) => (
-              <div key={addr.localId} className="surface" style={{ marginBottom: '1rem' }}>
-                <div className="page-header">
-                  <strong>Address #{index + 1}</strong>
-                  <button type="button" onClick={() => removeAddress(addr.localId)}>
-                    Remove address
-                  </button>
-                </div>
-                <TextField
-                  label="Address label"
-                  value={addr.label}
-                  errors={issues.errors(`addresses.${index}.label`)}
-                  required
-                  onChange={(e) => updateAddress(addr.localId, { label: e.target.value })}
-                />
-                <TextField
-                  label="Recipient"
-                  value={addr.recipient}
-                  errors={issues.errors(`addresses.${index}.recipient`)}
-                  onChange={(e) => updateAddress(addr.localId, { recipient: e.target.value })}
-                />
-                <TextField
-                  label="Address line 1"
-                  value={addr.line1}
-                  errors={issues.errors(`addresses.${index}.line1`)}
-                  required
-                  onChange={(e) => updateAddress(addr.localId, { line1: e.target.value })}
-                />
-                <TextField
-                  label="Address line 2"
-                  value={addr.line2}
-                  errors={issues.errors(`addresses.${index}.line2`)}
-                  onChange={(e) => updateAddress(addr.localId, { line2: e.target.value })}
-                />
-                <TextField
-                  label="City"
-                  value={addr.city}
-                  errors={issues.errors(`addresses.${index}.city`)}
-                  onChange={(e) => updateAddress(addr.localId, { city: e.target.value })}
-                />
-                <TextField
-                  label="Region / State"
-                  value={addr.region}
-                  errors={issues.errors(`addresses.${index}.region`)}
-                  onChange={(e) => updateAddress(addr.localId, { region: e.target.value })}
-                />
-                <TextField
-                  label="Postal code"
-                  value={addr.postalCode}
-                  errors={issues.errors(`addresses.${index}.postalCode`)}
-                  onChange={(e) => updateAddress(addr.localId, { postalCode: e.target.value })}
-                />
-                <label>
-                  Country
-                  <select
-                    value={addr.country}
-                    onChange={(e) =>
-                      updateAddress(addr.localId, { country: e.target.value as Country })
-                    }
-                  >
-                    {COUNTRY_CODES.map((code) => (
-                      <option key={code} value={code}>
-                        {code}
-                      </option>
-                    ))}
-                  </select>
-                </label>
+            <fieldset className="grid gap-[var(--sr-space-4)] border-0 p-0">
+              <legend className="text-[length:var(--sr-type-section-size)] font-semibold tracking-[var(--sr-tracking-heading)]">
+                Addresses ({fields.addresses.length} / 10)
+              </legend>
+              {fields.addresses.map((addr, index) => (
+                <Card key={addr.localId} className="sr-enter">
+                  <CardHeader className="flex-row flex-wrap items-center justify-between gap-2">
+                    <CardTitle className="text-[length:var(--sr-type-body-size)]">
+                      Address #{index + 1}
+                    </CardTitle>
+                    <Button
+                      type="button"
+                      variant="destructive"
+                      size="compact"
+                      onClick={() => removeAddress(addr.localId)}
+                    >
+                      Remove address
+                    </Button>
+                  </CardHeader>
+                  <CardContent className="grid gap-[var(--sr-space-4)]">
+                    <TextField
+                      label="Address label"
+                      value={addr.label}
+                      errors={issues.errors(`addresses.${index}.label`)}
+                      required
+                      onChange={(e) => updateAddress(addr.localId, { label: e.target.value })}
+                    />
+                    <TextField
+                      label="Recipient"
+                      value={addr.recipient}
+                      errors={issues.errors(`addresses.${index}.recipient`)}
+                      onChange={(e) => updateAddress(addr.localId, { recipient: e.target.value })}
+                    />
+                    <TextField
+                      label="Address line 1"
+                      value={addr.line1}
+                      errors={issues.errors(`addresses.${index}.line1`)}
+                      required
+                      onChange={(e) => updateAddress(addr.localId, { line1: e.target.value })}
+                    />
+                    <TextField
+                      label="Address line 2"
+                      value={addr.line2}
+                      errors={issues.errors(`addresses.${index}.line2`)}
+                      onChange={(e) => updateAddress(addr.localId, { line2: e.target.value })}
+                    />
+                    <TextField
+                      label="City"
+                      value={addr.city}
+                      errors={issues.errors(`addresses.${index}.city`)}
+                      onChange={(e) => updateAddress(addr.localId, { city: e.target.value })}
+                    />
+                    <TextField
+                      label="Region / State"
+                      value={addr.region}
+                      errors={issues.errors(`addresses.${index}.region`)}
+                      onChange={(e) => updateAddress(addr.localId, { region: e.target.value })}
+                    />
+                    <TextField
+                      label="Postal code"
+                      value={addr.postalCode}
+                      errors={issues.errors(`addresses.${index}.postalCode`)}
+                      onChange={(e) => updateAddress(addr.localId, { postalCode: e.target.value })}
+                    />
+                    <div className="grid gap-1.5">
+                      <Label htmlFor={`country-${addr.localId}`}>Country</Label>
+                      <Select
+                        id={`country-${addr.localId}`}
+                        value={addr.country}
+                        onChange={(e) =>
+                          updateAddress(addr.localId, { country: e.target.value as Country })
+                        }
+                      >
+                        {COUNTRY_CODES.map((code) => (
+                          <option key={code} value={code}>
+                            {code}
+                          </option>
+                        ))}
+                      </Select>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+              <div>
+                <Button
+                  type="button"
+                  variant="outline"
+                  disabled={fields.addresses.length >= 10}
+                  onClick={addAddress}
+                >
+                  <Plus className="size-[var(--sr-icon-sm)]" aria-hidden />
+                  Add address
+                </Button>
               </div>
-            ))}
-            <button type="button" disabled={fields.addresses.length >= 10} onClick={addAddress}>
-              Add address
-            </button>
 
-            {fields.addresses.length > 0 && (
-              <div className="stack" style={{ marginTop: '0.75rem' }}>
-                <label>
-                  Primary address
-                  <select
-                    value={fields.primaryKey}
-                    onChange={(e) => setFields((prev) => ({ ...prev, primaryKey: e.target.value }))}
-                  >
-                    <option value="">None</option>
-                    {fields.addresses.map((addr, i) => (
-                      <option key={addr.localId} value={addr.localId}>
-                        {addr.label || `Address #${i + 1}`}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-                {family === 'customers' && (
-                  <label>
-                    Default shipping address
-                    <select
-                      value={fields.shippingKey}
+              {fields.addresses.length > 0 && (
+                <div className="grid gap-[var(--sr-space-4)] sm:grid-cols-2">
+                  <div className="grid gap-1.5">
+                    <Label htmlFor="primary-address">Primary address</Label>
+                    <Select
+                      id="primary-address"
+                      value={fields.primaryKey}
                       onChange={(e) =>
-                        setFields((prev) => ({ ...prev, shippingKey: e.target.value }))
+                        setFields((prev) => ({ ...prev, primaryKey: e.target.value }))
                       }
                     >
                       <option value="">None</option>
@@ -445,21 +469,43 @@ export function ContactFormPage({ family, mode }: { family: Family; mode: 'creat
                           {addr.label || `Address #${i + 1}`}
                         </option>
                       ))}
-                    </select>
-                  </label>
-                )}
-              </div>
-            )}
-          </fieldset>
+                    </Select>
+                  </div>
+                  {family === 'customers' && (
+                    <div className="grid gap-1.5">
+                      <Label htmlFor="default-shipping">Default shipping address</Label>
+                      <Select
+                        id="default-shipping"
+                        value={fields.shippingKey}
+                        onChange={(e) =>
+                          setFields((prev) => ({ ...prev, shippingKey: e.target.value }))
+                        }
+                      >
+                        <option value="">None</option>
+                        {fields.addresses.map((addr, i) => (
+                          <option key={addr.localId} value={addr.localId}>
+                            {addr.label || `Address #${i + 1}`}
+                          </option>
+                        ))}
+                      </Select>
+                    </div>
+                  )}
+                </div>
+              )}
+            </fieldset>
 
-          <button
-            type="submit"
-            disabled={save.isPending || save.blocked || draft.baseline?.status === 'archived'}
-          >
-            {save.isPending ? 'Saving…' : `Save ${label}`}
-          </button>
-        </fieldset>
-      </form>
-    </SectionCard>
+            <div className="flex flex-wrap items-center gap-2">
+              <Button
+                type="submit"
+                busy={save.isPending}
+                disabled={save.isPending || save.blocked || draft.baseline?.status === 'archived'}
+              >
+                {save.isPending ? 'Saving…' : `Save ${label}`}
+              </Button>
+            </div>
+          </fieldset>
+        </form>
+      </SectionCard>
+    </div>
   );
 }

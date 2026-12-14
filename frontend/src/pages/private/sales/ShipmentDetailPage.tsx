@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
+import { StatusBadge } from '../../../components/ui/badge';
 import { useAccess } from '../../../app/providers/AccessContext';
 import { useCatalogApi } from '../../../lib/api/useCatalogApi';
 import { RequestProblem } from '../../../lib/api/transport';
@@ -25,7 +26,12 @@ export function ShipmentDetailPage() {
     <SectionCard className="sr-enter">
       <div className="stack">
         <PageHeader
-          title={row?.reference ?? 'Posted shipment'}
+          title={
+            <span className="inline-flex flex-wrap items-center gap-2">
+              {row?.reference ?? 'Posted shipment'}
+              {row && <StatusBadge label="shipped" className="capitalize" />}
+            </span>
+          }
           actions={
             <Button asChild variant="outline" size="compact">
               <Link to="/app/shipments?view=history">

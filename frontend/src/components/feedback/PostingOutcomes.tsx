@@ -46,18 +46,15 @@ export function PostingOutcomes() {
                     ? 'success'
                     : 'info'
               }
+              role={
+                entry.state === 'unresolved' ||
+                entry.state === 'rejected' ||
+                entry.refresh === 'failed'
+                  ? 'alert'
+                  : 'status'
+              }
             >
-              <p
-                role={
-                  entry.state === 'unresolved' ||
-                  entry.state === 'rejected' ||
-                  entry.refresh === 'failed'
-                    ? 'alert'
-                    : 'status'
-                }
-              >
-                {entry.message}
-              </p>
+              {entry.message}
             </InlineNotice>
             {entry.problem?.problem.errors.map((error) => (
               <p key={`${error.path}:${error.lineId}`} className="text-[length:var(--sr-type-small-size)]">

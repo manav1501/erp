@@ -1,9 +1,9 @@
 import { useQuery } from '@tanstack/react-query';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, RefreshCw } from 'lucide-react';
 import { useAccess } from '../../../app/providers/AccessContext';
 import { useCatalogApi } from '../../../lib/api/useCatalogApi';
-import { CountFacts } from '../../../features/counts/CountFacts';
+import { CountFacts, countStatusLabel } from '../../../features/counts/CountFacts';
 import { CountCurrentLocation } from '../../../features/counts/CountCurrentLocation';
 import { CountBlockers } from '../../../features/counts/CountBlockers';
 import { CountCommands } from '../../../features/counts/CountCommands';
@@ -30,7 +30,12 @@ export function CountDetailPage({ review = false }: { review?: boolean }) {
     <SectionCard className="sr-enter">
       <div className="stack">
         <PageHeader
-          title={review ? 'Review saved count' : (r?.reference ?? 'Stock count')}
+          title={
+            <span className="inline-flex flex-wrap items-center gap-3">
+              {review ? 'Review saved count' : (r?.reference ?? 'Stock count')}
+              {r && <StatusBadge label={countStatusLabel(r.status)} />}
+            </span>
+          }
           actions={
             <Button asChild variant="outline" size="compact">
               <Link to="/app/counts">
@@ -40,7 +45,6 @@ export function CountDetailPage({ review = false }: { review?: boolean }) {
             </Button>
           }
         />
-        {r && <StatusBadge label={r.status} />}
         {query.isPending && (
           <InlineNotice tone="info">
             {query.isPaused ? 'Reconnect to load the count.' : 'Loading count…'}
@@ -56,10 +60,12 @@ export function CountDetailPage({ review = false }: { review?: boolean }) {
         <Button
           type="button"
           variant="outline"
+          className="w-fit"
           onClick={() => {
             void query.refetch();
           }}
         >
+          <RefreshCw className="size-4" aria-hidden />
           Refresh current count
         </Button>
         {r && (
@@ -78,16 +84,18 @@ export function CountDetailPage({ review = false }: { review?: boolean }) {
                     </Link>
                   </Button>
                 </div>
-                <p>
+                <p className="max-w-[65ch] text-[length:var(--sr-type-small-size)] text-[var(--sr-color-foreground-muted)]">
                   Review uses saved values only. Material edits return a Reviewed count to Draft.
                   Physically coordinate handled or picked goods with their original assigned bins
                   before counting.
                 </p>
                 <CountBlockers key={`${r.id}:${r.revision}`} record={r} />
-                {review && r.status === 'draft' && <CountCommands record={r} action="review" />}
-                {review && r.status === 'reviewed' && <PostCountPanel record={r} />}
-                <CountCommands record={r} action="recount" />
-                <CountCommands record={r} action="cancel" />
+                <div className="flex flex-wrap items-start gap-3">
+                  {review && r.status === 'draft' && <CountCommands record={r} action="review" />}
+                  {review && r.status === 'reviewed' && <PostCountPanel record={r} />}
+                  <CountCommands record={r} action="recount" />
+                  <CountCommands record={r} action="cancel" />
+                </div>
               </>
             )}
             {r.posted && <OperationHistoryPanel operationId={r.posted.operationId} />}
