@@ -2202,13 +2202,13 @@ Completion scope: **qualification with required evidence**.
 ### P14-S06-T017
 
 - [ ] [Qualify Implement one complete atomic partial or final receipt with explicit bin placements](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t017) — IN PROGRESS
-  - [ ] P05-S02-T004-VERIFY-001 — NOT RUN
+  - [x] P05-S02-T004-VERIFY-001 — PASS
   - [ ] P05-S02-T004-VERIFY-002 — NOT RUN
-  - [ ] P05-S02-T004-VERIFY-003 — NOT RUN
+  - [x] P05-S02-T004-VERIFY-003 — PASS
   - [ ] P05-S02-T004-VERIFY-004 — NOT RUN
-  - [ ] P05-S02-T004-AC-001 qualification
+  - [x] P05-S02-T004-AC-001 qualification
   - [ ] P05-S02-T004-AC-002 qualification
-  - [ ] P05-S02-T004-AC-003 qualification
+  - [x] P05-S02-T004-AC-003 qualification
   - [ ] P05-S02-T004-AC-004 qualification
 
 ### P14-S06-T018
@@ -2225,13 +2225,13 @@ Completion scope: **qualification with required evidence**.
 
 - [ ] [Qualify real receipt and terminal races, atomic rollback and accepted identity](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t019) — IN PROGRESS
   - [ ] P05-S02-T006-VERIFY-001 — NOT RUN
-  - [ ] P05-S02-T006-VERIFY-002 — NOT RUN
-  - [ ] P05-S02-T006-VERIFY-003 — NOT RUN
+  - [x] P05-S02-T006-VERIFY-002 — PASS
+  - [x] P05-S02-T006-VERIFY-003 — PASS
   - [ ] P05-S02-T006-VERIFY-004 — NOT RUN
   - [ ] P05-S02-T006-VERIFY-005 — NOT RUN
   - [ ] P05-S02-T006-AC-001 qualification
-  - [ ] P05-S02-T006-AC-002 qualification
-  - [ ] P05-S02-T006-AC-003 qualification
+  - [x] P05-S02-T006-AC-002 qualification
+  - [x] P05-S02-T006-AC-003 qualification
   - [ ] P05-S02-T006-AC-004 qualification
   - [ ] P05-S02-T006-AC-005 qualification
 

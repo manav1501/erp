@@ -16,6 +16,7 @@ export async function withSampleFixture(
     authority: PostingAuthority;
     manifest: ReturnType<typeof compileDemoManifest>;
   }) => Promise<void>,
+  construction: 'complete' | 'masters' = 'complete',
 ) {
   await withRawClient(async (client, db, run) => {
     await setupVerifiedSchema(db, 'apply');
@@ -37,7 +38,14 @@ export async function withSampleFixture(
       },
     });
     const manifest = compileDemoManifest(run.target.demoWorkspaceId!);
-    for (const step of manifest.steps) await executeSeedStep(authority, step);
+    for (const step of manifest.steps) {
+      if (
+        construction === 'masters' &&
+        !['root', 'warehouse', 'bin', 'product', 'supplier'].includes(step.command)
+      )
+        continue;
+      await executeSeedStep(authority, step);
+    }
     await work({ db: authority.db, authority, manifest });
   });
 }

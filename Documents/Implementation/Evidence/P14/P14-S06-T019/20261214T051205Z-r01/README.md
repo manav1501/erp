@@ -1,0 +1,38 @@
+# Receiving races and transactional rollback — local qualification
+
+User-facing date: 2026-12-14 Asia/Calcutta. Directory timestamp is actual UTC. Candidate parent: 4611666 plus this receiving test/support patch on codex/p14-local-qualification, D:/POC/ERP. No production purchasing/inventory/database/HTTP source changes in this slice. Concurrent unrelated UI, bootstrap, port and dependency edits are excluded from this proof and commit. Earlier production/browser observations remain bound to their own revisions; this run does not requalify those unrelated changes.
+
+Environment: Windows x64; Node 24.22.1, pnpm 10.34.5, Vitest 5.1.2; existing local MongoDB 8.0.38, single-member stockroom-local replica set. The harness verifies loopback primary, random run-owned database, capability marker and schema. Masters-only setup reuses normal guarded seed master services; all positive orders, issue, receipts, cancellations and closures use normal canonical services. Each of the 39 controlled cases owns a fresh database/workspace/PO/bin. No private/deployed schema apply, posting, seed/reset, capture, publication or remote action occurred.
+
+## Procedures and observations
+
+`pnpm --filter @stockroom/api exec vitest run --config vitest.config.ts --project integration tests/integration/receiving.controlled.p14.test.ts --disableConsoleIntercept`: **39 PASS**,409.91s, no automatic retry. Three action pairs (final receipt/final receipt, first receipt/cancel, partial receipt/close), each with A-first, B-first and simultaneous ordering plus ten additional fresh simultaneous overlaps.
+
+For ordered cases, the first transaction pauses after acquiring its real workspace fence; the test observes the competitor's actual findAndModify command dispatch on a distinct session while the first still holds it, then releases. Simultaneous cases rendezvous before fence acquisition. No barrier requires both transactions past the shared gate. Each case requires one acceptance, legal PO status/progress and original revision advancement once; loser must be definite rolledBack revision conflict or bounded service rejection, never unknown. No accepted row exists for its key. Control revisions advance only for the winner. Fresh bin H/R, receipt/movement/operation counts and full coherent raw ledger reconciliation match independently; accepted replay leaves all 18 business collections byte-equivalent under BSON EJSON.
+
+The ledger oracle reads sequentially in one authoritative snapshot, matching PO received sums to receipt lines/placements, product/cost snapshots, accepted source/receipt/movement IDs, unique physical contributions and balance tuples/H/R. No paginated current-screen result is used as an oracle. These fixtures carry no reservations; nonzero-reservation source workflows retain their existing qualification owners.
+
+`pnpm --filter @stockroom/api exec vitest run --config vitest.config.ts --project integration tests/integration/receiving.rollback.p14.test.ts tests/integration/receiving.races.p14.test.ts --no-file-parallelism --disableConsoleIntercept`: **7 PASS**,146.46s, no automatic retry. Five expanded rollback/bounds cases plus the two existing snapshot/replay/receipt-versus-closure regressions. The initial diagnostic rollback corpus passed3 cases before expansion; the final source uses a constructor-injected observer restricted to the owned Db instance, forwarding every original driver call/result. No prototype/global hook, synthetic stock response or production failpoint is installed.
+
+All53 deterministic faults occur **after successful actual transactional writes**: new-balance two-line/four-placement receipt22, established-balance receipt18, reasoned closure 7, unreceived cancellation 6. The trace includes first control admission, every product/supplier/warehouse/bin control, each new balance insert/firstUse/intake/movement, later-line effects, receipt insert, source CAS and final accepted insert immediately before commit. Only applicable writes are faulted: product unit locks and the currency lock are established by normal Draft/issue predecessors and remain part of the full unchanged baseline; receipts/closure do not invent another lock write.
+
+For every fault, its exact executed trace prefix is asserted, the action returns503 SERVICE_UNAVAILABLE/rolledBack and all 18 business collections equal their complete pre-action BSON EJSON. This includes unrelated pre-existing accepted receipts/stock/controls, not cleanup or repaired values. Successful deliberate dispatch after the definite-abort corpus uses the same frozen intent/IDs, produces complete effects once and replay is byte-equivalent. New balances get durable identities/firstUse, established balances retain original firstUse, closure preserves physical stock and cancellation creates none.
+
+Exact bound oracle: PO100 receives 60 (partial/open40), rejects 41 with no business change, accepts 40 (received/H100/R0), replay of the earlier partial acceptance after later progress creates no new effects. A separate two-line case receives only the included line; the omitted line remains0 with no balance/movement. Existing commercial-snapshot and changed-key rejection regressions pass again with complete sample construction; original earlier FAIL observations remain in the previous run directory, not erased.
+
+Test-source `tsc -p tsconfig.test.json --noEmit`, targeted ESLint and Prettier check PASS. Initial lint found a type-only import, corrected before final checks. No introduced compile failure. Production code is unchanged in this slice; the earlier original-checkout production build remains scoped evidence for its original code, not a claim about concurrent UI edits.
+
+## Assertion bindings and exclusions
+
+Scoped PASS bindings: P14-S06-T017 / P05-S02-T004-VERIFY-001 (60/41/40 and omitted lines), P05-S02-T004-VERIFY-003 (atomic identities/facts and first/later-write rollback); P14-S06-T019 / P05-S02-T006-VERIFY-002 (controlled separate-session source race matrix), P05-S02-T006-VERIFY-003 (complete definite write-boundary rollback). These bindings combine the independent raw oracle, exact source/control assertions and final regression procedures; aggregate command success is not credited elsewhere. Other VERIFY rows, entire tasks, Phase 14 and release remain open. First/later-write application-boundary faults are not native packet loss, failover or majority-ack-loss evidence. Placement 200/foreign/inactive/shape API boundaries, CSRF/owner-cookie denials, unknown delivery/restart/lookup/recovery/browser and workload branches retain their owners. Real screenshots, external/host/custody/AT gates and final merge remain deferred.
+
+Successful targets are dropped only after tracked work drains and capability is reconfirmed; failed/uncertain targets are retained. No prefix-wide cleanup or no-effect conclusion from absence is allowed.
+
+## Executed source fingerprints
+
+- `backend/tests/integration/receiving.controlled.p14.test.ts`: `4ba4399cdf295e730bb3fe0540e80e06d0ebf22c46bd7d782de2503e04ad2f01`
+- `backend/tests/integration/receiving.rollback.p14.test.ts`: `6462a70d2c502cb3c2e0be8c2400edaa8c1b6e7adc550fe4f8aedc9f4abc59b4`
+- `backend/tests/integration/receiving.races.p14.test.ts`: `114eaf7af4b0253c6f13eed9a99719a7406f0f3b25a080f4edf83d5f7d232c7d`
+- `backend/tests/support/purchasingFixture.ts`: `3a5f3c3ae8db49fc1456d389f84e455a41ca77ee7b19f627247997233a917cb1`
+- `backend/tests/support/sampleFixture.ts`: `6f39e7dad110734600649ea9cc05b9d227a76e9a80ed8a90e3147f1b7fdfecbd`
+- `backend/tests/support/replicaSet.ts`: `d930756f62151ea74f6e408c9942a51e69bb539e903572e0253e6cd5b5b09a15`
