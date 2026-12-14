@@ -37,7 +37,7 @@ Ordinary entry requires P00–P13 implementation DONE. Earlier targeted qualific
 | [P14-S13-T023](#p14-s13-t023) | Qualify purchasing, fulfillment, transfer and count screens | NOT STARTED |
 | [P14-S13-T024](#p14-s13-t024) | Qualify dashboard, report URLs and complete browser downloads | NOT STARTED |
 | [P14-S13-T025](#p14-s13-t025) | Qualify truthful outcome, dirty navigation and access lifetimes | NOT STARTED |
-| [P14-S13-T026](#p14-s13-t026) | Qualify responsive layout, rendered tokens and visual regressions | NOT STARTED |
+| [P14-S13-T026](#p14-s13-t026) | Qualify responsive layout, rendered tokens and visual regressions | BLOCKED |
 | [P14-S13-T027](#p14-s13-t027) | Qualify public landing, fixed demo and real capture presentation | NOT STARTED |
 | [P14-S13-T028](#p14-s13-t028) | Earn the declared current browser and manual AT matrix | NOT STARTED |
 | [P14-S13-T029](#p14-s13-t029) | Build exact independent workload profiles through normal services | NOT STARTED |
@@ -1903,7 +1903,7 @@ Bind actual revision, procedure, environment, date, result, evidence and limitat
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | QUALIFICATION |
-| Task status | NOT STARTED |
+| Task status | BLOCKED |
 | Source task | [P12-S02-T007](../Phase_12_End_to_End_Verification_and_Hardening/P12-S02_Responsive_Accessibility_Performance_and_Release_Readiness.md#p12-s02-t007) |
 | Source phase / sprint | P12 / P12-S02 |
 | Qualification evidence | New runs use Evidence/P14/P14-S13-T026/; existing legacy task evidence retains its original path and scope |
@@ -1959,7 +1959,7 @@ No direct balance/history/plan patch, fabricated accepted API result, lowered du
 
 | Planned procedure / location | AC/existing references | Independent oracle / required safe layer | Expected assertion | Result | Evidence/context | Limitation / next action |
 | --- | --- | --- | --- | --- | --- | --- |
-| P12-S02-T007-VERIFY-001 — planned; section 4 actual owner after script inspection | P12-S02-T007-AC-001; AS-017-C10; D26/D28/D34 | Actual browser pixels/computed geometry with synthetic long/state fixtures; D34 owned synthetic targets | Exactly P12-S02-T007-AC-001 including its negative/unchanged boundary | NOT RUN | NONE RECORDED; no runtime date/revision/target fabricated | Run only actual assigned procedure; record layer/settings/limitations and section 9 remaining scope |
+| P12-S02-T007-VERIFY-001 — planned; section 4 actual owner after script inspection | P12-S02-T007-AC-001; AS-017-C10; D26/D28/D34 | Actual browser pixels/computed geometry with synthetic long/state fixtures; D34 owned synthetic targets | Exactly P12-S02-T007-AC-001 including its negative/unchanged boundary | FAIL | Evidence/P14/P14-S13-T001/20261214T040824Z-r01; computed 320px viewport / 361px document, Chromium/Firefox/Chrome | BLK-008: table scroll fix implemented; rebuild and actual rerun required; other route/state branches remain unrun |
 | P12-S02-T007-VERIFY-002 — planned; section 4 actual owner after script inspection | P12-S02-T007-AC-002; AS-017-C10; D34 §13.3 | Actual supported browser zoom/style settings and manual visual/keyboard review; D34 owned synthetic targets | Exactly P12-S02-T007-AC-002 including its negative/unchanged boundary | NOT RUN | NONE RECORDED; no runtime date/revision/target fabricated | Run only actual assigned procedure; record layer/settings/limitations and section 9 remaining scope |
 | P12-S02-T007-VERIFY-003 — planned; section 4 actual owner after script inspection | P12-S02-T007-AC-003; AS-017-C09/C10; D26 §§4/6 | Computed adjacent colors/target geometry plus actual visual/keyboard observation; D34 owned synthetic targets | Exactly P12-S02-T007-AC-003 including its negative/unchanged boundary | NOT RUN | NONE RECORDED; no runtime date/revision/target fabricated | Run only actual assigned procedure; record layer/settings/limitations and section 9 remaining scope |
 | P12-S02-T007-VERIFY-004 — planned; section 4 actual owner after script inspection | P12-S02-T007-AC-004; AS-017-C09/C10; D27 §§9/11 | Actual browser/OS styles plus labeled Chromium/WebKit touch emulation; D34 owned synthetic targets | Exactly P12-S02-T007-AC-004 including its negative/unchanged boundary | NOT RUN | NONE RECORDED; no runtime date/revision/target fabricated | Run only actual assigned procedure; record layer/settings/limitations and section 9 remaining scope |

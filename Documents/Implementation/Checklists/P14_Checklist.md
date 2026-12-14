@@ -5408,8 +5408,8 @@ Completion scope: **qualification with required evidence**.
 
 ### P14-S13-T026
 
-- [ ] [Qualify responsive layout, rendered tokens and visual regressions](../Phase_14_Verification_Testing_and_Reconciliation/P14-S13_P12_Qualification.md#p14-s13-t026) — NOT STARTED
-  - [ ] P12-S02-T007-VERIFY-001 — NOT RUN
+- [ ] [Qualify responsive layout, rendered tokens and visual regressions](../Phase_14_Verification_Testing_and_Reconciliation/P14-S13_P12_Qualification.md#p14-s13-t026) — BLOCKED
+  - [ ] P12-S02-T007-VERIFY-001 — FAIL
   - [ ] P12-S02-T007-VERIFY-002 — NOT RUN
   - [ ] P12-S02-T007-VERIFY-003 — NOT RUN
   - [ ] P12-S02-T007-VERIFY-004 — NOT RUN

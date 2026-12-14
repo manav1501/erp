@@ -14,7 +14,7 @@ The 2026-12-09 user-approved split is recorded in DEC-023. The P14 migration ind
 
 | Field | Current inspected value |
 | --- | --- |
-| Repository / branch | P14 isolated worktree on codex/p14-local-qualification, based on main 0ff79ae; P13 branch retained. |
+| Repository / branch | Original D:/POC/ERP on codex/p14-local-qualification; linked checkouts detached and retained per user override. |
 | Integration base | DEC-023 merged by `84f0368`; P00–P03 source merged by `d9de288` (completion tip `223edd6`); P04 completion tip `4817dde` merged by `e36ec65`; P05 completion tip `4765f6c` integrated; P06/P07/P08 integrated through `de1d089`; P09 commits `692627b`, `43003a2`, `7ae2167` integrated by `c24d7c7`; P10 commits `01098ff`, `ccc757f`, `aa98f28` integrated by `100e242`; P11 completion tip `404ca07` integrated by `6628dc7`; P12 completion tip `41ec602` integrated by `31f7d36`; P13 completion tip `347b93b` integrated by `bd5cafb` |
 | Phase source commits | P01/P02: merged via `3e9c827` (`codex/p01-foundation-tooling` at `4700413`, `codex/p02-auth-shell` at `1e06bdb`); P03: `99effc6`, `4f9e13a`, `68af443`, `bb3bd4f`, `206a881`, `0ab1c69` (defect fixes), `f5f95a2` (canonical reads and address-book editor), `5a8ed6f` (P03 tests), `8413388` (evidence); P03 merged via `fca208d` |
 | Toolchain | Node 24.22.1 / pnpm 10.34.5 under DEC-020; Docker MongoDB 8.0.38 replica set `stockroom-local` under DEC-021; actual Linux/provider qualification remains P14-S14 |
@@ -25,14 +25,14 @@ The 2026-12-09 user-approved split is recorded in DEC-023. The P14 migration ind
 | Inventory | Total | NOT STARTED | IN PROGRESS | BLOCKED | DONE |
 | --- | --- | --- | --- | --- | --- |
 | Implementation tasks (P00–P13) | 228 | 0 | 0 | 0 | 228 |
-| Qualification tasks (P14) | 448 | 420 | 7 | 0 | 21 |
+| Qualification tasks (P14) | 448 | 419 | 7 | 1 | 21 |
 | Implementation phases (P00–P13) | 14 | 0 | 0 | 0 | 14 |
 | Qualification phase (P14) | 1 | 0 | 1 | 0 | 0 |
 | Sprints | 45 | 11 | 4 | 0 | 30 |
 
 | Qualification checks | Total | PASS | NOT RUN | FAIL |
 | --- | --- | --- | --- | --- |
-| Result-bearing checks | 2529 | 100 | 2429 | 0 |
+| Result-bearing checks | 2529 | 100 | 2428 | 1 |
 
 Implementation DONE does not imply qualification PASS or release readiness. Migrated routing entries are excluded from active totals. Existing results retain their original revision and scope.
 <!-- END:TOTALS -->
@@ -77,7 +77,7 @@ P00 completion now derives from its already-DONE documentation/contract tasks. I
 | [P11](Phase_11_Plans_Public_Demo_and_Landing_Page/00_Phase_Plan.md) | 24 | 24 / 0 / 0 / 0 | Implementation and buildability | DONE |
 | [P12](Phase_12_End_to_End_Verification_and_Hardening/00_Phase_Plan.md) | 2 | 2 / 0 / 0 / 0 | Implementation and buildability | DONE |
 | [P13](Phase_13_Deployment_and_Portfolio_Release/00_Phase_Plan.md) | 10 | 10 / 0 / 0 / 0 | Implementation and buildability | DONE |
-| [P14](Phase_14_Verification_Testing_and_Reconciliation/00_Phase_Plan.md) | 448 | 21 / 7 / 420 / 0 | Qualification and evidence | IN PROGRESS |
+| [P14](Phase_14_Verification_Testing_and_Reconciliation/00_Phase_Plan.md) | 448 | 21 / 7 / 419 / 1 | Qualification and evidence | IN PROGRESS |
 <!-- END:PHASES -->
 
 ## 6. Sprint summary
@@ -127,7 +127,7 @@ P00 completion now derives from its already-DONE documentation/contract tasks. I
 | [P14-S10](Phase_14_Verification_Testing_and_Reconciliation/P14-S10_P09_Qualification.md) | 33 | 0 / 0 / 33 / 0 | Qualification | NOT STARTED |
 | [P14-S11](Phase_14_Verification_Testing_and_Reconciliation/P14-S11_P10_Qualification.md) | 34 | 0 / 0 / 34 / 0 | Qualification | NOT STARTED |
 | [P14-S12](Phase_14_Verification_Testing_and_Reconciliation/P14-S12_P11_Qualification.md) | 48 | 0 / 0 / 48 / 0 | Qualification | NOT STARTED |
-| [P14-S13](Phase_14_Verification_Testing_and_Reconciliation/P14-S13_P12_Qualification.md) | 34 | 0 / 1 / 33 / 0 | Qualification | IN PROGRESS |
+| [P14-S13](Phase_14_Verification_Testing_and_Reconciliation/P14-S13_P12_Qualification.md) | 34 | 0 / 1 / 32 / 1 | Qualification | IN PROGRESS |
 | [P14-S14](Phase_14_Verification_Testing_and_Reconciliation/P14-S14_P13_Qualification.md) | 34 | 0 / 0 / 34 / 0 | Qualification | NOT STARTED |
 | [P14-S15](Phase_14_Verification_Testing_and_Reconciliation/P14-S15_Final_Reconciliation_and_Release_Disposition.md) | 1 | 0 / 0 / 1 / 0 | Qualification | NOT STARTED |
 <!-- END:SPRINTS -->

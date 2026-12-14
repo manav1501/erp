@@ -1,0 +1,60 @@
+last-unit-first.log
+Retained isolated database stockroom_test_8926ace633975f01e994cae6a2ceac28; cleanup requires outcome and ownership review.
+FAIL  |integration| tests/integration/last-unit.fulfillment.p14.test.ts > P14 whole-order contention and owning-reservation fulfillment > accepts only one last-unit confirmation, releases its exact commitment, then picks and ships once
+Test Files  1 failed (1)
+Tests  1 failed (1)
+Duration  24.66s (tests 90%, import 7%, transform 3%)
+
+last-unit-rerun-1.log
+Test Files  1 passed (1)
+Tests  1 passed (1)
+Duration  41.61s (tests 69%, import 26%, transform 5%)
+
+api-unit-dec14.log
+Test Files  6 passed (6)
+Tests  37 passed (37)
+Duration  22.78s (import 73%, tests 17%, transform 9%, worker 1%)
+
+browser-baseline.log
+ok  1 [chromium] › tests\e2e\catalog-workflows.spec.mts:7:3 › Phase 03 catalog, contacts, and warehouse workflows on the real API › creates, views stock/history context, and archives product, supplier with address, and warehouse+bin (9.4s)
+ok  2 [chromium] › tests\e2e\owner-access-lifecycle.spec.mts:6:1 › reconciles an unconfirmed settings save and retires another tab on logout (6.1s)
+ok  3 [chromium] › tests\e2e\owner-keyboard.spec.mts:13:1 › keeps keyboard navigation, focus restoration, and reflow usable at 320px (4.5s)
+ok  4 [chromium] › tests\e2e\owner-settings.spec.mts:11:5 › owner settings on the real API › signs in, reviews settings, and signs out at 390px (6.4s)
+ok  5 [chromium] › tests\e2e\owner-settings.spec.mts:11:5 › owner settings on the real API › signs in, reviews settings, and signs out at 1440px (5.7s)
+x   6 [chromium] › tests\e2e\foundation-bootstrap.spec.ts:4:3 › foundation bootstrap › loads the Stockroom scaffold home page (5.7s)
+ok  7 [firefox] › tests\e2e\owner-settings.spec.mts:11:5 › owner settings on the real API › signs in, reviews settings, and signs out at 390px (11.3s)
+ok  8 [firefox] › tests\e2e\owner-settings.spec.mts:11:5 › owner settings on the real API › signs in, reviews settings, and signs out at 1440px (8.3s)
+x   9 [webkit] › tests\e2e\owner-settings.spec.mts:11:5 › owner settings on the real API › signs in, reviews settings, and signs out at 390px (8ms)
+ok 10 [webkit] › tests\e2e\owner-settings.spec.mts:11:5 › owner settings on the real API › signs in, reviews settings, and signs out at 1440px (11.1s)
+ok 11 [chrome] › tests\e2e\owner-settings.spec.mts:11:5 › owner settings on the real API › signs in, reviews settings, and signs out at 390px (9.8s)
+ok 12 [chrome] › tests\e2e\owner-settings.spec.mts:11:5 › owner settings on the real API › signs in, reviews settings, and signs out at 1440px (7.2s)
+ok 13 [edge] › tests\e2e\owner-settings.spec.mts:11:5 › owner settings on the real API › signs in, reviews settings, and signs out at 390px (8.8s)
+ok 14 [edge] › tests\e2e\owner-settings.spec.mts:11:5 › owner settings on the real API › signs in, reviews settings, and signs out at 1440px (6.0s)
+2 failed
+12 passed (3.5m)
+
+browser-expanded.log
+ok  1 [chromium] › tests\e2e\catalog-workflows.spec.mts:7:3 › Phase 03 catalog, contacts, and warehouse workflows on the real API › creates, views stock/history context, and archives product, supplier with address, and warehouse+bin (8.6s)
+x   2 [chromium] › tests\e2e\foundation-bootstrap.spec.ts:5:3 › current public bootstrap and illustrative panels › loads the landing without private reads and preserves narrow/desktop layout (597ms)
+ok  3 [chromium] › tests\e2e\owner-access-lifecycle.spec.mts:6:1 › reconciles an unconfirmed settings save and retires another tab on logout (11.9s)
+ok  4 [chromium] › tests\e2e\owner-keyboard.spec.mts:13:1 › keeps keyboard navigation, focus restoration, and reflow usable at 320px (7.6s)
+ok  5 [chromium] › tests\e2e\owner-settings.spec.mts:11:5 › owner settings on the real API › signs in, reviews settings, and signs out at 390px (6.9s)
+ok  6 [chromium] › tests\e2e\owner-settings.spec.mts:11:5 › owner settings on the real API › signs in, reviews settings, and signs out at 1440px (8.5s)
+ok  7 [firefox] › tests\e2e\catalog-workflows.spec.mts:7:3 › Phase 03 catalog, contacts, and warehouse workflows on the real API › creates, views stock/history context, and archives product, supplier with address, and warehouse+bin (16.7s)
+x   8 [firefox] › tests\e2e\foundation-bootstrap.spec.ts:5:3 › current public bootstrap and illustrative panels › loads the landing without private reads and preserves narrow/desktop layout (1.8s)
+ok  9 [firefox] › tests\e2e\owner-access-lifecycle.spec.mts:6:1 › reconciles an unconfirmed settings save and retires another tab on logout (16.2s)
+ok 10 [firefox] › tests\e2e\owner-keyboard.spec.mts:13:1 › keeps keyboard navigation, focus restoration, and reflow usable at 320px (6.6s)
+ok 11 [firefox] › tests\e2e\owner-settings.spec.mts:11:5 › owner settings on the real API › signs in, reviews settings, and signs out at 390px (7.6s)
+ok 12 [firefox] › tests\e2e\owner-settings.spec.mts:11:5 › owner settings on the real API › signs in, reviews settings, and signs out at 1440px (9.6s)
+x  13 [webkit] › tests\e2e\catalog-workflows.spec.mts:7:3 › Phase 03 catalog, contacts, and warehouse workflows on the real API › creates, views stock/history context, and archives product, supplier with address, and warehouse+bin (7ms)
+x  14 [webkit] › tests\e2e\foundation-bootstrap.spec.ts:5:3 › current public bootstrap and illustrative panels › loads the landing without private reads and preserves narrow/desktop layout (9ms)
+ok 15 [webkit] › tests\e2e\owner-access-lifecycle.spec.mts:6:1 › reconciles an unconfirmed settings save and retires another tab on logout (17.0s)
+ok 16 [webkit] › tests\e2e\owner-keyboard.spec.mts:13:1 › keeps keyboard navigation, focus restoration, and reflow usable at 320px (11.4s)
+ok 17 [webkit] › tests\e2e\owner-settings.spec.mts:11:5 › owner settings on the real API › signs in, reviews settings, and signs out at 390px (23.7s)
+ok 18 [webkit] › tests\e2e\owner-settings.spec.mts:11:5 › owner settings on the real API › signs in, reviews settings, and signs out at 1440px (29.4s)
+ok 19 [chrome] › tests\e2e\catalog-workflows.spec.mts:7:3 › Phase 03 catalog, contacts, and warehouse workflows on the real API › creates, views stock/history context, and archives product, supplier with address, and warehouse+bin (14.5s)
+x  20 [chrome] › tests\e2e\foundation-bootstrap.spec.ts:5:3 › current public bootstrap and illustrative panels › loads the landing without private reads and preserves narrow/desktop layout (1.5s)
+ok 21 [chrome] › tests\e2e\owner-access-lifecycle.spec.mts:6:1 › reconciles an unconfirmed settings save and retires another tab on logout (16.4s)
+ok 22 [chrome] › tests\e2e\owner-keyboard.spec.mts:13:1 › keeps keyboard navigation, focus restoration, and reflow usable at 320px (9.6s)
+ok 23 [chrome] › tests\e2e\owner-settings.spec.mts:11:5 › owner settings on the real API › signs in, reviews settings, and signs out at 390px (9.9s)
+ok 24 [chrome] › tests\e2e\owner-settings.spec.mts:11:5 › owner settings on the real API › signs in, reviews settings, and signs out at 1440px (11.5s)

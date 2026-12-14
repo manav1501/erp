@@ -1,6 +1,6 @@
 # Stockroom Implementation Handoff
 
-> Updated: 2026-12-11 (Asia/Calcutta)
+> Updated: 2026-12-14 (Asia/Calcutta)
 
 P14 local qualification is IN PROGRESS on codex/p14-local-qualification in C:/Users/PC/.codex/worktrees/p14-local-qualification/ERP, based on main 0ff79ae. P00–P13 remain implementation DONE. The user explicitly deferred final merge and real screenshots; unavailable external/host/custody/manual-AT/release gates remain open. Original checkout and all branches are preserved; no worktree attachment tool was available.
 
@@ -11,3 +11,16 @@ A genuine HTTP defect was found: keyed posting used ordinary access metadata wit
 Three inline SVG dashboard/inventory/fulfillment placeholders visibly say “Illustrative placeholder — not an application capture”. They use neutral token-based shapes without invented figures, private data or future real asset paths. P14-S12-T041/T042 and dependent real-image assertions remain unchecked/NOT RUN. No actual portfolio capture, browser/AT qualification, hosted/native recovery job or release acceptance is claimed.
 
 Next: finish pinned full unit/integration reruns, execute installed Playwright lanes against owned fixtures, fix concrete failures and expand missing branch cases. Complete typecheck/build/lint/format and test-source typechecks, then bind exact assertions and evidence in canonical P14/D37 controls. Only scope VERIFY-001 has been marked PASS so far; task/phase remain IN PROGRESS. Keep final merge deferred. No private/deployed operations, paid services, external publication, push or PR occurred.
+
+
+## 2026-12-14 continuation and original-checkout override
+
+All subsequent execution is in D:/POC/ERP on codex/p14-local-qualification. Main was safely freed from the clean phase-integration checkout, checked out in the original repository, then the qualification branch was selected there to retain the unmerged work. Both prior integration/qualification linked checkouts are detached, retained and not used for new execution. Existing changes were preserved in cbd4be4; no reset, stash, worktree deletion, remote action or merge occurred. The new desktop attachment request did not return before cancellation; attachment completion is not claimed.
+
+Last-unit fixture first failed closed because deps.db differed by object identity from the trusted authority's Db handle. Fixture now passes authority.db; production guard unchanged. The rerun PASS proves one of two concurrent one-unit confirmations wins, the loser remains Draft, exact cancellation release, later pick/ship with matching owning reservation, zero final H/R and no duplicate movement on replay. A sales conflict target incorrectly identified purchaseOrder; corrected to salesOrder with a focused regression. API unit corpus now 37 PASS, affected API typecheck/build PASS and test-source typecheck PASS.
+
+Initial browser matrix on Dec 11: 12 PASS/2 FAIL (stale scaffold assertion; one WebKit launch exit before test). The expanded 30-case matrix started before the original-checkout steering and is being allowed to settle safely. It already reproduces page-wide landing overflow at 320px (scroll width 361) and intermittent WebKit launch exits. Landing table now has a labeled keyboard-focusable horizontal scrolling region; new frontend build and affected landing reruns are required before declaring the fix qualified. Do not weaken the reflow assertion. Full core tests now run on all five configured browser projects, with screenshots disabled and actual browser metadata logged by the landing case. No manual AT/native Safari claim follows.
+
+Next: let the existing owned browser run settle, preserve its exact results, then build and rerun affected landing lanes from D:/POC/ERP only. Run final local suites/checks and complete per-assertion bindings. Keep P14 IN PROGRESS, real captures/external gates open and final merge deferred. Failed/uncertain synthetic targets remain retained for ownership/outcome review.
+
+Original-checkout production build PASS on 2026-12-14; existing Vite chunk warning retained. Targeted lint PASS. Corrected frontend artifacts are index-ClqhXnL5.js / index-B6QtJT8I.css. Await the prior matrix teardown before starting a new browser server on 4173.

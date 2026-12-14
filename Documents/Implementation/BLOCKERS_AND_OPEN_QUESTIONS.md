@@ -167,3 +167,7 @@ Keep stable BLK IDs. Each future update records disposition/date, exact conditio
 ## 10. Current continuation
 
 Resume through HANDOFF on the actual current branch. Select actual unmet development work after reading its canonical task and existing source. Keep all missing qualification open and retain source/evidence history. The complete authored plan tree and planned bindings no longer constitute an absence blocker.
+
+### BLK-008 — observed landing reflow regression, 2026-12-14
+
+OPEN: P14-S13-T026 / source P12-S02-T007-VERIFY-001. Actual 320px browser viewport yielded document scrollWidth 361 because the illustrative workflow table overflowed its container. Source now uses a labeled focusable horizontal-scroll region; frontend rebuild and actual browser rerun are required, and all other route/state branches remain unqualified. No body-wide clipping or weakened assertion is permitted. Evidence: Evidence/P14/P14-S13-T001/20261214T040824Z-r01/README.md.
