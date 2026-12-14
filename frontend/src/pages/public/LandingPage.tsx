@@ -70,7 +70,12 @@ export function LandingPage() {
           Illustrative workflow — sample quantities. One SKU, measured in pieces, at one warehouse;
           these are teaching quantities rather than live workspace data.
         </p>
-        <div className="table-scroll">
+        <div
+          className="table-scroll overflow-x-auto"
+          role="region"
+          aria-label="Illustrative stock workflow"
+          tabIndex={0}
+        >
           <table>
             <caption>Illustrative workflow — sample quantities</caption>
             <thead>

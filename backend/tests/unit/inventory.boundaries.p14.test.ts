@@ -1,3 +1,5 @@
+import { salesTarget } from '../../src/modules/sales/salesDraftService.js';
+import { ObjectId } from 'mongodb';
 import { describe, expect, it } from 'vitest';
 import { BSON, Double, Int32, Long } from 'mongodb';
 import {
@@ -85,4 +87,16 @@ describe('P14 CSV formula guards', () => {
   );
   it('preserves ordinary text for the CSV serializer to quote', () =>
     expect(safeCsvText('Paper, "A4"')).toBe('Paper, "A4"'));
+});
+
+describe('P14 sales conflict context', () => {
+  it('links the sales resource rather than a purchase resource', () => {
+    const id = new ObjectId('a'.repeat(24));
+    expect(salesTarget({ _id: id, reference: 'SO-AAAAAAAAAAAAAAAAAAAAAAAA' })).toEqual({
+      kind: 'salesOrder',
+      id: id.toHexString(),
+      reference: 'SO-AAAAAAAAAAAAAAAAAAAAAAAA',
+      parentId: null,
+    });
+  });
 });
