@@ -6052,3 +6052,67 @@ Completion scope: **qualification with required evidence**.
   - [ ] P14-S15-T001-VERIFY-002 — NOT RUN
   - [ ] P14-S15-T001-VERIFY-003 — NOT RUN
 
+## P14-S16
+
+- [ ] P14-S16 NOT STARTED
+
+### P14-S16-T001
+
+- [ ] [Qualify decisions/spec updates for multi-role scope](../Phase_14_Verification_Testing_and_Reconciliation/P14-S16_P15_Qualification.md#p14-s16-t001) — NOT STARTED
+  - [ ] P14-S16-T001-VERIFY-001 — NOT RUN
+
+### P14-S16-T002
+
+- [ ] [Qualify multi-role identity and data model](../Phase_14_Verification_Testing_and_Reconciliation/P14-S16_P15_Qualification.md#p14-s16-t002) — NOT STARTED
+  - [ ] P14-S16-T002-VERIFY-001 — NOT RUN
+
+### P14-S16-T003
+
+- [ ] [Qualify role permission enforcement](../Phase_14_Verification_Testing_and_Reconciliation/P14-S16_P15_Qualification.md#p14-s16-t003) — NOT STARTED
+  - [ ] P14-S16-T003-VERIFY-001 — NOT RUN
+
+### P14-S16-T004
+
+- [ ] [Qualify warehouse assignment scoping](../Phase_14_Verification_Testing_and_Reconciliation/P14-S16_P15_Qualification.md#p14-s16-t004) — NOT STARTED
+  - [ ] P14-S16-T004-VERIFY-001 — NOT RUN
+
+### P14-S16-T005
+
+- [ ] [Qualify role provisioning and directory](../Phase_14_Verification_Testing_and_Reconciliation/P14-S16_P15_Qualification.md#p14-s16-t005) — NOT STARTED
+  - [ ] P14-S16-T005-VERIFY-001 — NOT RUN
+
+### P14-S16-T006
+
+- [ ] [Qualify role-aware shell and team](../Phase_14_Verification_Testing_and_Reconciliation/P14-S16_P15_Qualification.md#p14-s16-t006) — NOT STARTED
+  - [ ] P14-S16-T006-VERIFY-001 — NOT RUN
+
+### P14-S16-T007
+
+- [ ] [Qualify role dashboards](../Phase_14_Verification_Testing_and_Reconciliation/P14-S16_P15_Qualification.md#p14-s16-t007) — NOT STARTED
+  - [ ] P14-S16-T007-VERIFY-001 — NOT RUN
+
+### P14-S16-T008
+
+- [ ] [Qualify login credential accordion](../Phase_14_Verification_Testing_and_Reconciliation/P14-S16_P15_Qualification.md#p14-s16-t008) — NOT STARTED
+  - [ ] P14-S16-T008-VERIFY-001 — NOT RUN
+
+### P14-S16-T009
+
+- [ ] [Qualify public demo removal](../Phase_14_Verification_Testing_and_Reconciliation/P14-S16_P15_Qualification.md#p14-s16-t009) — NOT STARTED
+  - [ ] P14-S16-T009-VERIFY-001 — NOT RUN
+
+### P14-S16-T010
+
+- [ ] [Qualify progress/qualification wiring](../Phase_14_Verification_Testing_and_Reconciliation/P14-S16_P15_Qualification.md#p14-s16-t010) — NOT STARTED
+  - [ ] P14-S16-T010-VERIFY-001 — NOT RUN
+
+### P14-S16-T011
+
+- [ ] [Qualify private storyline seed](../Phase_14_Verification_Testing_and_Reconciliation/P14-S16_P15_Qualification.md#p14-s16-t011) — NOT STARTED
+  - [ ] P14-S16-T011-VERIFY-001 — NOT RUN
+
+### P14-S16-T012
+
+- [ ] [Qualify role walkthrough documentation](../Phase_14_Verification_Testing_and_Reconciliation/P14-S16_P15_Qualification.md#p14-s16-t012) — NOT STARTED
+  - [ ] P14-S16-T012-VERIFY-001 — NOT RUN
+

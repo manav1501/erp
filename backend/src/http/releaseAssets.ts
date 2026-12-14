@@ -36,7 +36,7 @@ export function mountReleaseAssets(app: Express, config: AppConfig) {
   app.use((req, res, next) => {
     if (
       !['GET', 'HEAD'].includes(req.method) ||
-      !/^\/(?:$|login\/?$|(?:app|demo)(?:\/|$))/.test(req.path)
+      !/^\/(?:$|login\/?$|app(?:\/|$))/.test(req.path)
     )
       return next();
     res.setHeader('Cache-Control', 'no-store');

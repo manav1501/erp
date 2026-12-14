@@ -65,6 +65,17 @@ Source: proposal "Roles and account access" and "User and workspace information"
 | FR-ACC-003 | Manage profile and workspace settings. | The owner can edit owner name, workspace name and timezone; base-currency editing follows BR-005 and the UI explains when it is locked. |
 | FR-ACC-004 | Preserve workspace identity and access context. | Workspace name, timezone, base currency, plan, subscription mode and status are represented; private workspace access is derived from the authenticated session rather than a trusted client selector. |
 
+### 3.1a Multi-role access (Phase 15 / DEC-026)
+
+| ID | Capability | Minimum acceptance |
+| --- | --- | --- |
+| FR-RBAC-001 | Support Owner plus five staff login roles in the private workspace. | Roles: owner, warehouseManager, warehouseOperator, purchasingCoordinator, salesCoordinator, auditor; exactly one owner seat. |
+| FR-RBAC-002 | Enforce a server-side permission matrix. | Direct API calls cannot bypass role capabilities; warehouse-scoped roles honor assignedWarehouseIds. |
+| FR-RBAC-003 | Publish portfolio login credentials on `/login`. | Role directory accordion shows email/password for seeded accounts with show/hide. |
+| FR-RBAC-004 | Role-aware navigation and dashboards. | Shell and `/app` emphasize permitted modules per role; unauthorized deep links show a clear denial. |
+| FR-RBAC-005 | Private storyline seed and walkthrough. | Seeded masters/ops populate lists; `ROLE_WALKTHROUGH.md` guides multi-role exploration. |
+| FR-RBAC-006 | Remove public `/demo`. | `/demo` UI/API are unavailable; landing directs to Sign in. |
+
 ### 3.2 Product catalog - Core
 
 Source: proposal "Screen inventory" and "Data model". Owner: [14_Product_Catalog_Spec.md](14_Product_Catalog_Spec.md).
@@ -415,7 +426,7 @@ These records are excluded from first-release completion and test denominators. 
 | DEF-005 | Barcode scanning and expiry/serial tracking. |
 | DEF-006 | Returns processing for shipped orders. |
 | DEF-007 | Partial sales shipments and split fulfillment. |
-| DEF-008 | Warehouse Manager, Warehouse Operator, Purchasing Coordinator, Sales Coordinator and Read-only Auditor roles. |
+| DEF-008 | ~~Warehouse Manager, Warehouse Operator, Purchasing Coordinator, Sales Coordinator and Read-only Auditor roles.~~ **Superseded by DEC-026 / FR-RBAC-001..006 for this portfolio release.** |
 | DEF-009 | Public signup, invitations, self-service workspace onboarding and supplier/customer portal logins. |
 | DEF-010 | A native mobile application; responsive web behavior remains included. |
 

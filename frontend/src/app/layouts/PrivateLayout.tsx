@@ -7,25 +7,8 @@ import {
   useNavigate,
   UNSAFE_DataRouterContext,
 } from 'react-router-dom';
-import {
-  ArrowLeftRight,
-  BarChart3,
-  Boxes,
-  ChevronsLeft,
-  ChevronsRight,
-  ClipboardList,
-  FileText,
-  LayoutDashboard,
-  LogOut,
-  Menu,
-  Package,
-  Settings,
-  ShoppingCart,
-  Truck,
-  Users,
-  Warehouse,
-  type LucideIcon,
-} from 'lucide-react';
+import { ChevronsLeft, ChevronsRight, LogOut, Menu, Settings, UserCog } from 'lucide-react';
+import { ROLE_LABELS, type AppModule } from '@stockroom/contracts';
 import { useAccess } from '../providers/AccessContext';
 import { SettingsOperationsProvider } from '../providers/SettingsOperations';
 import { useSettingsOperations } from '../providers/settingsOperationsContext';
@@ -55,88 +38,26 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '../../
 import { ThemeProvider, ThemeShell } from '../../components/providers/ThemeProvider';
 import { ThemeToggle } from '../../components/ui/theme-toggle';
 import { cn } from '../../lib/utils';
+import {
+  PRIVATE_NAV_GROUPS,
+  filterNavGroups,
+  hasModule,
+  linkIcons,
+  moduleSet,
+} from '../../lib/rbac/moduleNav';
+import { ModuleAccessGuard } from '../router/RequireCapability';
 
 const SIDEBAR_KEY = 'sr-sidebar-collapsed';
-
-const navigation: ReadonlyArray<{
-  group: string;
-  icon: LucideIcon;
-  links: ReadonlyArray<readonly [string, string]>;
-}> = [
-  { group: 'Dashboard', icon: LayoutDashboard, links: [['Dashboard', '/app']] },
-  { group: 'Products', icon: Package, links: [['Products', '/app/products']] },
-  {
-    group: 'Contacts',
-    icon: Users,
-    links: [
-      ['Suppliers', '/app/suppliers'],
-      ['Customers', '/app/customers'],
-    ],
-  },
-  {
-    group: 'Inventory',
-    icon: Warehouse,
-    links: [
-      ['Inventory', '/app/inventory'],
-      ['Warehouses', '/app/warehouses'],
-      ['Transfers', '/app/transfers'],
-      ['Counts', '/app/counts'],
-      ['Movements', '/app/movements'],
-    ],
-  },
-  {
-    group: 'Purchasing',
-    icon: ShoppingCart,
-    links: [
-      ['Purchase orders', '/app/purchase-orders'],
-      ['Receipts', '/app/receipts'],
-    ],
-  },
-  {
-    group: 'Sales',
-    icon: Truck,
-    links: [
-      ['Sales orders', '/app/sales-orders'],
-      ['Shipments', '/app/shipments'],
-    ],
-  },
-  { group: 'Reports', icon: BarChart3, links: [['Reports', '/app/reports']] },
-  {
-    group: 'Settings',
-    icon: Settings,
-    links: [
-      ['Settings', '/app/settings'],
-      ['Plan details', '/app/settings/billing'],
-    ],
-  },
-];
-
-const linkIcons: Record<string, LucideIcon> = {
-  '/app': LayoutDashboard,
-  '/app/products': Package,
-  '/app/suppliers': Users,
-  '/app/customers': Users,
-  '/app/inventory': Boxes,
-  '/app/warehouses': Warehouse,
-  '/app/transfers': ArrowLeftRight,
-  '/app/counts': ClipboardList,
-  '/app/movements': FileText,
-  '/app/purchase-orders': ShoppingCart,
-  '/app/receipts': ClipboardList,
-  '/app/sales-orders': Truck,
-  '/app/shipments': Truck,
-  '/app/reports': BarChart3,
-  '/app/settings': Settings,
-  '/app/settings/billing': Settings,
-};
 
 type SettingsCard = string;
 export type PrivateOutlet = { setDirty: (card: SettingsCard, value: boolean) => void };
 
-function Nav({ collapsed }: { collapsed: boolean }) {
+function Nav({ collapsed, modules }: { collapsed: boolean; modules: readonly AppModule[] }) {
+  const allowed = moduleSet(modules);
+  const groups = filterNavGroups(PRIVATE_NAV_GROUPS, allowed);
   return (
     <nav aria-label="Workspace" className="workspace-nav">
-      {navigation.map(({ group, icon: GroupIcon, links }) => (
+      {groups.map(({ group, icon: GroupIcon, links }) => (
         <section key={group} aria-label={group}>
           {links.length > 1 && !collapsed && (
             <p className="flex items-center gap-2 px-2 text-[length:var(--sr-type-caption-size)] uppercase tracking-wide">
@@ -144,7 +65,7 @@ function Nav({ collapsed }: { collapsed: boolean }) {
               {group}
             </p>
           )}
-          {links.map(([label, to]) => {
+          {links.map(({ label, to }) => {
             const Icon = linkIcons[to] ?? GroupIcon;
             const link = (
               <NavLink
@@ -301,6 +222,8 @@ function PrivateShellInner() {
 
   const initial = (access.me.workspace.name.trim()[0] || 'S').toUpperCase();
   const planLabel = access.me.workspace.plan === 'pro' ? 'Pro' : 'Starter';
+  const roleLabel = ROLE_LABELS[access.me.owner.role];
+  const allowedModules = moduleSet(access.me.owner.permissions.modules);
 
   return (
     <ThemeShell
@@ -351,30 +274,49 @@ function PrivateShellInner() {
                   <div className="grid gap-0.5">
                     <span>{access.me.owner.name}</span>
                     <span className="font-normal text-[var(--sr-color-foreground-muted)]">
+                      {roleLabel}
+                    </span>
+                    <span className="font-normal text-[var(--sr-color-foreground-muted)]">
                       {access.me.owner.email}
                     </span>
                   </div>
                 </DropdownMenuLabel>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem
-                  onSelect={() =>
-                    guard(() => {
-                      void navigate('/app/settings');
-                    })
-                  }
-                >
-                  <Settings className="size-4" aria-hidden />
-                  Settings
-                </DropdownMenuItem>
-                <DropdownMenuItem
-                  onSelect={() =>
-                    guard(() => {
-                      void navigate('/app/settings/billing');
-                    })
-                  }
-                >
-                  Plan details
-                </DropdownMenuItem>
+                {hasModule(allowedModules, 'settings') && (
+                  <DropdownMenuItem
+                    onSelect={() =>
+                      guard(() => {
+                        void navigate('/app/settings');
+                      })
+                    }
+                  >
+                    <Settings className="size-4" aria-hidden />
+                    Settings
+                  </DropdownMenuItem>
+                )}
+                {hasModule(allowedModules, 'billing') && (
+                  <DropdownMenuItem
+                    onSelect={() =>
+                      guard(() => {
+                        void navigate('/app/settings/billing');
+                      })
+                    }
+                  >
+                    Plan details
+                  </DropdownMenuItem>
+                )}
+                {hasModule(allowedModules, 'team') && (
+                  <DropdownMenuItem
+                    onSelect={() =>
+                      guard(() => {
+                        void navigate('/app/team');
+                      })
+                    }
+                  >
+                    <UserCog className="size-4" aria-hidden />
+                    Team
+                  </DropdownMenuItem>
+                )}
                 <DropdownMenuSeparator />
                 <DropdownMenuItem
                   onSelect={() => guard(() => void access.logout())}
@@ -428,7 +370,7 @@ function PrivateShellInner() {
           )}
           <TooltipProvider delayDuration={200}>
             <div className="min-h-0 flex-1 overflow-auto">
-              <Nav collapsed={collapsed} />
+              <Nav collapsed={collapsed} modules={access.me.owner.permissions.modules} />
             </div>
           </TooltipProvider>
         </aside>
@@ -438,7 +380,7 @@ function PrivateShellInner() {
               <DialogTitle>Workspace menu</DialogTitle>
             </DialogHeader>
             <div className="overflow-auto" onClick={() => closeMenu()}>
-              <Nav collapsed={false} />
+              <Nav collapsed={false} modules={access.me.owner.permissions.modules} />
             </div>
           </DialogContent>
         </Dialog>
@@ -484,7 +426,9 @@ function PrivateShellInner() {
               <SettingsOutcomesAway />
               <PostingOutcomes />
               {dataRouter && <RouteLeaveGuard dirty={() => dirtyCards.current.size > 0} />}
-              <Outlet key={location.pathname} context={{ setDirty } satisfies PrivateOutlet} />
+              <ModuleAccessGuard pathname={location.pathname}>
+                <Outlet key={location.pathname} context={{ setDirty } satisfies PrivateOutlet} />
+              </ModuleAccessGuard>
             </MasterOperationsProvider>
           </SettingsOperationsProvider>
         </main>

@@ -12,7 +12,20 @@ export const stockroomSchemaOptions: SchemaOptions = {
 
 export const ActorSchema = new Schema(
   {
-    kind: { type: String, enum: ['owner', 'operator', 'seed'], required: true },
+    kind: {
+      type: String,
+      enum: [
+        'owner',
+        'warehouseManager',
+        'warehouseOperator',
+        'purchasingCoordinator',
+        'salesCoordinator',
+        'auditor',
+        'operator',
+        'seed',
+      ],
+      required: true,
+    },
     userId: { type: Schema.Types.ObjectId, default: null },
     displayName: { type: String, required: true, maxlength: 120 },
   },

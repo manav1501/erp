@@ -8,7 +8,7 @@ import {
   TransferRowSchema,
   ActionInputSchemas,
 } from '@stockroom/contracts';
-import type { Router, RequestHandler } from 'express';
+import type { Request, Router, RequestHandler } from 'express';
 import { ObjectId } from 'mongodb';
 import {
   ApiProblem,
@@ -22,6 +22,11 @@ import {
   operationKey,
   postingSuccess,
 } from '../../http/apiResponse.js';
+import {
+  requireCapability,
+  requireModule,
+  requireWarehouseScope,
+} from '../../http/middleware/requireCapability.js';
 import type { AccessDependencies, mountAccessRoutes } from '../auth/accessRoutes.js';
 import { saveTransferDraft } from './transferDraftService.js';
 import { projectTransfer } from './transferRepository.js';
@@ -39,12 +44,15 @@ export function mountTransferRoutes(
   deps: AccessDependencies,
   access: ReturnType<typeof mountAccessRoutes>,
 ) {
-  const write: RequestHandler = async (req, res) => {
+  const write = async (req: Request, res: Parameters<RequestHandler>[1]) => {
     const current = await access.privateRequest(req, res, true);
+    requireCapability(current.owner, 'transfers', 'write');
     access.limiter('business', current.security.workspaceId, 60, 60_000);
+    return current;
   };
   const list: RequestHandler = async (req, res) => {
     const current = await access.privateRequest(req, res);
+    requireModule(current.owner, 'transfers');
     const applied = appliedTransfer(queryInput(req, TransferQuerySchema));
     const { rows, totalRows } = await listTransfers(deps, current, applied);
     listSuccess(
@@ -63,8 +71,11 @@ export function mountTransferRoutes(
       GET: list,
       HEAD: list,
       POST: async (req, res, next) => {
-        await write(req, res, next);
-        const saved = await saveTransferDraft(deps, req, input(req, TransferCreateSchema));
+        const current = await write(req, res);
+        const command = input(req, TransferCreateSchema);
+        requireWarehouseScope(current.owner, command.sourceWarehouse.warehouseId);
+        requireWarehouseScope(current.owner, command.destinationWarehouse.warehouseId);
+        const saved = await saveTransferDraft(deps, req, command);
         const dto = projectTransfer(saved.record);
         created(res, TransferSchema, dto, `/api/v1/transfers/${dto.id}`, {
           assignments: saved.assignments,
@@ -75,13 +86,14 @@ export function mountTransferRoutes(
   );
   const detail: RequestHandler = async (req, res) => {
     const current = await access.privateRequest(req, res);
+    requireModule(current.owner, 'transfers');
     success(res, TransferSchema, await readTransfer(deps, current, id(req.params.id)));
   };
   methods(router, '/transfers/:id', {
     GET: detail,
     HEAD: detail,
     PATCH: async (req, res, next) => {
-      await write(req, res, next);
+      await write(req, res);
       const saved = await saveTransferDraft(
         deps,
         req,
@@ -104,7 +116,15 @@ export function mountTransferRoutes(
       `/transfers/:id/${suffix}`,
       {
         POST: async (req, res, next) => {
-          await write(req, res, next);
+          const current = await access.privateRequest(req, res, true);
+          if (action === 'transfer.dispatch') {
+            requireCapability(current.owner, 'transfers', 'dispatch');
+          } else if (action === 'transfer.receive') {
+            requireCapability(current.owner, 'transfers', 'transferReceive');
+          } else {
+            requireCapability(current.owner, 'transfers', 'write');
+          }
+          access.limiter('business', current.security.workspaceId, 60, 60_000);
           const frozen = freezePosting({
             action,
             workspaceId: deps.binding.workspaceId.toHexString(),

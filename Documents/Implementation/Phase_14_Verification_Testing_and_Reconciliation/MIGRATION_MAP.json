@@ -8177,6 +8177,150 @@
         "P13-S02-T012-AC-003",
         "P13-S02-T012-AC-004"
       ]
+    },
+    {
+      "sourceTask": "P15-S01-T001",
+      "qualificationTask": "P14-S16-T001",
+      "sourceFile": "Phase_15_Multi_Role_Access_and_Storyline/P15-S01_Decisions_and_Specification_Updates.md",
+      "qualificationFile": "Phase_14_Verification_Testing_and_Reconciliation/P14-S16_P15_Qualification.md",
+      "disposition": "split",
+      "originalStatus": "DONE",
+      "verifyIds": [
+        "P14-S16-T001-VERIFY-001"
+      ],
+      "acceptanceIds": []
+    },
+    {
+      "sourceTask": "P15-S02-T001",
+      "qualificationTask": "P14-S16-T002",
+      "sourceFile": "Phase_15_Multi_Role_Access_and_Storyline/P15-S02_Multi_Role_Identity_and_Data_Model.md",
+      "qualificationFile": "Phase_14_Verification_Testing_and_Reconciliation/P14-S16_P15_Qualification.md",
+      "disposition": "split",
+      "originalStatus": "DONE",
+      "verifyIds": [
+        "P14-S16-T002-VERIFY-001"
+      ],
+      "acceptanceIds": []
+    },
+    {
+      "sourceTask": "P15-S03-T001",
+      "qualificationTask": "P14-S16-T003",
+      "sourceFile": "Phase_15_Multi_Role_Access_and_Storyline/P15-S03_Role_Permission_Enforcement.md",
+      "qualificationFile": "Phase_14_Verification_Testing_and_Reconciliation/P14-S16_P15_Qualification.md",
+      "disposition": "split",
+      "originalStatus": "DONE",
+      "verifyIds": [
+        "P14-S16-T003-VERIFY-001"
+      ],
+      "acceptanceIds": []
+    },
+    {
+      "sourceTask": "P15-S04-T001",
+      "qualificationTask": "P14-S16-T004",
+      "sourceFile": "Phase_15_Multi_Role_Access_and_Storyline/P15-S04_Warehouse_Assignment_Scoping.md",
+      "qualificationFile": "Phase_14_Verification_Testing_and_Reconciliation/P14-S16_P15_Qualification.md",
+      "disposition": "split",
+      "originalStatus": "DONE",
+      "verifyIds": [
+        "P14-S16-T004-VERIFY-001"
+      ],
+      "acceptanceIds": []
+    },
+    {
+      "sourceTask": "P15-S05-T001",
+      "qualificationTask": "P14-S16-T005",
+      "sourceFile": "Phase_15_Multi_Role_Access_and_Storyline/P15-S05_Role_Provisioning_and_Directory.md",
+      "qualificationFile": "Phase_14_Verification_Testing_and_Reconciliation/P14-S16_P15_Qualification.md",
+      "disposition": "split",
+      "originalStatus": "DONE",
+      "verifyIds": [
+        "P14-S16-T005-VERIFY-001"
+      ],
+      "acceptanceIds": []
+    },
+    {
+      "sourceTask": "P15-S06-T001",
+      "qualificationTask": "P14-S16-T006",
+      "sourceFile": "Phase_15_Multi_Role_Access_and_Storyline/P15-S06_Role_Aware_Shell_and_Team.md",
+      "qualificationFile": "Phase_14_Verification_Testing_and_Reconciliation/P14-S16_P15_Qualification.md",
+      "disposition": "split",
+      "originalStatus": "DONE",
+      "verifyIds": [
+        "P14-S16-T006-VERIFY-001"
+      ],
+      "acceptanceIds": []
+    },
+    {
+      "sourceTask": "P15-S07-T001",
+      "qualificationTask": "P14-S16-T007",
+      "sourceFile": "Phase_15_Multi_Role_Access_and_Storyline/P15-S07_Role_Dashboards.md",
+      "qualificationFile": "Phase_14_Verification_Testing_and_Reconciliation/P14-S16_P15_Qualification.md",
+      "disposition": "split",
+      "originalStatus": "DONE",
+      "verifyIds": [
+        "P14-S16-T007-VERIFY-001"
+      ],
+      "acceptanceIds": []
+    },
+    {
+      "sourceTask": "P15-S08-T001",
+      "qualificationTask": "P14-S16-T008",
+      "sourceFile": "Phase_15_Multi_Role_Access_and_Storyline/P15-S08_Login_Credential_Accordion.md",
+      "qualificationFile": "Phase_14_Verification_Testing_and_Reconciliation/P14-S16_P15_Qualification.md",
+      "disposition": "split",
+      "originalStatus": "DONE",
+      "verifyIds": [
+        "P14-S16-T008-VERIFY-001"
+      ],
+      "acceptanceIds": []
+    },
+    {
+      "sourceTask": "P15-S09-T001",
+      "qualificationTask": "P14-S16-T009",
+      "sourceFile": "Phase_15_Multi_Role_Access_and_Storyline/P15-S09_Remove_Public_Demo.md",
+      "qualificationFile": "Phase_14_Verification_Testing_and_Reconciliation/P14-S16_P15_Qualification.md",
+      "disposition": "split",
+      "originalStatus": "DONE",
+      "verifyIds": [
+        "P14-S16-T009-VERIFY-001"
+      ],
+      "acceptanceIds": []
+    },
+    {
+      "sourceTask": "P15-S10-T001",
+      "qualificationTask": "P14-S16-T010",
+      "sourceFile": "Phase_15_Multi_Role_Access_and_Storyline/P15-S10_Progress_and_Qualification_Placeholder.md",
+      "qualificationFile": "Phase_14_Verification_Testing_and_Reconciliation/P14-S16_P15_Qualification.md",
+      "disposition": "split",
+      "originalStatus": "DONE",
+      "verifyIds": [
+        "P14-S16-T010-VERIFY-001"
+      ],
+      "acceptanceIds": []
+    },
+    {
+      "sourceTask": "P15-S11-T001",
+      "qualificationTask": "P14-S16-T011",
+      "sourceFile": "Phase_15_Multi_Role_Access_and_Storyline/P15-S11_Private_Storyline_Seed.md",
+      "qualificationFile": "Phase_14_Verification_Testing_and_Reconciliation/P14-S16_P15_Qualification.md",
+      "disposition": "split",
+      "originalStatus": "DONE",
+      "verifyIds": [
+        "P14-S16-T011-VERIFY-001"
+      ],
+      "acceptanceIds": []
+    },
+    {
+      "sourceTask": "P15-S12-T001",
+      "qualificationTask": "P14-S16-T012",
+      "sourceFile": "Phase_15_Multi_Role_Access_and_Storyline/P15-S12_Role_Walkthrough.md",
+      "qualificationFile": "Phase_14_Verification_Testing_and_Reconciliation/P14-S16_P15_Qualification.md",
+      "disposition": "split",
+      "originalStatus": "DONE",
+      "verifyIds": [
+        "P14-S16-T012-VERIFY-001"
+      ],
+      "acceptanceIds": []
     }
   ],
   "registers": [
@@ -31415,12 +31559,12 @@
       "key": "P14-S14-T033::P13-V40::1"
     },
     {
-      "id": "P13-V01\u2013P13-V17",
+      "id": "P13-V01–P13-V17",
       "owner": "P14-S14-T033",
       "sourceFile": "Phase_13_Deployment_and_Portfolio_Release/P13-S02_Release_Smoke_Checks_Demo_Walkthrough_and_Handoff.md",
       "originalResult": null,
       "originalRowSha256": "200e45dfa489e8231f3625b5a79f021097a68da4cc8bcbd0e078b6413c40bedd",
-      "key": "P14-S14-T033::P13-V01\u2013P13-V17::1"
+      "key": "P14-S14-T033::P13-V01–P13-V17::1"
     },
     {
       "id": "P13-S02-EXIT-001",

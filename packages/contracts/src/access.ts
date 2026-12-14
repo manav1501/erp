@@ -11,6 +11,11 @@ import {
   QtySchema,
   RevSchema,
 } from './common/scalars.js';
+import {
+  MemberPermissionsSchema,
+  MembershipRoleSchema,
+  RoleDirectorySchema,
+} from './roles.js';
 
 function text(max: number) {
   return z.string().refine((value) => {
@@ -57,11 +62,13 @@ export const OwnerProfileSchema = z.strictObject({
   id: IdSchema,
   name: text(120),
   email: z.email(),
-  role: z.literal('owner'),
+  role: MembershipRoleSchema,
   status: z.literal('active'),
   membershipStatus: z.literal('active'),
   revision: RevSchema,
+  permissions: MemberPermissionsSchema,
 });
+export { RoleDirectorySchema };
 export const PlanSchema = z.enum(['starter', 'pro']);
 export const WorkspaceContextSchema = z.strictObject({
   id: IdSchema,
@@ -145,7 +152,16 @@ export const BlockerGroupSchema = z.strictObject({
   truncated: z.boolean(),
 });
 export const ActorProjectionSchema = z.strictObject({
-  kind: z.enum(['owner', 'operator', 'seed']),
+  kind: z.enum([
+    'owner',
+    'warehouseManager',
+    'warehouseOperator',
+    'purchasingCoordinator',
+    'salesCoordinator',
+    'auditor',
+    'operator',
+    'seed',
+  ]),
   displayName: text(120),
 });
 export const CurrencyLockProjectionSchema = z.strictObject({

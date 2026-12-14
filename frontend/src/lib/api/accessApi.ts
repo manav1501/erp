@@ -4,6 +4,7 @@ import {
   LoginResultSchema,
   MeSchema,
   OwnerProfileSchema,
+  RoleDirectorySchema,
   WorkspaceOptionsSchema,
   WorkspaceSettingsSchema,
 } from '@stockroom/contracts';
@@ -22,6 +23,12 @@ function fetchAccess<T extends z.ZodType>(
     ...options,
     noContent: options.logout === true,
   });
+}
+
+export function fetchRoleDirectory(signal?: AbortSignal) {
+  return requestJson('/auth/role-directory', accessSuccessSchema(RoleDirectorySchema), {
+    ...(signal ? { signal } : {}),
+  }).then((response) => response.data);
 }
 
 export const accessApi = {

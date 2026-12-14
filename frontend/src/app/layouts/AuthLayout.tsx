@@ -52,7 +52,7 @@ export function AuthLayout() {
         </ul>
         <p className="relative z-[1] mt-6 flex items-center gap-2 text-[length:var(--sr-type-caption-size)] text-white/70 lg:mt-0">
           <CheckCircle2 className="size-3.5 shrink-0" aria-hidden strokeWidth={1.5} />
-          Starter and Pro plans · simulated billing · read-only demo available
+          Starter and Pro plans · simulated billing · private owner access
         </p>
       </aside>
       <div className="flex flex-1 items-center justify-center px-[var(--sr-layout-gutter-narrow)] py-10 md:px-[var(--sr-layout-gutter-wide)] md:py-14">

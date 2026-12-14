@@ -13,8 +13,10 @@ import {
 import { setupVerifiedSchema } from '../../scripts/database/setupDatabase.js';
 import type { AccessDependencies } from '../auth/accessRoutes.js';
 import {
+  MEMBERSHIP_ROLES,
+  memberActor,
   ownerCollections,
-  readCurrentOwner,
+  readCurrentMember,
   revisions,
   type StoredActor,
   type Workspace,
@@ -76,18 +78,19 @@ export function privatePostingAuthority(
         !security ||
         security.kind !== 'authenticated' ||
         security.workspaceId !== deps.binding.workspaceId.toHexString() ||
-        security.userId !== deps.binding.userId.toHexString()
+        !/^[0-9a-f]{24}$/.test(security.userId)
       )
         denied();
       if (mutation || protectedRead) requireCsrf(req, security);
       const collections = ownerCollections(deps.db);
+      const userId = new ObjectId(security.userId);
       if (mutation) {
         const owner = await collections.users.findOneAndUpdate(
           {
-            _id: deps.binding.userId,
+            _id: userId,
             workspaceId: deps.binding.workspaceId,
             status: 'active',
-            'membership.role': 'owner',
+            'membership.role': { $in: [...MEMBERSHIP_ROLES] },
             'membership.status': 'active',
             authVersion: Long.fromString(security.userAuthVersion),
             eligibilityRevision: revisions,
@@ -107,16 +110,16 @@ export function privatePostingAuthority(
           { session, timeoutMS: remaining(), returnDocument: 'after' },
         );
         if (!workspace) denied();
-        return { workspace, actor: { kind: 'owner', userId: owner._id, displayName: owner.name } };
+        return { workspace, actor: memberActor(owner) };
       }
-      const current = await readCurrentOwner(deps.db, deps.binding, {
+      const current = await readCurrentMember(deps.db, deps.binding.workspaceId, userId, {
         session,
         timeoutMS: remaining(),
       });
       if (!current || current.owner.authVersion.toString() !== security.userAuthVersion) denied();
       return {
         workspace: current.workspace,
-        actor: { kind: 'owner', userId: current.owner._id, displayName: current.owner.name },
+        actor: memberActor(current.owner),
       };
     },
   };

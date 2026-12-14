@@ -4,6 +4,7 @@ import {
   LoginInputSchema,
   LoginResultSchema,
   MeSchema,
+  RoleDirectorySchema,
 } from '@stockroom/contracts';
 import type { Request, RequestHandler, Response, Router } from 'express';
 import type { Store } from 'express-session';
@@ -25,9 +26,11 @@ import {
   type Security,
 } from '../../http/accessSecurity.js';
 import { verifyPassword } from './credentials.js';
+import { ObjectId } from 'mongodb';
 import {
   projectCurrentOwner,
-  readCurrentOwner,
+  readCurrentMember,
+  readMemberByEmail,
   type CurrentOwner,
   type OwnerBinding,
 } from './ownerRepository.js';
@@ -93,13 +96,17 @@ export async function resolveAccess(
 ): Promise<CurrentOwner & { security: AuthenticatedSecurity }> {
   if (
     security?.kind !== 'authenticated' ||
-    security.userId !== deps.binding.userId.toHexString() ||
-    security.workspaceId !== deps.binding.workspaceId.toHexString()
+    security.workspaceId !== deps.binding.workspaceId.toHexString() ||
+    !/^[0-9a-f]{24}$/.test(security.userId)
   )
     throw requiredAccess();
   let current: CurrentOwner | null;
   try {
-    current = await readCurrentOwner(deps.db, deps.binding);
+    current = await readCurrentMember(
+      deps.db,
+      deps.binding.workspaceId,
+      new ObjectId(security.userId),
+    );
   } catch {
     throw new ApiProblem(503, 'SERVICE_UNAVAILABLE', 'Current access could not be verified.');
   }
@@ -193,12 +200,15 @@ export function mountAccessRoutes(router: Router, deps: AccessDependencies): Acc
       limiter('login-pair', loginPairKey(credentials.email, ip), 5, 900_000);
       let current: CurrentOwner | null;
       try {
-        current = await readCurrentOwner(deps.db, deps.binding);
+        current = await readMemberByEmail(
+          deps.db,
+          deps.binding.workspaceId,
+          credentials.email,
+        );
       } catch {
         throw new ApiProblem(503, 'SERVICE_UNAVAILABLE', 'Sign-in is temporarily unavailable.');
       }
-      const eligible =
-        current !== null && current.owner.emailKey === credentials.email ? current : null;
+      const eligible = current;
       const valid = await verifyPassword(
         eligible ? eligible.owner.passwordHash : deps.dummyHash,
         credentials.password,
@@ -208,7 +218,11 @@ export function mountAccessRoutes(router: Router, deps: AccessDependencies): Acc
       }
       let fresh: CurrentOwner | null;
       try {
-        fresh = await readCurrentOwner(deps.db, deps.binding);
+        fresh = await readCurrentMember(
+          deps.db,
+          deps.binding.workspaceId,
+          eligible.owner._id,
+        );
       } catch {
         throw new ApiProblem(503, 'SERVICE_UNAVAILABLE', 'Sign-in is temporarily unavailable.');
       }
@@ -219,7 +233,7 @@ export function mountAccessRoutes(router: Router, deps: AccessDependencies): Acc
       const next: AuthenticatedSecurity = {
         kind: 'authenticated',
         ...tokenFields(deps.now(), AUTHENTICATED_MS),
-        userId: deps.binding.userId.toHexString(),
+        userId: fresh.owner._id.toHexString(),
         workspaceId: deps.binding.workspaceId.toHexString(),
         userAuthVersion: fresh.owner.authVersion.toString(),
       };
@@ -271,5 +285,37 @@ export function mountAccessRoutes(router: Router, deps: AccessDependencies): Acc
     const access = await privateRequest(req, res);
     success(res, MeSchema, projectCurrentOwner(access, access.security.expiresAt));
   };
+
+  methods(router, '/auth/role-directory', {
+    GET: async (req, res) => {
+      requireOrigin(req, origin, true, relaxOrigin);
+      limiter('public', ipForRequest(req), 120, 60_000);
+      const raw = deps.config.STOCKROOM_ROLE_DIRECTORY_JSON;
+      if (!raw) {
+        success(res, RoleDirectorySchema, []);
+        return;
+      }
+      let parsed: unknown;
+      try {
+        parsed = JSON.parse(raw) as unknown;
+      } catch {
+        throw new ApiProblem(
+          503,
+          'SERVICE_UNAVAILABLE',
+          'The published role directory is misconfigured.',
+        );
+      }
+      const directory = RoleDirectorySchema.safeParse(parsed);
+      if (!directory.success) {
+        throw new ApiProblem(
+          503,
+          'SERVICE_UNAVAILABLE',
+          'The published role directory is misconfigured.',
+        );
+      }
+      success(res, RoleDirectorySchema, directory.data);
+    },
+  });
+
   return { privateRequest, me, limiter };
 }

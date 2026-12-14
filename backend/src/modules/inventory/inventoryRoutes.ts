@@ -18,6 +18,10 @@ import {
   queryInput,
   success,
 } from '../../http/apiResponse.js';
+import {
+  requireModule,
+  requireWarehouseScope,
+} from '../../http/middleware/requireCapability.js';
 import type { AccessDependencies, mountAccessRoutes } from '../auth/accessRoutes.js';
 import {
   appliedInventoryQuery,
@@ -39,7 +43,9 @@ export function mountInventoryRoutes(
 ) {
   const listInventory: RequestHandler = async (req, res) => {
     const current = await access.privateRequest(req, res);
+    requireModule(current.owner, 'inventory');
     const applied = appliedInventoryQuery(queryInput(req, InventoryQuerySchema));
+    if (applied.warehouseId) requireWarehouseScope(current.owner, applied.warehouseId);
     const { rows, totalRows, summary, observation } = await listInventoryPage(
       deps,
       current,
@@ -58,7 +64,9 @@ export function mountInventoryRoutes(
 
   const listMovements: RequestHandler = async (req, res) => {
     const current = await access.privateRequest(req, res);
+    requireModule(current.owner, 'movements');
     const applied = appliedMovementQuery(queryInput(req, MovementQuerySchema));
+    if (applied.warehouseId) requireWarehouseScope(current.owner, applied.warehouseId);
     const { rows, totalRows, summary, observation } = await listMovementsPage(
       deps,
       current,
@@ -77,6 +85,7 @@ export function mountInventoryRoutes(
 
   const getMovement: RequestHandler = async (req: Request, res) => {
     const current = await access.privateRequest(req, res);
+    requireModule(current.owner, 'movements');
     const id = parseObjectId(typeof req.params.id === 'string' ? req.params.id : undefined);
     if (!id) throw new ApiProblem(404, 'NOT_FOUND', 'The stock movement was not found.');
     const movement = await readMovement(deps, current, id);

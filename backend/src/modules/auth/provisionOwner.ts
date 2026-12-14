@@ -122,7 +122,7 @@ export async function provisionOwner(
         email,
         emailKey: email,
         passwordHash,
-        membership: { role: 'owner', status: 'active' },
+        membership: { role: 'owner', status: 'active', assignedWarehouseIds: [] },
         authVersion: Long.ONE,
       },
       { session, timeoutMS: remaining() },

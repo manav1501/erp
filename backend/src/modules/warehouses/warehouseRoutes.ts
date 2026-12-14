@@ -24,6 +24,11 @@ import {
   queryInput,
   success,
 } from '../../http/apiResponse.js';
+import {
+  requireCapability,
+  requireModule,
+  requireWarehouseScope,
+} from '../../http/middleware/requireCapability.js';
 import type { AccessDependencies, mountAccessRoutes } from '../auth/accessRoutes.js';
 import { projectBin } from './binMapper.js';
 import { projectWarehouse } from './warehouseMapper.js';
@@ -63,12 +68,14 @@ export function mountWarehouseRoutes(
 ) {
   const write = async (req: Request, res: Parameters<RequestHandler>[1]) => {
     const current = await access.privateRequest(req, res, true);
+    requireCapability(current.owner, 'warehouses', 'write');
     access.limiter('business', current.security.workspaceId, 60, 60_000);
     return current;
   };
 
   const listWarehouses: RequestHandler = async (req, res) => {
     const current = await access.privateRequest(req, res);
+    requireModule(current.owner, 'warehouses');
     const applied = appliedLocationQuery(queryInput(req, WarehouseQuerySchema));
     const { rows, totalRows, summary } = await listWarehousePage(deps, current, applied);
     listSuccess(
@@ -91,7 +98,9 @@ export function mountWarehouseRoutes(
       GET: listWarehouses,
       HEAD: listWarehouses,
       POST: async (req, res) => {
-        await write(req, res);
+        const current = await access.privateRequest(req, res, true);
+        requireCapability(current.owner, 'warehouses', 'createWarehouse');
+        access.limiter('business', current.security.workspaceId, 60, 60_000);
         const command = input(req, WarehouseCreateSchema);
         const record = await createWarehouse(deps, req, command);
         const warehouse = projectWarehouse(record);
@@ -103,7 +112,10 @@ export function mountWarehouseRoutes(
 
   const readOne: RequestHandler = async (req, res) => {
     const current = await access.privateRequest(req, res);
-    const warehouse = projectWarehouse(await readWarehouse(deps, current, warehouseId(req)));
+    requireModule(current.owner, 'warehouses');
+    const wid = warehouseId(req);
+    requireWarehouseScope(current.owner, wid.toHexString());
+    const warehouse = projectWarehouse(await readWarehouse(deps, current, wid));
     success(res, WarehouseSchema, warehouse);
   };
 
@@ -111,11 +123,13 @@ export function mountWarehouseRoutes(
     GET: readOne,
     HEAD: readOne,
     PATCH: async (req, res) => {
-      await write(req, res);
+      const current = await write(req, res);
+      const wid = warehouseId(req);
+      requireWarehouseScope(current.owner, wid.toHexString());
       const saved = await patchWarehouse(
         deps,
         req,
-        warehouseId(req),
+        wid,
         input(req, WarehousePatchSchema),
       );
       success(res, WarehouseSchema, projectWarehouse(saved.record), { changed: saved.changed });
@@ -125,25 +139,32 @@ export function mountWarehouseRoutes(
   methods(router, '/warehouses/:id/archive-preview', {
     GET: async (req, res) => {
       const current = await access.privateRequest(req, res);
+      requireModule(current.owner, 'warehouses');
+      const wid = warehouseId(req);
+      requireWarehouseScope(current.owner, wid.toHexString());
       success(
         res,
         ArchivePreviewSchema,
-        await previewWarehouseArchive(deps, current, warehouseId(req)),
+        await previewWarehouseArchive(deps, current, wid),
       );
     },
   });
 
   methods(router, '/warehouses/:id/archive', {
     POST: async (req, res) => {
-      await write(req, res);
-      const saved = await archiveWarehouse(deps, req, warehouseId(req), input(req, ExpectedSchema));
+      const current = await write(req, res);
+      const wid = warehouseId(req);
+      requireWarehouseScope(current.owner, wid.toHexString());
+      const saved = await archiveWarehouse(deps, req, wid, input(req, ExpectedSchema));
       success(res, WarehouseSchema, projectWarehouse(saved.record), { changed: saved.changed });
     },
   });
 
   const listNestedBins: RequestHandler = async (req, res) => {
     const current = await access.privateRequest(req, res);
+    requireModule(current.owner, 'warehouses');
     const parent = warehouseId(req);
+    requireWarehouseScope(current.owner, parent.toHexString());
     const applied = appliedLocationQuery(queryInput(req, BinQuerySchema));
     const { rows, totalRows } = await listBinPage(deps, current, parent, applied);
     listSuccess(
@@ -163,8 +184,9 @@ export function mountWarehouseRoutes(
       GET: listNestedBins,
       HEAD: listNestedBins,
       POST: async (req, res) => {
-        await write(req, res);
+        const current = await write(req, res);
         const parent = warehouseId(req);
+        requireWarehouseScope(current.owner, parent.toHexString());
         const record = await createBin(deps, req, parent, input(req, BinCreateSchema));
         const bin = projectBin(record);
         created(res, BinSchema, bin, `/api/v1/warehouses/${parent.toHexString()}/bins/${bin.id}`);
@@ -175,7 +197,10 @@ export function mountWarehouseRoutes(
 
   const readNestedBin: RequestHandler = async (req, res) => {
     const current = await access.privateRequest(req, res);
-    const bin = projectBin(await readBin(deps, current, warehouseId(req), binId(req)));
+    requireModule(current.owner, 'warehouses');
+    const parent = warehouseId(req);
+    requireWarehouseScope(current.owner, parent.toHexString());
+    const bin = projectBin(await readBin(deps, current, parent, binId(req)));
     success(res, BinSchema, bin);
   };
 
@@ -183,11 +208,13 @@ export function mountWarehouseRoutes(
     GET: readNestedBin,
     HEAD: readNestedBin,
     PATCH: async (req, res) => {
-      await write(req, res);
+      const current = await write(req, res);
+      const parent = warehouseId(req);
+      requireWarehouseScope(current.owner, parent.toHexString());
       const saved = await patchBin(
         deps,
         req,
-        warehouseId(req),
+        parent,
         binId(req),
         input(req, BinPatchSchema),
       );
@@ -198,21 +225,26 @@ export function mountWarehouseRoutes(
   methods(router, '/warehouses/:warehouseId/bins/:binId/archive-preview', {
     GET: async (req, res) => {
       const current = await access.privateRequest(req, res);
+      requireModule(current.owner, 'warehouses');
+      const parent = warehouseId(req);
+      requireWarehouseScope(current.owner, parent.toHexString());
       success(
         res,
         ArchivePreviewSchema,
-        await previewBinArchive(deps, current, warehouseId(req), binId(req)),
+        await previewBinArchive(deps, current, parent, binId(req)),
       );
     },
   });
 
   methods(router, '/warehouses/:warehouseId/bins/:binId/archive', {
     POST: async (req, res) => {
-      await write(req, res);
+      const current = await write(req, res);
+      const parent = warehouseId(req);
+      requireWarehouseScope(current.owner, parent.toHexString());
       const saved = await archiveBin(
         deps,
         req,
-        warehouseId(req),
+        parent,
         binId(req),
         input(req, ExpectedSchema),
       );

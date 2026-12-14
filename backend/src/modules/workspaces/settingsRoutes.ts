@@ -25,6 +25,7 @@ import {
 } from '../auth/ownerRepository.js';
 import { workspaceMutation, workspaceSnapshot } from './workspaceAccess.js';
 import { examples, group, target, type Blocker, type Ref } from './scopeObservations.js';
+import { requireCapability } from '../../http/middleware/requireCapability.js';
 
 function nextRevision(revision: Long): Long {
   if (revision.greaterThanOrEqual(maxRevision))
@@ -111,10 +112,12 @@ export function mountWorkspaceRoutes(
     HEAD: access.me,
     PATCH: async (req, res) => {
       const current = await access.privateRequest(req, res, true);
+      requireCapability(current.owner, 'settings', 'write');
       access.limiter('business', current.security.workspaceId, 60, 60_000);
       const patch = input(req, ProfilePatchSchema);
       const saved = await workspaceMutation(deps, req, undefined, async (attempt) => {
         const { owner, actor, session, remaining } = attempt;
+        requireCapability(owner, 'settings', 'write');
         reviewRevision(
           patch.expectedRevision,
           owner.revision,
@@ -160,6 +163,7 @@ export function mountWorkspaceRoutes(
     HEAD: readWorkspace,
     PATCH: async (req, res) => {
       const current = await access.privateRequest(req, res, true);
+      requireCapability(current.owner, 'settings', 'write');
       access.limiter('business', current.security.workspaceId, 60, 60_000);
       const patch = input(req, WorkspacePatchSchema);
       if (patch.timezone && !isSupportedTimezone(patch.timezone))
@@ -258,13 +262,15 @@ export function mountWorkspaceRoutes(
   methods(router, '/billing/change-plan', {
     POST: async (req, res) => {
       const current = await access.privateRequest(req, res, true);
+      requireCapability(current.owner, 'billing', 'write');
       access.limiter('business', current.security.workspaceId, 60, 60_000);
       const command = input(req, PlanInputSchema);
       const saved = await workspaceMutation(
         deps,
         req,
         'plan',
-        async ({ workspace, actor, session, remaining }) => {
+        async ({ workspace, actor, session, remaining, owner }) => {
+          requireCapability(owner, 'billing', 'write');
           const ref = target('workspace', workspace._id, workspace.name);
           reviewRevision(command.expectedRevision, workspace.planRevision, ref);
           const data = await observeBilling(deps.db, workspace, session, remaining);

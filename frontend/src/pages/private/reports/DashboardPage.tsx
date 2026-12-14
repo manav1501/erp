@@ -15,6 +15,8 @@ import { InlineNotice } from '../../../components/feedback/InlineNotice';
 import { Select } from '../../../components/ui/select';
 import { Label } from '../../../components/ui/label';
 import { BreakdownDonutChart, TrendAreaChart } from '../../../components/charts';
+import { dashboardEmphasis } from '../../../lib/rbac/dashboardEmphasis';
+import { cn } from '../../../lib/utils';
 
 const RANGE_OPTIONS = [
   { value: '7', label: 'Last 7 days' },
@@ -53,8 +55,16 @@ export function DashboardPage() {
     queryFn: ({ signal }) => api.getDashboardTrends(trendParams!, signal),
   });
   const warehouseId = params?.get('warehouseId');
+  const roleView =
+    access.me?.owner.role !== undefined
+      ? dashboardEmphasis(
+          access.me.owner.role,
+          access.me.owner.permissions.warehouseScoped,
+        )
+      : null;
   const to = (path: string, extras: Record<string, string> = {}) =>
     `${path}?${new URLSearchParams({ ...Object.fromEntries(params ?? []), ...extras })}`;
+  const kpiHighlight = 'ring-2 ring-[var(--sr-color-primary)]/35 shadow-[var(--sr-shadow-md)]';
 
   const movementDonut = useMemo(() => {
     const counts = new Map<string, number>();
@@ -69,11 +79,11 @@ export function DashboardPage() {
   return (
     <div className="stack sr-enter">
       <PageHeader
-        title="Dashboard"
+        title={roleView?.title ?? 'Dashboard'}
         description={
           warehouseId
-            ? `Applied scope: single active warehouse ${warehouseId}. Cards share one response observation; drilldowns obtain a new observation.`
-            : 'Applied scope: All active warehouses. Cards share one response observation; drilldowns obtain a new observation.'
+            ? `Applied scope: single active warehouse ${warehouseId}. ${roleView?.description ?? ''}`
+            : `Applied scope: All active warehouses. ${roleView?.description ?? ''}`
         }
         actions={
           <Button
@@ -150,6 +160,7 @@ export function DashboardPage() {
                   label="Low-stock SKUs"
                   value={r.lowStockSkuCount}
                   icon={AlertTriangle}
+                  {...(roleView?.highlightLowStock ? { className: kpiHighlight } : {})}
                   footnote={
                     <Link className="text-[var(--sr-color-primary)] no-underline hover:underline" to={to('/app/reports/low-stock')}>
                       View low-stock report
@@ -160,6 +171,7 @@ export function DashboardPage() {
                   label="Open receipt orders"
                   value={r.openReceiptOrderCount}
                   icon={PackageOpen}
+                  {...(roleView?.highlightReceipts ? { className: kpiHighlight } : {})}
                   footnote={
                     <Link
                       className="text-[var(--sr-color-primary)] no-underline hover:underline"
@@ -173,6 +185,7 @@ export function DashboardPage() {
                   label="Orders awaiting dispatch"
                   value={r.awaitingDispatchOrderCount}
                   icon={Truck}
+                  {...(roleView?.highlightDispatch ? { className: kpiHighlight } : {})}
                   footnote={
                     <Link
                       className="text-[var(--sr-color-primary)] no-underline hover:underline"
@@ -253,6 +266,7 @@ export function DashboardPage() {
 
           <SectionCard
             title="Recent physical movements — latest 10"
+            className={roleView?.movementsLead ? cn(kpiHighlight, 'border-[var(--sr-color-primary)]/20') : undefined}
             actions={
               <Button asChild variant="outline" size="compact">
                 <Link to={to('/app/movements')}>All matching movement history</Link>

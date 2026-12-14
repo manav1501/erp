@@ -506,3 +506,19 @@ The user approved available local qualification from main 0ff79ae on codex/p14-l
 ## Original-checkout workflow override â€” 2026-12-14
 
 User directs Stockroom work to D:/POC/ERP only, with no worktree execution. Existing clean integration checkout detached to free main; qualification changes retained in cbd4be4 and its linked checkout detached. Original checkout now carries codex/p14-local-qualification, preserving the explicitly deferred final merge. Existing worktrees/branches are retained, not deleted. This supersedes worktree preferences for future execution without changing product or qualification requirements.
+
+## DEC-026 — Multi-role private workspace, published credentials, demo removal
+
+**Disposition:** SPECIFIED, 2026-12-14 (Asia/Calcutta). **Authority:** User-approved Phase 15 plan: reverse DEF-008 for this portfolio release; host Owner plus five staff roles in the existing private workspace; publish all seeded credentials on `/login`; remove public `/demo`; seed private storyline data; no automatic reset.
+
+**Decision:**
+
+1. Login roles are `owner`, `warehouseManager`, `warehouseOperator`, `purchasingCoordinator`, `salesCoordinator`, `auditor`. Exactly one `owner` seat per private workspace remains (partial unique index). Staff memberships share the same private `workspaceId`.
+2. Server-enforced `rolePolicy` capabilities replace owner-only mutation admission. Warehouse Manager/Operator are scoped by `membership.assignedWarehouseIds`.
+3. `/login` publishes a role directory (`GET /api/v1/auth/role-directory` from `STOCKROOM_ROLE_DIRECTORY_JSON`) including plaintext passwords for portfolio exploration — a deliberate exception to credential secrecy for this POC.
+4. Public `/demo` routes, demo API mount, and demo UI are removed. Seed tooling is retargeted to the private workspace storyline dataset.
+5. No scheduled/manual reset job is provided; curated storyline data will drift under public writes.
+
+**Consequences / risks:** The real private Owner account and workspace become publicly writable when credentials are published. Auth session/CSRF/rate-limit protections remain. Qualification remains P14 (P14-S16). Owning specs 02/11/12/13/25/29/30/32 require reconciliation updates under Phase 15.
+
+**Implementation:** Phase_15_Multi_Role_Access_and_Storyline. Predecessor scope: DEC-003/Q-012 single-owner model and DEF-008 deferred roles.

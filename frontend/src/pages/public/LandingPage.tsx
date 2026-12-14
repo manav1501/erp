@@ -65,12 +65,12 @@ const benefits = [
 
 const faq = [
   [
-    'Can I explore without signing in?',
-    'Explore Demo opens the configured synthetic Pro sample without shared credentials. If the sample is unavailable, retry later; it never falls back to a private workspace.',
+    'Can I use Stockroom without signing in?',
+    'This proof of concept requires sign-in with the configured Owner/Admin credentials. Public signup, invitations and shared accounts are not provided.',
   ],
   [
-    'Can I edit, post, reset or export the sample?',
-    'The public sample is read only. Posting stock, changing records, resetting data and downloading CSV are unavailable to visitors.',
+    'Can visitors change data or export CSV?',
+    'No. Only the signed-in owner can operate the private workspace. CSV export requires a Pro plan.',
   ],
   [
     'How does private access work?',
@@ -87,10 +87,6 @@ const faq = [
   [
     'What does Pro add, and can I downgrade?',
     'Both plans include core workflows and four reports. Pro adds transfers, private CSV and up to three active warehouses. Starter permits one active warehouse. Downgrade requires exactly one active warehouse and no Draft or In Transit transfers; historical records remain readable.',
-  ],
-  [
-    'Is the sample real business data?',
-    'The office-accessories sample uses synthetic products and contacts with Surat and Ahmedabad warehouses. It is separate from private workspace data.',
   ],
   [
     'What is outside this first release?',
@@ -253,18 +249,15 @@ export function LandingPage() {
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Button asChild size="lg">
-                <Link to="/demo">
-                  Explore Demo
+                <Link to="/login">
+                  Sign in
                   <ArrowRight className="size-4" aria-hidden />
                 </Link>
               </Button>
-              <Button asChild variant="outline" size="lg">
-                <Link to="/login">Sign in</Link>
-              </Button>
             </div>
             <p className="mt-4 text-[length:var(--sr-type-small-size)] text-[var(--sr-color-foreground-muted)]">
-              A proof-of-concept workspace: one owner seat, simulated billing and a read-only public
-              sample. The sample is read only; private access is for the configured owner.
+              A proof-of-concept workspace: one owner seat, simulated billing and private access for
+              the configured Owner/Admin.
             </p>
           </div>
           <HeroVisual reduceMotion={reduceMotion} />
@@ -449,8 +442,7 @@ export function LandingPage() {
         <div className="max-w-[65ch]">
           <h2>Simple simulated plans</h2>
           <p className="text-[var(--sr-color-foreground-muted)]">
-            Simulated plans. No payment is collected. Public demo Pro status does not grant visitor
-            write or export permission.
+            Simulated plans. No payment is collected.
           </p>
         </div>
         <div className="grid gap-4 md:grid-cols-2">
@@ -495,10 +487,7 @@ export function LandingPage() {
               </CardContent>
               <CardFooter className="gap-3">
                 <Button asChild variant="outline" size="compact">
-                  <Link to="/demo">Explore read-only sample</Link>
-                </Button>
-                <Button asChild variant="link" size="compact">
-                  <Link to="/login">Owner sign in</Link>
+                  <Link to="/login">Sign in</Link>
                 </Button>
               </CardFooter>
             </Card>
@@ -526,9 +515,6 @@ export function LandingPage() {
         <p className="font-medium">Stockroom — a single-owner inventory and warehouse ERP proof of concept.</p>
         <div className="mt-4 flex flex-wrap gap-3">
           <Button asChild>
-            <Link to="/demo">Explore Demo</Link>
-          </Button>
-          <Button asChild variant="outline">
             <Link to="/login">Sign in</Link>
           </Button>
         </div>

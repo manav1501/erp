@@ -7,6 +7,15 @@ import {
   stockroomSchemaOptions,
 } from '../../../infrastructure/database/schemaPrimitives.js';
 
+const MEMBERSHIP_ROLES = [
+  'owner',
+  'warehouseManager',
+  'warehouseOperator',
+  'purchasingCoordinator',
+  'salesCoordinator',
+  'auditor',
+] as const;
+
 const UserSchema = new Schema(
   {
     ...baseMutableFields(true),
@@ -18,8 +27,13 @@ const UserSchema = new Schema(
     membership: {
       type: new Schema(
         {
-          role: { type: String, enum: ['owner'], required: true },
+          role: { type: String, enum: [...MEMBERSHIP_ROLES], required: true },
           status: { type: String, enum: ['active', 'disabled'], required: true },
+          assignedWarehouseIds: {
+            type: [{ type: Schema.Types.ObjectId }],
+            default: [],
+            required: true,
+          },
         },
         { _id: false, id: false, strict: 'throw' },
       ),
@@ -32,7 +46,16 @@ const UserSchema = new Schema(
   { ...stockroomSchemaOptions, collection: 'users' },
 );
 
-UserSchema.index({ workspaceId: 1 }, { unique: true, name: 'uq_users_workspace_owner' });
+UserSchema.index(
+  { workspaceId: 1 },
+  {
+    unique: true,
+    name: 'uq_users_workspace_owner',
+    partialFilterExpression: { 'membership.role': 'owner' },
+  },
+);
+UserSchema.index({ workspaceId: 1 }, { name: 'ix_users_workspace' });
+UserSchema.index({ emailKey: 1 }, { unique: true, name: 'uq_users_email' });
 
 applyModelDefinition(UserSchema, userDefinition);
 

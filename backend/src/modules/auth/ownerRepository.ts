@@ -1,10 +1,15 @@
 import type { ObjectId } from 'mongodb';
 import { Long, type Db, type ClientSession } from 'mongodb';
-import { MeSchema, type Currency } from '@stockroom/contracts';
+import { MeSchema, MembershipRoleSchema, type Currency, type MembershipRole } from '@stockroom/contracts';
+import { permissionsFor } from '../../policies/rolePolicy.js';
 
 export type OwnerBinding = { workspaceId: ObjectId; userId: ObjectId };
+export type ActorKind =
+  | MembershipRole
+  | 'operator'
+  | 'seed';
 export type StoredActor = {
-  kind: 'owner' | 'operator' | 'seed';
+  kind: ActorKind;
   displayName: string;
   userId: ObjectId | null;
 };
@@ -18,10 +23,15 @@ type Mutable = {
   updatedBy: StoredActor;
   eligibilityRevision: Long;
 };
+export type Membership = {
+  role: MembershipRole;
+  status: 'active' | 'disabled';
+  assignedWarehouseIds: ObjectId[];
+};
 export type Owner = Mutable & {
   workspaceId: ObjectId;
   status: 'active' | 'disabled';
-  membership: { role: 'owner'; status: 'active' | 'disabled' };
+  membership: Membership;
   authVersion: Long;
   seed: null;
   email: string;
@@ -70,6 +80,7 @@ export type CurrentOwner = { owner: Owner; workspace: Workspace };
 
 export const maxRevision = Long.fromBigInt(9_007_199_254_740_991n);
 export const revisions = { $gte: Long.ONE, $lt: maxRevision };
+export const MEMBERSHIP_ROLES = MembershipRoleSchema.options;
 
 export function ownerCollections(db: Db) {
   return {
@@ -78,12 +89,30 @@ export function ownerCollections(db: Db) {
   };
 }
 
+async function readPrivateWorkspace(
+  db: Db,
+  workspaceId: ObjectId,
+  options: { session?: ClientSession; timeoutMS?: number },
+): Promise<Workspace | null> {
+  const { workspaces } = ownerCollections(db);
+  return workspaces.findOne(
+    {
+      _id: workspaceId,
+      kind: 'private',
+      status: 'active',
+      subscriptionMode: 'simulated',
+    },
+    options,
+  );
+}
+
+/** Configured owner seat only (role=owner). Used by provision/recovery/startup gates. */
 export async function readCurrentOwner(
   db: Db,
   binding: OwnerBinding,
   options: { session?: ClientSession; timeoutMS?: number } = { timeoutMS: 5_000 },
 ): Promise<CurrentOwner | null> {
-  const { users, workspaces } = ownerCollections(db);
+  const { users } = ownerCollections(db);
   const owner = await users.findOne(
     {
       _id: binding.userId,
@@ -95,29 +124,79 @@ export async function readCurrentOwner(
     options,
   );
   if (!owner) return null;
-  const workspace = await workspaces.findOne(
-    {
-      _id: binding.workspaceId,
-      kind: 'private',
-      status: 'active',
-      subscriptionMode: 'simulated',
-    },
-    options,
-  );
+  const workspace = await readPrivateWorkspace(db, binding.workspaceId, options);
   return workspace ? { owner, workspace } : null;
 }
 
+/** Any active workspace member by stable user id. */
+export async function readCurrentMember(
+  db: Db,
+  workspaceId: ObjectId,
+  userId: ObjectId,
+  options: { session?: ClientSession; timeoutMS?: number } = { timeoutMS: 5_000 },
+): Promise<CurrentOwner | null> {
+  const { users } = ownerCollections(db);
+  const owner = await users.findOne(
+    {
+      _id: userId,
+      workspaceId,
+      status: 'active',
+      'membership.role': { $in: [...MEMBERSHIP_ROLES] },
+      'membership.status': 'active',
+    },
+    options,
+  );
+  if (!owner) return null;
+  const workspace = await readPrivateWorkspace(db, workspaceId, options);
+  return workspace ? { owner, workspace } : null;
+}
+
+/** Login lookup: active member by normalized email within the private workspace. */
+export async function readMemberByEmail(
+  db: Db,
+  workspaceId: ObjectId,
+  emailKey: string,
+  options: { session?: ClientSession; timeoutMS?: number } = { timeoutMS: 5_000 },
+): Promise<CurrentOwner | null> {
+  const { users } = ownerCollections(db);
+  const owner = await users.findOne(
+    {
+      workspaceId,
+      emailKey,
+      status: 'active',
+      'membership.role': { $in: [...MEMBERSHIP_ROLES] },
+      'membership.status': 'active',
+    },
+    options,
+  );
+  if (!owner) return null;
+  const workspace = await readPrivateWorkspace(db, workspaceId, options);
+  return workspace ? { owner, workspace } : null;
+}
+
+export function memberActor(owner: Owner): StoredActor {
+  return {
+    kind: owner.membership.role,
+    userId: owner._id,
+    displayName: owner.name,
+  };
+}
+
 export function projectCurrentOwner({ owner, workspace }: CurrentOwner, expiresAt: string) {
+  const assignedWarehouseIds = (owner.membership.assignedWarehouseIds ?? []).map((id) =>
+    id.toHexString(),
+  );
   return MeSchema.parse({
     mode: 'private',
     owner: {
       id: owner._id.toHexString(),
       name: owner.name,
       email: owner.email,
-      role: 'owner',
+      role: owner.membership.role,
       status: 'active',
       membershipStatus: 'active',
       revision: owner.revision.toString(),
+      permissions: permissionsFor(owner.membership.role, assignedWarehouseIds),
     },
     workspace: {
       id: workspace._id.toHexString(),

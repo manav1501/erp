@@ -32,7 +32,6 @@ type Hint = 'changed' | 'signout-start' | 'signed-out';
 export function AppProviders({ children }: { children: ReactNode }) {
   const location = useLocation();
   const landing = location.pathname === '/';
-  const demo = /^\/demo(?:\/|$)/.test(location.pathname);
   const publicOnly = /^\/(?:login\/*)?$/i.test(location.pathname);
   const [cache, setCache] = useState(client);
   const cacheRef = useRef(cache);
@@ -111,7 +110,7 @@ export function AppProviders({ children }: { children: ReactNode }) {
   );
 
   useEffect(() => {
-    if (demo || landing) return;
+    if (landing) return;
     const hint = (value: unknown) => {
       if (value === 'signout-start') {
         privacyLock.current = true;
@@ -136,11 +135,11 @@ export function AppProviders({ children }: { children: ReactNode }) {
       channel.current = null;
       window.removeEventListener('storage', storage);
     };
-  }, [check, demo, landing, invalidate, retire]);
+  }, [check, landing, invalidate, retire]);
 
   useEffect(() => {
     // Initial resolution and explicit login recovery are handled separately.
-    if (demo || publicOnly) return;
+    if (publicOnly) return;
     const controller = new AbortController();
     const validate = () => {
       if (privacyLock.current) return;
@@ -206,7 +205,7 @@ export function AppProviders({ children }: { children: ReactNode }) {
       window.removeEventListener('online', validate);
       window.removeEventListener('pageshow', restored);
     };
-  }, [check, demo, publicOnly]);
+  }, [check, publicOnly]);
 
   useEffect(() => {
     if (!me || phase !== 'private') return;

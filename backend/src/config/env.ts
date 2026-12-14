@@ -57,6 +57,7 @@ const EnvSchema = z
       .optional()
       .transform((value) => value === 'true'),
     STOCKROOM_DEMO_WORKSPACE_ID: ObjectIdHex.optional(),
+    STOCKROOM_ROLE_DIRECTORY_JSON: z.string().min(2).optional(),
     STOCKROOM_TRUST_PROXY_MODE: z.enum(['off', 'cidr', 'hops']).default('off'),
     STOCKROOM_TRUST_PROXY_CIDRS: Cidrs.optional(),
     STOCKROOM_TRUST_PROXY_HOPS: z
@@ -197,6 +198,8 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
     'STOCKROOM_SESSION_SECRETS',
     'STOCKROOM_DEMO_ENABLED',
     'STOCKROOM_DEMO_WORKSPACE_ID',
+    'STOCKROOM_ROLE_DIRECTORY_JSON',
+    'STOCKROOM_ROLE_USERS_JSON',
     'STOCKROOM_TRUST_PROXY_MODE',
     'STOCKROOM_TRUST_PROXY_CIDRS',
     'STOCKROOM_TRUST_PROXY_HOPS',

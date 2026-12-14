@@ -24,15 +24,15 @@ The 2026-12-09 user-approved split is recorded in DEC-023. The P14 migration ind
 <!-- BEGIN:TOTALS -->
 | Inventory | Total | NOT STARTED | IN PROGRESS | BLOCKED | DONE |
 | --- | --- | --- | --- | --- | --- |
-| Implementation tasks (P00–P13) | 228 | 0 | 0 | 0 | 228 |
-| Qualification tasks (P14) | 448 | 417 | 9 | 1 | 21 |
-| Implementation phases (P00–P13) | 14 | 0 | 0 | 0 | 14 |
+| Implementation tasks (P00–P13) | 240 | 0 | 0 | 0 | 240 |
+| Qualification tasks (P14) | 460 | 429 | 9 | 1 | 21 |
+| Implementation phases (P00–P13) | 15 | 0 | 0 | 0 | 15 |
 | Qualification phase (P14) | 1 | 0 | 1 | 0 | 0 |
-| Sprints | 45 | 10 | 5 | 0 | 30 |
+| Sprints | 58 | 11 | 5 | 0 | 42 |
 
 | Qualification checks | Total | PASS | NOT RUN | FAIL |
 | --- | --- | --- | --- | --- |
-| Result-bearing checks | 2529 | 104 | 2425 | 0 |
+| Result-bearing checks | 2541 | 104 | 2437 | 0 |
 
 Implementation DONE does not imply qualification PASS or release readiness. Migrated routing entries are excluded from active totals. Existing results retain their original revision and scope.
 <!-- END:TOTALS -->
@@ -77,7 +77,8 @@ P00 completion now derives from its already-DONE documentation/contract tasks. I
 | [P11](Phase_11_Plans_Public_Demo_and_Landing_Page/00_Phase_Plan.md) | 24 | 24 / 0 / 0 / 0 | Implementation and buildability | DONE |
 | [P12](Phase_12_End_to_End_Verification_and_Hardening/00_Phase_Plan.md) | 2 | 2 / 0 / 0 / 0 | Implementation and buildability | DONE |
 | [P13](Phase_13_Deployment_and_Portfolio_Release/00_Phase_Plan.md) | 10 | 10 / 0 / 0 / 0 | Implementation and buildability | DONE |
-| [P14](Phase_14_Verification_Testing_and_Reconciliation/00_Phase_Plan.md) | 448 | 21 / 9 / 417 / 1 | Qualification and evidence | IN PROGRESS |
+| [P14](Phase_14_Verification_Testing_and_Reconciliation/00_Phase_Plan.md) | 460 | 21 / 9 / 429 / 1 | Qualification and evidence | IN PROGRESS |
+| [P15](Phase_15_Multi_Role_Access_and_Storyline/00_Phase_Plan.md) | 12 | 12 / 0 / 0 / 0 | Implementation and buildability | DONE |
 <!-- END:PHASES -->
 
 ## 6. Sprint summary
@@ -130,6 +131,19 @@ P00 completion now derives from its already-DONE documentation/contract tasks. I
 | [P14-S13](Phase_14_Verification_Testing_and_Reconciliation/P14-S13_P12_Qualification.md) | 34 | 0 / 1 / 32 / 1 | Qualification | IN PROGRESS |
 | [P14-S14](Phase_14_Verification_Testing_and_Reconciliation/P14-S14_P13_Qualification.md) | 34 | 0 / 0 / 34 / 0 | Qualification | NOT STARTED |
 | [P14-S15](Phase_14_Verification_Testing_and_Reconciliation/P14-S15_Final_Reconciliation_and_Release_Disposition.md) | 1 | 0 / 0 / 1 / 0 | Qualification | NOT STARTED |
+| [P14-S16](Phase_14_Verification_Testing_and_Reconciliation/P14-S16_P15_Qualification.md) | 12 | 0 / 0 / 12 / 0 | Qualification | NOT STARTED |
+| [P15-S01](Phase_15_Multi_Role_Access_and_Storyline/P15-S01_Decisions_and_Specification_Updates.md) | 1 | 1 / 0 / 0 / 0 | Implementation | DONE |
+| [P15-S02](Phase_15_Multi_Role_Access_and_Storyline/P15-S02_Multi_Role_Identity_and_Data_Model.md) | 1 | 1 / 0 / 0 / 0 | Implementation | DONE |
+| [P15-S03](Phase_15_Multi_Role_Access_and_Storyline/P15-S03_Role_Permission_Enforcement.md) | 1 | 1 / 0 / 0 / 0 | Implementation | DONE |
+| [P15-S04](Phase_15_Multi_Role_Access_and_Storyline/P15-S04_Warehouse_Assignment_Scoping.md) | 1 | 1 / 0 / 0 / 0 | Implementation | DONE |
+| [P15-S05](Phase_15_Multi_Role_Access_and_Storyline/P15-S05_Role_Provisioning_and_Directory.md) | 1 | 1 / 0 / 0 / 0 | Implementation | DONE |
+| [P15-S06](Phase_15_Multi_Role_Access_and_Storyline/P15-S06_Role_Aware_Shell_and_Team.md) | 1 | 1 / 0 / 0 / 0 | Implementation | DONE |
+| [P15-S07](Phase_15_Multi_Role_Access_and_Storyline/P15-S07_Role_Dashboards.md) | 1 | 1 / 0 / 0 / 0 | Implementation | DONE |
+| [P15-S08](Phase_15_Multi_Role_Access_and_Storyline/P15-S08_Login_Credential_Accordion.md) | 1 | 1 / 0 / 0 / 0 | Implementation | DONE |
+| [P15-S09](Phase_15_Multi_Role_Access_and_Storyline/P15-S09_Remove_Public_Demo.md) | 1 | 1 / 0 / 0 / 0 | Implementation | DONE |
+| [P15-S10](Phase_15_Multi_Role_Access_and_Storyline/P15-S10_Progress_and_Qualification_Placeholder.md) | 1 | 1 / 0 / 0 / 0 | Implementation | DONE |
+| [P15-S11](Phase_15_Multi_Role_Access_and_Storyline/P15-S11_Private_Storyline_Seed.md) | 1 | 1 / 0 / 0 / 0 | Implementation | DONE |
+| [P15-S12](Phase_15_Multi_Role_Access_and_Storyline/P15-S12_Role_Walkthrough.md) | 1 | 1 / 0 / 0 / 0 | Implementation | DONE |
 <!-- END:SPRINTS -->
 
 ## 7. Active work, readiness and next action
@@ -210,5 +224,6 @@ Generated from canonical records. Source phases show implementation; P14 shows q
 | P11 | [P11_Checklist.md](Checklists/P11_Checklist.md) | 24 / 24 | Implementation |
 | P12 | [P12_Checklist.md](Checklists/P12_Checklist.md) | 2 / 2 | Implementation |
 | P13 | [P13_Checklist.md](Checklists/P13_Checklist.md) | 10 / 10 | Implementation |
-| P14 | [P14_Checklist.md](Checklists/P14_Checklist.md) | 21 / 448 | Qualification |
+| P14 | [P14_Checklist.md](Checklists/P14_Checklist.md) | 21 / 460 | Qualification |
+| P15 | [P15_Checklist.md](Checklists/P15_Checklist.md) | 12 / 12 | Implementation |
 <!-- END:CHECKLIST -->

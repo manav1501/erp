@@ -4,6 +4,7 @@
  * Domain subpath exports grow as modules are implemented.
  */
 export * from './common/index.js';
+export * from './roles.js';
 export * from './access.js';
 export * from './archive.js';
 export * from './products.js';

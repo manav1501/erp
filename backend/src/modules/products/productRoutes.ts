@@ -18,6 +18,10 @@ import {
   queryInput,
   success,
 } from '../../http/apiResponse.js';
+import {
+  requireCapability,
+  requireModule,
+} from '../../http/middleware/requireCapability.js';
 import type { AccessDependencies, mountAccessRoutes } from '../auth/accessRoutes.js';
 import { projectProduct } from './productMapper.js';
 import { appliedProductQuery, parseProductId } from './productRepository.js';
@@ -44,12 +48,14 @@ export function mountProductRoutes(
 ) {
   const write = async (req: Request, res: Parameters<RequestHandler>[1]) => {
     const current = await access.privateRequest(req, res, true);
+    requireCapability(current.owner, 'products', 'write');
     access.limiter('business', current.security.workspaceId, 60, 60_000);
     return current;
   };
 
   const list: RequestHandler = async (req, res) => {
     const current = await access.privateRequest(req, res);
+    requireModule(current.owner, 'products');
     const applied = appliedProductQuery(queryInput(req, ProductQuerySchema));
     const { rows, totalRows } = await listProductPage(deps, current, applied);
     listSuccess(
@@ -80,6 +86,7 @@ export function mountProductRoutes(
 
   const detail: RequestHandler = async (req, res) => {
     const current = await access.privateRequest(req, res);
+    requireModule(current.owner, 'products');
     success(res, ProductSchema, projectProduct(await readProduct(deps, current, productId(req))));
   };
   methods(router, '/products/:id', {
@@ -96,13 +103,16 @@ export function mountProductRoutes(
 
   const preview: RequestHandler = async (req, res) => {
     const current = await access.privateRequest(req, res);
+    requireModule(current.owner, 'products');
     success(res, ArchivePreviewSchema, await previewProductArchive(deps, current, productId(req)));
   };
   methods(router, '/products/:id/archive-preview', { GET: preview, HEAD: preview });
 
   methods(router, '/products/:id/archive', {
     POST: async (req, res) => {
-      await write(req, res);
+      const current = await access.privateRequest(req, res, true);
+      requireCapability(current.owner, 'products', 'archive');
+      access.limiter('business', current.security.workspaceId, 60, 60_000);
       const id = productId(req);
       const expected = input(req, ExpectedSchema);
       const saved = await archiveProduct(deps, req, id, expected);

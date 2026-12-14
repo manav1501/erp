@@ -23,6 +23,10 @@ import {
   queryInput,
   success,
 } from '../../http/apiResponse.js';
+import {
+  requireCapability,
+  requireModule,
+} from '../../http/middleware/requireCapability.js';
 import type { AccessDependencies, mountAccessRoutes } from '../auth/accessRoutes.js';
 import {
   projectCustomer,
@@ -56,14 +60,18 @@ function mountFamily(
   family: ContactFamily,
   path: '/suppliers' | '/customers',
 ) {
+  const module = family === 'supplier' ? 'suppliers' : 'customers';
+
   const write = async (req: Request, res: Parameters<RequestHandler>[1]) => {
     const current = await access.privateRequest(req, res, true);
+    requireCapability(current.owner, module, 'write');
     access.limiter('business', current.security.workspaceId, 60, 60_000);
     return current;
   };
 
   const list: RequestHandler = async (req, res) => {
     const current = await access.privateRequest(req, res);
+    requireModule(current.owner, module);
     const applied = appliedContactQuery(queryInput(req, ContactQuerySchema));
     const { rows, totalRows } = await listContactPage(deps, current, family, applied);
     if (family === 'supplier') {
@@ -115,6 +123,7 @@ function mountFamily(
 
   const readOne: RequestHandler = async (req, res) => {
     const current = await access.privateRequest(req, res);
+    requireModule(current.owner, module);
     const record = await readContact(deps, current, family, contactId(req));
     if (family === 'supplier') success(res, ContactSchema, projectSupplier(record));
     else
@@ -150,6 +159,7 @@ function mountFamily(
   methods(router, `${path}/:id/archive-preview`, {
     GET: async (req, res) => {
       const current = await access.privateRequest(req, res);
+      requireModule(current.owner, module);
       success(
         res,
         ArchivePreviewSchema,
@@ -160,7 +170,9 @@ function mountFamily(
 
   methods(router, `${path}/:id/archive`, {
     POST: async (req, res) => {
-      await write(req, res);
+      const current = await access.privateRequest(req, res, true);
+      requireCapability(current.owner, module, 'archive');
+      access.limiter('business', current.security.workspaceId, 60, 60_000);
       if (family === 'supplier') {
         const saved = await archiveSupplier(deps, req, contactId(req), input(req, ExpectedSchema));
         success(res, ContactSchema, projectSupplier(saved.record), { changed: saved.changed });

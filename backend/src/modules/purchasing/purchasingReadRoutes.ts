@@ -28,6 +28,10 @@ import {
   queryInput,
   success,
 } from '../../http/apiResponse.js';
+import {
+  requireCapability,
+  requireModule,
+} from '../../http/middleware/requireCapability.js';
 import type { AccessDependencies, mountAccessRoutes } from '../auth/accessRoutes.js';
 import {
   appliedPOQuery,
@@ -56,10 +60,12 @@ export function mountPurchasingReadRoutes(
 ) {
   const write: RequestHandler = async (req, res) => {
     const current = await access.privateRequest(req, res, true);
+    requireCapability(current.owner, 'purchaseOrders', 'write');
     access.limiter('business', current.security.workspaceId, 60, 60_000);
   };
   const list: RequestHandler = async (req, res) => {
     const current = await access.privateRequest(req, res);
+    requireModule(current.owner, 'purchaseOrders');
     const applied = appliedPOQuery(queryInput(req, POQuerySchema));
     const { rows, totalRows } = await listPurchasePage(deps, current, applied);
     listSuccess(
@@ -90,6 +96,7 @@ export function mountPurchasingReadRoutes(
   );
   const detail: RequestHandler = async (req, res) => {
     const current = await access.privateRequest(req, res);
+    requireModule(current.owner, 'purchaseOrders');
     success(res, POSchema, await readPurchase(deps, current, purchaseId(req.params.id)));
   };
   methods(router, '/purchase-orders/:id', {
@@ -112,6 +119,7 @@ export function mountPurchasingReadRoutes(
   });
   const receiptList: RequestHandler = async (req, res) => {
     const current = await access.privateRequest(req, res);
+    requireModule(current.owner, 'receipts');
     const parsed = queryInput(req, ReceiptQuerySchema);
     if (parsed.view === 'history') {
       const applied = appliedReceiptHistory(parsed);
@@ -140,6 +148,7 @@ export function mountPurchasingReadRoutes(
   methods(router, '/receipts', { GET: receiptList, HEAD: receiptList }, { allowQuery: true });
   const receiptDetail: RequestHandler = async (req, res) => {
     const current = await access.privateRequest(req, res);
+    requireModule(current.owner, 'receipts');
     success(res, ReceiptSchema, await readReceipt(deps, current, purchaseId(req.params.id)));
   };
   methods(router, '/receipts/:id', { GET: receiptDetail, HEAD: receiptDetail });
@@ -155,7 +164,17 @@ export function mountPurchasingReadRoutes(
       `/purchase-orders/:id/${suffix}`,
       {
         POST: async (req, res, next) => {
-          await write(req, res, next);
+          const current = await access.privateRequest(req, res, true);
+          if (suffix === 'receipts') {
+            requireCapability(current.owner, 'receipts', 'receive');
+          } else if (suffix === 'issue') {
+            requireCapability(current.owner, 'purchaseOrders', 'issue');
+          } else if (suffix === 'cancel') {
+            requireCapability(current.owner, 'purchaseOrders', 'cancel');
+          } else {
+            requireCapability(current.owner, 'purchaseOrders', 'closeRemainder');
+          }
+          access.limiter('business', current.security.workspaceId, 60, 60_000);
           const sourceId = purchaseId(req.params.id).toHexString();
           const frozen = freezePosting({
             action,

@@ -76,3 +76,9 @@ Current location: D:/POC/ERP, branch main. All current code changes are committe
 
 
 Integration follow-up97ee9e0 committed the additional live edits that arrived during integration: local/test session-cookie profile, local-only Origin/Sec-Fetch relaxation, Vite LAN binding/5174-to4000 proxy, shared browser UUID fallback and signed demo quantity display. These were user working changes retained by the request to commit; they are not new security/browser acceptance. Local sharing/origin behavior, fallback operation-key generation and affected UI states require their owning P14 qualification. Staging/production Origin calls retain the strict default. Final workspace typecheck and API37-unit rerun PASS; frontend typecheck after the final snapshot PASS. The production build result above is from the earlier62c454c source candidate, before these late runtime/UI edits; do not promote it to runtime/browser proof for97ee9e0. Final checkout remains main in D:/POC/ERP; no uncommitted changes remained at the checkpoint. Branch history is retained and no remote push occurred.
+
+## 2026-12-14 Phase 15 multi-role implementation
+
+Active work completed in D:/POC/ERP on main for Phase 15 (DEC-026): multi-role membership in the private workspace, rolePolicy enforcement, published /login credential directory, role-aware shell/team/dashboards, /demo removal, private storyline seed script, and ops/deployment/ROLE_WALKTHROUGH.md. P14-S16 is the qualification placeholder (NOT STARTED). P14 purchasing qualification work remains open separately.
+
+Next: configure STOCKROOM_ROLE_DIRECTORY_JSON, provision staff users, run seedPrivateStoryline against the private target, then continue P14 qualification. No automatic data reset; published credentials make the private workspace a shared portfolio sandbox.

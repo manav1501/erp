@@ -34,6 +34,7 @@ export const ProblemCodeSchema = z.enum([
   'INVALID_CREDENTIALS',
   'ORIGIN_REJECTED',
   'CSRF_REJECTED',
+  'ROLE_FORBIDDEN',
   'DEMO_READ_ONLY',
   'DEMO_EXPORT_DISABLED',
   'PLAN_REQUIRED',

@@ -4,13 +4,11 @@
   Link,
   Route,
   Routes,
-  useLocation,
 } from 'react-router-dom';
 import { PublicLayout } from '../layouts/PublicLayout';
 import { PrivateLayout } from '../layouts/PrivateLayout';
 import { AuthLayout } from '../layouts/AuthLayout';
 import { AppProviders } from '../providers/AppProviders';
-import { DemoApp } from '../../features/demo/DemoViews';
 import { LandingPage } from '../../pages/public/LandingPage';
 import { LoginPage } from '../../pages/public/LoginPage';
 import { SettingsPage } from '../../pages/private/SettingsPage';
@@ -55,6 +53,8 @@ import {
 } from '../../pages/private/reports/OperationalReportPage';
 import { ReportsIndexPage } from '../../pages/private/reports/ReportsIndexPage';
 import { BillingPage } from '../../pages/private/BillingPage';
+import { TeamPage } from '../../pages/private/settings/TeamPage';
+import { RequireCapability } from './RequireCapability';
 import { Button } from '../../components/ui/button';
 import { SectionCard } from '../../components/ui/card';
 
@@ -74,13 +74,6 @@ function Unavailable({ title }: { title: string }) {
 }
 
 function AccessRoutes() {
-  const location = useLocation();
-  if (/^\/demo(?:\/|$)/.test(location.pathname))
-    return (
-      <Routes>
-        <Route path="demo/*" element={<DemoApp />} />
-      </Routes>
-    );
   return (
     <AppProviders>
       <Routes>
@@ -103,7 +96,22 @@ function AccessRoutes() {
         <Route path={privateHome} element={<PrivateLayout />}>
           <Route index element={<DashboardPage />} />
           <Route path={settingsSegment} element={<SettingsPage />} />
-          <Route path="settings/billing" element={<BillingPage />} />
+          <Route
+            path="settings/billing"
+            element={
+              <RequireCapability module="billing">
+                <BillingPage />
+              </RequireCapability>
+            }
+          />
+          <Route
+            path="team"
+            element={
+              <RequireCapability module="team">
+                <TeamPage />
+              </RequireCapability>
+            }
+          />
           <Route path="reports" element={<ReportsIndexPage />} />
           <Route path="reports/current-inventory" element={<InventoryPage report />} />
           <Route path="reports/low-stock" element={<LowReportPage />} />

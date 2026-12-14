@@ -88,7 +88,7 @@ export async function changeOwnerEligibility(
       {
         $set: {
           status: toStatus,
-          membership: { role: 'owner', status: toStatus },
+          membership: { role: 'owner', status: toStatus, assignedWarehouseIds: [] },
           updatedAt: new Date(),
           updatedBy: actor,
         },

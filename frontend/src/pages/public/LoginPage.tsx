@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useRef, useState, type FormEvent } from 'react';
 import { Link, Navigate, useLocation } from 'react-router-dom';
 import { LoginInputSchema } from '@stockroom/contracts';
 import { LockKeyhole, Mail } from 'lucide-react';
@@ -9,10 +9,13 @@ import { Button } from '../../components/ui/button';
 import { Input } from '../../components/ui/input';
 import { Label } from '../../components/ui/label';
 import { InlineNotice } from '../../components/feedback/InlineNotice';
+import { LoginRoleDirectory } from './LoginRoleDirectory';
 
 export function LoginPage() {
   const access = useAccess();
   const location = useLocation();
+  const emailRef = useRef<HTMLInputElement>(null);
+  const passwordRef = useRef<HTMLInputElement>(null);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const canSubmit = !busy && access.phase === 'anonymous';
@@ -110,6 +113,7 @@ export function LoginPage() {
                 aria-hidden
               />
               <Input
+                ref={emailRef}
                 id="login-email"
                 name="email"
                 type="email"
@@ -133,6 +137,7 @@ export function LoginPage() {
                 aria-hidden
               />
               <Input
+                ref={passwordRef}
                 id="login-password"
                 name="password"
                 type="password"
@@ -148,12 +153,13 @@ export function LoginPage() {
         </form>
       )}
 
-      <footer className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--sr-color-border-subtle)] pt-5 text-[length:var(--sr-type-small-size)]">
+      {access.phase !== 'signing-out' && access.phase !== 'signout-pending' && (
+        <LoginRoleDirectory emailRef={emailRef} passwordRef={passwordRef} />
+      )}
+
+      <footer className="mt-8 border-t border-[var(--sr-color-border-subtle)] pt-5 text-[length:var(--sr-type-small-size)]">
         <Link to="/" className="text-[var(--sr-color-foreground-muted)] no-underline hover:text-[var(--sr-color-primary)]">
           Return to site
-        </Link>
-        <Link to="/demo" className="text-[var(--sr-color-foreground-muted)] no-underline hover:text-[var(--sr-color-primary)]">
-          Explore demo
         </Link>
       </footer>
     </div>

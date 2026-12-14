@@ -27,6 +27,10 @@ import {
   queryInput,
   success,
 } from '../../http/apiResponse.js';
+import {
+  requireCapability,
+  requireModule,
+} from '../../http/middleware/requireCapability.js';
 import type { AccessDependencies, mountAccessRoutes } from '../auth/accessRoutes.js';
 import { appliedSOQuery, listSalesPage, readSales, listSalesEvents } from './salesReadService.js';
 import { saveSalesDraft } from './salesDraftService.js';
@@ -49,10 +53,12 @@ export function mountSalesReadRoutes(
 ) {
   const write: RequestHandler = async (req, res) => {
     const current = await access.privateRequest(req, res, true);
+    requireCapability(current.owner, 'salesOrders', 'write');
     access.limiter('business', current.security.workspaceId, 60, 60_000);
   };
   const list: RequestHandler = async (req, res) => {
     const current = await access.privateRequest(req, res);
+    requireModule(current.owner, 'salesOrders');
     const applied = appliedSOQuery(queryInput(req, SOQuerySchema));
     const { rows, totalRows } = await listSalesPage(deps, current, applied);
     listSuccess(
@@ -83,6 +89,7 @@ export function mountSalesReadRoutes(
   );
   const detail: RequestHandler = async (req, res) => {
     const current = await access.privateRequest(req, res);
+    requireModule(current.owner, 'salesOrders');
     success(res, SOSchema, await readSales(deps, current, salesId(req.params.id)));
   };
   methods(router, '/sales-orders/:id', {
@@ -104,6 +111,7 @@ export function mountSalesReadRoutes(
   });
   const events: RequestHandler = async (req, res) => {
     const current = await access.privateRequest(req, res);
+    requireModule(current.owner, 'salesOrders');
     const parsed = queryInput(req, SalesEventQuerySchema);
     const applied = {
       page: Number(parsed.page ?? 1),
@@ -129,6 +137,7 @@ export function mountSalesReadRoutes(
   methods(router, '/sales-orders/:id/events', { GET: events, HEAD: events }, { allowQuery: true });
   const preview: RequestHandler = async (req, res) => {
     const current = await access.privateRequest(req, res);
+    requireModule(current.owner, 'salesOrders');
     access.limiter('expensive-read', current.security.workspaceId, 30, 60_000);
     const id = salesId(req.params.id);
     const result = await observePosting(privatePostingAuthority(deps, req), async (c) => {
@@ -143,7 +152,8 @@ export function mountSalesReadRoutes(
   };
   methods(router, '/sales-orders/:id/confirmation-preview', { GET: preview, HEAD: preview });
   const pickList: RequestHandler = async (req, res) => {
-    await access.privateRequest(req, res);
+    const current = await access.privateRequest(req, res);
+    requireModule(current.owner, 'shipments');
     success(
       res,
       PickListSchema,
@@ -162,7 +172,17 @@ export function mountSalesReadRoutes(
       `/sales-orders/:id/${suffix}`,
       {
         POST: async (req, res, next) => {
-          await write(req, res, next);
+          const current = await access.privateRequest(req, res, true);
+          if (action === 'sales.confirm') {
+            requireCapability(current.owner, 'salesOrders', 'confirm');
+          } else if (action === 'sales.cancel') {
+            requireCapability(current.owner, 'salesOrders', 'cancel');
+          } else if (action === 'sales.pick') {
+            requireCapability(current.owner, 'shipments', 'pick');
+          } else {
+            requireCapability(current.owner, 'shipments', 'ship');
+          }
+          access.limiter('business', current.security.workspaceId, 60, 60_000);
           const frozen = freezePosting({
             action,
             workspaceId: deps.binding.workspaceId.toHexString(),

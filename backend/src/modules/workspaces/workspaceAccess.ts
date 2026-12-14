@@ -1,4 +1,4 @@
-import { Long } from 'mongodb';
+import { Long, ObjectId } from 'mongodb';
 import { performance } from 'node:perf_hooks';
 import type { ClientSession } from 'mongodb';
 import type { Request } from 'express';
@@ -10,8 +10,10 @@ import {
 } from '../../infrastructure/database/transactionRunner.js';
 import type { AccessDependencies } from '../auth/accessRoutes.js';
 import {
+  MEMBERSHIP_ROLES,
+  memberActor,
   ownerCollections,
-  readCurrentOwner,
+  readCurrentMember,
   revisions,
   type CurrentOwner,
   type StoredActor,
@@ -47,8 +49,8 @@ export async function workspaceMutation<T>(
       if (
         !security ||
         security.kind !== 'authenticated' ||
-        security.userId !== deps.binding.userId.toHexString() ||
-        security.workspaceId !== deps.binding.workspaceId.toHexString()
+        security.workspaceId !== deps.binding.workspaceId.toHexString() ||
+        !/^[0-9a-f]{24}$/.test(security.userId)
       ) {
         throw new ApiProblem(401, 'AUTH_REQUIRED', 'Sign in to access the workspace.');
       }
@@ -56,10 +58,10 @@ export async function workspaceMutation<T>(
       const expectedVersion = Long.fromString(security.userAuthVersion);
       const owner = await users.findOneAndUpdate(
         {
-          _id: deps.binding.userId,
+          _id: new ObjectId(security.userId),
           workspaceId: deps.binding.workspaceId,
           status: 'active',
-          'membership.role': 'owner',
+          'membership.role': { $in: [...MEMBERSHIP_ROLES] },
           'membership.status': 'active',
           authVersion: expectedVersion,
           eligibilityRevision: revisions,
@@ -107,7 +109,7 @@ export async function workspaceMutation<T>(
         session,
         remaining,
         expiresAt: security.expiresAt,
-        actor: { kind: 'owner', userId: owner._id, displayName: owner.name },
+        actor: memberActor(owner),
       });
     },
     { admittedAt },
@@ -135,10 +137,15 @@ export async function workspaceSnapshot<T>(
   const result = await runCoreTransaction(
     deps.client,
     async (session, remaining) => {
-      const current = await readCurrentOwner(deps.db, deps.binding, {
-        session,
-        timeoutMS: remaining(),
-      });
+      const current = await readCurrentMember(
+        deps.db,
+        deps.binding.workspaceId,
+        expected.owner._id,
+        {
+          session,
+          timeoutMS: remaining(),
+        },
+      );
       if (!current || !current.owner.authVersion.equals(expected.owner.authVersion)) {
         throw new ApiProblem(401, 'AUTH_REQUIRED', 'Sign in to access the workspace.');
       }

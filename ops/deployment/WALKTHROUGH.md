@@ -2,6 +2,8 @@
 
 P00–P13 implementation completion means buildable behavior, not release readiness. Tests, browser/keyboard/AT checks, actual hosted behavior, screenshots, runtime recovery and formal acceptance remain P14. No walkthrough has been executed or captured in P13.
 
+**Phase 15 update:** the public `/demo` path is removed. Use `/login` with the published role-directory accordion, and follow [ROLE_WALKTHROUGH.md](ROLE_WALKTHROUGH.md) for multi-role client/recording scripts.
+
 Use Node 24.22.1, pnpm 10.34.5, the frozen lockfile and the root build scripts. Follow [local setup](../local/README.md) for an independently owned replica set and synthetic binding. The API does not load `.env` automatically: use an explicit reviewed process environment; the example is `backend/.env.example`. Build contracts before either development server. `pnpm dev:api` and `pnpm dev:web` run the loopback API and Vite origin/proxy. Native production uses the [release layout](README.md) and one same-origin Express process; it does not use Vite's preview server. Credentials and datasets are never created at startup.
 
 For a separately authorized sample setup, use the existing compiled `seedDemo` plan/apply/verify tooling with the exact `stockroom-office-demo` v1 dataset, independent target and original operation identities. Read its owning D32/D35 contract and CLI before use. Do not seed, reset or publish merely to run this draft. A missing/disabled/unverified demo remains unavailable; it never falls back to private data. Real owner provisioning/recovery are separate explicit operations.

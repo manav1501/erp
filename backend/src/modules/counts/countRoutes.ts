@@ -12,7 +12,7 @@ import {
   FloorBlockerSchema,
   ActionInputSchemas,
 } from '@stockroom/contracts';
-import type { Router, RequestHandler } from 'express';
+import type { Request, Router, RequestHandler } from 'express';
 import { ObjectId } from 'mongodb';
 import {
   ApiProblem,
@@ -26,6 +26,11 @@ import {
   operationKey,
   postingSuccess,
 } from '../../http/apiResponse.js';
+import {
+  requireCapability,
+  requireModule,
+  requireWarehouseScope,
+} from '../../http/middleware/requireCapability.js';
 import type { AccessDependencies, mountAccessRoutes } from '../auth/accessRoutes.js';
 import { createCount, mutateCount } from './countService.js';
 import { listCounts, appliedCount, readCount } from './countReadService.js';
@@ -42,13 +47,17 @@ export function mountCountRoutes(
   deps: AccessDependencies,
   access: ReturnType<typeof mountAccessRoutes>,
 ) {
-  const write: RequestHandler = async (req, res) => {
+  const write = async (req: Request, res: Parameters<RequestHandler>[1]) => {
     const current = await access.privateRequest(req, res, true);
+    requireCapability(current.owner, 'counts', 'countDraft');
     access.limiter('business', current.security.workspaceId, 60, 60_000);
+    return current;
   };
   const list: RequestHandler = async (req, res) => {
     const current = await access.privateRequest(req, res);
+    requireModule(current.owner, 'counts');
     const applied = appliedCount(queryInput(req, CountQuerySchema));
+    if (applied.warehouseId) requireWarehouseScope(current.owner, applied.warehouseId);
     const { rows, totalRows } = await listCounts(deps, current, applied);
     listSuccess(
       res,
@@ -66,8 +75,10 @@ export function mountCountRoutes(
       GET: list,
       HEAD: list,
       POST: async (req, res, next) => {
-        await write(req, res, next);
-        const dto = await createCount(deps, req, input(req, CountCreateSchema));
+        const current = await write(req, res);
+        const command = input(req, CountCreateSchema);
+        requireWarehouseScope(current.owner, command.warehouse.warehouseId);
+        const dto = await createCount(deps, req, command);
         created(res, StockCountSchema, dto, `/api/v1/stock-counts/${dto.id}`);
       },
     },
@@ -75,13 +86,14 @@ export function mountCountRoutes(
   );
   const detail: RequestHandler = async (req, res) => {
     const current = await access.privateRequest(req, res);
+    requireModule(current.owner, 'counts');
     success(res, StockCountSchema, (await readCount(deps, current, id(req.params.id))).dto);
   };
   methods(router, '/stock-counts/:id', {
     GET: detail,
     HEAD: detail,
     PATCH: async (req, res, next) => {
-      await write(req, res, next);
+      await write(req, res);
       const saved = await mutateCount(
         deps,
         req,
@@ -95,7 +107,13 @@ export function mountCountRoutes(
   for (const action of ['review', 'recount', 'cancel'] as const)
     methods(router, `/stock-counts/:id/${action}`, {
       POST: async (req, res, next) => {
-        await write(req, res, next);
+        const current = await access.privateRequest(req, res, true);
+        if (action === 'cancel') {
+          requireCapability(current.owner, 'counts', 'countDraft');
+        } else {
+          requireCapability(current.owner, 'counts', 'countReview');
+        }
+        access.limiter('business', current.security.workspaceId, 60, 60_000);
         success(
           res,
           StockCountSchema,
@@ -108,7 +126,9 @@ export function mountCountRoutes(
     '/stock-counts/:id/post',
     {
       POST: async (req, res, next) => {
-        await write(req, res, next);
+        const current = await access.privateRequest(req, res, true);
+        requireCapability(current.owner, 'counts', 'countPost');
+        access.limiter('business', current.security.workspaceId, 60, 60_000);
         const frozen = freezePosting({
           action: 'count.post',
           workspaceId: deps.binding.workspaceId.toHexString(),
@@ -124,6 +144,7 @@ export function mountCountRoutes(
   );
   const floor: RequestHandler = async (req, res) => {
     const current = await access.privateRequest(req, res);
+    requireModule(current.owner, 'counts');
     const p = queryInput(req, FloorQuerySchema);
     const applied = FloorAppliedQuerySchema.parse({
       page: Number(p.page ?? 1),

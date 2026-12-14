@@ -49,9 +49,6 @@ export function PublicLayout() {
                 ))}
               </div>
             </details>
-            <Button asChild variant="outline" size="compact">
-              <Link to="/demo">Explore Demo</Link>
-            </Button>
             <Button asChild size="compact">
               <Link to="/login">Sign in</Link>
             </Button>

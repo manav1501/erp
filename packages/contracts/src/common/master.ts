@@ -17,7 +17,16 @@ export const ExpectedSchema = z.strictObject({
 });
 
 export const ActorSchema = z.strictObject({
-  kind: z.enum(['owner', 'operator', 'seed']),
+  kind: z.enum([
+    'owner',
+    'warehouseManager',
+    'warehouseOperator',
+    'purchasingCoordinator',
+    'salesCoordinator',
+    'auditor',
+    'operator',
+    'seed',
+  ]),
   displayName: textSchema(120),
 });
 
