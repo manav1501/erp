@@ -313,3 +313,13 @@ This addendum authorizes a confident, Tailwind-first enterprise-SaaS visual dire
 | D08-21 | The public landing page direction (headline, benefits, receive-to-ship illustration, screen gallery, pricing, FAQ) is restyled onto the same enterprise-SaaS visual language and may use illustrative Recharts sample charts purely for marketing texture, provided document 25's labeling, no-private-data and no-personalization rules are followed; see document 25's companion addendum for the exact labeling requirement. |
 
 Exact token values, contrast recalculation and the `.dark` scoping mechanism remain owned by [26_Design_Tokens.md](26_Design_Tokens.md) §15. Exact component props/variants for `FilterBar`, `Pagination`, charts and `ThemeToggle`/`ThemeProvider` remain owned by [27_Shared_Component_Spec.md](27_Shared_Component_Spec.md)'s companion addendum. This addendum does not reopen §1–14 or change navigation, routes, WCAG target or business behavior; dark-mode and chart accessibility/browser verification remain NOT RUN pending document 34/P14.
+
+## 17. Addendum — Design System v2 visual direction (2026-12-14)
+
+| Decision | Selected rule |
+| --- | --- |
+| D08-22 | **Supersedes D08-16 brand literals.** Enterprise-SaaS visual direction uses deep teal brand + warm ink neutrals (document 26 D26-21), 40/32/48px control heights (D26-22), 4/8/12px radii and 20px card padding (D26-24), and the Inter / JetBrains Mono type stack (D26-25). |
+| D08-23 | `/login` uses a dedicated split-screen `AuthLayout` (brand gradient panel + form panel) and is not nested under the marketing `PublicLayout` header. Public landing remains under `PublicLayout` and is restyled onto the teal/ink language without changing routes, plan catalog or demo/read-only rules. |
+| D08-24 | Dashboard and report summary presentation uses shared `KpiCard` and `ChartCard` wrappers around already-fetched API data. This pass is visual/structural only: no command palette, saved views, multi-sort, bulk toolbars or other power-user interaction features are added. |
+
+Token ownership remains document 26 §16; component ownership remains document 27 §15. Browser/AT verification remains P14 / document 34 and is NOT RUN by this addendum.

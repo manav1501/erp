@@ -59,6 +59,10 @@ Qualification commit: d9a4147. Concurrent UI work landed as8713da1 before that c
 
 Broader private-app re-platform is implementation-complete on `codex/p14-local-qualification`: light+dark theming (private-app-only `.dark` via `ThemeProvider`/`ThemeShell`/`ThemeToggle`), indigo/slate tokens and denser 36/40/32px controls, Recharts `components/charts/*`, Framer Motion landing motion, `FilterBar`/`Pagination`, collapsible sidebar, marketing landing rebuild, and additive `GET /api/v1/dashboard/trends` (+ demo mirror). Spec addenda: D26-15…20, D08-16…21, D27-13…16, D23-12…17, D25-13…16 (docs 06/08/23/25/26/27/30). Commits include `9cbf02b` (docs), `3628c33` (trends API), `7052135` (landing/login), `007ddd4` (theme/shell/charts/tables). `pnpm --filter @stockroom/web typecheck` and `build` PASS. No PROGRESS task status changed; browser/AT/dark-mode qualification remains P14.
 
+## 2026-12-14 Design System v2 (implementation complete; P14 visual re-check open)
+
+Reference-informed visual rebuild on `main`: numbered teal primary ramp + warm ink neutrals (D26-21…26), 40/32/48px controls, Inter/JetBrains Mono, `KpiCard`/`ChartCard`, split-screen `AuthLayout` for `/login`, landing/dashboard/report presentation wrappers. Spec addenda: D26-21…26, D08-22…24, D27-17…20, D23-18, D25-17…18. Visual/structural only — no power-user interaction features, no API changes. `pnpm --filter @stockroom/web typecheck` and `build` PASS. Browser/AT/contrast qualification remains P14.
+
 
 ## 2026-12-14 branch consolidation and main integration
 

@@ -296,3 +296,11 @@ Carry these choices into later specifications, plans and traceability when reque
 | D23-17 | The endpoint uses the same bounded-snapshot semantics as §7: one bounded primary observation per request, no cross-request retained snapshot, and the same `/api/v1/dashboard` 5-second read-acquisition bound and `expensive-read` rate-limit class from document 30. Public demo requests always use the fixed synthetic workspace and are denied the same way as any other recognized demo mutation would be denied if attempted (this is a read-only endpoint; no mutation path exists). |
 
 Exact DTO field names/types are `warehouseScope`, `rangeDays`, `movementSeries[].{date, receipt, shipment, transferDispatch, transferReceipt, countAdjustment}` and `operationSeries[].{date, purchaseReceive, salesShip, transferDispatch, transferReceive, countPost}` as currently implemented in `packages/contracts/src/reports.ts` and `backend/src/modules/reports/reportReadService.ts`/`trendReadService.ts`; document 30 should carry these literal shapes forward if/when it is updated. Chart presentation of this data is owned by document 08/26/27's charting addenda. No new CSV column, report row or dashboard metric is introduced by this endpoint; it is additive and does not change §4's existing dashboard summary contract.
+
+## 15. Addendum — KPI/Chart presentation wrappers (2026-12-14)
+
+| Decision | Selected rule |
+| --- | --- |
+| D23-18 | Dashboard KPI tiles and report summary charts use shared `KpiCard` / `ChartCard` presentation wrappers (document 27 D27-17/D27-18) around the existing §4 dashboard fields, §14 trends endpoint and report `summary.groups` data. No new endpoint, metric or aggregation is introduced; scope labels from D23-16 remain required. |
+
+Browser/visual verification of the wrappers remains P14 / document 34 and is NOT RUN by this addendum.

@@ -292,3 +292,12 @@ Carry these choices into later specifications, plans and traceability when reque
 | D25-16 | Explore Demo and Sign in remain the two required entry points at every position specified in §3/§5 (header, hero, closing/footer), and same-page anchors (benefits, screen gallery, plans, FAQ) remain intact through the redesign. A visual refresh must not drop, rename past recognizability, or relocate these entry points/anchors in a way that breaks §5's FAQ/pricing navigation expectations. |
 
 This addendum does not reopen §1–13, change the required screenshot slots in §10, or authorize any live/demo data binding on the public landing page. Real-screen capture, accessibility and browser verification of the redesigned landing page remain owned by document 34/P14 and are NOT RUN by this addendum.
+
+## 15. Addendum — Design System v2 landing and auth shell (2026-12-14)
+
+| Decision | Selected rule |
+| --- | --- |
+| D25-17 | Landing presentation adopts the teal/warm-ink Design System v2 direction (document 08 D08-22, document 26 D26-21…25) while keeping §3 sections, §5 FAQ/pricing meaning and D25-15/D25-16 entry-point and illustrative-chart labeling rules. |
+| D25-18 | `/login` mounts under the dedicated split-screen `AuthLayout` (document 27 D27-19) rather than under the marketing `PublicLayout` header. Auth remains light-only; no theme toggle on public or auth surfaces (D25-14 / D26-15). |
+
+Browser/AT verification remains P14 / document 34 and is NOT RUN by this addendum.

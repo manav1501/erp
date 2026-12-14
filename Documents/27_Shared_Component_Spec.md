@@ -291,3 +291,14 @@ Register the following additional shared surfaces, required under document 08's 
 | D27-16 | `components/ui/theme-toggle` (`ThemeToggle`) and `components/providers/ThemeProvider` (`ThemeProvider`/`ThemeShell`, exposing `useTheme`) are the required shared theme primitives. `ThemeProvider` owns the `light`/`dark` preference and persistence; `ThemeShell` is mounted once, inside the private authenticated shell only, and applies/removes `.dark` on its wrapped element. `ThemeToggle` is an icon button with an explicit accessible name (`Switch to light/dark mode`) placed in the private workspace shell. Public/demo layouts (`PublicLayout`, demo shell) must not mount `ThemeShell`, read `useTheme`, or expose a toggle, per document 26 D26-15 and document 08 D08-18. |
 
 These primitives follow the existing strict-TypeScript, controlled-value, no-hidden-fetch contract in §2's general rules. Component/browser verification (keyboard operation of the toggle, chart accessible-name/legend behavior, FilterBar/Pagination composed keyboard and focus behavior in both themes) remains owned by document 34/P14 and is NOT RUN by this addendum. This addendum does not reopen §1–13; it adds inventory entries only.
+
+## 15. Addendum — Design System v2 shared surfaces (2026-12-14)
+
+| Decision | Selected rule |
+| --- | --- |
+| D27-17 | `components/ui/kpi-card` (`KpiCard`) is the required presentation for dashboard/report KPI tiles: caption label, metric value, optional delta badge, optional sparkline slot, optional footnote and optional click-through `href`. It never fetches data. |
+| D27-18 | `components/ui/chart-card` (`ChartCard`) is the required chrome for chart sections: title, optional description, optional controls slot, chart children and optional legend footer. Existing `components/charts/*` wrappers remain the only chart renderers inside it. |
+| D27-19 | `app/layouts/AuthLayout` owns the split-screen login shell (teal brand panel + form outlet). `/login` mounts under `AuthLayout`, not `PublicLayout`. Button `size="auth"` maps to `--sr-control-auth-min-block` (48px) for the login submit control. |
+| D27-20 | Button sizes are `compact` 32px, `default`/`lg` 40px, `auth` 48px. Card/`SectionCard` comfortable padding is `--sr-space-5` (20px). `CardTitle` uses `--sr-type-card-*`. |
+
+Browser/AT verification of these surfaces remains P14 / document 34 and is NOT RUN by this addendum.

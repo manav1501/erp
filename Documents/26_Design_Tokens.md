@@ -396,3 +396,18 @@ This addendum supersedes D26-01 and D26-05 for the private workspace while prese
 | D26-20 | A `.dark` surface swap is a presentation change only: it carries no new stock, authorization or plan meaning, must preserve every status-family/semantic mapping in section 9 with per-theme contrast, and must preserve the focus-visible contract in section 4 (solid outline, theme-appropriate separating gap) without regressing to a translucent ring. |
 
 Implementation status: `frontend/src/styles/tokens.css` defines the light values in `:root` and the dark overrides in `.dark`, including D26-15 through D26-19's literal values as currently authored. Component/browser contrast verification for the dark palette, and 200%/reflow/forced-colors/reduced-motion checks across both themes, remain owned by document 34/P14 and are NOT RUN by this addendum. This addendum does not reopen D26-02 through D26-04, D26-06 through D26-14 or sections 7–13; it narrows D26-01/D26-05 and adds the listed new token families only.
+
+## 16. Addendum — Design System v2: teal brand, warm ink ramps, auth control height (2026-12-14)
+
+This addendum supersedes the indigo/slate literal values and 36px default control height from §15 while preserving the private-app-only dark theme, chart-token family and focus contracts.
+
+| Decision | Selected rule (supersedes) |
+| --- | --- |
+| D26-21 | **Supersedes D26-17.** Brand accent is deep teal (Tailwind teal family). Light: numbered `--sr-primary-50`…`--sr-primary-950` with semantic `--sr-color-primary` → `--sr-primary-700` (`#0f766e`), hover → `--sr-primary-800`, active → `--sr-primary-900`. Dark: `--sr-color-primary` → `#2dd4bf` (teal-400) with brighter hover/active. Neutrals are a warm teal-undertone ink ramp (`--sr-ink-0`…`--sr-ink-900`); semantic canvas/surface/border/foreground tokens alias those ink stops. Danger/destructive remains the rose family (`#e11d48`) and success remains green so brand and critical never collide. |
+| D26-22 | **Supersedes D26-16.** Control heights are compact `2rem` (32px), default `2.5rem` (40px), and auth-only `--sr-control-auth-min-block: 3rem` (48px) for `/login` inputs and the auth submit size. `--sr-control-lg-min-block` stays `2.5rem` for marketing CTAs that need an explicit `size="lg"`. |
+| D26-23 | **Supersedes D26-18.** Chart palette `--sr-chart-1..6` is ordered teal-led: primary teal, secondary cyan/teal, warm-neutral comparison, amber warning/target, contrast royal blue, success green. Series still must use only these tokens. |
+| D26-24 | **Supersedes D26-19.** Table cell block padding default is `0.625rem` so compact rows land near 40px; caption headers use uppercase `0.04em` tracking (`--sr-tracking-caption`). Radius core is `4px/8px/12px` (`--sr-radius-sm/md/lg`). Card comfortable padding is `--sr-space-5` (20px). |
+| D26-25 | Typography adds `--sr-type-card-*` (16/24, weight 600) for card/drawer titles distinct from `--sr-type-section-*` (20/28) and `--sr-type-page-*` (24/32). Metric KPI size is 28/36. Self-hosted Inter (400/500/600/700) and JetBrains Mono (400) lead `--sr-font-sans` / `--sr-font-mono`. |
+| D26-26 | Info status family moves to royal blue (`#1d4ed8` / `#eff6ff` / `#93c5fd`) so it stays distinct from the teal brand. Private `.dark` overrides remain presentation-only per D26-20; public/login stay light-only per D26-15. |
+
+Implementation status: authored in `frontend/src/styles/tokens.css` with fonts imported from `frontend/src/main.tsx`. Contrast/AT/browser verification remains P14/document 34 and is NOT RUN by this addendum.
