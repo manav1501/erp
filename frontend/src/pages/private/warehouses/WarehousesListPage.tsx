@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import type { ChangeEvent } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import type { ColumnDef, SortingState } from '@tanstack/react-table';
@@ -13,9 +14,7 @@ import { Button } from '../../../components/ui/button';
 import { SectionCard } from '../../../components/ui/card';
 import { StatusBadge, Badge } from '../../../components/ui/badge';
 import { PageHeader } from '../../../components/ui/page-header';
-import { Input } from '../../../components/ui/input';
-import { Select } from '../../../components/ui/select';
-import { Label } from '../../../components/ui/label';
+import { FilterBar } from '../../../components/filters/FilterBar';
 
 const policy = {
   defaultSort: 'code',
@@ -105,27 +104,36 @@ export function WarehousesListPage() {
           Active warehouses: {summary.activeWarehouses} / {summary.warehouseLimit}
         </Badge>
       )}
-      <div className="list-toolbar mb-4">
-        <div className="grid gap-1.5 min-w-[12rem] flex-1">
-          <Label htmlFor="warehouses-search">Search</Label>
-          <Input id="warehouses-search" aria-label="Search warehouses" {...list.searchInput} />
-        </div>
-        <div className="grid gap-1.5">
-          <Label htmlFor="warehouses-status">Status</Label>
-          <Select
-            id="warehouses-status"
-            value={list.applied?.filters.state ?? 'active'}
-            disabled={!list.applied}
-            onChange={(event) =>
-              list.apply({ filters: { ...list.applied!.filters, state: event.target.value } })
-            }
-          >
-            <option value="active">Active</option>
-            <option value="archived">Archived</option>
-            <option value="all">All</option>
-          </Select>
-        </div>
-      </div>
+      <FilterBar
+        className="mb-4"
+        searchId="warehouses-search"
+        searchLabel="Search"
+        searchValue={list.searchInput.value}
+        searchPlaceholder="Search warehouses"
+        onSearchChange={(value) =>
+          list.searchInput.onChange({
+            target: { value },
+            nativeEvent: {},
+          } as unknown as ChangeEvent<HTMLInputElement>)
+        }
+        filters={[
+          {
+            id: 'warehouses-status',
+            label: 'Status',
+            value: list.applied?.filters.state ?? 'active',
+            options: [
+              { value: 'active', label: 'Active' },
+              { value: 'archived', label: 'Archived' },
+              { value: 'all', label: 'All' },
+            ],
+            onChange: (value) => {
+              if (!list.applied) return;
+              list.apply({ filters: { ...list.applied.filters, state: value } });
+            },
+          },
+        ]}
+        onClear={list.clear}
+      />
       <ServerTable
         caption="Warehouses"
         rows={query.data?.data ?? []}

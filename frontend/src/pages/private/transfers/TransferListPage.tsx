@@ -1,5 +1,6 @@
+import type { ChangeEvent } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import type { ColumnDef } from '@tanstack/react-table';
 import type { TransferRow } from '@stockroom/contracts';
 import { useAccess } from '../../../app/providers/AccessContext';
@@ -18,6 +19,7 @@ import { StatusBadge } from '../../../components/ui/badge';
 import { PageHeader } from '../../../components/ui/page-header';
 import { Input } from '../../../components/ui/input';
 import { Label } from '../../../components/ui/label';
+import { FilterBar } from '../../../components/filters/FilterBar';
 import { Plus } from 'lucide-react';
 import { InlineNotice } from '../../../components/feedback/InlineNotice';
 import { transferStatusLabel } from '../../../features/transfers/TransferFacts';
@@ -57,7 +59,6 @@ const columns: ColumnDef<TransferRow>[] = [
 export function TransferListPage() {
   const access = useAccess(),
     api = useCatalogApi(),
-    navigate = useNavigate(),
     list = useReadList(transferPolicy);
   const params = list.applied ? transferApiParams(list.applied) : null;
   const query = useQuery({
@@ -95,10 +96,19 @@ export function TransferListPage() {
           <Link to="/app/settings">Review plan</Link>
         </InlineNotice>
       )}
-      <div className="grid gap-1.5 max-w-md">
-        <Label htmlFor="transfer-search">Search transfer reference</Label>
-        <Input id="transfer-search" {...list.searchInput} disabled={!list.applied} />
-      </div>
+      <FilterBar
+        searchId="transfer-search"
+        searchLabel="Search transfer reference"
+        searchValue={list.searchInput.value}
+        searchPlaceholder="Search transfer reference"
+        onSearchChange={(value) =>
+          list.searchInput.onChange({
+            target: { value },
+            nativeEvent: {},
+          } as unknown as ChangeEvent<HTMLInputElement>)
+        }
+        onClear={list.clear}
+      />
       {list.applied && (
         <div className="list-toolbar">
           {(['sourceWarehouseId', 'destinationWarehouseId'] as const).map((side) => (
@@ -170,9 +180,6 @@ export function TransferListPage() {
           ))}
         </div>
       )}
-      <Button type="button" variant="outline" size="compact" onClick={() => navigate('/app/transfers')}>
-        Clear filters
-      </Button>
       {!params && (
         <InlineNotice tone="danger">Invalid filters. Clear them to load results.</InlineNotice>
       )}

@@ -1,3 +1,4 @@
+import type { ChangeEvent } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import type { ColumnDef } from '@tanstack/react-table';
@@ -16,6 +17,7 @@ import { StatusBadge } from '../../../components/ui/badge';
 import { PageHeader } from '../../../components/ui/page-header';
 import { Input } from '../../../components/ui/input';
 import { Label } from '../../../components/ui/label';
+import { FilterBar } from '../../../components/filters/FilterBar';
 import { InlineNotice } from '../../../components/feedback/InlineNotice';
 
 const columns: ColumnDef<SOListRow>[] = [
@@ -92,10 +94,19 @@ export function SalesListPage() {
       />
       <SectionCard title="Filters" description="Search and narrow the sales order list.">
         <div className="grid gap-[var(--sr-space-4)]">
-          <div className="grid max-w-md gap-1.5">
-            <Label htmlFor="sales-search">Search reference or customer</Label>
-            <Input id="sales-search" {...list.searchInput} disabled={!list.applied} />
-          </div>
+          <FilterBar
+            searchId="sales-search"
+            searchLabel="Search reference or customer"
+            searchValue={list.searchInput.value}
+            searchPlaceholder="Search reference or customer"
+            onSearchChange={(value) =>
+              list.searchInput.onChange({
+                target: { value },
+                nativeEvent: {},
+              } as unknown as ChangeEvent<HTMLInputElement>)
+            }
+            onClear={list.clear}
+          />
           {list.applied && (
             <div className="list-toolbar">
               <MasterPicker
@@ -175,9 +186,6 @@ export function SalesListPage() {
               ))}
             </div>
           )}
-          <Button asChild variant="ghost" size="compact" className="w-fit">
-            <Link to="/app/sales-orders">Clear filters</Link>
-          </Button>
         </div>
       </SectionCard>
       {!params && (

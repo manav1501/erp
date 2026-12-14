@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import type { ChangeEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import type { ColumnDef } from '@tanstack/react-table';
@@ -11,9 +12,7 @@ import { useReadList } from '../../../lib/query/useReadList';
 import { Button } from '../../../components/ui/button';
 import { SectionCard } from '../../../components/ui/card';
 import { StatusBadge } from '../../../components/ui/badge';
-import { Input } from '../../../components/ui/input';
-import { Select } from '../../../components/ui/select';
-import { Label } from '../../../components/ui/label';
+import { FilterBar } from '../../../components/filters/FilterBar';
 
 const policy = {
   defaultSort: 'code',
@@ -76,25 +75,32 @@ export function BinsList({ warehouseId }: { warehouseId: string }) {
   return (
     <SectionCard title="Bins" aria-label="Warehouse bins">
       <div className="grid gap-4">
-        <div className="list-toolbar">
-          <div className="grid min-w-[12rem] flex-1 gap-1.5">
-            <Label htmlFor={`bin-search-${warehouseId}`}>Search bins</Label>
-            <Input id={`bin-search-${warehouseId}`} {...list.searchInput} />
-          </div>
-          <div className="grid gap-1.5">
-            <Label htmlFor={`bin-status-${warehouseId}`}>Status</Label>
-            <Select
-              id={`bin-status-${warehouseId}`}
-              disabled={!applied}
-              value={applied?.filters.state ?? 'active'}
-              onChange={(event) => list.apply({ filters: { state: event.target.value } })}
-            >
-              <option value="active">Active</option>
-              <option value="archived">Archived</option>
-              <option value="all">All</option>
-            </Select>
-          </div>
-        </div>
+        <FilterBar
+          searchId={`bin-search-${warehouseId}`}
+          searchLabel="Search bins"
+          searchValue={list.searchInput.value}
+          searchPlaceholder="Search bins"
+          onSearchChange={(value) =>
+            list.searchInput.onChange({
+              target: { value },
+              nativeEvent: {},
+            } as unknown as ChangeEvent<HTMLInputElement>)
+          }
+          filters={[
+            {
+              id: `bin-status-${warehouseId}`,
+              label: 'Status',
+              value: applied?.filters.state ?? 'active',
+              options: [
+                { value: 'active', label: 'Active' },
+                { value: 'archived', label: 'Archived' },
+                { value: 'all', label: 'All' },
+              ],
+              onChange: (value) => list.apply({ filters: { state: value } }),
+            },
+          ]}
+          onClear={list.clear}
+        />
         {!applied && (
           <InlineNotice tone="danger" role="alert">
             Invalid bin filters.{' '}

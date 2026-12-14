@@ -1,3 +1,4 @@
+import type { ChangeEvent } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import type { ColumnDef } from '@tanstack/react-table';
 import { Link } from 'react-router-dom';
@@ -17,12 +18,12 @@ import { ServerTable } from '../../../components/tables/ServerTable';
 import { reportPolicies, reportApiParams, reportNames } from '../../../features/reports/readPolicy';
 import { InlineNotice } from '../../../components/feedback/InlineNotice';
 import { ReportHeader } from '../../../features/reports/ReportHeader';
-import { Button } from '../../../components/ui/button';
 import { Card, CardContent } from '../../../components/ui/card';
 import { Input } from '../../../components/ui/input';
 import { Label } from '../../../components/ui/label';
 import { PageHeader } from '../../../components/ui/page-header';
-import { Select } from '../../../components/ui/select';
+import { FilterBar } from '../../../components/filters/FilterBar';
+import { GroupBarChart } from '../../../components/charts';
 type Kind = 'low-stock' | 'outstanding-purchases';
 type Result<T, S> = {
   data: T[];
@@ -84,12 +85,37 @@ function ReportScreen<T, S>({
       )}
       <Card>
         <CardContent className="grid gap-4">
-          <div className="grid max-w-md gap-1">
-            <Label htmlFor="report-search">
-              Search {kind === 'low-stock' ? 'product SKU/name' : 'recorded PO reference or product'}
-            </Label>
-            <Input id="report-search" {...list.searchInput} disabled={!list.applied} />
-          </div>
+          <FilterBar
+            searchId="report-search"
+            searchLabel={`Search ${kind === 'low-stock' ? 'product SKU/name' : 'recorded PO reference or product'}`}
+            searchValue={list.searchInput.value}
+            searchPlaceholder={
+              kind === 'low-stock' ? 'Search product SKU/name' : 'Search recorded PO reference or product'
+            }
+            onSearchChange={(value) =>
+              list.searchInput.onChange({
+                target: { value },
+                nativeEvent: {},
+              } as unknown as ChangeEvent<HTMLInputElement>)
+            }
+            filters={
+              list.applied
+                ? [
+                    {
+                      id: 'report-sort',
+                      label: 'Sort',
+                      value: list.applied.sort,
+                      options: reportPolicies[kind].sorts.map((s) => ({
+                        value: s,
+                        label: s.startsWith('-') ? `${s.slice(1)} descending` : `${s} ascending`,
+                      })),
+                      onChange: (value) => list.apply({ sort: value }),
+                    },
+                  ]
+                : []
+            }
+            onClear={list.clear}
+          />
           {list.applied && (
             <div className="grid gap-4 md:grid-cols-2">
               <MasterPicker
@@ -151,25 +177,8 @@ function ReportScreen<T, S>({
                   ))}
                 </>
               )}
-              <div className="grid gap-1">
-                <Label htmlFor="report-sort">Sort</Label>
-                <Select
-                  id="report-sort"
-                  value={list.applied.sort}
-                  onChange={(e) => list.apply({ sort: e.target.value })}
-                >
-                  {reportPolicies[kind].sorts.map((s) => (
-                    <option key={s} value={s}>
-                      {s.startsWith('-') ? `${s.slice(1)} descending` : `${s} ascending`}
-                    </option>
-                  ))}
-                </Select>
-              </div>
             </div>
           )}
-          <Button asChild variant="outline" size="compact" className="w-fit">
-            <Link to={`/app/reports/${kind}`}>Clear report filters</Link>
-          </Button>
         </CardContent>
       </Card>
       {!params && (
@@ -347,6 +356,23 @@ export function LowReportPage() {
                 </p>
               </div>
             </div>
+            {s.groups.length > 0 && (
+              <GroupBarChart
+                ariaLabel="Low-stock available quantities by group"
+                summary="Available stock for matching low-stock groups across the full filter match, not only the visible table page."
+                data={s.groups.slice(0, 12).map((g, index) => ({
+                  label: `G${index + 1}`,
+                  available: g.available,
+                  onHand: g.onHand,
+                  reserved: g.reserved,
+                }))}
+                series={[
+                  { key: 'available', label: 'Available' },
+                  { key: 'onHand', label: 'On hand' },
+                  { key: 'reserved', label: 'Reserved' },
+                ]}
+              />
+            )}
             <p className="text-[length:var(--sr-type-small-size)] text-[var(--sr-color-foreground-muted)]">
               Totals for displayed groups across all matching results. Each row is one complete
               warehouse group; expected supply is separate from available stock.
@@ -389,6 +415,23 @@ export function OutstandingReportPage() {
             <p className="text-[length:var(--sr-type-small-size)] text-[var(--sr-color-foreground-muted)]">
               Totals for displayed groups across all matching results.
             </p>
+            {s.groups.length > 0 && (
+              <GroupBarChart
+                ariaLabel="Outstanding purchase quantities by group"
+                summary="Ordered versus open receivable quantities for matching outstanding purchase groups across the full filter match."
+                data={s.groups.slice(0, 12).map((g, index) => ({
+                  label: `G${index + 1}`,
+                  ordered: g.ordered,
+                  openReceivable: g.openReceivable,
+                  received: g.received,
+                }))}
+                series={[
+                  { key: 'ordered', label: 'Ordered' },
+                  { key: 'received', label: 'Received' },
+                  { key: 'openReceivable', label: 'Open' },
+                ]}
+              />
+            )}
             <ul className="grid gap-2">
               {s.groups.map((g) => (
                 <li

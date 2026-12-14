@@ -1,3 +1,4 @@
+import type { ChangeEvent } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import type { ColumnDef } from '@tanstack/react-table';
@@ -18,6 +19,7 @@ import { Button } from '../../../components/ui/button';
 import { SectionCard } from '../../../components/ui/card';
 import { StatusBadge, type BadgeTone } from '../../../components/ui/badge';
 import { PageHeader } from '../../../components/ui/page-header';
+import { FilterBar } from '../../../components/filters/FilterBar';
 import { Input } from '../../../components/ui/input';
 import { Select } from '../../../components/ui/select';
 import { Label } from '../../../components/ui/label';
@@ -149,10 +151,19 @@ export function MovementsPage({ report = false }: { report?: boolean }) {
       )}
       <SectionCard title="History">
         <div className="grid gap-4">
-          <div className="grid max-w-md gap-1.5">
-            <Label htmlFor="movement-search">Search movement history</Label>
-            <Input id="movement-search" {...list.searchInput} disabled={!list.applied} />
-          </div>
+          <FilterBar
+            searchId="movement-search"
+            searchLabel="Search movement history"
+            searchValue={list.searchInput.value}
+            searchPlaceholder="Search movement history"
+            onSearchChange={(value) =>
+              list.searchInput.onChange({
+                target: { value },
+                nativeEvent: {},
+              } as unknown as ChangeEvent<HTMLInputElement>)
+            }
+            onClear={list.clear}
+          />
           {list.applied && (
             <>
               <StockFilters applied={list.applied} change={(filters) => list.apply({ filters })} />

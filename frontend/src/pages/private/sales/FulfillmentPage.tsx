@@ -1,3 +1,4 @@
+import type { ChangeEvent } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import type { ColumnDef } from '@tanstack/react-table';
@@ -18,6 +19,7 @@ import { StatusBadge } from '../../../components/ui/badge';
 import { PageHeader } from '../../../components/ui/page-header';
 import { Input } from '../../../components/ui/input';
 import { Label } from '../../../components/ui/label';
+import { FilterBar } from '../../../components/filters/FilterBar';
 import { InlineNotice } from '../../../components/feedback/InlineNotice';
 
 type Row = {
@@ -211,15 +213,29 @@ function FulfillmentList({ view }: { view: FulfillmentView }) {
       </nav>
       <SectionCard title="Filters" description="Search the current fulfillment view.">
         <div className="grid gap-[var(--sr-space-4)]">
-          <div className="grid max-w-md gap-1.5">
-            <Label htmlFor="fulfillment-search">
-              Search{' '}
-              {history
+          <FilterBar
+            searchId="fulfillment-search"
+            searchLabel={`Search ${
+              history
                 ? 'shipment or sales-order reference'
-                : 'sales-order reference or recorded customer'}
-            </Label>
-            <Input id="fulfillment-search" {...list.searchInput} disabled={!list.applied} />
-          </div>
+                : 'sales-order reference or recorded customer'
+            }`}
+            searchValue={list.searchInput.value}
+            searchPlaceholder={
+              history
+                ? 'Search shipment or sales-order reference'
+                : 'Search sales-order reference or recorded customer'
+            }
+            onSearchChange={(value) =>
+              list.searchInput.onChange({
+                target: { value },
+                nativeEvent: {},
+              } as unknown as ChangeEvent<HTMLInputElement>)
+            }
+            onClear={() =>
+              navigate(view === 'to-pick' ? '/app/shipments' : `/app/shipments?view=${view}`)
+            }
+          />
           {list.applied && (
             <div className="list-toolbar">
               <MasterPicker
@@ -278,17 +294,6 @@ function FulfillmentList({ view }: { view: FulfillmentView }) {
               )}
             </div>
           )}
-          <Button
-            type="button"
-            variant="ghost"
-            size="compact"
-            className="w-fit"
-            onClick={() =>
-              navigate(view === 'to-pick' ? '/app/shipments' : `/app/shipments?view=${view}`)
-            }
-          >
-            Clear filters
-          </Button>
         </div>
       </SectionCard>
       {!params && (

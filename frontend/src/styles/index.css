@@ -328,12 +328,17 @@ dialog::backdrop {
     display: grid;
     grid-template: auto 1fr / var(--sr-layout-sidebar-inline) minmax(0, 1fr);
   }
+  .private-shell.private-shell--collapsed {
+    grid-template-columns: var(--sr-layout-sidebar-collapsed) minmax(0, 1fr);
+  }
   .private-header {
     grid-column: 1 / -1;
   }
-  .private-shell aside {
+  .private-shell aside,
+  .private-aside {
     border-inline-end: 1px solid var(--sr-color-border-subtle);
     background: var(--sr-color-surface);
+    min-height: 0;
   }
 }
 @media (forced-colors: active) {

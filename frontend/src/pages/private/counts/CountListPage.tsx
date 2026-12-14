@@ -1,5 +1,6 @@
+import type { ChangeEvent } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { COUNT_STATUSES, type CountRow } from '@stockroom/contracts';
 import type { ColumnDef } from '@tanstack/react-table';
 import { useAccess } from '../../../app/providers/AccessContext';
@@ -15,6 +16,7 @@ import { StatusBadge } from '../../../components/ui/badge';
 import { PageHeader } from '../../../components/ui/page-header';
 import { Input } from '../../../components/ui/input';
 import { Label } from '../../../components/ui/label';
+import { FilterBar } from '../../../components/filters/FilterBar';
 import { InlineNotice } from '../../../components/feedback/InlineNotice';
 import { countStatusLabel } from '../../../features/counts/CountFacts';
 const columns: ColumnDef<CountRow>[] = [
@@ -52,7 +54,6 @@ const columns: ColumnDef<CountRow>[] = [
 export function CountListPage() {
   const access = useAccess(),
     api = useCatalogApi(),
-    navigate = useNavigate(),
     list = useReadList(countPolicy),
     params = list.applied ? countApiParams(list.applied) : null;
   const query = useQuery({
@@ -83,10 +84,19 @@ export function CountListPage() {
           </Button>
         }
       />
-      <div className="grid gap-1.5 max-w-md">
-        <Label htmlFor="count-search">Search count reference</Label>
-        <Input id="count-search" {...list.searchInput} disabled={!list.applied} />
-      </div>
+      <FilterBar
+        searchId="count-search"
+        searchLabel="Search count reference"
+        searchValue={list.searchInput.value}
+        searchPlaceholder="Search count reference"
+        onSearchChange={(value) =>
+          list.searchInput.onChange({
+            target: { value },
+            nativeEvent: {},
+          } as unknown as ChangeEvent<HTMLInputElement>)
+        }
+        onClear={list.clear}
+      />
       {list.applied && (
         <div className="list-toolbar">
           <MasterPicker
@@ -160,9 +170,6 @@ export function CountListPage() {
           ))}
         </div>
       )}
-      <Button type="button" variant="outline" size="compact" onClick={() => navigate('/app/counts')}>
-        Clear filters
-      </Button>
       {!params && (
         <InlineNotice tone="danger">Invalid filters. Clear them to load counts.</InlineNotice>
       )}

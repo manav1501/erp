@@ -14,7 +14,7 @@ import {
   purchaseApiParams,
 } from '../../../features/purchasing/readPolicy';
 import { formatMoney } from '../../../lib/formatters';
-import { Plus, X } from 'lucide-react';
+import { Plus } from 'lucide-react';
 import { InlineNotice } from '../../../components/feedback/InlineNotice';
 import { StatusBadge } from '../../../components/ui/badge';
 import { Button } from '../../../components/ui/button';
@@ -23,7 +23,9 @@ import { Input } from '../../../components/ui/input';
 import { Label } from '../../../components/ui/label';
 import { PageHeader } from '../../../components/ui/page-header';
 import { SectionCard } from '../../../components/ui/card';
+import { FilterBar } from '../../../components/filters/FilterBar';
 import { purchaseStatusLabel } from '../../../features/purchasing/POFacts';
+import type { ChangeEvent } from 'react';
 
 const linkOutline = 'no-underline hover:no-underline hover:text-[var(--sr-color-foreground)]';
 const linkDefault = 'no-underline hover:no-underline hover:text-[var(--sr-color-on-primary)]';
@@ -241,10 +243,27 @@ function PurchaseList({ view }: { view: 'orders' | 'receivable' | 'history' }) {
           </Button>
         ))}
       </nav>
-      <div className="grid max-w-md gap-1.5">
-        <Label htmlFor="purchase-search">Search {title.toLowerCase()}</Label>
-        <Input id="purchase-search" {...list.searchInput} disabled={!list.applied} />
-      </div>
+      <FilterBar
+        searchId="purchase-search"
+        searchLabel={`Search ${title.toLowerCase()}`}
+        searchValue={list.searchInput.value}
+        searchPlaceholder={`Search ${title.toLowerCase()}`}
+        onSearchChange={(value) =>
+          list.searchInput.onChange({
+            target: { value },
+            nativeEvent: {},
+          } as unknown as ChangeEvent<HTMLInputElement>)
+        }
+        onClear={() =>
+          navigate(
+            view === 'orders'
+              ? '/app/purchase-orders'
+              : history
+                ? '/app/receipts?view=history'
+                : '/app/receipts',
+          )
+        }
+      />
       {list.applied && (
         <div className="list-toolbar">
           {!history && (
@@ -347,22 +366,6 @@ function PurchaseList({ view }: { view: 'orders' | 'receivable' | 'history' }) {
           )}
         </div>
       )}
-      <Button
-        type="button"
-        variant="outline"
-        onClick={() =>
-          navigate(
-            view === 'orders'
-              ? '/app/purchase-orders'
-              : history
-                ? '/app/receipts?view=history'
-                : '/app/receipts',
-          )
-        }
-      >
-        <X className="size-4" aria-hidden />
-        Clear filters
-      </Button>
       {!params && (
         <InlineNotice tone="danger">
           This URL contains invalid or incompatible filters. Clear them to load results.

@@ -23,9 +23,10 @@ const buttonVariants = cva(
       },
       size: {
         default:
-          'min-h-[var(--sr-control-min-block)] px-[var(--sr-control-padding-inline)] py-[var(--sr-control-padding-block)]',
+          'min-h-[var(--sr-control-min-block)] px-[var(--sr-control-padding-inline)] py-[var(--sr-control-padding-block)] text-[length:var(--sr-type-body-size)]',
         compact:
-          'min-h-[var(--sr-control-compact-min-block)] px-3 py-1.5 text-[length:var(--sr-type-label-size)]',
+          'min-h-[var(--sr-control-compact-min-block)] px-2.5 py-1 text-[length:var(--sr-type-label-size)]',
+        lg: 'min-h-[var(--sr-control-lg-min-block)] px-4 py-2 text-[length:var(--sr-type-body-size)]',
         icon: 'size-[var(--sr-icon-button-size)] p-0',
         iconCompact: 'size-[var(--sr-control-compact-min-block)] p-0',
       },

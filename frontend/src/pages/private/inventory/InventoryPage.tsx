@@ -1,3 +1,4 @@
+import type { ChangeEvent } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import type { ColumnDef } from '@tanstack/react-table';
@@ -13,9 +14,7 @@ import { Button } from '../../../components/ui/button';
 import { Badge } from '../../../components/ui/badge';
 import { SectionCard } from '../../../components/ui/card';
 import { PageHeader } from '../../../components/ui/page-header';
-import { Input } from '../../../components/ui/input';
-import { Select } from '../../../components/ui/select';
-import { Label } from '../../../components/ui/label';
+import { FilterBar } from '../../../components/filters/FilterBar';
 import { InlineNotice } from '../../../components/feedback/InlineNotice';
 
 const recordLink = 'font-medium no-underline hover:underline';
@@ -131,47 +130,58 @@ export function InventoryPage({ report = false }: { report?: boolean }) {
       )}
       <SectionCard title="Balances">
         <div className="grid gap-4">
-          <div className="grid max-w-md gap-1.5">
-            <Label htmlFor="inventory-search">Search inventory</Label>
-            <Input id="inventory-search" {...list.searchInput} disabled={!list.applied} />
-          </div>
+          <FilterBar
+            searchId="inventory-search"
+            searchLabel="Search inventory"
+            searchValue={list.searchInput.value}
+            searchPlaceholder="Search inventory"
+            onSearchChange={(value) =>
+              list.searchInput.onChange({
+                target: { value },
+                nativeEvent: {},
+              } as unknown as ChangeEvent<HTMLInputElement>)
+            }
+            filters={
+              list.applied
+                ? [
+                    {
+                      id: 'inventory-status',
+                      label: 'Status',
+                      value: list.applied.filters.state ?? 'active',
+                      options: [
+                        { value: 'active', label: 'Active' },
+                        { value: 'archived', label: 'Archived records' },
+                        { value: 'all', label: 'All' },
+                      ],
+                      onChange: (value) => {
+                        if (!list.applied) return;
+                        list.apply({ filters: { ...list.applied.filters, state: value } });
+                      },
+                    },
+                    {
+                      id: 'inventory-level',
+                      label: 'Stock level',
+                      value: list.applied.filters.lowStock ?? '',
+                      options: [
+                        { value: '', label: 'All levels' },
+                        { value: 'true', label: 'Low stock' },
+                        { value: 'false', label: 'Above threshold' },
+                      ],
+                      onChange: (value) => {
+                        if (!list.applied) return;
+                        const filters = { ...list.applied.filters };
+                        if (value) filters.lowStock = value;
+                        else delete filters.lowStock;
+                        list.apply({ filters });
+                      },
+                    },
+                  ]
+                : []
+            }
+            onClear={list.clear}
+          />
           {list.applied && (
-            <>
-              <StockFilters applied={list.applied} change={(filters) => list.apply({ filters })} />
-              <div className="list-toolbar">
-                <div className="grid gap-1.5">
-                  <Label htmlFor="inventory-status">Status</Label>
-                  <Select
-                    id="inventory-status"
-                    value={list.applied.filters.state ?? 'active'}
-                    onChange={(event) =>
-                      list.apply({ filters: { ...list.applied!.filters, state: event.target.value } })
-                    }
-                  >
-                    <option value="active">Active</option>
-                    <option value="archived">Archived records</option>
-                    <option value="all">All</option>
-                  </Select>
-                </div>
-                <div className="grid gap-1.5">
-                  <Label htmlFor="inventory-level">Stock level</Label>
-                  <Select
-                    id="inventory-level"
-                    value={list.applied.filters.lowStock ?? ''}
-                    onChange={(event) => {
-                      const filters = { ...list.applied!.filters };
-                      if (event.target.value) filters.lowStock = event.target.value;
-                      else delete filters.lowStock;
-                      list.apply({ filters });
-                    }}
-                  >
-                    <option value="">All levels</option>
-                    <option value="true">Low stock</option>
-                    <option value="false">Above threshold</option>
-                  </Select>
-                </div>
-              </div>
-            </>
+            <StockFilters applied={list.applied} change={(filters) => list.apply({ filters })} />
           )}
           {!params && (
             <InlineNotice tone="danger">

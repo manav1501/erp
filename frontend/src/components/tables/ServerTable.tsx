@@ -8,10 +8,10 @@ import {
   type SortingState,
   type Updater,
 } from '@tanstack/react-table';
-import { ArrowDown, ArrowUp, ArrowUpDown, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowDown, ArrowUp, ArrowUpDown } from 'lucide-react';
 import { Button } from '../ui/button';
-import { Select } from '../ui/select';
 import { Skeleton } from '../ui/skeleton';
+import { Pagination } from '../ui/pagination';
 import { EmptyState } from '../feedback/EmptyState';
 import { ErrorPanel } from '../feedback/ErrorPanel';
 import { InlineNotice } from '../feedback/InlineNotice';
@@ -51,7 +51,6 @@ export function ServerTable<Row>({
 }: Props<Row>) {
   const id = useId();
   const pagination = { pageIndex: page - 1, pageSize };
-  const offset = pagination.pageIndex * pageSize;
   function changePage(update: Updater<PaginationState>) {
     const next = typeof update === 'function' ? update(pagination) : update;
     onPage(next.pageSize === pagination.pageSize ? next.pageIndex + 1 : 1, next.pageSize);
@@ -73,25 +72,21 @@ export function ServerTable<Row>({
 
   if (state === 'gated') {
     return (
-      <InlineNotice tone="info">
-        Resolve workspace access to view {caption}.
-      </InlineNotice>
+      <InlineNotice tone="info">Resolve workspace access to view {caption}.</InlineNotice>
     );
   }
   if (state === 'loading') {
     return (
       <div className="grid gap-2" role="status" aria-label={`Loading ${caption}`}>
-        <Skeleton className="h-10 w-full" />
-        <Skeleton className="h-10 w-full" />
-        <Skeleton className="h-10 w-full" />
-        <Skeleton className="h-10 w-3/4" />
+        <Skeleton className="h-9 w-full" />
+        <Skeleton className="h-9 w-full" />
+        <Skeleton className="h-9 w-full" />
+        <Skeleton className="h-9 w-3/4" />
       </div>
     );
   }
   if (state === 'paused') {
-    return (
-      <InlineNotice tone="warning">Reconnect to view {caption}.</InlineNotice>
-    );
+    return <InlineNotice tone="warning">Reconnect to view {caption}.</InlineNotice>;
   }
   if (state === 'failed') {
     return (
@@ -108,9 +103,7 @@ export function ServerTable<Row>({
       <h2 id={id} className="sr-only">
         {caption}
       </h2>
-      {state === 'refreshing' && (
-        <InlineNotice tone="info">Refreshing results…</InlineNotice>
-      )}
+      {state === 'refreshing' && <InlineNotice tone="info">Refreshing results…</InlineNotice>}
       {state === 'stale' && (
         <InlineNotice tone="warning">
           Showing saved results. Refresh failed.{' '}
@@ -123,7 +116,7 @@ export function ServerTable<Row>({
       )}
       {rows.length ? (
         <div
-          className="overflow-auto rounded-[var(--sr-radius-md)] border border-[var(--sr-color-border-subtle)]"
+          className="overflow-auto rounded-[var(--sr-radius-lg)] border border-[var(--sr-color-border-subtle)] bg-[var(--sr-color-surface)] shadow-[var(--sr-shadow-sm)]"
           role="region"
           aria-label={caption + ' table'}
           tabIndex={0}
@@ -139,7 +132,7 @@ export function ServerTable<Row>({
                       <th
                         key={header.id}
                         scope="col"
-                        className="border-b border-[var(--sr-color-border-subtle)] px-[var(--sr-table-cell-padding-inline)] py-[var(--sr-table-cell-padding-block)] text-left font-medium text-[var(--sr-color-foreground-muted)]"
+                        className="border-b border-[var(--sr-color-border-subtle)] px-[var(--sr-table-cell-padding-inline)] py-[var(--sr-table-cell-padding-block)] text-left text-[length:var(--sr-type-caption-size)] font-semibold uppercase tracking-wide text-[var(--sr-color-foreground-muted)]"
                         aria-sort={
                           sort === 'asc' ? 'ascending' : sort === 'desc' ? 'descending' : undefined
                         }
@@ -156,7 +149,7 @@ export function ServerTable<Row>({
                             ) : sort === 'desc' ? (
                               <ArrowDown className="size-3.5" aria-hidden />
                             ) : (
-                              <ArrowUpDown className="size-3.5 opacity-50" aria-hidden />
+                              <ArrowUpDown className="size-3.5 opacity-40" aria-hidden />
                             )}
                           </button>
                         ) : (
@@ -169,15 +162,10 @@ export function ServerTable<Row>({
               ))}
             </thead>
             <tbody>
-              {table.getRowModel().rows.map((entry, index) => (
+              {table.getRowModel().rows.map((entry) => (
                 <tr
                   key={entry.id}
-                  className={cn(
-                    'border-b border-[var(--sr-color-border-subtle)] last:border-0 transition-colors hover:bg-[var(--sr-color-selection)]/60',
-                    index % 2 === 1 && 'bg-[var(--sr-color-surface-muted)]/40',
-                    'sr-stagger',
-                  )}
-                  style={{ animationDelay: `${Math.min(index, 8) * 30}ms` }}
+                  className="border-b border-[var(--sr-color-border-subtle)] last:border-0 transition-colors hover:bg-[var(--sr-color-selection)]/50"
                 >
                   {entry.getVisibleCells().map((cell) => (
                     <td
@@ -198,51 +186,13 @@ export function ServerTable<Row>({
           description={`No rows to show for ${caption.toLowerCase()}.`}
         />
       )}
-      <div className="flex flex-wrap items-center gap-3 text-[length:var(--sr-type-small-size)] text-[var(--sr-color-foreground-muted)]">
-        <p role="status">
-          {rows.length
-            ? `Showing ${offset + 1}–${offset + rows.length} of ${totalRows}`
-            : `Page ${page}`}
-        </p>
-        <p>{totalRows} matching results</p>
-        <label className="inline-flex items-center gap-2">
-          Rows per page
-          <Select
-            className="w-auto min-w-20"
-            value={pageSize}
-            onChange={(event) => table.setPageSize(Number(event.target.value))}
-            aria-label="Rows per page"
-          >
-            {[25, 50, 100].map((size) => (
-              <option key={size} value={size}>
-                {size}
-              </option>
-            ))}
-          </Select>
-        </label>
-        <div className="ml-auto flex flex-wrap gap-2">
-          <Button
-            type="button"
-            variant="outline"
-            size="compact"
-            disabled={!table.getCanPreviousPage()}
-            onClick={() => table.previousPage()}
-          >
-            <ChevronLeft className="size-4" aria-hidden />
-            Previous
-          </Button>
-          <Button
-            type="button"
-            variant="outline"
-            size="compact"
-            disabled={!table.getCanNextPage()}
-            onClick={() => table.nextPage()}
-          >
-            Next
-            <ChevronRight className="size-4" aria-hidden />
-          </Button>
-        </div>
-      </div>
+      <Pagination
+        page={page}
+        pageSize={pageSize}
+        totalRows={totalRows}
+        onPage={onPage}
+        label={caption.toLowerCase()}
+      />
     </section>
   );
 }

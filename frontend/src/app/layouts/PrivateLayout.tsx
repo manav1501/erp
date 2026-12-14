@@ -11,6 +11,8 @@ import {
   ArrowLeftRight,
   BarChart3,
   Boxes,
+  ChevronsLeft,
+  ChevronsRight,
   ClipboardList,
   FileText,
   LayoutDashboard,
@@ -22,7 +24,6 @@ import {
   Truck,
   Users,
   Warehouse,
-  X,
   type LucideIcon,
 } from 'lucide-react';
 import { useAccess } from '../providers/AccessContext';
@@ -36,6 +37,26 @@ import { ReviewDialog } from '../../components/ui/ReviewDialog';
 import { Button } from '../../components/ui/button';
 import { Badge } from '../../components/ui/badge';
 import { PostingOutcomes } from '../../components/feedback/PostingOutcomes';
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from '../../components/ui/dialog';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '../../components/ui/dropdown-menu';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '../../components/ui/tooltip';
+import { ThemeProvider, ThemeShell } from '../../components/providers/ThemeProvider';
+import { ThemeToggle } from '../../components/ui/theme-toggle';
+import { cn } from '../../lib/utils';
+
+const SIDEBAR_KEY = 'sr-sidebar-collapsed';
 
 const navigation: ReadonlyArray<{
   group: string;
@@ -112,12 +133,12 @@ const linkIcons: Record<string, LucideIcon> = {
 type SettingsCard = string;
 export type PrivateOutlet = { setDirty: (card: SettingsCard, value: boolean) => void };
 
-function Nav() {
+function Nav({ collapsed }: { collapsed: boolean }) {
   return (
     <nav aria-label="Workspace" className="workspace-nav">
       {navigation.map(({ group, icon: GroupIcon, links }) => (
         <section key={group} aria-label={group}>
-          {links.length > 1 && (
+          {links.length > 1 && !collapsed && (
             <p className="flex items-center gap-2 px-2 text-[length:var(--sr-type-caption-size)] uppercase tracking-wide">
               <GroupIcon className="size-3.5" aria-hidden strokeWidth={2} />
               {group}
@@ -125,11 +146,33 @@ function Nav() {
           )}
           {links.map(([label, to]) => {
             const Icon = linkIcons[to] ?? GroupIcon;
-            return (
-              <NavLink end key={to} to={to}>
+            const link = (
+              <NavLink
+                end
+                key={to}
+                to={to}
+                className={({ isActive }) =>
+                  cn(
+                    'group flex items-center gap-2 rounded-[var(--sr-radius-sm)] border-l-[3px] border-transparent no-underline text-[var(--sr-color-foreground)]',
+                    collapsed ? 'justify-center px-2' : 'px-2.5',
+                    isActive &&
+                      'bg-[var(--sr-color-selection)] text-[var(--sr-color-selection-foreground)] border-l-[var(--sr-color-selection-indicator)] font-medium',
+                  )
+                }
+              >
                 <Icon className="size-[var(--sr-icon-md)] shrink-0 opacity-80" aria-hidden strokeWidth={2} />
-                <span>{label}</span>
+                {!collapsed && <span className="truncate">{label}</span>}
+                {collapsed && <span className="sr-only">{label}</span>}
               </NavLink>
+            );
+            if (!collapsed) return <div key={to}>{link}</div>;
+            return (
+              <Tooltip key={to}>
+                <TooltipTrigger asChild>
+                  <div>{link}</div>
+                </TooltipTrigger>
+                <TooltipContent side="right">{label}</TooltipContent>
+              </Tooltip>
             );
           })}
         </section>
@@ -138,18 +181,25 @@ function Nav() {
   );
 }
 
-export function PrivateLayout() {
+function PrivateShellInner() {
   const access = useAccess();
   const dataRouter = useContext(UNSAFE_DataRouterContext);
   const location = useLocation();
   const navigate = useNavigate();
   const main = useRef<HTMLElement>(null);
-  const menu = useRef<HTMLDialogElement>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
   const pending = useRef<(() => void) | null>(null);
   const returnFocus = useRef<HTMLElement | null>(null);
   const dirtyCards = useRef(new Set<SettingsCard>());
   const [confirm, setConfirm] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [collapsed, setCollapsed] = useState(() => {
+    try {
+      return localStorage.getItem(SIDEBAR_KEY) === '1';
+    } catch {
+      return false;
+    }
+  });
   const setDirty = useCallback((card: SettingsCard, value: boolean) => {
     if (value) dirtyCards.current.add(card);
     else dirtyCards.current.delete(card);
@@ -165,10 +215,16 @@ export function PrivateLayout() {
     window.addEventListener('beforeunload', beforeUnload);
     return () => window.removeEventListener('beforeunload', beforeUnload);
   }, []);
+  useEffect(() => {
+    try {
+      localStorage.setItem(SIDEBAR_KEY, collapsed ? '1' : '0');
+    } catch {
+      /* ignore */
+    }
+  }, [collapsed]);
 
   function closeMenu() {
-    if (!menu.current?.open) return;
-    menu.current.close();
+    setMobileOpen(false);
     menuButton.current?.focus();
   }
 
@@ -198,7 +254,7 @@ export function PrivateLayout() {
       return;
     const href = link.getAttribute('href');
     if (!href || !href.startsWith('/')) return;
-    if (menu.current?.contains(link) && link.getAttribute('aria-current') === 'page') {
+    if (mobileOpen && link.getAttribute('aria-current') === 'page') {
       event.preventDefault();
       closeMenu();
       return;
@@ -243,113 +299,179 @@ export function PrivateLayout() {
       </main>
     );
 
+  const initial = (access.me.workspace.name.trim()[0] || 'S').toUpperCase();
+  const planLabel = access.me.workspace.plan === 'pro' ? 'Pro' : 'Starter';
+
   return (
-    <div className="private-shell" onClickCapture={intercept}>
-      <a className="skip-link" href="#main-content">
-        Skip to content
-      </a>
-      <header className="private-header">
-        <div className="flex items-center gap-3 min-w-0">
-          <span className="sr-brand-mark hidden sm:inline-flex" aria-hidden>
-            S
-          </span>
-          <div className="min-w-0">
-            <strong className="block truncate">{access.me.workspace.name}</strong>
-            <p className="flex flex-wrap items-center gap-2 text-[length:var(--sr-type-small-size)]">
-              <span className="truncate">{access.me.owner.name}</span>
-              <Badge tone={access.me.workspace.plan === 'pro' ? 'info' : 'neutral'} icon={false}>
-                {access.me.workspace.plan === 'pro' ? 'Pro' : 'Starter'}
-              </Badge>
-            </p>
+    <ThemeShell
+      className={cn('private-shell', collapsed && 'private-shell--collapsed')}
+    >
+      <div className="contents" onClickCapture={intercept}>
+        <a className="skip-link" href="#main-content">
+          Skip to content
+        </a>
+        <header className="private-header">
+          <div className="flex items-center gap-3 min-w-0">
+            <Button
+              ref={menuButton}
+              type="button"
+              variant="outline"
+              size="iconCompact"
+              className="lg:hidden"
+              aria-label="Open menu"
+              onClick={() => setMobileOpen(true)}
+            >
+              <Menu className="size-4" aria-hidden />
+            </Button>
+            <div className="hidden sm:flex size-8 items-center justify-center rounded-[var(--sr-radius-md)] bg-[var(--sr-color-primary)] text-[length:var(--sr-type-small-size)] font-semibold text-[var(--sr-color-on-primary)]">
+              {initial}
+            </div>
+            <div className="min-w-0">
+              <strong className="block truncate text-[length:var(--sr-type-body-size)]">
+                {access.me.workspace.name}
+              </strong>
+              <p className="flex flex-wrap items-center gap-2 text-[length:var(--sr-type-caption-size)]">
+                <span className="truncate">{access.me.owner.name}</span>
+                <Badge tone={access.me.workspace.plan === 'pro' ? 'info' : 'neutral'} icon={false}>
+                  {planLabel}
+                </Badge>
+              </p>
+            </div>
           </div>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          <Button
-            ref={menuButton}
-            type="button"
-            variant="outline"
-            size="compact"
-            className="lg:hidden"
-            onClick={() => menu.current?.showModal()}
-          >
-            <Menu className="size-4" aria-hidden />
-            Menu
-          </Button>
-          <Button
-            type="button"
-            variant="outline"
-            size="compact"
-            onClick={() => guard(() => void access.logout())}
-          >
-            <LogOut className="size-4" aria-hidden />
-            Sign out
-          </Button>
-        </div>
-      </header>
-      <aside className="hidden lg:block bg-[var(--sr-color-surface)]">
-        <Nav />
-      </aside>
-      <dialog
-        ref={menu}
-        aria-labelledby="nav-title"
-        onCancel={(event) => {
-          event.preventDefault();
-          closeMenu();
-        }}
-      >
-        <div className="flex items-center justify-between gap-2">
-          <h2 id="nav-title">Workspace menu</h2>
-          <Button type="button" variant="ghost" size="iconCompact" onClick={closeMenu} aria-label="Close menu">
-            <X className="size-4" aria-hidden />
-          </Button>
-        </div>
-        <Nav />
-      </dialog>
-      <ReviewDialog
-        open={confirm}
-        title="Leave without saving?"
-        description="Your unsaved changes will be discarded."
-        returnFocus={() => returnFocus.current}
-        onOpenChange={(open) => {
-          if (!open) pending.current = null;
-          setConfirm(open);
-        }}
-      >
-        <Button
-          type="button"
-          variant="outline"
-          onClick={() => {
-            pending.current = null;
-            setConfirm(false);
+          <div className="flex flex-wrap items-center gap-2">
+            <ThemeToggle />
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button type="button" variant="outline" size="compact">
+                  Account
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                <DropdownMenuLabel>
+                  <div className="grid gap-0.5">
+                    <span>{access.me.owner.name}</span>
+                    <span className="font-normal text-[var(--sr-color-foreground-muted)]">
+                      {access.me.owner.email}
+                    </span>
+                  </div>
+                </DropdownMenuLabel>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem
+                  onSelect={() =>
+                    guard(() => {
+                      void navigate('/app/settings');
+                    })
+                  }
+                >
+                  <Settings className="size-4" aria-hidden />
+                  Settings
+                </DropdownMenuItem>
+                <DropdownMenuItem
+                  onSelect={() =>
+                    guard(() => {
+                      void navigate('/app/settings/billing');
+                    })
+                  }
+                >
+                  Plan details
+                </DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem
+                  onSelect={() => guard(() => void access.logout())}
+                  className="text-[var(--sr-color-danger-foreground)]"
+                >
+                  <LogOut className="size-4" aria-hidden />
+                  Sign out
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </div>
+        </header>
+        <aside className="private-aside hidden lg:flex flex-col bg-[var(--sr-color-surface)]">
+          <div className="flex items-center justify-between gap-2 border-b border-[var(--sr-color-border-subtle)] px-3 py-3">
+            {!collapsed && (
+              <span className="text-[length:var(--sr-type-small-size)] font-semibold tracking-tight">
+                Stockroom
+              </span>
+            )}
+            <Button
+              type="button"
+              variant="ghost"
+              size="iconCompact"
+              aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+              onClick={() => setCollapsed((value) => !value)}
+            >
+              {collapsed ? (
+                <ChevronsRight className="size-4" aria-hidden />
+              ) : (
+                <ChevronsLeft className="size-4" aria-hidden />
+              )}
+            </Button>
+          </div>
+          <TooltipProvider delayDuration={200}>
+            <div className="min-h-0 flex-1 overflow-auto">
+              <Nav collapsed={collapsed} />
+            </div>
+          </TooltipProvider>
+        </aside>
+        <Dialog open={mobileOpen} onOpenChange={setMobileOpen}>
+          <DialogContent className="left-0 top-0 h-dvh w-[min(20rem,100%)] max-w-none translate-x-0 translate-y-0 rounded-none border-y-0 border-l-0 p-0 sm:rounded-none">
+            <DialogHeader className="border-b border-[var(--sr-color-border-subtle)] px-4 py-3">
+              <DialogTitle>Workspace menu</DialogTitle>
+            </DialogHeader>
+            <div className="overflow-auto" onClick={() => closeMenu()}>
+              <Nav collapsed={false} />
+            </div>
+          </DialogContent>
+        </Dialog>
+        <ReviewDialog
+          open={confirm}
+          title="Leave without saving?"
+          description="Your unsaved changes will be discarded."
+          returnFocus={() => returnFocus.current}
+          onOpenChange={(open) => {
+            if (!open) pending.current = null;
+            setConfirm(open);
           }}
         >
-          Stay
-        </Button>
-        <Button
-          type="button"
-          variant="destructive"
-          onClick={() => {
-            const action = pending.current;
-            pending.current = null;
-            dirtyCards.current.clear();
-            setConfirm(false);
-            action?.();
-          }}
-        >
-          Leave
-        </Button>
-      </ReviewDialog>
-      <main id="main-content" tabIndex={-1} ref={main} className="sr-enter">
-        <SettingsOperationsProvider key={access.epoch} me={access.me}>
-          <MasterOperationsProvider>
-            <SettingsOutcomesAway />
-            <PostingOutcomes />
-            {dataRouter && <RouteLeaveGuard dirty={() => dirtyCards.current.size > 0} />}
-            <Outlet key={location.pathname} context={{ setDirty } satisfies PrivateOutlet} />
-          </MasterOperationsProvider>
-        </SettingsOperationsProvider>
-      </main>
-    </div>
+          <div className="flex flex-wrap justify-end gap-2">
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => {
+                pending.current = null;
+                setConfirm(false);
+              }}
+            >
+              Stay
+            </Button>
+            <Button
+              type="button"
+              variant="destructive"
+              onClick={() => {
+                const action = pending.current;
+                pending.current = null;
+                dirtyCards.current.clear();
+                setConfirm(false);
+                action?.();
+              }}
+            >
+              Leave
+            </Button>
+          </div>
+        </ReviewDialog>
+        <main id="main-content" tabIndex={-1} ref={main} className="sr-enter">
+          <SettingsOperationsProvider key={access.epoch} me={access.me}>
+            <MasterOperationsProvider>
+              <SettingsOutcomesAway />
+              <PostingOutcomes />
+              {dataRouter && <RouteLeaveGuard dirty={() => dirtyCards.current.size > 0} />}
+              <Outlet key={location.pathname} context={{ setDirty } satisfies PrivateOutlet} />
+            </MasterOperationsProvider>
+          </SettingsOperationsProvider>
+        </main>
+      </div>
+    </ThemeShell>
   );
 }
 
@@ -365,4 +487,12 @@ function SettingsOutcomesAway() {
       recovery={<NavLink to={privateSettings}>Review current settings</NavLink>}
     />
   ));
+}
+
+export function PrivateLayout() {
+  return (
+    <ThemeProvider>
+      <PrivateShellInner />
+    </ThemeProvider>
+  );
 }
