@@ -60,8 +60,7 @@ export function WarehouseDetailPage() {
   const row = warehouse.data.data;
 
   return (
-    <SectionCard>
-      <div className="grid gap-4">
+    <div className="grid gap-4">
       <PageHeader
         title={`${row.code} — ${row.name}`}
         actions={
@@ -79,11 +78,11 @@ export function WarehouseDetailPage() {
             </Button>
             {row.status === 'active' && (
               <Button
-              asChild
-              variant="outline"
-              size="compact"
-              className="no-underline hover:text-[var(--sr-color-foreground)]"
-            >
+                asChild
+                variant="outline"
+                size="compact"
+                className="no-underline hover:text-[var(--sr-color-foreground)]"
+              >
                 <Link to={`/app/warehouses/${row.id}/edit`}>
                   <Pencil className="size-4" aria-hidden />
                   Edit
@@ -120,21 +119,23 @@ export function WarehouseDetailPage() {
         }
       />
       {message && <InlineNotice tone="danger">{message}</InlineNotice>}
-      <div className="mb-4">
-        <StatusBadge
-          label={
-            row.status === 'active' ? 'Active' : row.status === 'archived' ? 'Archived' : row.status
-          }
-        />
-      </div>
-      <dl className="grid gap-3 sm:grid-cols-2">
-        <div>
-          <dt className="text-[length:var(--sr-type-small-size)] text-[var(--sr-color-foreground-muted)]">
-            Description
-          </dt>
-          <dd>{row.description ?? '—'}</dd>
+      <SectionCard title="Warehouse">
+        <div className="grid gap-3">
+          <StatusBadge
+            label={
+              row.status === 'active' ? 'Active' : row.status === 'archived' ? 'Archived' : row.status
+            }
+          />
+          <dl className="grid gap-3 sm:grid-cols-2">
+            <div>
+              <dt className="text-[length:var(--sr-type-small-size)] text-[var(--sr-color-foreground-muted)]">
+                Description
+              </dt>
+              <dd>{row.description ?? '—'}</dd>
+            </div>
+          </dl>
         </div>
-      </dl>
+      </SectionCard>
       <BinsList warehouseId={row.id} />
       <div className="flex flex-wrap gap-2">
         <Button
@@ -174,59 +175,63 @@ export function WarehouseDetailPage() {
         onOpenChange={setArchiveOpen}
       >
         <div className="grid w-full gap-3 text-left">
-        {preview.isPending && <InlineNotice tone="info">Checking archive eligibility…</InlineNotice>}
-        {preview.isError && (
-          <InlineNotice tone="danger">
-            Archive preview failed.{' '}
-            <Button type="button" variant="outline" size="compact" onClick={() => void preview.refetch()}>
-              Retry preview
+          {preview.isPending && <InlineNotice tone="info">Checking archive eligibility…</InlineNotice>}
+          {preview.isError && (
+            <InlineNotice tone="danger">
+              Archive preview failed.{' '}
+              <Button
+                type="button"
+                variant="outline"
+                size="compact"
+                onClick={() => void preview.refetch()}
+              >
+                Retry preview
+              </Button>
+            </InlineNotice>
+          )}
+          {preview.data && <ArchiveBlockers preview={preview.data.data} />}
+          {reviewedRevision !== row.revision && (
+            <InlineNotice tone="warning">
+              This record changed during review. Close and reopen to review its current version.
+            </InlineNotice>
+          )}
+          {archive.blocked && (
+            <InlineNotice tone="warning">
+              The earlier archive is unconfirmed.{' '}
+              <Button
+                type="button"
+                variant="outline"
+                size="compact"
+                onClick={() => void archive.inspect(() => warehouse.refetch({ throwOnError: true }))}
+              >
+                Inspect current record
+              </Button>
+            </InlineNotice>
+          )}
+          <div className="flex flex-wrap justify-end gap-2">
+            <Button type="button" variant="outline" onClick={() => setArchiveOpen(false)}>
+              Cancel
             </Button>
-          </InlineNotice>
-        )}
-        {preview.data && <ArchiveBlockers preview={preview.data.data} />}
-        {reviewedRevision !== row.revision && (
-          <InlineNotice tone="warning">
-            This record changed during review. Close and reopen to review its current version.
-          </InlineNotice>
-        )}
-        {archive.blocked && (
-          <InlineNotice tone="warning">
-            The earlier archive is unconfirmed.{' '}
             <Button
               type="button"
-              variant="outline"
-              size="compact"
-              onClick={() => void archive.inspect(() => warehouse.refetch({ throwOnError: true }))}
+              variant="destructive"
+              busy={archive.isPending}
+              disabled={
+                archive.isPending ||
+                archive.blocked ||
+                !preview.isSuccess ||
+                preview.isFetching ||
+                !preview.data.data.eligible ||
+                preview.data.data.alreadyArchived ||
+                reviewedRevision !== row.revision
+              }
+              onClick={() => archive.mutate()}
             >
-              Inspect current record
+              {archive.isPending ? 'Archiving…' : 'Archive warehouse'}
             </Button>
-          </InlineNotice>
-        )}
-        <div className="flex flex-wrap justify-end gap-2">
-        <Button type="button" variant="outline" onClick={() => setArchiveOpen(false)}>
-          Cancel
-        </Button>
-        <Button
-          type="button"
-          variant="destructive"
-          busy={archive.isPending}
-          disabled={
-            archive.isPending ||
-            archive.blocked ||
-            !preview.isSuccess ||
-            preview.isFetching ||
-            !preview.data.data.eligible ||
-            preview.data.data.alreadyArchived ||
-            reviewedRevision !== row.revision
-          }
-          onClick={() => archive.mutate()}
-        >
-          {archive.isPending ? 'Archiving…' : 'Archive warehouse'}
-        </Button>
-        </div>
+          </div>
         </div>
       </ReviewDialog>
-      </div>
-    </SectionCard>
+    </div>
   );
 }
