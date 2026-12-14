@@ -24,6 +24,7 @@ import { PageHeader } from '../../../components/ui/page-header';
 import { StatusBadge } from '../../../components/ui/badge';
 import { InlineNotice } from '../../../components/feedback/InlineNotice';
 import { ArrowLeft, Plus } from 'lucide-react';
+import { randomClientId } from '../../../lib/utils';
 type InputLine = TransferDraftReplace['lines'][number];
 type Allocation = {
   allocationId: string | null;
@@ -49,14 +50,14 @@ type Fields = {
 };
 const allocation = (): Allocation => ({
   allocationId: null,
-  clientKey: crypto.randomUUID(),
+  clientKey: randomClientId(),
   bin: null,
   snapshot: null,
   quantity: '',
 });
 const line = (): Line => ({
   lineId: null,
-  clientKey: crypto.randomUUID(),
+  clientKey: randomClientId(),
   product: null,
   snapshot: null,
   quantity: '',
@@ -196,278 +197,279 @@ export function TransferFormPage({ mode }: { mode: 'create' | 'edit' }) {
   return (
     <SectionCard className="sr-enter">
       <div className="stack">
-      <PageHeader
-        title={
-          mode === 'create'
-            ? 'New transfer Draft'
-            : `Edit ${draft.baseline?.reference ?? 'transfer Draft'}`
-        }
-        description="Saving this explicit plan holds no stock. Source allocations may exceed current availability; dispatch rechecks the complete saved plan. Product units remain locked after use."
-        actions={
-          <Button asChild variant="outline" size="compact">
-            <Link to={path}>
-              <ArrowLeft className="size-4" aria-hidden />
-              Back to transfers
-            </Link>
-          </Button>
-        }
-      />
-      {access.me?.workspace.plan !== 'pro' && (
-        <InlineNotice tone="danger">
-          Transfers require Pro for every new mutation. Existing history remains readable.{' '}
-          <Link to="/app/settings">Review workspace plan</Link>
-        </InlineNotice>
-      )}
-      {mode === 'edit' && existing.isPending && (
-        <InlineNotice role="status">Loading Draft…</InlineNotice>
-      )}
-      {existing.isError && (
-        <InlineNotice tone="danger">
-          {draft.baseline
-            ? 'Refresh failed; original values and edits are retained.'
-            : 'The transfer is unavailable.'}{' '}
-          <Button
-            type="button"
-            variant="outline"
-            size="compact"
-            onClick={() => {
-              void existing.refetch();
-            }}
-          >
-            Retry
-          </Button>
-        </InlineNotice>
-      )}
-      {draft.baseline && draft.baseline.status !== 'draft' && (
-        <InlineNotice role="status">
-          This transfer is <StatusBadge label={transferStatusLabel(draft.baseline.status)} />; only
-          Drafts can be edited.
-        </InlineNotice>
-      )}
-      <FormErrorSummary
-        {...(message ? { message } : {})}
-        issues={issues.issues.map((i) => ({ message: i.message, target: target(i.path) }))}
-      />
-      <MasterFormFeedback
-        newer={draft.newer}
-        reload={() => {
-          if (existing.data) {
-            draft.reset(existing.data.data);
-            issues.clear();
-            setMessage(null);
+        <PageHeader
+          title={
+            mode === 'create'
+              ? 'New transfer Draft'
+              : `Edit ${draft.baseline?.reference ?? 'transfer Draft'}`
           }
-        }}
-        blocked={save.blocked}
-        path={path}
-        inspect={() =>
-          save.inspect(() =>
-            mode === 'edit'
-              ? api.getTransfer(transferId!)
-              : api.listTransfers(new URLSearchParams()),
-          )
-        }
-      />
-      <form onSubmit={submit}>
-        <fieldset className="stack" disabled={blocked}>
-          <legend>Complete transfer Draft</legend>
-          {(['source', 'destination'] as const).map((side) => (
-            <MasterPicker
-              key={side}
-              family="warehouse"
-              label={`${side === 'source' ? 'Source' : 'Destination'} warehouse — select or deliberately refresh`}
-              inputId={side === 'source' ? 'sourceWarehouse' : 'destinationWarehouse'}
-              disabled={blocked}
-              errors={errors(side === 'source' ? 'sourceWarehouse' : 'destinationWarehouse')}
-              selection={
-                fields[(side + 'Label') as 'sourceLabel' | 'destinationLabel']
-                  ? {
-                      id: fields[(side + 'Label') as 'sourceLabel' | 'destinationLabel']!
-                        .warehouseId,
-                      label: fields[(side + 'Label') as 'sourceLabel' | 'destinationLabel']!.code,
-                    }
-                  : null
-              }
-              onPick={(r) => {
-                if (!('code' in r) || 'warehouseId' in r) return;
-                draft.edit((v) => ({
-                  ...v,
-                  [side]: { mode: 'select', warehouseId: r.id, expectedRevision: r.revision },
-                  [side + 'Label']: { warehouseId: r.id, code: r.code, name: r.name },
-                  lines:
-                    side === 'source' && v.source?.warehouseId !== r.id
-                      ? v.lines.map((l) => ({ ...l, allocations: [allocation()] }))
-                      : v.lines,
-                }));
+          description="Saving this explicit plan holds no stock. Source allocations may exceed current availability; dispatch rechecks the complete saved plan. Product units remain locked after use."
+          actions={
+            <Button asChild variant="outline" size="compact">
+              <Link to={path}>
+                <ArrowLeft className="size-4" aria-hidden />
+                Back to transfers
+              </Link>
+            </Button>
+          }
+        />
+        {access.me?.workspace.plan !== 'pro' && (
+          <InlineNotice tone="danger">
+            Transfers require Pro for every new mutation. Existing history remains readable.{' '}
+            <Link to="/app/settings">Review workspace plan</Link>
+          </InlineNotice>
+        )}
+        {mode === 'edit' && existing.isPending && (
+          <InlineNotice role="status">Loading Draft…</InlineNotice>
+        )}
+        {existing.isError && (
+          <InlineNotice tone="danger">
+            {draft.baseline
+              ? 'Refresh failed; original values and edits are retained.'
+              : 'The transfer is unavailable.'}{' '}
+            <Button
+              type="button"
+              variant="outline"
+              size="compact"
+              onClick={() => {
+                void existing.refetch();
               }}
-            />
-          ))}
-          <p>
-            Changing source warehouse clears incompatible bin allocations. Choose every replacement
-            explicitly.
-          </p>
-          <section id="transfer-lines" className="stack" tabIndex={-1}>
-            <h2>Products and manual source allocations</h2>
-            {fields.lines.map((l, index) => (
-              <fieldset
-                key={key(l)}
-                className="grid gap-3 rounded-[var(--sr-radius-md)] border border-[var(--sr-color-border-subtle)] p-4"
-              >
-                <legend className="px-1 font-semibold">Product line {index + 1}</legend>
-                <MasterPicker
-                  family="product"
-                  label="Product — select or deliberately refresh"
-                  inputId={`transfer-line-${key(l)}-product`}
-                  disabled={blocked}
-                  errors={errors(`lines.${index}.product`)}
-                  selection={
-                    l.snapshot
-                      ? {
-                          id: l.snapshot.productId,
-                          label: `${l.snapshot.sku} — ${l.snapshot.name} (${l.snapshot.unit})`,
-                        }
-                      : null
-                  }
-                  onPick={(r) => {
-                    if (!('sku' in r)) return;
-                    editLine(index, (current) => ({
-                      ...current,
-                      ...(current.product?.productId === r.id
-                        ? {}
-                        : {
-                            lineId: null,
-                            clientKey: crypto.randomUUID(),
-                            allocations: [allocation()],
-                          }),
-                      product: { mode: 'select', productId: r.id, expectedRevision: r.revision },
-                      snapshot: { productId: r.id, sku: r.sku, name: r.name, unit: r.unit },
-                    }));
-                  }}
-                />
-                <QuantityField
-                  id={`transfer-line-${key(l)}-quantity`}
-                  label={`Full line quantity (${l.snapshot?.unit ?? 'whole units'})`}
-                  value={l.quantity}
-                  errors={errors(`lines.${index}.quantity`)}
-                  onChange={(e) => editLine(index, (l) => ({ ...l, quantity: e.target.value }))}
-                />
-                <div id={`allocations-${key(l)}`} tabIndex={-1} className="stack">
-                  {l.allocations.map((a, ai) => (
-                    <div
-                      key={key(a)}
-                      className="grid gap-3 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] md:items-end"
-                    >
-                      <MasterPicker
-                        family="bin"
-                        label={`Source bin ${ai + 1}`}
-                        inputId={`allocation-${key(a)}-bin`}
-                        {...(fields.source ? { warehouseId: fields.source.warehouseId } : {})}
-                        disabled={blocked || !fields.source}
-                        errors={errors(`lines.${index}.sourceAllocations.${ai}.bin`)}
-                        selection={
-                          a.snapshot ? { id: a.snapshot.binId, label: a.snapshot.code } : null
-                        }
-                        onPick={(r) => {
-                          if (!('warehouseId' in r)) return;
-                          editLine(index, (l) => ({
-                            ...l,
-                            allocations: l.allocations.map((old, i) =>
-                              i === ai
-                                ? {
-                                    ...old,
-                                    ...(old.bin?.binId === r.id
-                                      ? {}
-                                      : { allocationId: null, clientKey: crypto.randomUUID() }),
-                                    bin: {
-                                      mode: 'select',
-                                      binId: r.id,
-                                      expectedRevision: r.revision,
-                                    },
-                                    snapshot: {
-                                      binId: r.id,
-                                      warehouseId: r.warehouseId,
-                                      code: r.code,
-                                      name: r.name,
-                                    },
-                                  }
-                                : old,
-                            ),
-                          }));
-                        }}
-                      />
-                      <QuantityField
-                        id={`allocation-${key(a)}-quantity`}
-                        label="Allocated quantity"
-                        value={a.quantity}
-                        errors={errors(`lines.${index}.sourceAllocations.${ai}.quantity`)}
-                        onChange={(e) =>
-                          editLine(index, (l) => ({
-                            ...l,
-                            allocations: l.allocations.map((a, i) =>
-                              i === ai ? { ...a, quantity: e.target.value } : a,
-                            ),
-                          }))
-                        }
-                      />
-                      <Button
-                        type="button"
-                        variant="outline"
-                        size="compact"
-                        disabled={l.allocations.length === 1}
-                        onClick={() =>
-                          editLine(index, (l) => ({
-                            ...l,
-                            allocations: l.allocations.filter((_, i) => i !== ai),
-                          }))
-                        }
-                      >
-                        Remove source allocation {ai + 1}
-                      </Button>
-                    </div>
-                  ))}
-                </div>
-                <Button
-                  type="button"
-                  variant="secondary"
-                  disabled={fields.lines.flatMap((l) => l.allocations).length >= 200}
-                  onClick={() =>
-                    editLine(index, (l) => ({
-                      ...l,
-                      allocations: [...l.allocations, allocation()],
-                    }))
-                  }
-                >
-                  <Plus className="size-4" aria-hidden />
-                  Add source bin
-                </Button>
-                <Button
-                  type="button"
-                  variant="outline"
-                  disabled={fields.lines.length === 1}
-                  onClick={() =>
-                    draft.edit((v) => ({ ...v, lines: v.lines.filter((_, i) => i !== index) }))
-                  }
-                >
-                  Remove product line {index + 1}
-                </Button>
-              </fieldset>
-            ))}
-          </section>
-          <Button
-            type="button"
-            variant="secondary"
-            disabled={
-              fields.lines.length >= 100 || fields.lines.flatMap((l) => l.allocations).length >= 200
+            >
+              Retry
+            </Button>
+          </InlineNotice>
+        )}
+        {draft.baseline && draft.baseline.status !== 'draft' && (
+          <InlineNotice role="status">
+            This transfer is <StatusBadge label={transferStatusLabel(draft.baseline.status)} />;
+            only Drafts can be edited.
+          </InlineNotice>
+        )}
+        <FormErrorSummary
+          {...(message ? { message } : {})}
+          issues={issues.issues.map((i) => ({ message: i.message, target: target(i.path) }))}
+        />
+        <MasterFormFeedback
+          newer={draft.newer}
+          reload={() => {
+            if (existing.data) {
+              draft.reset(existing.data.data);
+              issues.clear();
+              setMessage(null);
             }
-            onClick={() => draft.edit((v) => ({ ...v, lines: [...v.lines, line()] }))}
-          >
-            <Plus className="size-4" aria-hidden />
-            Add product line
-          </Button>
-          <Button type="submit" busy={save.isPending}>
-            {save.isPending ? 'Saving Draft…' : 'Save complete Draft'}
-          </Button>
-        </fieldset>
-      </form>
+          }}
+          blocked={save.blocked}
+          path={path}
+          inspect={() =>
+            save.inspect(() =>
+              mode === 'edit'
+                ? api.getTransfer(transferId!)
+                : api.listTransfers(new URLSearchParams()),
+            )
+          }
+        />
+        <form onSubmit={submit}>
+          <fieldset className="stack" disabled={blocked}>
+            <legend>Complete transfer Draft</legend>
+            {(['source', 'destination'] as const).map((side) => (
+              <MasterPicker
+                key={side}
+                family="warehouse"
+                label={`${side === 'source' ? 'Source' : 'Destination'} warehouse — select or deliberately refresh`}
+                inputId={side === 'source' ? 'sourceWarehouse' : 'destinationWarehouse'}
+                disabled={blocked}
+                errors={errors(side === 'source' ? 'sourceWarehouse' : 'destinationWarehouse')}
+                selection={
+                  fields[(side + 'Label') as 'sourceLabel' | 'destinationLabel']
+                    ? {
+                        id: fields[(side + 'Label') as 'sourceLabel' | 'destinationLabel']!
+                          .warehouseId,
+                        label: fields[(side + 'Label') as 'sourceLabel' | 'destinationLabel']!.code,
+                      }
+                    : null
+                }
+                onPick={(r) => {
+                  if (!('code' in r) || 'warehouseId' in r) return;
+                  draft.edit((v) => ({
+                    ...v,
+                    [side]: { mode: 'select', warehouseId: r.id, expectedRevision: r.revision },
+                    [side + 'Label']: { warehouseId: r.id, code: r.code, name: r.name },
+                    lines:
+                      side === 'source' && v.source?.warehouseId !== r.id
+                        ? v.lines.map((l) => ({ ...l, allocations: [allocation()] }))
+                        : v.lines,
+                  }));
+                }}
+              />
+            ))}
+            <p>
+              Changing source warehouse clears incompatible bin allocations. Choose every
+              replacement explicitly.
+            </p>
+            <section id="transfer-lines" className="stack" tabIndex={-1}>
+              <h2>Products and manual source allocations</h2>
+              {fields.lines.map((l, index) => (
+                <fieldset
+                  key={key(l)}
+                  className="grid gap-3 rounded-[var(--sr-radius-md)] border border-[var(--sr-color-border-subtle)] p-4"
+                >
+                  <legend className="px-1 font-semibold">Product line {index + 1}</legend>
+                  <MasterPicker
+                    family="product"
+                    label="Product — select or deliberately refresh"
+                    inputId={`transfer-line-${key(l)}-product`}
+                    disabled={blocked}
+                    errors={errors(`lines.${index}.product`)}
+                    selection={
+                      l.snapshot
+                        ? {
+                            id: l.snapshot.productId,
+                            label: `${l.snapshot.sku} — ${l.snapshot.name} (${l.snapshot.unit})`,
+                          }
+                        : null
+                    }
+                    onPick={(r) => {
+                      if (!('sku' in r)) return;
+                      editLine(index, (current) => ({
+                        ...current,
+                        ...(current.product?.productId === r.id
+                          ? {}
+                          : {
+                              lineId: null,
+                              clientKey: randomClientId(),
+                              allocations: [allocation()],
+                            }),
+                        product: { mode: 'select', productId: r.id, expectedRevision: r.revision },
+                        snapshot: { productId: r.id, sku: r.sku, name: r.name, unit: r.unit },
+                      }));
+                    }}
+                  />
+                  <QuantityField
+                    id={`transfer-line-${key(l)}-quantity`}
+                    label={`Full line quantity (${l.snapshot?.unit ?? 'whole units'})`}
+                    value={l.quantity}
+                    errors={errors(`lines.${index}.quantity`)}
+                    onChange={(e) => editLine(index, (l) => ({ ...l, quantity: e.target.value }))}
+                  />
+                  <div id={`allocations-${key(l)}`} tabIndex={-1} className="stack">
+                    {l.allocations.map((a, ai) => (
+                      <div
+                        key={key(a)}
+                        className="grid gap-3 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] md:items-end"
+                      >
+                        <MasterPicker
+                          family="bin"
+                          label={`Source bin ${ai + 1}`}
+                          inputId={`allocation-${key(a)}-bin`}
+                          {...(fields.source ? { warehouseId: fields.source.warehouseId } : {})}
+                          disabled={blocked || !fields.source}
+                          errors={errors(`lines.${index}.sourceAllocations.${ai}.bin`)}
+                          selection={
+                            a.snapshot ? { id: a.snapshot.binId, label: a.snapshot.code } : null
+                          }
+                          onPick={(r) => {
+                            if (!('warehouseId' in r)) return;
+                            editLine(index, (l) => ({
+                              ...l,
+                              allocations: l.allocations.map((old, i) =>
+                                i === ai
+                                  ? {
+                                      ...old,
+                                      ...(old.bin?.binId === r.id
+                                        ? {}
+                                        : { allocationId: null, clientKey: randomClientId() }),
+                                      bin: {
+                                        mode: 'select',
+                                        binId: r.id,
+                                        expectedRevision: r.revision,
+                                      },
+                                      snapshot: {
+                                        binId: r.id,
+                                        warehouseId: r.warehouseId,
+                                        code: r.code,
+                                        name: r.name,
+                                      },
+                                    }
+                                  : old,
+                              ),
+                            }));
+                          }}
+                        />
+                        <QuantityField
+                          id={`allocation-${key(a)}-quantity`}
+                          label="Allocated quantity"
+                          value={a.quantity}
+                          errors={errors(`lines.${index}.sourceAllocations.${ai}.quantity`)}
+                          onChange={(e) =>
+                            editLine(index, (l) => ({
+                              ...l,
+                              allocations: l.allocations.map((a, i) =>
+                                i === ai ? { ...a, quantity: e.target.value } : a,
+                              ),
+                            }))
+                          }
+                        />
+                        <Button
+                          type="button"
+                          variant="outline"
+                          size="compact"
+                          disabled={l.allocations.length === 1}
+                          onClick={() =>
+                            editLine(index, (l) => ({
+                              ...l,
+                              allocations: l.allocations.filter((_, i) => i !== ai),
+                            }))
+                          }
+                        >
+                          Remove source allocation {ai + 1}
+                        </Button>
+                      </div>
+                    ))}
+                  </div>
+                  <Button
+                    type="button"
+                    variant="secondary"
+                    disabled={fields.lines.flatMap((l) => l.allocations).length >= 200}
+                    onClick={() =>
+                      editLine(index, (l) => ({
+                        ...l,
+                        allocations: [...l.allocations, allocation()],
+                      }))
+                    }
+                  >
+                    <Plus className="size-4" aria-hidden />
+                    Add source bin
+                  </Button>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    disabled={fields.lines.length === 1}
+                    onClick={() =>
+                      draft.edit((v) => ({ ...v, lines: v.lines.filter((_, i) => i !== index) }))
+                    }
+                  >
+                    Remove product line {index + 1}
+                  </Button>
+                </fieldset>
+              ))}
+            </section>
+            <Button
+              type="button"
+              variant="secondary"
+              disabled={
+                fields.lines.length >= 100 ||
+                fields.lines.flatMap((l) => l.allocations).length >= 200
+              }
+              onClick={() => draft.edit((v) => ({ ...v, lines: [...v.lines, line()] }))}
+            >
+              <Plus className="size-4" aria-hidden />
+              Add product line
+            </Button>
+            <Button type="submit" busy={save.isPending}>
+              {save.isPending ? 'Saving Draft…' : 'Save complete Draft'}
+            </Button>
+          </fieldset>
+        </form>
       </div>
     </SectionCard>
   );

@@ -28,6 +28,7 @@ import { Select } from '../../../components/ui/select';
 import { Label } from '../../../components/ui/label';
 import { InlineNotice } from '../../../components/feedback/InlineNotice';
 import { StatusBadge } from '../../../components/ui/badge';
+import { randomClientId } from '../../../lib/utils';
 
 type Line = {
   lineId: string | null;
@@ -50,7 +51,7 @@ type Fields = {
 };
 const newLine = (): Line => ({
   lineId: null,
-  clientKey: crypto.randomUUID(),
+  clientKey: randomClientId(),
   product: null,
   snapshot: null,
   quantity: '',
@@ -479,7 +480,7 @@ export function SalesFormPage({ mode }: { mode: 'create' | 'edit' }) {
                         ? {}
                         : {
                             lineId: null,
-                            clientKey: crypto.randomUUID(),
+                            clientKey: randomClientId(),
                             cost: formatMoneyInput(
                               record.defaultSalesPriceMinor,
                               record.currency.minorUnit,
@@ -581,7 +582,12 @@ export function SalesFormPage({ mode }: { mode: 'create' | 'edit' }) {
               ? formatMoney(Number(total), fields.currency)
               : 'Complete valid quantities and prices within the supported money range.'}
           </p>
-          <Button type="submit" disabled={selectingCustomer} busy={save.isPending} className="w-fit">
+          <Button
+            type="submit"
+            disabled={selectingCustomer}
+            busy={save.isPending}
+            className="w-fit"
+          >
             {save.isPending ? 'Saving Draft…' : 'Save valid Draft'}
           </Button>
         </fieldset>

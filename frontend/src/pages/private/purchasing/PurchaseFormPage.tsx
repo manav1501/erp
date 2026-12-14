@@ -29,6 +29,7 @@ import { Label } from '../../../components/ui/label';
 import { PageHeader } from '../../../components/ui/page-header';
 import { Select } from '../../../components/ui/select';
 import { purchaseStatusLabel } from '../../../features/purchasing/POFacts';
+import { randomClientId } from '../../../lib/utils';
 
 const linkOutline = 'no-underline hover:no-underline hover:text-[var(--sr-color-foreground)]';
 
@@ -53,7 +54,7 @@ type Fields = {
 };
 const newLine = (): Line => ({
   lineId: null,
-  clientKey: crypto.randomUUID(),
+  clientKey: randomClientId(),
   product: null,
   snapshot: null,
   ordered: '',
@@ -241,309 +242,314 @@ export function PurchaseFormPage({ mode }: { mode: 'create' | 'edit' }) {
     else total += BigInt(quantity.value) * BigInt(cost.value);
   }
   return (
-    <SectionCard className="sr-enter"><div className="stack">
-      <PageHeader
-        title={
-          mode === 'create'
-            ? 'New purchase Draft'
-            : `Edit ${draft.baseline?.reference ?? 'purchase Draft'}`
-        }
-        description="Saving planned work creates no incoming supply or physical stock. Selected snapshots and costs stay as reviewed until an explicit reselection."
-        actions={
-          <Button asChild variant="outline" size="compact" className={linkOutline}>
-            <Link to={path}>Back to purchase {mode === 'edit' ? 'order' : 'orders'}</Link>
-          </Button>
-        }
-      />
-      {existing.isError && draft.baseline && (
-        <InlineNotice tone="warning">
-          Refresh failed; your original Draft and edits are retained.
-        </InlineNotice>
-      )}
-      {readOnly && (
-        <InlineNotice tone="info" role="status">
-          This order is {purchaseStatusLabel(draft.baseline?.status ?? '')}. Only Draft orders can
-          be edited.
-        </InlineNotice>
-      )}
-      <FormErrorSummary
-        {...(message ? { message } : {})}
-        issues={issues.issues.map((issue) => ({
-          target: target(issue.path),
-          message: issue.message,
-        }))}
-      />
-      <MasterFormFeedback
-        newer={draft.newer}
-        reload={() => {
-          if (existing.data) {
-            draft.reset(existing.data.data);
-            issues.clear();
-            setMessage(null);
+    <SectionCard className="sr-enter">
+      <div className="stack">
+        <PageHeader
+          title={
+            mode === 'create'
+              ? 'New purchase Draft'
+              : `Edit ${draft.baseline?.reference ?? 'purchase Draft'}`
           }
-        }}
-        blocked={save.blocked}
-        path={path}
-        inspect={() =>
-          save.inspect(() =>
-            mode === 'edit'
-              ? api.getPurchaseOrder(purchaseOrderId!)
-              : api.listPurchaseOrders(new URLSearchParams()),
-          )
-        }
-      />
-      <form onSubmit={submit}>
-        <fieldset disabled={save.isPending || readOnly || save.blocked} className="stack">
-          <legend>Purchase Draft</legend>
-          <MasterPicker
-            family="supplier"
-            inputId="supplier"
-            label="Supplier — select or deliberately refresh"
-            onPendingChange={(pending) => {
-              supplierPending.current = pending;
-              setSelectingSupplier(pending);
-            }}
-            disabled={save.isPending || readOnly}
-            errors={issues.errors('supplier')}
-            selection={
-              fields.supplierSnapshot
-                ? {
-                    id: fields.supplierSnapshot.partyId,
-                    label: fields.supplierSnapshot.businessName,
-                  }
-                : null
-            }
-            onPick={(record) => {
-              if (!('businessName' in record)) return;
-              draft.edit((current) => ({
-                ...current,
-                supplier: {
-                  mode: 'select',
-                  partyId: record.id,
-                  expectedRevision: record.revision,
-                  addressId: null,
-                },
-                supplierSnapshot: {
-                  partyId: record.id,
-                  businessName: record.businessName,
-                  contactName: record.contactName,
-                  email: record.email,
-                  phone: record.phone,
-                },
-                savedAddress: null,
-                addresses: record.addresses,
-              }));
-            }}
-          />
-          <div className="grid max-w-xl gap-1.5">
-            <Label htmlFor="supplier-address">Optional supplier address</Label>
-            <Select
-              id="supplier-address"
-              disabled={fields.supplier?.mode !== 'select'}
-              value={fields.supplier?.mode === 'select' ? (fields.supplier.addressId ?? '') : ''}
-              onChange={(event) => {
-                const addressId = event.target.value || null;
-                draft.edit((current) =>
-                  current.supplier?.mode === 'select'
-                    ? { ...current, supplier: { ...current.supplier, addressId } }
-                    : current,
-                );
-              }}
-            >
-              <option value="">No address</option>
-              {fields.addresses.map((address) => (
-                <option key={address.addressId} value={address.addressId}>
-                  {address.label} — {address.line1}, {address.city}
-                </option>
-              ))}
-            </Select>
-          </div>
-          {fields.supplier?.mode === 'retain' && (
-            <p>
-              Keeping the saved supplier and{' '}
-              {fields.savedAddress
-                ? `address: ${fields.savedAddress.label}, ${fields.savedAddress.line1}`
-                : 'no address'}
-              . Reselect the supplier to review current address choices.
-            </p>
-          )}
-          <MasterPicker
-            family="warehouse"
-            inputId="warehouse"
-            label="Receiving warehouse — select or deliberately refresh"
-            disabled={save.isPending || readOnly}
-            errors={issues.errors('warehouse')}
-            selection={
-              fields.warehouseLabel
-                ? {
-                    id: fields.warehouseLabel.warehouseId,
-                    label: `${fields.warehouseLabel.code} — ${fields.warehouseLabel.name}`,
-                  }
-                : null
-            }
-            onPick={(record) => {
-              if (!('code' in record) || 'warehouseId' in record) return;
-              draft.edit((current) => ({
-                ...current,
-                warehouse: {
-                  mode: 'select',
-                  warehouseId: record.id,
-                  expectedRevision: record.revision,
-                },
-                warehouseLabel: { warehouseId: record.id, code: record.code, name: record.name },
-              }));
-            }}
-          />
-          <DateField
-            id="expectedDate"
-            label="Expected date"
-            value={fields.expectedDate}
-            onChange={(event) =>
-              draft.edit((current) => ({ ...current, expectedDate: event.target.value }))
-            }
-            errors={issues.errors('expectedDate')}
-          />
-          <p>
-            Reviewed currency: {fields.currency.code}. Later catalog defaults do not reprice saved
-            or dirty lines.
-          </p>
-          <section id="purchase-lines" tabIndex={-1}>
-            <h2>Product lines</h2>
-            {fields.lines.map((line, index) => (
-              <fieldset key={lineKey(line)} className="stack rounded-[var(--sr-radius-lg)] border border-[var(--sr-color-border-subtle)] bg-[var(--sr-color-surface)] shadow-[var(--sr-shadow-sm)] p-[var(--sr-space-4)]">
-                <legend>Line {index + 1}</legend>
-                <MasterPicker
-                  family="product"
-                  inputId={`purchase-line-${lineKey(line)}-product`}
-                  label="Product — select or deliberately refresh"
-                  disabled={save.isPending || readOnly}
-                  errors={issues.issues
-                    .filter((issue) => issue.path.startsWith(`lines.${index}.product`))
-                    .map((issue) => issue.message)}
-                  selection={
-                    line.snapshot
-                      ? {
-                          id: line.snapshot.productId,
-                          label: `${line.snapshot.sku} — ${line.snapshot.name} (${line.snapshot.unit})`,
-                        }
-                      : null
-                  }
-                  onPick={(record) => {
-                    if (!('sku' in record)) return;
-                    const sameProduct = line.product?.productId === record.id;
-                    updateLine(index, {
-                      ...(sameProduct
-                        ? {}
-                        : {
-                            lineId: null,
-                            clientKey: crypto.randomUUID(),
-                            cost: formatMoneyInput(
-                              record.defaultPurchaseCostMinor,
-                              record.currency.minorUnit,
-                            ),
-                          }),
-                      product: {
-                        mode: 'select',
-                        productId: record.id,
-                        expectedRevision: record.revision,
-                      },
-                      snapshot: {
-                        productId: record.id,
-                        sku: record.sku,
-                        name: record.name,
-                        unit: record.unit,
-                      },
-                    });
-                  }}
-                />
-                <QuantityField
-                  id={`purchase-line-${lineKey(line)}-ordered`}
-                  label={`Ordered whole ${line.snapshot?.unit ?? 'units'}`}
-                  value={line.ordered}
-                  onChange={(event) => updateLine(index, { ordered: event.target.value })}
-                  errors={issues.errors(`lines.${index}.ordered`)}
-                />
-                <MoneyField
-                  id={`purchase-line-${lineKey(line)}-cost`}
-                  label="Unit cost"
-                  currency={fields.currency}
-                  value={line.cost}
-                  onChange={(event) => updateLine(index, { cost: event.target.value })}
-                  errors={issues.errors(`lines.${index}.unitCostMinor`)}
-                />
-                <div className="flex flex-wrap gap-2">
-                  <Button
-                    type="button"
-                    variant="outline"
-                    size="compact"
-                    disabled={index === 0}
-                    onClick={() =>
-                      draft.edit((current) => {
-                        const lines = [...current.lines];
-                        [lines[index - 1], lines[index]] = [lines[index]!, lines[index - 1]!];
-                        return { ...current, lines };
-                      })
-                    }
-                  >
-                    <ArrowUp className="size-4" aria-hidden />
-                    Move line up
-                  </Button>
-                  <Button
-                    type="button"
-                    variant="outline"
-                    size="compact"
-                    disabled={index === fields.lines.length - 1}
-                    onClick={() =>
-                      draft.edit((current) => {
-                        const lines = [...current.lines];
-                        [lines[index], lines[index + 1]] = [lines[index + 1]!, lines[index]!];
-                        return { ...current, lines };
-                      })
-                    }
-                  >
-                    <ArrowDown className="size-4" aria-hidden />
-                    Move line down
-                  </Button>
-                  <Button
-                    type="button"
-                    variant="outline"
-                    size="compact"
-                    onClick={() =>
-                      draft.edit((current) => ({
-                        ...current,
-                        lines: current.lines.filter((_, number) => number !== index),
-                      }))
-                    }
-                  >
-                    <Trash2 className="size-4" aria-hidden />
-                    Remove line
-                  </Button>
-                </div>
-              </fieldset>
-            ))}
-            <Button
-              type="button"
-              variant="secondary"
-              disabled={fields.lines.length >= 100}
-              onClick={() =>
-                draft.edit((current) => ({ ...current, lines: [...current.lines, newLine()] }))
-              }
-            >
-              <Plus className="size-4" aria-hidden />
-              Add product line
+          description="Saving planned work creates no incoming supply or physical stock. Selected snapshots and costs stay as reviewed until an explicit reselection."
+          actions={
+            <Button asChild variant="outline" size="compact" className={linkOutline}>
+              <Link to={path}>Back to purchase {mode === 'edit' ? 'order' : 'orders'}</Link>
             </Button>
-          </section>
-          <p>
-            Order amount:{' '}
-            {validTotal && total <= 9_000_000_000_000n
-              ? formatMoney(Number(total), fields.currency)
-              : 'Complete valid quantities and costs within the supported money range.'}
-          </p>
-          <Button type="submit" disabled={selectingSupplier} busy={save.isPending}>
-            {save.isPending ? 'Saving Draft…' : 'Save valid Draft'}
-          </Button>
-        </fieldset>
-      </form>
-    </div></SectionCard>
+          }
+        />
+        {existing.isError && draft.baseline && (
+          <InlineNotice tone="warning">
+            Refresh failed; your original Draft and edits are retained.
+          </InlineNotice>
+        )}
+        {readOnly && (
+          <InlineNotice tone="info" role="status">
+            This order is {purchaseStatusLabel(draft.baseline?.status ?? '')}. Only Draft orders can
+            be edited.
+          </InlineNotice>
+        )}
+        <FormErrorSummary
+          {...(message ? { message } : {})}
+          issues={issues.issues.map((issue) => ({
+            target: target(issue.path),
+            message: issue.message,
+          }))}
+        />
+        <MasterFormFeedback
+          newer={draft.newer}
+          reload={() => {
+            if (existing.data) {
+              draft.reset(existing.data.data);
+              issues.clear();
+              setMessage(null);
+            }
+          }}
+          blocked={save.blocked}
+          path={path}
+          inspect={() =>
+            save.inspect(() =>
+              mode === 'edit'
+                ? api.getPurchaseOrder(purchaseOrderId!)
+                : api.listPurchaseOrders(new URLSearchParams()),
+            )
+          }
+        />
+        <form onSubmit={submit}>
+          <fieldset disabled={save.isPending || readOnly || save.blocked} className="stack">
+            <legend>Purchase Draft</legend>
+            <MasterPicker
+              family="supplier"
+              inputId="supplier"
+              label="Supplier — select or deliberately refresh"
+              onPendingChange={(pending) => {
+                supplierPending.current = pending;
+                setSelectingSupplier(pending);
+              }}
+              disabled={save.isPending || readOnly}
+              errors={issues.errors('supplier')}
+              selection={
+                fields.supplierSnapshot
+                  ? {
+                      id: fields.supplierSnapshot.partyId,
+                      label: fields.supplierSnapshot.businessName,
+                    }
+                  : null
+              }
+              onPick={(record) => {
+                if (!('businessName' in record)) return;
+                draft.edit((current) => ({
+                  ...current,
+                  supplier: {
+                    mode: 'select',
+                    partyId: record.id,
+                    expectedRevision: record.revision,
+                    addressId: null,
+                  },
+                  supplierSnapshot: {
+                    partyId: record.id,
+                    businessName: record.businessName,
+                    contactName: record.contactName,
+                    email: record.email,
+                    phone: record.phone,
+                  },
+                  savedAddress: null,
+                  addresses: record.addresses,
+                }));
+              }}
+            />
+            <div className="grid max-w-xl gap-1.5">
+              <Label htmlFor="supplier-address">Optional supplier address</Label>
+              <Select
+                id="supplier-address"
+                disabled={fields.supplier?.mode !== 'select'}
+                value={fields.supplier?.mode === 'select' ? (fields.supplier.addressId ?? '') : ''}
+                onChange={(event) => {
+                  const addressId = event.target.value || null;
+                  draft.edit((current) =>
+                    current.supplier?.mode === 'select'
+                      ? { ...current, supplier: { ...current.supplier, addressId } }
+                      : current,
+                  );
+                }}
+              >
+                <option value="">No address</option>
+                {fields.addresses.map((address) => (
+                  <option key={address.addressId} value={address.addressId}>
+                    {address.label} — {address.line1}, {address.city}
+                  </option>
+                ))}
+              </Select>
+            </div>
+            {fields.supplier?.mode === 'retain' && (
+              <p>
+                Keeping the saved supplier and{' '}
+                {fields.savedAddress
+                  ? `address: ${fields.savedAddress.label}, ${fields.savedAddress.line1}`
+                  : 'no address'}
+                . Reselect the supplier to review current address choices.
+              </p>
+            )}
+            <MasterPicker
+              family="warehouse"
+              inputId="warehouse"
+              label="Receiving warehouse — select or deliberately refresh"
+              disabled={save.isPending || readOnly}
+              errors={issues.errors('warehouse')}
+              selection={
+                fields.warehouseLabel
+                  ? {
+                      id: fields.warehouseLabel.warehouseId,
+                      label: `${fields.warehouseLabel.code} — ${fields.warehouseLabel.name}`,
+                    }
+                  : null
+              }
+              onPick={(record) => {
+                if (!('code' in record) || 'warehouseId' in record) return;
+                draft.edit((current) => ({
+                  ...current,
+                  warehouse: {
+                    mode: 'select',
+                    warehouseId: record.id,
+                    expectedRevision: record.revision,
+                  },
+                  warehouseLabel: { warehouseId: record.id, code: record.code, name: record.name },
+                }));
+              }}
+            />
+            <DateField
+              id="expectedDate"
+              label="Expected date"
+              value={fields.expectedDate}
+              onChange={(event) =>
+                draft.edit((current) => ({ ...current, expectedDate: event.target.value }))
+              }
+              errors={issues.errors('expectedDate')}
+            />
+            <p>
+              Reviewed currency: {fields.currency.code}. Later catalog defaults do not reprice saved
+              or dirty lines.
+            </p>
+            <section id="purchase-lines" tabIndex={-1}>
+              <h2>Product lines</h2>
+              {fields.lines.map((line, index) => (
+                <fieldset
+                  key={lineKey(line)}
+                  className="stack rounded-[var(--sr-radius-lg)] border border-[var(--sr-color-border-subtle)] bg-[var(--sr-color-surface)] shadow-[var(--sr-shadow-sm)] p-[var(--sr-space-4)]"
+                >
+                  <legend>Line {index + 1}</legend>
+                  <MasterPicker
+                    family="product"
+                    inputId={`purchase-line-${lineKey(line)}-product`}
+                    label="Product — select or deliberately refresh"
+                    disabled={save.isPending || readOnly}
+                    errors={issues.issues
+                      .filter((issue) => issue.path.startsWith(`lines.${index}.product`))
+                      .map((issue) => issue.message)}
+                    selection={
+                      line.snapshot
+                        ? {
+                            id: line.snapshot.productId,
+                            label: `${line.snapshot.sku} — ${line.snapshot.name} (${line.snapshot.unit})`,
+                          }
+                        : null
+                    }
+                    onPick={(record) => {
+                      if (!('sku' in record)) return;
+                      const sameProduct = line.product?.productId === record.id;
+                      updateLine(index, {
+                        ...(sameProduct
+                          ? {}
+                          : {
+                              lineId: null,
+                              clientKey: randomClientId(),
+                              cost: formatMoneyInput(
+                                record.defaultPurchaseCostMinor,
+                                record.currency.minorUnit,
+                              ),
+                            }),
+                        product: {
+                          mode: 'select',
+                          productId: record.id,
+                          expectedRevision: record.revision,
+                        },
+                        snapshot: {
+                          productId: record.id,
+                          sku: record.sku,
+                          name: record.name,
+                          unit: record.unit,
+                        },
+                      });
+                    }}
+                  />
+                  <QuantityField
+                    id={`purchase-line-${lineKey(line)}-ordered`}
+                    label={`Ordered whole ${line.snapshot?.unit ?? 'units'}`}
+                    value={line.ordered}
+                    onChange={(event) => updateLine(index, { ordered: event.target.value })}
+                    errors={issues.errors(`lines.${index}.ordered`)}
+                  />
+                  <MoneyField
+                    id={`purchase-line-${lineKey(line)}-cost`}
+                    label="Unit cost"
+                    currency={fields.currency}
+                    value={line.cost}
+                    onChange={(event) => updateLine(index, { cost: event.target.value })}
+                    errors={issues.errors(`lines.${index}.unitCostMinor`)}
+                  />
+                  <div className="flex flex-wrap gap-2">
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="compact"
+                      disabled={index === 0}
+                      onClick={() =>
+                        draft.edit((current) => {
+                          const lines = [...current.lines];
+                          [lines[index - 1], lines[index]] = [lines[index]!, lines[index - 1]!];
+                          return { ...current, lines };
+                        })
+                      }
+                    >
+                      <ArrowUp className="size-4" aria-hidden />
+                      Move line up
+                    </Button>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="compact"
+                      disabled={index === fields.lines.length - 1}
+                      onClick={() =>
+                        draft.edit((current) => {
+                          const lines = [...current.lines];
+                          [lines[index], lines[index + 1]] = [lines[index + 1]!, lines[index]!];
+                          return { ...current, lines };
+                        })
+                      }
+                    >
+                      <ArrowDown className="size-4" aria-hidden />
+                      Move line down
+                    </Button>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="compact"
+                      onClick={() =>
+                        draft.edit((current) => ({
+                          ...current,
+                          lines: current.lines.filter((_, number) => number !== index),
+                        }))
+                      }
+                    >
+                      <Trash2 className="size-4" aria-hidden />
+                      Remove line
+                    </Button>
+                  </div>
+                </fieldset>
+              ))}
+              <Button
+                type="button"
+                variant="secondary"
+                disabled={fields.lines.length >= 100}
+                onClick={() =>
+                  draft.edit((current) => ({ ...current, lines: [...current.lines, newLine()] }))
+                }
+              >
+                <Plus className="size-4" aria-hidden />
+                Add product line
+              </Button>
+            </section>
+            <p>
+              Order amount:{' '}
+              {validTotal && total <= 9_000_000_000_000n
+                ? formatMoney(Number(total), fields.currency)
+                : 'Complete valid quantities and costs within the supported money range.'}
+            </p>
+            <Button type="submit" disabled={selectingSupplier} busy={save.isPending}>
+              {save.isPending ? 'Saving Draft…' : 'Save valid Draft'}
+            </Button>
+          </fieldset>
+        </form>
+      </div>
+    </SectionCard>
   );
 }

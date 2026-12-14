@@ -2,6 +2,7 @@ import { useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 
 import { MasterOperationsContext, type Attempt } from './masterOperationsContext';
+import { randomClientId } from '../../lib/utils';
 
 /** In-memory outcomes live above screens and are destroyed with the private access epoch. */
 export function MasterOperationsProvider({ children }: { children: ReactNode }) {
@@ -11,7 +12,7 @@ export function MasterOperationsProvider({ children }: { children: ReactNode }) 
     const previous = current.get(key);
     if (previous?.kind === 'unknown' && attempt.kind === 'submitting') {
       // A later deliberate command cannot establish the earlier request's outcome.
-      current.set(`${key}:unconfirmed:${crypto.randomUUID()}`, previous);
+      current.set(`${key}:unconfirmed:${randomClientId()}`, previous);
     }
     current.set(key, attempt);
     setAttempts(new Map(current));

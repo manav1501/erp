@@ -22,7 +22,9 @@ export function parseQuantity(raw: string): ParsedField<string> {
 
 export function formatQuantity(value: number | null, signed = false): string {
   if (value === null) return '';
-  const quantity = (signed ? DeltaSchema : QtySchema).parse(value);
+  // Deltas/variances can be negative; unsigned QtySchema would throw on display.
+  const useSigned = signed || value < 0;
+  const quantity = (useSigned ? DeltaSchema : QtySchema).parse(value);
   return signed && quantity > 0 ? `+${quantity}` : String(quantity);
 }
 

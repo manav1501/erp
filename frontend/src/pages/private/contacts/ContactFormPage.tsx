@@ -21,6 +21,7 @@ import { useAccess } from '../../../app/providers/AccessContext';
 import { TextField } from '../../../components/forms/TextField';
 import { DeliveryUnknown, RequestProblem } from '../../../lib/api/catalogApi';
 import { useCatalogApi } from '../../../lib/api/useCatalogApi';
+import { randomClientId } from '../../../lib/utils';
 import { Button } from '../../../components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, SectionCard } from '../../../components/ui/card';
 import { Label } from '../../../components/ui/label';
@@ -66,12 +67,7 @@ const empty: Fields = {
 };
 
 function newClientKey(): string {
-  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
-    return crypto.randomUUID().toLowerCase();
-  }
-  return '00000000-0000-4000-8000-000000000000'.replace(/0/g, () =>
-    Math.floor(Math.random() * 16).toString(16),
-  );
+  return randomClientId().toLowerCase();
 }
 
 function refForKey(addresses: AddressDraft[], selectedKey: string) {
@@ -301,9 +297,7 @@ export function ContactFormPage({ family, mode }: { family: Family; mode: 'creat
           )
         }
       />
-      {issues.contextMessage && (
-        <InlineNotice tone="danger">{issues.contextMessage}</InlineNotice>
-      )}
+      {issues.contextMessage && <InlineNotice tone="danger">{issues.contextMessage}</InlineNotice>}
       {issues.issues.length > 0 && (
         <InlineNotice tone="danger">
           <ul className="list-disc pl-5">

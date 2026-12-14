@@ -15,6 +15,7 @@ import {
   retainOperationMarker,
 } from '../../lib/api/operationMarkers';
 import { DeliveryUnknown, RequestProblem } from '../../lib/api/transport';
+import { randomClientId } from '../../lib/utils';
 
 type InMemory = {
   epoch: number;
@@ -327,7 +328,7 @@ export function PostingOperationsProvider({ children }: { children: ReactNode })
             workspaceId: access.me.workspace.id,
             action,
             sourceId,
-            operationKey: crypto.randomUUID(),
+            operationKey: randomClientId(),
             submittedAt: new Date().toISOString(),
             operationId: null,
           };

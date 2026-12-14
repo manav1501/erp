@@ -121,6 +121,7 @@ type AccessRoutes = {
 export function mountAccessRoutes(router: Router, deps: AccessDependencies): AccessRoutes {
   const limiter = accessLimiter(deps.now);
   const origin = deps.config.STOCKROOM_ORIGIN;
+  const relaxOrigin = deps.config.STOCKROOM_ENVIRONMENT === 'local';
   const session = sessionMiddleware(deps.config, deps.store);
   const openSession = (req: Request, res: Parameters<RequestHandler>[1]) =>
     sessionCallback((done) => {
@@ -130,7 +131,7 @@ export function mountAccessRoutes(router: Router, deps: AccessDependencies): Acc
 
   methods(router, '/auth/csrf', {
     GET: async (req, res) => {
-      requireOrigin(req, origin, true);
+      requireOrigin(req, origin, true, relaxOrigin);
       const ip = ipForRequest(req);
       limiter('public', ip, 120, 60_000);
       limiter('csrf', ip, 60, 60_000);
@@ -167,7 +168,7 @@ export function mountAccessRoutes(router: Router, deps: AccessDependencies): Acc
 
   methods(router, '/auth/login', {
     POST: async (req, res) => {
-      requireOrigin(req, origin);
+      requireOrigin(req, origin, false, relaxOrigin);
       const ip = ipForRequest(req);
       limiter('public', ip, 120, 60_000);
       await openSession(req, res);
@@ -237,7 +238,7 @@ export function mountAccessRoutes(router: Router, deps: AccessDependencies): Acc
     res: Parameters<RequestHandler>[1],
     write = false,
   ) => {
-    if (write) requireOrigin(req, origin);
+    if (write) requireOrigin(req, origin, false, relaxOrigin);
     await openSession(req, res);
     const current = securityFor(req);
     if (current?.kind !== 'authenticated') {

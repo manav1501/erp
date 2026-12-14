@@ -44,9 +44,9 @@ export function readSecurity(data: unknown, now: number): Security | null {
 }
 
 export function sessionProfile(config: AppConfig) {
+  // Local/test POC: allow any browser host (127.0.0.1, localhost, LAN IP) over HTTP.
   const localHttp =
-    config.STOCKROOM_ORIGIN.startsWith('http://127.0.0.1:') &&
-    (config.STOCKROOM_ENVIRONMENT === 'local' || config.STOCKROOM_ENVIRONMENT === 'test');
+    config.STOCKROOM_ENVIRONMENT === 'local' || config.STOCKROOM_ENVIRONMENT === 'test';
   if (!localHttp && !config.STOCKROOM_ORIGIN.startsWith('https://')) {
     throw new Error('A canonical HTTPS origin is required');
   }
@@ -91,7 +91,14 @@ export function getSingleHeader(req: Request, header: string): string | undefine
   return values?.[0];
 }
 
-export function requireOrigin(req: Request, origin: string, bootstrap = false) {
+export function requireOrigin(
+  req: Request,
+  origin: string,
+  bootstrap = false,
+  /** POC local sharing: skip fixed-origin / Sec-Fetch gates. */
+  relax = false,
+) {
+  if (relax) return;
   const supplied = getSingleHeader(req, 'origin');
   const site = getSingleHeader(req, 'sec-fetch-site');
   const mode = getSingleHeader(req, 'sec-fetch-mode');

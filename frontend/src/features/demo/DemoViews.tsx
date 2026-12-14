@@ -95,17 +95,19 @@ function Facts({
   const demo = useDemo();
   if (value === null || value === undefined) return <span>Not recorded</span>;
   if (typeof value === 'boolean') return value ? 'Yes' : 'No';
-  if (typeof value === 'number')
-    return field.toLowerCase().endsWith('minor')
-      ? formatMoney(
-          value,
-          context.currency === 'USD'
-            ? { code: 'USD', minorUnit: 2 }
-            : C.CurrencySchema.safeParse(context.currency).success
-              ? C.CurrencySchema.parse(context.currency)
-              : demo.context.workspace.currency,
-        )
-      : formatQuantity(value);
+  if (typeof value === 'number') {
+    if (field.toLowerCase().endsWith('minor'))
+      return formatMoney(
+        value,
+        context.currency === 'USD'
+          ? { code: 'USD', minorUnit: 2 }
+          : C.CurrencySchema.safeParse(context.currency).success
+            ? C.CurrencySchema.parse(context.currency)
+            : demo.context.workspace.currency,
+      );
+    const signed = /delta|variance/i.test(field) || value < 0;
+    return formatQuantity(value, signed);
+  }
   if (typeof value === 'string') {
     if (/^\d{4}-\d{2}-\d{2}T/.test(value) && Number.isFinite(Date.parse(value)))
       return (
@@ -244,7 +246,9 @@ function DemoLayout() {
               <Link to="/" className="no-underline text-[var(--sr-color-foreground)] font-semibold">
                 Stockroom
               </Link>
-              <h1 className="text-[length:var(--sr-type-section-size)]">{demo.context.workspace.name}</h1>
+              <h1 className="text-[length:var(--sr-type-section-size)]">
+                {demo.context.workspace.name}
+              </h1>
             </div>
           </div>
           <div className="flex flex-wrap items-center gap-2">
@@ -265,7 +269,10 @@ function DemoLayout() {
           {demo.context.workspace.currency.code} · {demo.context.workspace.timezone}
         </p>
       </header>
-      <nav className="flex flex-wrap gap-3 shadow-[var(--sr-shadow-sm)] rounded-[var(--sr-radius-lg)] border border-[var(--sr-color-border-subtle)] bg-[var(--sr-color-surface)] p-[var(--sr-space-4)]" aria-label="Sample workspace">
+      <nav
+        className="flex flex-wrap gap-3 shadow-[var(--sr-shadow-sm)] rounded-[var(--sr-radius-lg)] border border-[var(--sr-color-border-subtle)] bg-[var(--sr-color-surface)] p-[var(--sr-space-4)]"
+        aria-label="Sample workspace"
+      >
         {[
           ['', 'Dashboard'],
           ['products', 'Products'],
@@ -300,7 +307,12 @@ function DemoLayout() {
           </NavLink>
         ))}
       </nav>
-      <main ref={main} id="main-content" className="rounded-[var(--sr-radius-lg)] border border-[var(--sr-color-border-subtle)] bg-[var(--sr-color-surface)] shadow-[var(--sr-shadow-sm)] p-[var(--sr-space-4)] sr-enter" tabIndex={-1}>
+      <main
+        ref={main}
+        id="main-content"
+        className="rounded-[var(--sr-radius-lg)] border border-[var(--sr-color-border-subtle)] bg-[var(--sr-color-surface)] shadow-[var(--sr-shadow-sm)] p-[var(--sr-space-4)] sr-enter"
+        tabIndex={-1}
+      >
         <Outlet />
       </main>
     </div>
@@ -715,7 +727,12 @@ function DemoRecord({
       {result.isError && result.data ? (
         <InlineNotice tone="warning" role="status">
           Showing earlier results; refresh failed.{' '}
-          <Button type="button" variant="outline" size="compact" onClick={() => void result.refetch()}>
+          <Button
+            type="button"
+            variant="outline"
+            size="compact"
+            onClick={() => void result.refetch()}
+          >
             Retry
           </Button>
         </InlineNotice>

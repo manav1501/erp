@@ -10,6 +10,7 @@ import { Button } from '../../components/ui/button';
 import { SectionCard } from '../../components/ui/card';
 import { PageHeader } from '../../components/ui/page-header';
 import { InlineNotice } from '../../components/feedback/InlineNotice';
+import { randomClientId } from '../../lib/utils';
 
 function createCache() {
   return new QueryClient({
@@ -46,7 +47,7 @@ function useDemoReader(cache: QueryClient): DemoAccess['read'] {
 export function DemoProvider({ children }: { children: ReactNode }) {
   // Binding discovery never shares the operational workspace cache.
   const [cache] = useState(createCache),
-    [scope] = useState(() => crypto.randomUUID());
+    [scope] = useState(() => randomClientId());
   const read = useDemoReader(cache);
   return (
     <QueryClientProvider client={cache}>
@@ -96,7 +97,12 @@ function DemoBoundary({
       {result.isError && (
         <InlineNotice tone="danger" className="mb-4">
           Sample context refresh failed. Showing the previously verified workspace.{' '}
-          <Button type="button" variant="outline" size="compact" onClick={() => void result.refetch()}>
+          <Button
+            type="button"
+            variant="outline"
+            size="compact"
+            onClick={() => void result.refetch()}
+          >
             Retry sample context
           </Button>
         </InlineNotice>
@@ -109,7 +115,7 @@ function DemoBoundary({
 }
 function BoundDemo({ children, context }: { children: ReactNode; context: DemoAccess['context'] }) {
   const [cache] = useState(createCache),
-    [epoch] = useState(() => crypto.randomUUID());
+    [epoch] = useState(() => randomClientId());
   const read = useDemoReader(cache),
     scope = `${context.workspace.id}:${epoch}`;
   return (

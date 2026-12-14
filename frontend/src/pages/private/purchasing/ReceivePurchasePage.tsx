@@ -21,6 +21,7 @@ import { Card, SectionCard } from '../../../components/ui/card';
 import { Checkbox } from '../../../components/ui/checkbox';
 import { Label } from '../../../components/ui/label';
 import { PageHeader } from '../../../components/ui/page-header';
+import { randomClientId } from '../../../lib/utils';
 
 const linkOutline = 'no-underline hover:no-underline hover:text-[var(--sr-color-foreground)]';
 
@@ -38,7 +39,7 @@ type Arrival = {
 };
 type Fields = { lines: Arrival[] };
 const newPlacement = (): Placement => ({
-  key: crypto.randomUUID(),
+  key: randomClientId(),
   bin: null,
   label: '',
   quantity: '',
@@ -288,7 +289,10 @@ export function ReceivePurchasePage() {
           {draft.fields.lines.map((line) => {
             const source = baseline.lines.find((record) => record.lineId === line.sourceLineId)!;
             return (
-              <fieldset className="stack rounded-[var(--sr-radius-lg)] border border-[var(--sr-color-border-subtle)] bg-[var(--sr-color-surface)] shadow-[var(--sr-shadow-sm)] p-[var(--sr-space-4)]" key={line.sourceLineId}>
+              <fieldset
+                className="stack rounded-[var(--sr-radius-lg)] border border-[var(--sr-color-border-subtle)] bg-[var(--sr-color-surface)] shadow-[var(--sr-shadow-sm)] p-[var(--sr-space-4)]"
+                key={line.sourceLineId}
+              >
                 <legend>
                   {source.product.sku} — {source.product.name} ({source.product.unit})
                 </legend>
@@ -329,7 +333,10 @@ export function ReceivePurchasePage() {
                       }
                     />
                     {line.placements.map((placement) => (
-                      <Card key={placement.key} className="stack rounded-[var(--sr-radius-lg)] border border-[var(--sr-color-border-subtle)] bg-[var(--sr-color-surface)] shadow-[var(--sr-shadow-sm)] p-[var(--sr-space-4)]">
+                      <Card
+                        key={placement.key}
+                        className="stack rounded-[var(--sr-radius-lg)] border border-[var(--sr-color-border-subtle)] bg-[var(--sr-color-surface)] shadow-[var(--sr-shadow-sm)] p-[var(--sr-space-4)]"
+                      >
                         <MasterPicker
                           key={baseline.warehouse.warehouseId}
                           family="bin"
@@ -420,55 +427,56 @@ export function ReceivePurchasePage() {
         }}
       >
         <div className="grid w-full min-w-0 basis-full gap-4 text-left">
-        <p>
-          Reviewed source revision: {review?.input.expectedRevision}. Warehouse:{' '}
-          {baseline.warehouse.code} — {baseline.warehouse.name}.
-        </p>
-        <ul>
-          {review?.input.lines.map((line) => {
-            const source = baseline.lines.find(
-              (entry) => entry.lineId === line.purchaseOrderLineId,
-            )!;
-            const fields = review.fields.lines.find(
-              (entry) => entry.sourceLineId === line.purchaseOrderLineId,
-            )!;
-            return (
-              <li key={line.purchaseOrderLineId}>
-                {source.product.sku}: ordered {source.ordered}, prior received {source.received},
-                closed {source.closedRemainder}, reviewed open {source.openReceivable}; arriving{' '}
-                {line.received} {source.product.unit}.
-                <ul>
-                  {line.placements.map((placement, index) => (
-                    <li key={placement.bin.binId}>
-                      {fields.placements[index]?.label}: {placement.quantity} {source.product.unit}
-                    </li>
-                  ))}
-                </ul>
-              </li>
-            );
-          })}
-        </ul>
-        {draft.newer && (
-          <InlineNotice tone="danger">
-            The source changed during review. Close this dialog and deliberately reload/review the
-            source.
-          </InlineNotice>
-        )}
-        <div className="flex flex-wrap justify-end gap-2">
-        <Button type="button" variant="outline" onClick={() => setReview(null)}>
-          Close review{busy || pending ? ' — posting continues' : ''}
-        </Button>
-        <Button
-          type="button"
-          busy={busy}
-          disabled={pending || draft.newer || posting.storageFailure !== null}
-          onClick={() => {
-            void submit();
-          }}
-        >
-          {busy ? 'Posting…' : 'Post reviewed receipt'}
-        </Button>
-        </div>
+          <p>
+            Reviewed source revision: {review?.input.expectedRevision}. Warehouse:{' '}
+            {baseline.warehouse.code} — {baseline.warehouse.name}.
+          </p>
+          <ul>
+            {review?.input.lines.map((line) => {
+              const source = baseline.lines.find(
+                (entry) => entry.lineId === line.purchaseOrderLineId,
+              )!;
+              const fields = review.fields.lines.find(
+                (entry) => entry.sourceLineId === line.purchaseOrderLineId,
+              )!;
+              return (
+                <li key={line.purchaseOrderLineId}>
+                  {source.product.sku}: ordered {source.ordered}, prior received {source.received},
+                  closed {source.closedRemainder}, reviewed open {source.openReceivable}; arriving{' '}
+                  {line.received} {source.product.unit}.
+                  <ul>
+                    {line.placements.map((placement, index) => (
+                      <li key={placement.bin.binId}>
+                        {fields.placements[index]?.label}: {placement.quantity}{' '}
+                        {source.product.unit}
+                      </li>
+                    ))}
+                  </ul>
+                </li>
+              );
+            })}
+          </ul>
+          {draft.newer && (
+            <InlineNotice tone="danger">
+              The source changed during review. Close this dialog and deliberately reload/review the
+              source.
+            </InlineNotice>
+          )}
+          <div className="flex flex-wrap justify-end gap-2">
+            <Button type="button" variant="outline" onClick={() => setReview(null)}>
+              Close review{busy || pending ? ' — posting continues' : ''}
+            </Button>
+            <Button
+              type="button"
+              busy={busy}
+              disabled={pending || draft.newer || posting.storageFailure !== null}
+              onClick={() => {
+                void submit();
+              }}
+            >
+              {busy ? 'Posting…' : 'Post reviewed receipt'}
+            </Button>
+          </div>
         </div>
       </ReviewDialog>
     </SectionCard>
