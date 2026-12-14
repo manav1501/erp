@@ -82,7 +82,7 @@ export const CardFooter = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivEleme
 );
 CardFooter.displayName = 'CardFooter';
 
-type SectionCardProps = HTMLAttributes<HTMLElement> & {
+type SectionCardProps = Omit<HTMLAttributes<HTMLElement>, 'title'> & {
   title?: ReactNode;
   description?: ReactNode;
   actions?: ReactNode;

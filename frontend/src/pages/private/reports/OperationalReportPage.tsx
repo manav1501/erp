@@ -15,8 +15,14 @@ import { useReadList } from '../../../lib/query/useReadList';
 import { MasterPicker } from '../../../components/forms/MasterPicker';
 import { ServerTable } from '../../../components/tables/ServerTable';
 import { reportPolicies, reportApiParams, reportNames } from '../../../features/reports/readPolicy';
+import { InlineNotice } from '../../../components/feedback/InlineNotice';
 import { ReportHeader } from '../../../features/reports/ReportHeader';
-import { SectionCard } from '../../../components/ui/card';
+import { Button } from '../../../components/ui/button';
+import { Card, CardContent, SectionCard } from '../../../components/ui/card';
+import { Input } from '../../../components/ui/input';
+import { Label } from '../../../components/ui/label';
+import { PageHeader } from '../../../components/ui/page-header';
+import { Select } from '../../../components/ui/select';
 type Kind = 'low-stock' | 'outstanding-purchases';
 type Result<T, S> = {
   data: T[];
@@ -60,100 +66,115 @@ function ReportScreen<T, S>({
     list.apply({ filters: next });
   };
   return (
-    <SectionCard className="sr-enter stack">
-      <h1>{reportNames[kind]}</h1>
+    <section className="stack sr-enter">
+      <PageHeader
+        title={reportNames[kind]}
+        description={
+          kind === 'low-stock'
+            ? 'Active product/warehouse pairs at or below threshold, based on full warehouse available stock. Expected purchases and transit remain separate.'
+            : 'Positive receivable lines from Issued or Partially Received purchase orders, using recorded commercial snapshots. Expected dates are calendar days, not posting instants.'
+        }
+      />
       <ReportHeader kind={kind} params={params} />
-      <p>
-        {kind === 'low-stock'
-          ? 'Active product/warehouse pairs at or below threshold, based on full warehouse available stock. Expected purchases and transit remain separate.'
-          : 'Positive receivable lines from Issued or Partially Received purchase orders, using recorded commercial snapshots. Expected dates are calendar days, not posting instants.'}
-      </p>
       {query.data?.meta.observation && (
-        <p>
+        <p className="text-[length:var(--sr-type-small-size)] text-[var(--sr-color-foreground-muted)]">
           Observed {query.data.meta.observation.observedAt}; timezone{' '}
           {query.data.meta.observation.timezone}. One response snapshot.
         </p>
       )}
-      <label>
-        Search {kind === 'low-stock' ? 'product SKU/name' : 'recorded PO reference or product'}
-        <input {...list.searchInput} disabled={!list.applied} />
-      </label>
-      {list.applied && (
-        <div className="list-toolbar">
-          <MasterPicker
-            family="warehouse"
-            inputId="report-warehouse"
-            label="Warehouse filter"
-            state={kind === 'low-stock' ? 'active' : 'all'}
-            selection={
-              filters.warehouseId ? { id: filters.warehouseId, label: filters.warehouseId } : null
-            }
-            onPick={(r) => filter('warehouseId', r.id)}
-            clear={() => filter('warehouseId', null)}
-          />
-          {kind === 'low-stock' && (
-            <label>
-              <input
-                type="checkbox"
-                checked={filters.warehouseScope === 'active'}
-                onChange={(e) => filter('warehouseScope', e.target.checked ? 'active' : null)}
-              />
-              Explicit All active warehouses
-            </label>
-          )}
-          <MasterPicker
-            family="product"
-            inputId="report-product"
-            label="Product filter"
-            state={kind === 'low-stock' ? 'active' : 'all'}
-            selection={
-              filters.productId ? { id: filters.productId, label: filters.productId } : null
-            }
-            onPick={(r) => filter('productId', r.id)}
-            clear={() => filter('productId', null)}
-          />
-          {kind === 'outstanding-purchases' && (
-            <>
+      <Card>
+        <CardContent className="grid gap-4">
+          <div className="grid max-w-md gap-1">
+            <Label htmlFor="report-search">
+              Search {kind === 'low-stock' ? 'product SKU/name' : 'recorded PO reference or product'}
+            </Label>
+            <Input id="report-search" {...list.searchInput} disabled={!list.applied} />
+          </div>
+          {list.applied && (
+            <div className="grid gap-4 md:grid-cols-2">
               <MasterPicker
-                family="supplier"
-                inputId="report-supplier"
-                label="Supplier filter"
-                state="all"
+                family="warehouse"
+                inputId="report-warehouse"
+                label="Warehouse filter"
+                state={kind === 'low-stock' ? 'active' : 'all'}
                 selection={
-                  filters.supplierId ? { id: filters.supplierId, label: filters.supplierId } : null
+                  filters.warehouseId ? { id: filters.warehouseId, label: filters.warehouseId } : null
                 }
-                onPick={(r) => filter('supplierId', r.id)}
-                clear={() => filter('supplierId', null)}
+                onPick={(r) => filter('warehouseId', r.id)}
+                clear={() => filter('warehouseId', null)}
               />
-              {['from', 'to'].map((k) => (
-                <label key={k}>
-                  Expected delivery date {k}
+              {kind === 'low-stock' && (
+                <div className="flex items-center gap-2">
                   <input
-                    type="date"
-                    value={filters[k] ?? ''}
-                    onChange={(e) => filter(k, e.target.value || null)}
+                    id="report-all-active"
+                    type="checkbox"
+                    checked={filters.warehouseScope === 'active'}
+                    onChange={(e) => filter('warehouseScope', e.target.checked ? 'active' : null)}
                   />
-                </label>
-              ))}
-            </>
+                  <Label htmlFor="report-all-active">Explicit All active warehouses</Label>
+                </div>
+              )}
+              <MasterPicker
+                family="product"
+                inputId="report-product"
+                label="Product filter"
+                state={kind === 'low-stock' ? 'active' : 'all'}
+                selection={
+                  filters.productId ? { id: filters.productId, label: filters.productId } : null
+                }
+                onPick={(r) => filter('productId', r.id)}
+                clear={() => filter('productId', null)}
+              />
+              {kind === 'outstanding-purchases' && (
+                <>
+                  <MasterPicker
+                    family="supplier"
+                    inputId="report-supplier"
+                    label="Supplier filter"
+                    state="all"
+                    selection={
+                      filters.supplierId ? { id: filters.supplierId, label: filters.supplierId } : null
+                    }
+                    onPick={(r) => filter('supplierId', r.id)}
+                    clear={() => filter('supplierId', null)}
+                  />
+                  {['from', 'to'].map((k) => (
+                    <div key={k} className="grid gap-1">
+                      <Label htmlFor={`report-date-${k}`}>Expected delivery date {k}</Label>
+                      <Input
+                        id={`report-date-${k}`}
+                        type="date"
+                        value={filters[k] ?? ''}
+                        onChange={(e) => filter(k, e.target.value || null)}
+                      />
+                    </div>
+                  ))}
+                </>
+              )}
+              <div className="grid gap-1">
+                <Label htmlFor="report-sort">Sort</Label>
+                <Select
+                  id="report-sort"
+                  value={list.applied.sort}
+                  onChange={(e) => list.apply({ sort: e.target.value })}
+                >
+                  {reportPolicies[kind].sorts.map((s) => (
+                    <option key={s} value={s}>
+                      {s.startsWith('-') ? `${s.slice(1)} descending` : `${s} ascending`}
+                    </option>
+                  ))}
+                </Select>
+              </div>
+            </div>
           )}
-          <label>
-            Sort
-            <select
-              value={list.applied.sort}
-              onChange={(e) => list.apply({ sort: e.target.value })}
-            >
-              {reportPolicies[kind].sorts.map((s) => (
-                <option key={s} value={s}>
-                  {s.startsWith('-') ? `${s.slice(1)} descending` : `${s} ascending`}
-                </option>
-              ))}
-            </select>
-          </label>
-        </div>
+          <Button asChild variant="outline" size="compact" className="w-fit">
+            <Link to={`/app/reports/${kind}`}>Clear report filters</Link>
+          </Button>
+        </CardContent>
+      </Card>
+      {!params && (
+        <InlineNotice tone="danger">The applied filters are invalid. Clear them to load results.</InlineNotice>
       )}
-      <Link to={`/app/reports/${kind}`}>Clear report filters</Link>
-      {!params && <p role="alert">The applied filters are invalid. Clear them to load results.</p>}
       {query.data?.meta.summary && summary(query.data.meta.summary)}
       <ServerTable
         caption={reportNames[kind]}
@@ -185,7 +206,7 @@ function ReportScreen<T, S>({
           void query.refetch();
         }}
       />
-    </SectionCard>
+    </section>
   );
 }
 const lowColumns: ColumnDef<LowRow>[] = [
