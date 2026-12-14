@@ -1,6 +1,6 @@
 # P14-S06 - P05 qualification
 
-> Implementation status: NOT STARTED
+> Implementation status: IN PROGRESS
 > Work mode: QUALIFICATION
 > Source phase: [P05](../Phase_05_Purchasing_and_Receiving/00_Phase_Plan.md)
 
@@ -28,9 +28,9 @@ Ordinary entry requires P00–P13 implementation DONE. Earlier targeted qualific
 | [P14-S06-T014](#p14-s06-t014) | Qualify Verify the actual S01 issued-source and safe receiving context | NOT STARTED |
 | [P14-S06-T015](#p14-s06-t015) | Qualify Implement exact receipt, placement, closure and immutable result contracts | NOT STARTED |
 | [P14-S06-T016](#p14-s06-t016) | Qualify Implement exact receiving queue, receipt history and source-bound read interfaces | NOT STARTED |
-| [P14-S06-T017](#p14-s06-t017) | Qualify Implement one complete atomic partial or final receipt with explicit bin placements | NOT STARTED |
+| [P14-S06-T017](#p14-s06-t017) | Qualify Implement one complete atomic partial or final receipt with explicit bin placements | IN PROGRESS |
 | [P14-S06-T018](#p14-s06-t018) | Qualify Implement keyed whole remainder closure on a genuinely partially received PO | NOT STARTED |
-| [P14-S06-T019](#p14-s06-t019) | Qualify real receipt and terminal races, atomic rollback and accepted identity | NOT STARTED |
+| [P14-S06-T019](#p14-s06-t019) | Qualify real receipt and terminal races, atomic rollback and accepted identity | IN PROGRESS |
 | [P14-S06-T020](#p14-s06-t020) | Qualify Integrate populated progress/history, immutable evidence and current read consumers | NOT STARTED |
 | [P14-S06-T021](#p14-s06-t021) | Qualify Deliver real receiving queue, receipt history and immutable detail UI | NOT STARTED |
 | [P14-S06-T022](#p14-s06-t022) | Qualify Deliver and qualify deliberate arriving-now placement form and receipt review | NOT STARTED |
@@ -1113,10 +1113,15 @@ Bind actual revision, procedure, environment, date, result, evidence and limitat
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | QUALIFICATION |
-| Task status | NOT STARTED |
+| Task status | IN PROGRESS |
 | Source task | [P05-S02-T004](../Phase_05_Purchasing_and_Receiving/P05-S02_Partial_Receipts_Bin_Placement_and_Remainder_Closure.md#p05-s02-t004) |
 | Source phase / sprint | P05 / P05-S02 |
 | Qualification evidence | New runs use Evidence/P14/P14-S06-T017/; existing legacy task evidence retains its original path and scope |
+
+
+#### Local qualification contribution — 2026-12-14
+
+[Scoped receiving evidence](../Evidence/P14/P14-S06-T019/20261214T043338Z-r01/README.md): final receiving corpus 2 PASS; exact over-receipt no-effect BSON, one accepted competing final receipt, immutable issued snapshots, exact replay/changed-key rejection, and receipt-versus-closure quantity conservation. Initial test-input/classification failures and later sample-setup failure are retained. This partial corpus does not establish the complete required VERIFY procedures; rows remain NOT RUN. Remaining: exact60/41/40 fixture, multilines/200 placements, first/later-write fault rollback, controlled A/B/simultaneous ten-overlap matrix, cancellation, commit-loss and API/browser cases. Active execution owner T019; T017 receives partial evidence only.
 
 #### Source contracts and implementation context
 
@@ -1232,10 +1237,15 @@ Bind actual revision, procedure, environment, date, result, evidence and limitat
 | Execution field | Actual state / update rule |
 | --- | --- |
 | Work type | QUALIFICATION |
-| Task status | NOT STARTED |
+| Task status | IN PROGRESS |
 | Source task | [P05-S02-T006](../Phase_05_Purchasing_and_Receiving/P05-S02_Partial_Receipts_Bin_Placement_and_Remainder_Closure.md#p05-s02-t006) |
 | Source phase / sprint | P05 / P05-S02 |
 | Qualification evidence | New runs use Evidence/P14/P14-S06-T019/; existing legacy task evidence retains its original path and scope |
+
+
+#### Local qualification contribution — 2026-12-14
+
+[Scoped receiving evidence](../Evidence/P14/P14-S06-T019/20261214T043338Z-r01/README.md): final receiving corpus 2 PASS; exact over-receipt no-effect BSON, one accepted competing final receipt, immutable issued snapshots, exact replay/changed-key rejection, and receipt-versus-closure quantity conservation. Initial test-input/classification failures and later sample-setup failure are retained. This partial corpus does not establish the complete required VERIFY procedures; rows remain NOT RUN. Remaining: exact60/41/40 fixture, multilines/200 placements, first/later-write fault rollback, controlled A/B/simultaneous ten-overlap matrix, cancellation, commit-loss and API/browser cases. Active execution owner T019; T017 receives partial evidence only.
 
 #### Source contracts and implementation context
 

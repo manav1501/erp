@@ -1,0 +1,3 @@
+Final receiving rerun: 1 file PASS, 2 tests PASS, duration67.66s.
+Test-source typecheck PASS; targeted lint PASS; formatting PASS.
+Initial failures and intervening fixture failure retained in README.

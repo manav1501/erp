@@ -2,7 +2,7 @@
 
 > Updated: 2026-12-14 (Asia/Calcutta)
 
-P14 local qualification is IN PROGRESS on codex/p14-local-qualification in C:/Users/PC/.codex/worktrees/p14-local-qualification/ERP, based on main 0ff79ae. P00–P13 remain implementation DONE. The user explicitly deferred final merge and real screenshots; unavailable external/host/custody/manual-AT/release gates remain open. Original checkout and all branches are preserved; no worktree attachment tool was available.
+P14 local qualification is IN PROGRESS on codex/p14-local-qualification in D:/POC/ERP, based on main 0ff79ae. All new execution uses the original repository only. Historical linked checkouts are detached and retained. P00–P13 remain implementation DONE. Real screenshots, external/host/custody/manual-AT/release gates and the final merge remain deferred by the user. Qualification work is not merged into main.
 
 Active task P14-S13-T001 establishes actual scope, fixtures and baseline. Frozen-lockfile install and baseline/current production builds PASS. Initial contracts: 15 PASS/1 stale assertion FAIL; corrected status-array/distinct-filter vectors: 16 PASS. API units: 11 existing PASS, expanded intent/BSON/timezone/CSV corpus 36 PASS. Frontend: baseline 30 PASS/8 stale fixture/assertion FAIL; corrected existing/placeholder corpus 38 PASS; separate marker corpus 8 PASS. Initial integration 16 PASS/4 FAIL; first sample construction and later same-key replay pass against 34 accepted operations, 30 movements, 23 balances and independent D32 stock/report literals. These aggregate runs do not close unrelated qualification rows.
 
@@ -27,3 +27,10 @@ Original-checkout production build PASS on 2026-12-14; existing Vite chunk warni
 
 
 Final checkpoint for this continuation: original-checkout landing rerun five lanes PASS across tested widths; separate Edge lifecycle PASS. Old expanded matrix was interrupted after 20 PASS/6 FAIL, with four remaining cases interrupted/unrun; affected synthetic targets retained. A bounded browser fixture close now rejects on timeout (never infers rollback), and test-source typecheck/lint/format pass. BLK-008 is resolved only for landing; broader T026 all-route/state work remains NOT RUN and no screenshot/AT/release gate closes. All new execution remains D:/POC/ERP. Next: finish remaining local source/domain/API/browser/workload cases, qualify failure/cleanup branches and reconcile exact per-assertion evidence; do not rerun unchanged passing cases indiscriminately. Final merge remains deferred.
+
+
+## 2026-12-14 receiving qualification checkpoint
+
+P14-S06-T019 active, with partial contribution to T017. New receiving corpus final rerun 2 PASS, including rejected16 against remainder15 with unchanged full business BSON, concurrent final receipts accepting once, immutable issued snapshots after product edit, exact replay and KEY_REUSE no-effect, and receipt-versus-closure conservation. Initial two test failures and an intervening sample-setup503 remain recorded; failed synthetic targets retained. Test-source typecheck, targeted lint/format PASS. No production code changed; previous valid production build reused. Evidence: Evidence/P14/P14-S06-T019/20261214T043338Z-r01/README.md. No whole VERIFY row is newly PASS.
+
+Next exact action: extend the purchasing fixture to the required60/41/40 oracle and controlled pre-fence A-first/B-first/simultaneous overlap matrix, including receipt/cancellation and ten fresh overlaps; then add first/later-write fault rollback. Continue remaining source/security/browser/recovery/workload cases and bind only fully proven assertions. Cwd D:/POC/ERP, branch codex/p14-local-qualification, main0ff79ae unchanged. Real screenshots, external gates and final merge remain deferred.

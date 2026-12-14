@@ -1997,7 +1997,7 @@ Completion scope: **qualification with required evidence**.
 
 ## P14-S06
 
-- [ ] P14-S06 NOT STARTED
+- [ ] P14-S06 IN PROGRESS
 
 ### P14-S06-T001
 
@@ -2201,7 +2201,7 @@ Completion scope: **qualification with required evidence**.
 
 ### P14-S06-T017
 
-- [ ] [Qualify Implement one complete atomic partial or final receipt with explicit bin placements](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t017) — NOT STARTED
+- [ ] [Qualify Implement one complete atomic partial or final receipt with explicit bin placements](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t017) — IN PROGRESS
   - [ ] P05-S02-T004-VERIFY-001 — NOT RUN
   - [ ] P05-S02-T004-VERIFY-002 — NOT RUN
   - [ ] P05-S02-T004-VERIFY-003 — NOT RUN
@@ -2223,7 +2223,7 @@ Completion scope: **qualification with required evidence**.
 
 ### P14-S06-T019
 
-- [ ] [Qualify real receipt and terminal races, atomic rollback and accepted identity](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t019) — NOT STARTED
+- [ ] [Qualify real receipt and terminal races, atomic rollback and accepted identity](../Phase_14_Verification_Testing_and_Reconciliation/P14-S06_P05_Qualification.md#p14-s06-t019) — IN PROGRESS
   - [ ] P05-S02-T006-VERIFY-001 — NOT RUN
   - [ ] P05-S02-T006-VERIFY-002 — NOT RUN
   - [ ] P05-S02-T006-VERIFY-003 — NOT RUN
