@@ -2,7 +2,7 @@
 
 > Updated: 2026-12-14 (Asia/Calcutta)
 
-P14 local qualification is IN PROGRESS on codex/p14-local-qualification in D:/POC/ERP, based on main 0ff79ae. All new execution uses the original repository only. Historical linked checkouts are detached and retained. P00–P13 remain implementation DONE. Real screenshots, external/host/custody/manual-AT/release gates and the final merge remain deferred by the user. Qualification work is not merged into main.
+P14 qualification remains IN PROGRESS, with current work integrated into main in D:/POC/ERP at the user's explicit request on 2026-12-14. Merge900c273 consolidated codex/p14-qualification-split into codex/p14-local-qualification; merge62c454c integrated the consolidated branch into main. Both phase branches and all linked checkouts are retained. The original-checkout-only workflow remains in force. Screenshots, external/host/custody/manual-AT and release gates stay open. Earlier instructions to defer this integration are superseded by the latest user request; merging does not mark Phase14 DONE.
 
 Current checkpoint: P14-S06-T019 receiving races/rollback.39 controlled race cases PASS;7 final regression cases PASS, including53 after-real-write faults across virgin/existing receipts, closure and cancellation. Four exact purchasing VERIFY checks PASS; tasks and Phase14 remain IN PROGRESS. Next: remaining placement/API/security and unknown-delivery/recovery branches. This test-only commit excludes concurrent unrelated UI/bootstrap/port/dependency edits. See the final checkpoint and evidence below; older next-action prose is historical.
 
@@ -58,3 +58,14 @@ Qualification commit: d9a4147. Concurrent UI work landed as8713da1 before that c
 ## 2026-12-14 full UI re-platform (implementation complete; P14 visual re-check open)
 
 Broader private-app re-platform is implementation-complete on `codex/p14-local-qualification`: light+dark theming (private-app-only `.dark` via `ThemeProvider`/`ThemeShell`/`ThemeToggle`), indigo/slate tokens and denser 36/40/32px controls, Recharts `components/charts/*`, Framer Motion landing motion, `FilterBar`/`Pagination`, collapsible sidebar, marketing landing rebuild, and additive `GET /api/v1/dashboard/trends` (+ demo mirror). Spec addenda: D26-15…20, D08-16…21, D27-13…16, D23-12…17, D25-13…16 (docs 06/08/23/25/26/27/30). Commits include `9cbf02b` (docs), `3628c33` (trends API), `7052135` (landing/login), `007ddd4` (theme/shell/charts/tables). `pnpm --filter @stockroom/web typecheck` and `build` PASS. No PROGRESS task status changed; browser/AT/dark-mode qualification remains P14.
+
+
+## 2026-12-14 branch consolidation and main integration
+
+User explicitly requested committing the outstanding changes, combining both P14 branches and merging into main. The older qualification-split branch owns the DEC-023 migration history and one additional plan/helper commit6ee9231; local-qualification owns later qualification, fixes and UI implementation. Neither branch is deleted.
+
+Committed the pending runtime ports/env loading/manual POC bootstrap as d685b7d, seed-prefix classification fix as20f45fb, and workflow override as2838c3f. The bootstrap was inspected and committed, not executed; it is not qualification of the hosted operator workflow. Added a focused real synthetic sample-prefix assertion in e5bb333. Consolidation merge900c273 and main merge62c454c completed without conflicts in D:/POC/ERP. Both phase branch tips are ancestors of main, with zero unmerged commits. No stashing, reset, force, linked-worktree execution, remote push, deployment or private-data operation occurred.
+
+Validation: workspace pnpm typecheck PASS; production pnpm build PASS (existing bundle-size warning, current JS1784.56kB); API unit37 PASS; owned synthetic sample/prefix/restart/replay integration1 PASS (15.18s). Targeted lint and formatting PASS after formatting pending files. Prefix analysis now checks only the first incomplete step for drift blockers and preserves the legal pre-posting prefix; normal full dataset34 operations/30 movements/23 balances and replay still reconcile. These runs close no additional qualification family. Evidence: Evidence/P14/P14-S13-T001/20261214T063435Z-r01/README.md.
+
+Current location: D:/POC/ERP, branch main. All current code changes are committed. Continue remaining local P14 qualification from main or an explicitly requested task branch in this same checkout. Receiving matrix and rollback proof remain valid at their recorded scope; placement/API/uncertainty/recovery, new UI browser/AT, real screenshots, external custody/host and release acceptance remain open. Do not run the historical close-phase-records helper to bypass acceptance. The integration is complete; Phase14 and release readiness are not.

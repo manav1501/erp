@@ -2,7 +2,7 @@
 
 > Implementation status: IN PROGRESS
 > Completion scope: QUALIFICATION
-> Updated: 2026-12-11 (Asia/Calcutta)
+> Updated: 2026-12-14 (Asia/Calcutta)
 > Release: OPEN
 
 ## 1. Purpose and entry
@@ -14,6 +14,8 @@ Ordinary entry requires P00–P13 implementation DONE. Earlier targeted qualific
 P12 source owns known implementation hardening; P13 source owns deployment preparation. Required stock/security/accessibility behavior remains implemented in its source phase. P14 fixes discovered defects through those normal owners and reruns affected checks. Deployment, publication, real backup/restore/reset and external actions retain their action-specific permission and target safeguards.
 
 Current authorized pass (2026-12-11): complete available local qualification on codex/p14-local-qualification from main 0ff79ae. User deferred final merge, real portfolio captures and unavailable external gates. Dummy panels must be labeled illustrative placeholders, never capture evidence. P14 and release remain OPEN.
+
+Latest integration override (2026-12-14): the user explicitly requested committing current changes, consolidating both P14 branches and merging into main. Consolidation900c273 and main integration62c454c are complete. This supersedes only the earlier integration deferral, not any missing qualification, real screenshot, external or release gate. P14 remains IN PROGRESS; release remains OPEN.
 
 ## 2. Reading set and migration
 
