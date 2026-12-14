@@ -1,6 +1,6 @@
 # Receiving races and transactional rollback — local qualification
 
-User-facing date: 2026-12-14 Asia/Calcutta. Directory timestamp is actual UTC. Candidate parent: 4611666 plus this receiving test/support patch on codex/p14-local-qualification, D:/POC/ERP. No production purchasing/inventory/database/HTTP source changes in this slice. Concurrent unrelated UI, bootstrap, port and dependency edits are excluded from this proof and commit. Earlier production/browser observations remain bound to their own revisions; this run does not requalify those unrelated changes.
+User-facing date: 2026-12-14 Asia/Calcutta. Directory timestamp is actual UTC. Initial backend qualification baseline: 4611666 plus this receiving test/support patch on codex/p14-local-qualification, D:/POC/ERP. No production purchasing/inventory/database/HTTP source changes in this slice. Concurrent unrelated UI, bootstrap, port and dependency edits are excluded from this proof and commit. Earlier production/browser observations remain bound to their own revisions; this run does not requalify those unrelated changes.
 
 Environment: Windows x64; Node 24.22.1, pnpm 10.34.5, Vitest 5.1.2; existing local MongoDB 8.0.38, single-member stockroom-local replica set. The harness verifies loopback primary, random run-owned database, capability marker and schema. Masters-only setup reuses normal guarded seed master services; all positive orders, issue, receipts, cancellations and closures use normal canonical services. Each of the 39 controlled cases owns a fresh database/workspace/PO/bin. No private/deployed schema apply, posting, seed/reset, capture, publication or remote action occurred.
 
@@ -36,3 +36,5 @@ Successful targets are dropped only after tracked work drains and capability is 
 - `backend/tests/support/purchasingFixture.ts`: `3a5f3c3ae8db49fc1456d389f84e455a41ca77ee7b19f627247997233a917cb1`
 - `backend/tests/support/sampleFixture.ts`: `6f39e7dad110734600649ea9cc05b9d227a76e9a80ed8a90e3147f1b7fdfecbd`
 - `backend/tests/support/replicaSet.ts`: `d930756f62151ea74f6e408c9942a51e69bb539e903572e0253e6cd5b5b09a15`
+
+Shared-checkout provenance: qualification was committed as d9a4147. Concurrent unrelated UI work was committed as8713da1 between the initial baseline4611666 and this qualification commit, making8713da1 its direct Git parent. The relevant backend purchasing/inventory/database/HTTP production owners were unchanged; the executed test/support fingerprints above (or in the shared record) identify this proof. No qualification of the concurrent UI change is claimed. Its work and later unrelated edits remain preserved.
