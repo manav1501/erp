@@ -30,7 +30,18 @@ describe('P14 local sample workflow qualification on an owned replica-set databa
       });
       const manifest = compileDemoManifest(run.target.demoWorkspaceId!);
       expect((await inspectSeed(client, db, manifest)).analysis.state).toBe('missing');
-      for (const step of manifest.steps) await executeSeedStep(authority, step);
+      const firstPosting = manifest.steps.findIndex((step) => step.command === 'post');
+      expect(firstPosting).toBeGreaterThan(0);
+      for (const [index, step] of manifest.steps.entries()) {
+        if (index === firstPosting) {
+          const prefix = await inspectSeed(client, db, manifest);
+          expect(prefix.analysis.state).toBe('prefix');
+          expect(prefix.analysis.completed).toBe(index);
+          expect(prefix.analysis.next).toBe(step.key);
+          expect(prefix.analysis.issues).toEqual([]);
+        }
+        await executeSeedStep(authority, step);
+      }
       const completed = await inspectSeed(client, db, manifest);
       expect(completed.analysis.state).toBe('complete');
       expect(completed.baseline).toEqual([]);
