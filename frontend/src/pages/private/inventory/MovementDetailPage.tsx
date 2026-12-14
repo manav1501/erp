@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { Link, useParams } from 'react-router-dom';
 import type { ReactNode } from 'react';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, Scale } from 'lucide-react';
 import { IdSchema } from '@stockroom/contracts';
 import { useAccess } from '../../../app/providers/AccessContext';
 import { useCatalogApi } from '../../../lib/api/useCatalogApi';
@@ -12,7 +12,9 @@ import { InlineNotice } from '../../../components/feedback/InlineNotice';
 import { Button } from '../../../components/ui/button';
 import { SectionCard } from '../../../components/ui/card';
 import { StatusBadge, type BadgeTone } from '../../../components/ui/badge';
-import { PageHeader } from '../../../components/ui/page-header';
+import { DetailPageShell } from '../../../components/layout/DetailPageShell';
+import { DefinitionList } from '../../../components/ui/definition-list';
+import { KpiCard } from '../../../components/ui/kpi-card';
 
 const outlineLink = 'no-underline hover:text-[var(--sr-color-foreground)]';
 const recordLink = 'font-medium no-underline hover:underline';
@@ -35,17 +37,6 @@ function presentStatus(status: string) {
 function presentWords(value: string) {
   const spaced = value.replace(/([a-z])([A-Z])/g, '$1 $2').replace(/[-_]/g, ' ');
   return spaced.charAt(0).toUpperCase() + spaced.slice(1);
-}
-
-function Fact({ term, children, wide = false }: { term: string; children: ReactNode; wide?: boolean }) {
-  return (
-    <div className={wide ? 'grid gap-1 sm:col-span-2' : 'grid gap-1'}>
-      <dt className="text-[length:var(--sr-type-label-size)] font-medium text-[var(--sr-color-foreground-muted)]">
-        {term}
-      </dt>
-      <dd>{children}</dd>
-    </div>
-  );
 }
 
 function CurrentMetadata({
@@ -144,6 +135,39 @@ function CurrentMetadata({
     </SectionCard>
   );
 }
+
+function sourceLink(type: string, id: string): ReactNode {
+  if (type === 'stockCount') {
+    return (
+      <Button asChild variant="outline" size="compact" className={outlineLink}>
+        <Link to={`/app/counts/${id}`}>Recorded stock count</Link>
+      </Button>
+    );
+  }
+  if (type === 'transfer') {
+    return (
+      <Button asChild variant="outline" size="compact" className={outlineLink}>
+        <Link to={`/app/transfers/${id}`}>Recorded transfer</Link>
+      </Button>
+    );
+  }
+  if (type === 'shipment') {
+    return (
+      <Button asChild variant="outline" size="compact" className={outlineLink}>
+        <Link to={`/app/shipments/${id}`}>Recorded shipment</Link>
+      </Button>
+    );
+  }
+  if (type === 'receipt') {
+    return (
+      <Button asChild variant="outline" size="compact" className={outlineLink}>
+        <Link to={`/app/receipts/${id}`}>Recorded receipt</Link>
+      </Button>
+    );
+  }
+  return null;
+}
+
 export function MovementDetailPage() {
   const { movementId } = useParams();
   const access = useAccess();
@@ -158,34 +182,57 @@ export function MovementDetailPage() {
   });
   if (!valid || (query.error instanceof RequestProblem && query.error.problem.status === 404))
     return (
-      <div className="grid gap-[var(--sr-space-4)]">
-        <PageHeader
-          title="Movement unavailable"
-          description="This movement was not found in your workspace."
-        />
-        <Button asChild variant="outline" className={`w-fit ${outlineLink}`}>
-          <Link to="/app/movements">
-            <ArrowLeft className="size-4" aria-hidden />
-            Movement history
-          </Link>
-        </Button>
-      </div>
-    );
-  const movement = query.data?.data;
-  const typePresentation = movement ? movementPresentation[movement.type] : undefined;
-  return (
-    <div className="grid gap-[var(--sr-space-4)]">
-      <PageHeader
-        title="Stock movement"
+      <DetailPageShell
+        title="Movement unavailable"
+        description="This movement was not found in your workspace."
         actions={
-          <Button asChild variant="outline" className={outlineLink}>
+          <Button asChild variant="outline" className={`w-fit ${outlineLink}`}>
             <Link to="/app/movements">
               <ArrowLeft className="size-4" aria-hidden />
               Movement history
             </Link>
           </Button>
         }
-      />
+      >
+        <></>
+      </DetailPageShell>
+    );
+  const movement = query.data?.data;
+  const typePresentation = movement ? movementPresentation[movement.type] : undefined;
+  const title = movement
+    ? `${typePresentation?.label ?? movement.type} · ${movement.source.reference}`
+    : 'Stock movement';
+
+  return (
+    <DetailPageShell
+      title={title}
+      status={
+        movement ? (
+          <StatusBadge
+            label={typePresentation?.label ?? movement.type}
+            {...(typePresentation ? { tone: typePresentation.tone } : {})}
+          />
+        ) : undefined
+      }
+      kpis={
+        movement ? (
+          <KpiCard
+            label="Quantity change"
+            value={`${formatQuantity(movement.quantityDelta, true)} ${movement.product.unit}`}
+            icon={Scale}
+            footnote={movement.product.sku}
+          />
+        ) : undefined
+      }
+      actions={
+        <Button asChild variant="outline" className={outlineLink}>
+          <Link to="/app/movements">
+            <ArrowLeft className="size-4" aria-hidden />
+            Movement history
+          </Link>
+        </Button>
+      }
+    >
       {query.isPending && (
         <InlineNotice tone="info" role="status">
           Loading movement…
@@ -211,72 +258,62 @@ export function MovementDetailPage() {
       {movement && (
         <>
           <SectionCard title="Recorded physical change">
-            <dl className="grid gap-4 sm:grid-cols-2">
-              <Fact term="Type">
-                <StatusBadge
-                  label={typePresentation?.label ?? movement.type}
-                  {...(typePresentation ? { tone: typePresentation.tone } : {})}
-                />
-              </Fact>
-              <Fact term="Recorded effect" wide>
-                <span className="inline-flex flex-wrap items-center gap-2">
-                  <StatusBadge label={presentWords(movement.leg)} />
-                  <span>source line {movement.sourceLineId}</span>
-                  <span>contribution {movement.contributionId}</span>
-                </span>
-              </Fact>
-              <Fact term="Product">
-                {movement.product.sku} — {movement.product.name}
-              </Fact>
-              <Fact term="Change">
-                {formatQuantity(movement.quantityDelta, true)} {movement.product.unit}
-              </Fact>
-              <Fact term="Affected location" wide>
-                {movement.warehouse.code} — {movement.warehouse.name} / {movement.bin.code}{' '}
-                {movement.bin.name}
-              </Fact>
-              <Fact term="Source" wide>
-                <span className="inline-flex flex-wrap items-center gap-2">
-                  <span>
-                    {movement.source.reference} ({movement.source.type})
-                  </span>
-                  {movement.source.type === 'stockCount' && (
-                    <Button asChild variant="outline" size="compact" className={outlineLink}>
-                      <Link to={`/app/counts/${movement.source.id}`}>Recorded stock count</Link>
-                    </Button>
-                  )}
-                  {movement.source.type === 'transfer' && (
-                    <Button asChild variant="outline" size="compact" className={outlineLink}>
-                      <Link to={`/app/transfers/${movement.source.id}`}>Recorded transfer</Link>
-                    </Button>
-                  )}
-                  {movement.source.type === 'shipment' && (
-                    <Button asChild variant="outline" size="compact" className={outlineLink}>
-                      <Link to={`/app/shipments/${movement.source.id}`}>Recorded shipment</Link>
-                    </Button>
-                  )}
-                  {movement.source.type === 'receipt' && (
-                    <Button asChild variant="outline" size="compact" className={outlineLink}>
-                      <Link to={`/app/receipts/${movement.source.id}`}>Recorded receipt</Link>
-                    </Button>
-                  )}
-                </span>
-              </Fact>
-              <Fact term="Posted">{movement.postedAt}</Fact>
-              <Fact term="Actor">
-                {movement.createdBy.displayName} ({movement.createdBy.kind})
-              </Fact>
-              <Fact term="Reason">{movement.reason ?? 'Not applicable'}</Fact>
-              {movement.counterpartWarehouse && (
-                <Fact term="Other warehouse">
-                  {movement.counterpartWarehouse.code} — {movement.counterpartWarehouse.name}
-                </Fact>
-              )}
-            </dl>
+            <DefinitionList
+              items={[
+                {
+                  label: 'Recorded effect',
+                  value: (
+                    <span className="inline-flex flex-wrap items-center gap-2">
+                      <StatusBadge label={presentWords(movement.leg)} />
+                      <span>source line {movement.sourceLineId}</span>
+                      <span>contribution {movement.contributionId}</span>
+                    </span>
+                  ),
+                },
+                {
+                  label: 'Product',
+                  value: `${movement.product.sku} — ${movement.product.name}`,
+                },
+                {
+                  label: 'Affected location',
+                  value: `${movement.warehouse.code} — ${movement.warehouse.name} / ${movement.bin.code} ${movement.bin.name}`,
+                },
+                {
+                  label: 'Source',
+                  value: (
+                    <span className="inline-flex flex-wrap items-center gap-2">
+                      <span>
+                        {movement.source.reference} ({movement.source.type})
+                      </span>
+                      {sourceLink(movement.source.type, movement.source.id)}
+                    </span>
+                  ),
+                },
+                { label: 'Posted', value: movement.postedAt },
+                {
+                  label: 'Actor',
+                  value: `${movement.createdBy.displayName} (${movement.createdBy.kind})`,
+                },
+                { label: 'Reason', value: movement.reason ?? 'Not applicable' },
+                ...(movement.counterpartWarehouse
+                  ? [
+                      {
+                        label: 'Other warehouse',
+                        value: `${movement.counterpartWarehouse.code} — ${movement.counterpartWarehouse.name}`,
+                      },
+                    ]
+                  : []),
+              ]}
+            />
             <div className="mt-4">
               <Button asChild variant="outline" className={outlineLink}>
                 <Link
-                  to={`/app/inventory?${new URLSearchParams({ productId: movement.product.productId, warehouseId: movement.warehouse.warehouseId, binId: movement.bin.binId, state: 'all' })}`}
+                  to={`/app/inventory?${new URLSearchParams({
+                    productId: movement.product.productId,
+                    warehouseId: movement.warehouse.warehouseId,
+                    binId: movement.bin.binId,
+                    state: 'all',
+                  })}`}
                 >
                   Current stock for this location
                 </Link>
@@ -291,6 +328,6 @@ export function MovementDetailPage() {
           />
         </>
       )}
-    </div>
+    </DetailPageShell>
   );
 }

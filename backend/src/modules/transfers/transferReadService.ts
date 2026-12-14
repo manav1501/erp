@@ -15,6 +15,7 @@ export function appliedTransfer(p: TransferQuery): TransferAppliedQuery {
     q: p.q || null,
     status: p.status ?? [],
     productId: p.productId ?? null,
+    warehouseId: p.warehouseId ?? null,
     sourceWarehouseId: p.sourceWarehouseId ?? null,
     destinationWarehouseId: p.destinationWarehouseId ?? null,
     from: p.from ?? null,
@@ -42,6 +43,19 @@ export function listTransfers(deps: ReadDependencies, current: Current, p: Trans
           throw new ApiProblem(404, 'NOT_FOUND', 'The transfer filter context was not found.');
         filter[field] = new ObjectId(id);
       }
+    if (p.warehouseId) {
+      if (
+        !(await deps.db
+          .collection('warehouses')
+          .findOne({ _id: new ObjectId(p.warehouseId), workspaceId }, options()))
+      )
+        throw new ApiProblem(404, 'NOT_FOUND', 'The transfer filter context was not found.');
+      const warehouseOid = new ObjectId(p.warehouseId);
+      filter.$or = [
+        { 'sourceWarehouse.warehouseId': warehouseOid },
+        { 'destinationWarehouse.warehouseId': warehouseOid },
+      ];
+    }
     if (p.status.length) filter.status = { $in: p.status };
     if (p.q) filter.reference = new RegExp(p.q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i');
     if (p.from || p.to) filter.createdAt = eventDateRange(p.from, p.to, fresh.workspace.timezone);

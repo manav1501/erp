@@ -82,3 +82,13 @@ Integration follow-up97ee9e0 committed the additional live edits that arrived du
 Active work completed in D:/POC/ERP on main for Phase 15 (DEC-026): multi-role membership in the private workspace, rolePolicy enforcement, published /login credential directory, role-aware shell/team/dashboards, /demo removal, private storyline seed script, and ops/deployment/ROLE_WALKTHROUGH.md. P14-S16 is the qualification placeholder (NOT STARTED). P14 purchasing qualification work remains open separately.
 
 Next: configure STOCKROOM_ROLE_DIRECTORY_JSON, provision staff users, run seedPrivateStoryline against the private target, then continue P14 qualification. No automatic data reset; published credentials make the private workspace a shared portfolio sandbox.
+
+## 2026-12-14 Detail / filter / table redesign (implementation complete; P14 visual open)
+
+Presentation + bounded list-filter enrichment on `main` in D:/POC/ERP:
+
+- Shared `DetailPageShell`, `DefinitionList`, `FilterBar` + draft `FilterModal` (Apply/Clear), `SimpleDataTable` / `tableStyles`, ServerTable align/variant meta and result summary.
+- Detail pages (product, contacts, warehouse/bin, PO/receipt, SO/shipment, transfer, count, movement) use shell + KPI strips + related paged tables; receipt/shipment/transfer/count lines are tabular.
+- All list/report FilterBars: search left, non-search filters in modal; view switchers remain page-level.
+- API/contract addenda: `productId` on PO/SO/(receivable) lists, `supplierId` on receipt history, `warehouseId` (source or destination) on transfers. Spec addenda D08-25/26, D27-21…24, D30 enrichment note.
+- Validation: contracts build PASS; `@stockroom/api` typecheck PASS; `@stockroom/web` typecheck + build PASS. Browser/AT/dark-mode visual re-check remains P14 / NOT RUN. No PROGRESS task status changed.

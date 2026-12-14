@@ -16,6 +16,10 @@ import { SectionCard } from '../../../components/ui/card';
 import { StatusBadge } from '../../../components/ui/badge';
 import { PageHeader } from '../../../components/ui/page-header';
 import { FilterBar } from '../../../components/filters/FilterBar';
+import { useFilterDraft } from '../../../components/filters/useFilterDraft';
+import { countFilters } from '../../../components/filters/filterCounts';
+import { Label } from '../../../components/ui/label';
+import { Select } from '../../../components/ui/select';
 
 const policy = {
   defaultSort: 'sku',
@@ -44,10 +48,21 @@ function toApiParams(applied: NonNullable<ReturnType<typeof useReadList>['applie
   return params;
 }
 
+const STATUS_OPTIONS = [
+  { value: 'active', label: 'Active' },
+  { value: 'archived', label: 'Archived' },
+  { value: 'all', label: 'All' },
+] as const;
+
 export function ProductsListPage() {
   const access = useAccess();
   const api = useCatalogApi();
   const list = useReadList(policy);
+  const { draft, setDraft, resetFromApplied } = useFilterDraft(list.applied?.filters);
+  const appliedFilters = list.applied?.filters;
+  const activeFilterCount = countFilters(appliedFilters);
+  const filtersActive = activeFilterCount > 0 || Boolean(list.applied?.search);
+
   const queryKey = ['products', access.epoch, list.applied];
   const query = useQuery({
     queryKey,
@@ -72,6 +87,7 @@ export function ProductsListPage() {
       {
         id: 'sales',
         header: 'Default sale',
+        meta: { align: 'right', variant: 'numeric' },
         cell: ({ row }) => formatMoney(row.original.defaultSalesPriceMinor, row.original.currency),
       },
       {
@@ -91,6 +107,8 @@ export function ProductsListPage() {
         },
       ]
     : [];
+
+  const draftFilters = draft ?? appliedFilters ?? {};
 
   return (
     <SectionCard className="sr-enter">
@@ -118,29 +136,53 @@ export function ProductsListPage() {
             nativeEvent: {},
           } as unknown as ChangeEvent<HTMLInputElement>)
         }
-        filters={[
-          {
-            id: 'products-status',
-            label: 'Status',
-            value: list.applied?.filters.state ?? 'active',
-            options: [
-              { value: 'active', label: 'Active' },
-              { value: 'archived', label: 'Archived' },
-              { value: 'all', label: 'All' },
-            ],
-            onChange: (value) => {
-              if (!list.applied) return;
-              list.apply({ filters: { ...list.applied.filters, state: value } });
-            },
-          },
-        ]}
-        onClear={list.clear}
+        filterContent={
+          list.applied ? (
+            <div className="grid gap-1.5">
+              <Label htmlFor="products-status">Status</Label>
+              <Select
+                id="products-status"
+                value={draftFilters.state ?? 'active'}
+                onChange={(event) =>
+                  setDraft({ ...draftFilters, state: event.target.value })
+                }
+              >
+                {STATUS_OPTIONS.map((option) => (
+                  <option key={option.value} value={option.value}>
+                    {option.label}
+                  </option>
+                ))}
+              </Select>
+            </div>
+          ) : null
+        }
+        activeFilterCount={activeFilterCount}
+        onOpenFilters={resetFromApplied}
+        onApplyFilters={() => {
+          if (draft && list.applied) list.apply({ filters: draft });
+        }}
+        onClearFilters={list.clear}
+        clearDisabled={activeFilterCount === 0}
+        chips={
+          appliedFilters?.state && appliedFilters.state !== 'active'
+            ? [
+                {
+                  id: 'status',
+                  label: `Status: ${STATUS_OPTIONS.find((o) => o.value === appliedFilters.state)?.label ?? appliedFilters.state}`,
+                  onRemove: () => {
+                    if (list.applied) list.apply({ filters: { ...list.applied.filters, state: 'active' } });
+                  },
+                },
+              ]
+            : []
+        }
       />
       <ServerTable
         caption="Products"
         rows={query.data?.data ?? []}
         columns={columns}
         rowId={(row) => row.id}
+        filtersActive={filtersActive}
         state={
           !list.applied
             ? 'gated'

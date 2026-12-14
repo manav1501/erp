@@ -22,6 +22,7 @@ export function appliedSOQuery(input: SOQuery): SOAppliedQuery {
     q: input.q || null,
     status: input.status ?? [],
     customerId: input.customerId ?? null,
+    productId: input.productId ?? null,
     warehouseId: input.warehouseId ?? null,
     warehouseScope: input.warehouseScope ?? null,
     from: input.from ?? null,
@@ -36,6 +37,7 @@ export function listSalesPage(deps: ReadDependencies, current: Current, applied:
     const filter: Document = { workspaceId };
     for (const [collection, id, field] of [
       ['customers', applied.customerId, 'customer.partyId'],
+      ['products', applied.productId, 'lines.product.productId'],
       ['warehouses', applied.warehouseId, 'warehouse.warehouseId'],
     ] as const) {
       if (!id) continue;

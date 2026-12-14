@@ -15,11 +15,17 @@ import { Badge } from '../../../components/ui/badge';
 import { SectionCard } from '../../../components/ui/card';
 import { PageHeader } from '../../../components/ui/page-header';
 import { FilterBar } from '../../../components/filters/FilterBar';
+import { useFilterDraft } from '../../../components/filters/useFilterDraft';
+import { countFilters } from '../../../components/filters/filterCounts';
 import { InlineNotice } from '../../../components/feedback/InlineNotice';
+import { Label } from '../../../components/ui/label';
+import { Select } from '../../../components/ui/select';
 
 const recordLink = 'font-medium no-underline hover:underline';
 const summaryItem =
   'rounded-[var(--sr-radius-md)] border border-[var(--sr-color-border-subtle)] bg-[var(--sr-color-surface-muted)] px-3 py-2';
+
+const numericMeta = { align: 'right' as const, variant: 'numeric' as const };
 
 const columns: ColumnDef<InventoryRow>[] = [
   {
@@ -56,9 +62,9 @@ const columns: ColumnDef<InventoryRow>[] = [
         <span className="text-[var(--sr-color-foreground-muted)]">No bin balances</span>
       ),
   },
-  { id: 'on-hand', accessorKey: 'onHand', header: 'On hand' },
-  { accessorKey: 'reserved', header: 'Reserved' },
-  { accessorKey: 'available', header: 'Available' },
+  { id: 'on-hand', accessorKey: 'onHand', header: 'On hand', meta: numericMeta },
+  { accessorKey: 'reserved', header: 'Reserved', meta: numericMeta },
+  { accessorKey: 'available', header: 'Available', meta: numericMeta },
   {
     id: 'unit',
     header: 'Unit',
@@ -86,10 +92,19 @@ const columns: ColumnDef<InventoryRow>[] = [
     ),
   },
 ];
+
+const FILTER_DEFAULTS = { state: 'active' };
+
 export function InventoryPage({ report = false }: { report?: boolean }) {
   const access = useAccess();
   const api = useCatalogApi();
   const list = useReadList(inventoryPolicy);
+  const { draft, setDraft, resetFromApplied } = useFilterDraft(list.applied?.filters);
+  const appliedFilters = list.applied?.filters;
+  const activeFilterCount = countFilters(appliedFilters, FILTER_DEFAULTS);
+  const filtersActive = activeFilterCount > 0 || Boolean(list.applied?.search);
+  const draftFilters = draft ?? appliedFilters ?? { state: 'active' };
+
   const params = list.applied ? stockApiParams(list.applied, false) : null;
   const query = useQuery({
     queryKey: [
@@ -115,6 +130,14 @@ export function InventoryPage({ report = false }: { report?: boolean }) {
           : query.isFetching
             ? 'refreshing'
             : 'ready';
+
+  const patchDraftFilter = (key: string, value: string | null) => {
+    const next = { ...draftFilters };
+    if (value) next[key] = value;
+    else delete next[key];
+    setDraft(next);
+  };
+
   return (
     <div className="grid gap-[var(--sr-space-4)]">
       <PageHeader
@@ -141,48 +164,50 @@ export function InventoryPage({ report = false }: { report?: boolean }) {
                 nativeEvent: {},
               } as unknown as ChangeEvent<HTMLInputElement>)
             }
-            filters={
-              list.applied
-                ? [
-                    {
-                      id: 'inventory-status',
-                      label: 'Status',
-                      value: list.applied.filters.state ?? 'active',
-                      options: [
-                        { value: 'active', label: 'Active' },
-                        { value: 'archived', label: 'Archived records' },
-                        { value: 'all', label: 'All' },
-                      ],
-                      onChange: (value) => {
-                        if (!list.applied) return;
-                        list.apply({ filters: { ...list.applied.filters, state: value } });
-                      },
-                    },
-                    {
-                      id: 'inventory-level',
-                      label: 'Stock level',
-                      value: list.applied.filters.lowStock ?? '',
-                      options: [
-                        { value: '', label: 'All levels' },
-                        { value: 'true', label: 'Low stock' },
-                        { value: 'false', label: 'Above threshold' },
-                      ],
-                      onChange: (value) => {
-                        if (!list.applied) return;
-                        const filters = { ...list.applied.filters };
-                        if (value) filters.lowStock = value;
-                        else delete filters.lowStock;
-                        list.apply({ filters });
-                      },
-                    },
-                  ]
-                : []
+            filterModalSize="lg"
+            filterContent={
+              list.applied ? (
+                <div className="grid gap-4">
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    <div className="grid gap-1.5">
+                      <Label htmlFor="inventory-status">Status</Label>
+                      <Select
+                        id="inventory-status"
+                        value={draftFilters.state ?? 'active'}
+                        onChange={(event) => patchDraftFilter('state', event.target.value)}
+                      >
+                        <option value="active">Active</option>
+                        <option value="archived">Archived records</option>
+                        <option value="all">All</option>
+                      </Select>
+                    </div>
+                    <div className="grid gap-1.5">
+                      <Label htmlFor="inventory-level">Stock level</Label>
+                      <Select
+                        id="inventory-level"
+                        value={draftFilters.lowStock ?? ''}
+                        onChange={(event) =>
+                          patchDraftFilter('lowStock', event.target.value || null)
+                        }
+                      >
+                        <option value="">All levels</option>
+                        <option value="true">Low stock</option>
+                        <option value="false">Above threshold</option>
+                      </Select>
+                    </div>
+                  </div>
+                  <StockFilters filters={draftFilters} onChange={(filters) => setDraft(filters)} />
+                </div>
+              ) : null
             }
-            onClear={list.clear}
+            activeFilterCount={activeFilterCount}
+            onOpenFilters={resetFromApplied}
+            onApplyFilters={() => {
+              if (draft && list.applied) list.apply({ filters: draft });
+            }}
+            onClearFilters={list.clear}
+            clearDisabled={activeFilterCount === 0}
           />
-          {list.applied && (
-            <StockFilters applied={list.applied} change={(filters) => list.apply({ filters })} />
-          )}
           {!params && (
             <InlineNotice tone="danger">
               This inventory URL contains invalid or incompatible filters.{' '}
@@ -196,6 +221,7 @@ export function InventoryPage({ report = false }: { report?: boolean }) {
             rows={query.data?.data ?? []}
             columns={columns}
             rowId={(row) => row.displayKey}
+            filtersActive={filtersActive}
             state={state}
             page={list.applied?.page ?? 1}
             pageSize={list.applied?.pageSize ?? 25}

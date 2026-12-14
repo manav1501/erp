@@ -234,6 +234,7 @@ export const TransferQuerySchema = listQueryBase(['created-at'] as const)
       .transform((v) => TRANSFER_STATUSES.filter((s) => (Array.isArray(v) ? v : [v]).includes(s)))
       .optional(),
     productId: IdSchema.optional(),
+    warehouseId: IdSchema.optional(),
     sourceWarehouseId: IdSchema.optional(),
     destinationWarehouseId: IdSchema.optional(),
     from: DaySchema.optional(),
@@ -241,8 +242,11 @@ export const TransferQuerySchema = listQueryBase(['created-at'] as const)
   })
   .strict()
   .refine(
-    (v) => (!v.from || !v.to || v.from <= v.to) && (!v.order || v.order === 'desc'),
-    'Check the created-date range and descending order',
+    (v) =>
+      (!v.from || !v.to || v.from <= v.to) &&
+      (!v.order || v.order === 'desc') &&
+      !(v.warehouseId && (v.sourceWarehouseId || v.destinationWarehouseId)),
+    'Check the created-date range, descending order, and warehouse filters',
   );
 export const TransferAppliedQuerySchema = z.strictObject({
   page: CountSchema.min(1),
@@ -250,6 +254,7 @@ export const TransferAppliedQuerySchema = z.strictObject({
   q: textSchema(100).nullable(),
   status: z.array(z.enum(TRANSFER_STATUSES)).max(4),
   productId: IdSchema.nullable(),
+  warehouseId: IdSchema.nullable(),
   sourceWarehouseId: IdSchema.nullable(),
   destinationWarehouseId: IdSchema.nullable(),
   from: DaySchema.nullable(),

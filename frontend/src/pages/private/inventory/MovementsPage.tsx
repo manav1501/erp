@@ -20,6 +20,8 @@ import { SectionCard } from '../../../components/ui/card';
 import { StatusBadge, type BadgeTone } from '../../../components/ui/badge';
 import { PageHeader } from '../../../components/ui/page-header';
 import { FilterBar } from '../../../components/filters/FilterBar';
+import { useFilterDraft } from '../../../components/filters/useFilterDraft';
+import { countFilters } from '../../../components/filters/filterCounts';
 import { Input } from '../../../components/ui/input';
 import { Select } from '../../../components/ui/select';
 import { Label } from '../../../components/ui/label';
@@ -97,14 +99,22 @@ const columns: ColumnDef<Movement>[] = [
     id: 'delta',
     header: 'Change',
     enableSorting: false,
+    meta: { align: 'right', variant: 'numeric' },
     cell: ({ row }) =>
       `${formatQuantity(row.original.quantityDelta, true)} ${row.original.product.unit}`,
   },
 ];
+
 export function MovementsPage({ report = false }: { report?: boolean }) {
   const access = useAccess();
   const api = useCatalogApi();
   const list = useReadList(movementPolicy);
+  const { draft, setDraft, resetFromApplied } = useFilterDraft(list.applied?.filters);
+  const appliedFilters = list.applied?.filters;
+  const activeFilterCount = countFilters(appliedFilters, {});
+  const filtersActive = activeFilterCount > 0 || Boolean(list.applied?.search);
+  const draftFilters = draft ?? appliedFilters ?? {};
+
   const params = list.applied ? stockApiParams(list.applied, true) : null;
   const query = useQuery({
     queryKey: [
@@ -117,12 +127,14 @@ export function MovementsPage({ report = false }: { report?: boolean }) {
     queryFn: ({ signal }) =>
       report ? api.listMovementReport(params!, signal) : api.listMovements(params!, signal),
   });
-  const setFilter = (key: string, value: string) => {
-    const filters = { ...list.applied!.filters };
-    if (value) filters[key] = value;
-    else delete filters[key];
-    list.apply({ filters });
+
+  const patchDraftFilter = (key: string, value: string | null) => {
+    const next = { ...draftFilters };
+    if (value) next[key] = value;
+    else delete next[key];
+    setDraft(next);
   };
+
   const state = !params
     ? 'gated'
     : query.isPaused
@@ -136,6 +148,7 @@ export function MovementsPage({ report = false }: { report?: boolean }) {
           : query.isFetching
             ? 'refreshing'
             : 'ready';
+
   return (
     <div className="grid gap-[var(--sr-space-4)]">
       <PageHeader
@@ -162,54 +175,63 @@ export function MovementsPage({ report = false }: { report?: boolean }) {
                 nativeEvent: {},
               } as unknown as ChangeEvent<HTMLInputElement>)
             }
-            onClear={list.clear}
+            filterModalSize="lg"
+            filterContent={
+              list.applied ? (
+                <div className="grid gap-4">
+                  <StockFilters filters={draftFilters} onChange={(filters) => setDraft(filters)} />
+                  <div className="grid min-w-[14rem] gap-1.5">
+                    <Label htmlFor="movement-type">Movement type</Label>
+                    <Select
+                      id="movement-type"
+                      className="min-h-28"
+                      multiple
+                      value={draftFilters.movementType?.split(',') ?? []}
+                      onChange={(event) =>
+                        patchDraftFilter(
+                          'movementType',
+                          Array.from(event.target.selectedOptions, (o) => o.value).join(',') || null,
+                        )
+                      }
+                    >
+                      {MOVEMENT_SLUGS.map((type) => (
+                        <option key={type} value={type}>
+                          {movementFilterLabel[type] ?? type}
+                        </option>
+                      ))}
+                    </Select>
+                  </div>
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    <div className="grid gap-1.5">
+                      <Label htmlFor="movement-from">From</Label>
+                      <Input
+                        id="movement-from"
+                        type="date"
+                        value={draftFilters.from ?? ''}
+                        onChange={(event) => patchDraftFilter('from', event.target.value || null)}
+                      />
+                    </div>
+                    <div className="grid gap-1.5">
+                      <Label htmlFor="movement-to">Through</Label>
+                      <Input
+                        id="movement-to"
+                        type="date"
+                        value={draftFilters.to ?? ''}
+                        onChange={(event) => patchDraftFilter('to', event.target.value || null)}
+                      />
+                    </div>
+                  </div>
+                </div>
+              ) : null
+            }
+            activeFilterCount={activeFilterCount}
+            onOpenFilters={resetFromApplied}
+            onApplyFilters={() => {
+              if (draft && list.applied) list.apply({ filters: draft });
+            }}
+            onClearFilters={list.clear}
+            clearDisabled={activeFilterCount === 0}
           />
-          {list.applied && (
-            <>
-              <StockFilters applied={list.applied} change={(filters) => list.apply({ filters })} />
-              <div className="list-toolbar">
-                <div className="grid min-w-[14rem] flex-1 gap-1.5">
-                  <Label htmlFor="movement-type">Movement type</Label>
-                  <Select
-                    id="movement-type"
-                    className="min-h-28"
-                    multiple
-                    value={list.applied.filters.movementType?.split(',') ?? []}
-                    onChange={(event) =>
-                      setFilter(
-                        'movementType',
-                        Array.from(event.target.selectedOptions, (o) => o.value).join(','),
-                      )
-                    }
-                  >
-                    {MOVEMENT_SLUGS.map((type) => (
-                      <option key={type} value={type}>
-                        {movementFilterLabel[type] ?? type}
-                      </option>
-                    ))}
-                  </Select>
-                </div>
-                <div className="grid gap-1.5">
-                  <Label htmlFor="movement-from">From</Label>
-                  <Input
-                    id="movement-from"
-                    type="date"
-                    value={list.applied.filters.from ?? ''}
-                    onChange={(event) => setFilter('from', event.target.value)}
-                  />
-                </div>
-                <div className="grid gap-1.5">
-                  <Label htmlFor="movement-to">Through</Label>
-                  <Input
-                    id="movement-to"
-                    type="date"
-                    value={list.applied.filters.to ?? ''}
-                    onChange={(event) => setFilter('to', event.target.value)}
-                  />
-                </div>
-              </div>
-            </>
-          )}
           {!params && (
             <InlineNotice tone="danger">
               This history URL contains invalid or incompatible filters.{' '}
@@ -223,6 +245,7 @@ export function MovementsPage({ report = false }: { report?: boolean }) {
             rows={query.data?.data ?? []}
             columns={columns}
             rowId={(row) => row.id}
+            filtersActive={filtersActive}
             state={state}
             page={list.applied?.page ?? 1}
             pageSize={list.applied?.pageSize ?? 25}

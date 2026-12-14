@@ -188,6 +188,7 @@ export const ReceivableQuerySchema = listQueryBase(['expected-date', 'reference'
   .extend({
     view: z.literal('receivable').optional(),
     supplierId: IdSchema.optional(),
+    productId: IdSchema.optional(),
     warehouseId: IdSchema.optional(),
     warehouseScope: z.literal('active').optional(),
     from: DaySchema.optional(),

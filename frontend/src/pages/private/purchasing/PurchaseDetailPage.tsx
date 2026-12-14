@@ -17,8 +17,11 @@ import { InlineNotice } from '../../../components/feedback/InlineNotice';
 import { StatusBadge } from '../../../components/ui/badge';
 import { Button } from '../../../components/ui/button';
 import { SectionCard } from '../../../components/ui/card';
-import { PageHeader } from '../../../components/ui/page-header';
-import { Ban, ChevronLeft, ChevronRight, CircleSlash, PackageCheck, Pencil } from 'lucide-react';
+import { DetailPageShell } from '../../../components/layout/DetailPageShell';
+import { KpiCard } from '../../../components/ui/kpi-card';
+import { SimpleDataTable } from '../../../components/tables/SimpleDataTable';
+import { formatMoney } from '../../../lib/formatters';
+import { Ban, ChevronLeft, ChevronRight, CircleSlash, ListOrdered, PackageCheck, Pencil, Wallet } from 'lucide-react';
 
 const linkOutline = 'no-underline hover:no-underline hover:text-[var(--sr-color-foreground)]';
 const linkDefault = 'no-underline hover:no-underline hover:text-[var(--sr-color-on-primary)]';
@@ -90,23 +93,28 @@ export function PurchaseDetailPage() {
   if (!row && order.isPending) return <p role="status">Loading purchase order…</p>;
   if (!row)
     return (
-      <SectionCard className="sr-enter">
-        <PageHeader title="Purchase order unavailable" />
-        <p role="alert">
-          {order.error instanceof RequestProblem
-            ? order.error.problem.detail
-            : 'The order could not be loaded.'}
-        </p>
-        <Button
-          type="button"
-          onClick={() => {
-            void order.refetch();
-          }}
-        >
-          Retry
-        </Button>
-        <Link to="/app/purchase-orders">Purchase orders</Link>
-      </SectionCard>
+      <DetailPageShell title="Purchase order unavailable">
+        <SectionCard>
+          <p role="alert">
+            {order.error instanceof RequestProblem
+              ? order.error.problem.detail
+              : 'The order could not be loaded.'}
+          </p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <Button
+              type="button"
+              onClick={() => {
+                void order.refetch();
+              }}
+            >
+              Retry
+            </Button>
+            <Button asChild variant="outline">
+              <Link to="/app/purchase-orders">Purchase orders</Link>
+            </Button>
+          </div>
+        </SectionCard>
+      </DetailPageShell>
     );
   const open = (action: Action, button: HTMLElement) => {
     focus.current = button;
@@ -114,70 +122,90 @@ export function PurchaseDetailPage() {
     setReview({ action, order: structuredClone(row) });
   };
   const staleReview = Boolean(review && row.revision !== review.order.revision);
+
+  const openReceivable = row.lines.reduce((sum, line) => sum + line.openReceivable, 0);
+
   return (
-    <SectionCard className="sr-enter"><div className="stack">
-      <PageHeader
-        title={
-          <span className="inline-flex flex-wrap items-center gap-2">
-            {row.reference}
-            <StatusBadge label={purchaseStatusLabel(row.status)} />
-          </span>
-        }
-        actions={
-          <>
+    <DetailPageShell
+      title={row.reference}
+      status={<StatusBadge label={purchaseStatusLabel(row.status)} />}
+      kpis={
+        <>
+          <KpiCard label="Product lines" value={String(row.lines.length)} icon={ListOrdered} />
+          <KpiCard label="Open receivable" value={String(openReceivable)} icon={PackageCheck} />
+          <KpiCard
+            label="Order total"
+            value={formatMoney(row.totalAmountMinor, row.currency)}
+            icon={Wallet}
+            footnote={row.currency.code}
+          />
+          <KpiCard
+            label="Posted receipts"
+            value={
+              history.data?.meta.page?.totalRows != null
+                ? String(history.data.meta.page.totalRows)
+                : history.isPending
+                  ? '…'
+                  : '—'
+            }
+          />
+        </>
+      }
+      actions={
+        <>
+          <Button asChild variant="outline" size="compact" className={linkOutline}>
+            <Link to="/app/purchase-orders">Purchase orders</Link>
+          </Button>
+          {row.status === 'draft' && (
             <Button asChild variant="outline" size="compact" className={linkOutline}>
-              <Link to="/app/purchase-orders">Purchase orders</Link>
+              <Link to={`/app/purchase-orders/${row.id}/edit`}>
+                <Pencil className="size-4" aria-hidden />
+                Edit Draft
+              </Link>
             </Button>
-            {row.status === 'draft' && (
-              <Button asChild variant="outline" size="compact" className={linkOutline}>
-                <Link to={`/app/purchase-orders/${row.id}/edit`}>
-                  <Pencil className="size-4" aria-hidden />
-                  Edit Draft
-                </Link>
-              </Button>
-            )}
-            {row.status === 'draft' && (
-              <Button
-                type="button"
-                disabled={pending}
-                onClick={(event) => open('purchase.issue', event.currentTarget)}
-              >
-                Review issue
-              </Button>
-            )}
-            {(row.status === 'draft' || row.status === 'issued') && (
-              <Button
-                variant="destructive"
-                type="button"
-                disabled={pending}
-                onClick={(event) => open('purchase.cancel', event.currentTarget)}
-              >
-                <Ban className="size-4" aria-hidden />
-                Review whole cancellation
-              </Button>
-            )}
-            {(row.status === 'issued' || row.status === 'partiallyReceived') && (
-              <Button asChild className={linkDefault}>
-                <Link to={`/app/purchase-orders/${row.id}/receive`}>
-                  <PackageCheck className="size-4" aria-hidden />
-                  Receive arriving stock
-                </Link>
-              </Button>
-            )}
-            {row.status === 'partiallyReceived' && (
-              <Button
-                type="button"
-                variant="secondary"
-                disabled={pending}
-                onClick={(event) => open('purchase.close', event.currentTarget)}
-              >
-                <CircleSlash className="size-4" aria-hidden />
-                Review close remainder
-              </Button>
-            )}
-          </>
-        }
-      />
+          )}
+          {row.status === 'draft' && (
+            <Button
+              type="button"
+              disabled={pending}
+              onClick={(event) => open('purchase.issue', event.currentTarget)}
+            >
+              Review issue
+            </Button>
+          )}
+          {(row.status === 'draft' || row.status === 'issued') && (
+            <Button
+              variant="destructive"
+              type="button"
+              disabled={pending}
+              onClick={(event) => open('purchase.cancel', event.currentTarget)}
+            >
+              <Ban className="size-4" aria-hidden />
+              Review whole cancellation
+            </Button>
+          )}
+          {(row.status === 'issued' || row.status === 'partiallyReceived') && (
+            <Button asChild className={linkDefault}>
+              <Link to={`/app/purchase-orders/${row.id}/receive`}>
+                <PackageCheck className="size-4" aria-hidden />
+                Receive arriving stock
+              </Link>
+            </Button>
+          )}
+          {row.status === 'partiallyReceived' && (
+            <Button
+              type="button"
+              variant="secondary"
+              disabled={pending}
+              onClick={(event) => open('purchase.close', event.currentTarget)}
+            >
+              <CircleSlash className="size-4" aria-hidden />
+              Review close remainder
+            </Button>
+          )}
+        </>
+      }
+    >
       {order.isError && (
         <InlineNotice tone="warning">
           Refresh failed; showing the last source read.{' '}
@@ -193,81 +221,114 @@ export function PurchaseDetailPage() {
           </Button>
         </InlineNotice>
       )}
-      <h2>Recorded facts and progress</h2>
-      <POFacts order={row} />
+
+      <SectionCard title="Recorded facts and progress">
+        <POFacts order={row} />
+      </SectionCard>
+
       {pending && (
         <InlineNotice tone="info" role="status">
           A posting for this order is pending or unresolved. Use its authoritative inspection
           controls before another submission.
         </InlineNotice>
       )}
-      <section>
-        <h2>Posted receipts</h2>
-        <Link
-          to={`/app/receipts?${new URLSearchParams({ view: 'history', purchaseOrderId: row.id })}`}
-        >
-          Browse this order’s complete receipt history
-        </Link>
-        {history.isPending && <p role="status">Loading receipts…</p>}
+
+      <SectionCard title="Posted receipts">
+        <Button asChild variant="link" size="compact" className="mb-3 w-fit">
+          <Link
+            to={`/app/receipts?${new URLSearchParams({ view: 'history', purchaseOrderId: row.id })}`}
+          >
+            Browse complete receipt history
+          </Link>
+        </Button>
+        {history.isPending && <InlineNotice tone="info">Loading receipts…</InlineNotice>}
         {history.isError && (
-          <p role="alert">
+          <InlineNotice tone="danger">
             {history.data
               ? 'History refresh failed; showing the last read page.'
               : 'Receipt history is unavailable.'}{' '}
             <Button
               type="button"
+              variant="outline"
+              size="compact"
               onClick={() => {
                 void history.refetch();
               }}
             >
               Retry receipts
             </Button>
-          </p>
+          </InlineNotice>
         )}
-        {history.data &&
-          (history.data.data.length ? (
-            <ul>
-              {history.data.data.map((receipt) => (
-                <li key={receipt.id}>
-                  <Link to={`/app/receipts/${receipt.id}`}>{receipt.reference}</Link> ·{' '}
-                  {receipt.postedAt} · {receipt.postedBy.displayName}
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p>No posted receipts on this page.</p>
-          ))}
-        {history.data?.meta.page && (
-          <div className="actions">
-            <p>
-              Page {receiptPage} · {history.data.meta.page.totalRows} posted receipts
-            </p>
-            <Button
-              type="button"
-              variant="outline"
-              size="compact"
-              disabled={!history.data.meta.page.hasPrevious || history.isFetching}
-              onClick={() => setReceiptPage((page) => page - 1)}
-            >
-              <ChevronLeft className="size-4" aria-hidden />
-              Previous receipts
-            </Button>
-            <Button
-              type="button"
-              variant="outline"
-              size="compact"
-              disabled={!history.data.meta.page.hasNext || history.isFetching}
-              onClick={() => setReceiptPage((page) => page + 1)}
-            >
-              Next receipts
-              <ChevronRight className="size-4" aria-hidden />
-            </Button>
-          </div>
+        {history.data && (
+          <SimpleDataTable
+            caption="Posted receipts for this order"
+            rows={history.data.data}
+            rowId={(receipt) => receipt.id}
+            empty="No posted receipts on this page."
+            columns={[
+              {
+                id: 'reference',
+                header: 'Reference',
+                cell: (receipt) => (
+                  <Link
+                    className="font-medium no-underline hover:underline"
+                    to={`/app/receipts/${receipt.id}`}
+                  >
+                    {receipt.reference}
+                  </Link>
+                ),
+              },
+              { id: 'posted', header: 'Posted', cell: (receipt) => receipt.postedAt },
+              {
+                id: 'actor',
+                header: 'Posted by',
+                cell: (receipt) => receipt.postedBy.displayName,
+              },
+              {
+                id: 'received',
+                header: 'Received units',
+                align: 'right',
+                variant: 'numeric',
+                cell: (receipt) => receipt.receivedTotal,
+              },
+            ]}
+            footer={
+              history.data.meta.page && (history.data.meta.page.totalPages ?? 0) > 1 ? (
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="text-[length:var(--sr-type-small-size)] text-[var(--sr-color-foreground-muted)]">
+                    Page {receiptPage} · {history.data.meta.page.totalRows} posted receipts
+                  </span>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="compact"
+                    disabled={!history.data.meta.page.hasPrevious || history.isFetching}
+                    onClick={() => setReceiptPage((page) => page - 1)}
+                  >
+                    <ChevronLeft className="size-4" aria-hidden />
+                    Previous
+                  </Button>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="compact"
+                    disabled={!history.data.meta.page.hasNext || history.isFetching}
+                    onClick={() => setReceiptPage((page) => page + 1)}
+                  >
+                    Next
+                    <ChevronRight className="size-4" aria-hidden />
+                  </Button>
+                </div>
+              ) : null
+            }
+          />
         )}
-      </section>
+      </SectionCard>
+
       {row.issued && <OperationHistoryPanel operationId={row.issued.operationId} />}
       {row.cancelled && <OperationHistoryPanel operationId={row.cancelled.operationId} />}
       {row.closure && <OperationHistoryPanel operationId={row.closure.action.operationId} />}
+
       <ReviewDialog
         open={review !== null}
         size="lg"
@@ -348,6 +409,6 @@ export function PurchaseDetailPage() {
           </div>
         </div>
       </ReviewDialog>
-    </div></SectionCard>
+    </DetailPageShell>
   );
 }

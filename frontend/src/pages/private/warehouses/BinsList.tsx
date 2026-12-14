@@ -13,12 +13,22 @@ import { Button } from '../../../components/ui/button';
 import { SectionCard } from '../../../components/ui/card';
 import { StatusBadge } from '../../../components/ui/badge';
 import { FilterBar } from '../../../components/filters/FilterBar';
+import { useFilterDraft } from '../../../components/filters/useFilterDraft';
+import { countFilters } from '../../../components/filters/filterCounts';
+import { Label } from '../../../components/ui/label';
+import { Select } from '../../../components/ui/select';
 
 const policy = {
   defaultSort: 'code',
   sorts: ['code', '-code', 'name', '-name'],
   filters: { state: (value: string) => ['active', 'archived', 'all'].includes(value) },
 };
+
+const STATUS_OPTIONS = [
+  { value: 'active', label: 'Active' },
+  { value: 'archived', label: 'Archived' },
+  { value: 'all', label: 'All' },
+] as const;
 
 function presentStatus(status: string) {
   if (status === 'active') return 'Active';
@@ -31,6 +41,12 @@ export function BinsList({ warehouseId }: { warehouseId: string }) {
   const api = useCatalogApi();
   const list = useReadList(policy);
   const applied = list.applied;
+  const { draft, setDraft, resetFromApplied } = useFilterDraft(applied?.filters);
+  const appliedFilters = applied?.filters;
+  const activeFilterCount = countFilters(appliedFilters);
+  const filtersActive = activeFilterCount > 0 || Boolean(applied?.search);
+  const draftFilters = draft ?? appliedFilters ?? { state: 'active' };
+
   const query = useQuery({
     queryKey: ['bins', access.epoch, warehouseId, applied],
     enabled: access.phase === 'private' && applied !== null,
@@ -86,20 +102,33 @@ export function BinsList({ warehouseId }: { warehouseId: string }) {
               nativeEvent: {},
             } as unknown as ChangeEvent<HTMLInputElement>)
           }
-          filters={[
-            {
-              id: `bin-status-${warehouseId}`,
-              label: 'Status',
-              value: applied?.filters.state ?? 'active',
-              options: [
-                { value: 'active', label: 'Active' },
-                { value: 'archived', label: 'Archived' },
-                { value: 'all', label: 'All' },
-              ],
-              onChange: (value) => list.apply({ filters: { state: value } }),
-            },
-          ]}
-          onClear={list.clear}
+          filterContent={
+            applied ? (
+              <div className="grid gap-1.5">
+                <Label htmlFor={`bin-status-${warehouseId}`}>Status</Label>
+                <Select
+                  id={`bin-status-${warehouseId}`}
+                  value={draftFilters.state ?? 'active'}
+                  onChange={(event) =>
+                    setDraft({ ...draftFilters, state: event.target.value })
+                  }
+                >
+                  {STATUS_OPTIONS.map((option) => (
+                    <option key={option.value} value={option.value}>
+                      {option.label}
+                    </option>
+                  ))}
+                </Select>
+              </div>
+            ) : null
+          }
+          activeFilterCount={activeFilterCount}
+          onOpenFilters={resetFromApplied}
+          onApplyFilters={() => {
+            if (draft && applied) list.apply({ filters: draft });
+          }}
+          onClearFilters={list.clear}
+          clearDisabled={activeFilterCount === 0}
         />
         {!applied && (
           <InlineNotice tone="danger" role="alert">
@@ -114,6 +143,7 @@ export function BinsList({ warehouseId }: { warehouseId: string }) {
           rows={query.data?.data ?? []}
           columns={columns}
           rowId={(row) => row.id}
+          filtersActive={filtersActive}
           state={
             !applied
               ? 'gated'

@@ -24,6 +24,8 @@ import { Label } from '../../../components/ui/label';
 import { PageHeader } from '../../../components/ui/page-header';
 import { SectionCard } from '../../../components/ui/card';
 import { FilterBar } from '../../../components/filters/FilterBar';
+import { useFilterDraft } from '../../../components/filters/useFilterDraft';
+import { countFilters } from '../../../components/filters/filterCounts';
 import { purchaseStatusLabel } from '../../../features/purchasing/POFacts';
 import type { ChangeEvent } from 'react';
 
@@ -57,11 +59,17 @@ const orderColumns = (receivable: boolean): ColumnDef<POListRow>[] => [
     enableSorting: false,
     cell: ({ row }) => <StatusBadge label={purchaseStatusLabel(row.original.status)} />,
   },
-  { accessorKey: 'lineCount', header: 'Lines', enableSorting: false },
+  {
+    accessorKey: 'lineCount',
+    header: 'Lines',
+    enableSorting: false,
+    meta: { align: 'right', variant: 'numeric' },
+  },
   {
     id: 'amount',
     header: 'Order amount',
     enableSorting: false,
+    meta: { align: 'right', variant: 'numeric' },
     cell: ({ row }) => formatMoney(row.original.totalAmountMinor, row.original.currency),
   },
   ...(receivable
@@ -163,14 +171,27 @@ function PurchaseList({ view }: { view: 'orders' | 'receivable' | 'history' }) {
       return { data: response.data as (POListRow | PostedReceiptRow)[], meta: response.meta };
     },
   });
-  const updateFilter = (key: string, value: string | null) => {
-    const filters = { ...list.applied!.filters };
-    if (value) filters[key] = value;
-    else delete filters[key];
-    if (key === 'warehouseId') delete filters.warehouseScope;
-    list.apply({ filters });
+  const { draft, setDraft, resetFromApplied } = useFilterDraft(list.applied?.filters);
+  const appliedFilters = list.applied?.filters;
+  const activeFilterCount = countFilters(appliedFilters, {});
+  const filtersActive = activeFilterCount > 0 || Boolean(list.applied?.search);
+  const draftFilters = draft ?? appliedFilters ?? {};
+  const patchDraftFilter = (key: string, value: string | null) => {
+    const next = { ...draftFilters };
+    if (value) next[key] = value;
+    else delete next[key];
+    if (key === 'warehouseId') delete next.warehouseScope;
+    setDraft(next);
   };
-  const filters = list.applied?.filters ?? {};
+  const clearFilters = () =>
+    navigate(
+      view === 'orders'
+        ? '/app/purchase-orders'
+        : history
+          ? '/app/receipts?view=history'
+          : '/app/receipts',
+    );
+  const filters = appliedFilters ?? {};
   const title =
     view === 'orders' ? 'Purchase orders' : history ? 'Posted receipt history' : 'Receiving queue';
   const tableState = !params
@@ -254,117 +275,129 @@ function PurchaseList({ view }: { view: 'orders' | 'receivable' | 'history' }) {
             nativeEvent: {},
           } as unknown as ChangeEvent<HTMLInputElement>)
         }
-        onClear={() =>
-          navigate(
-            view === 'orders'
-              ? '/app/purchase-orders'
-              : history
-                ? '/app/receipts?view=history'
-                : '/app/receipts',
-          )
-        }
-      />
-      {list.applied && (
-        <div className="list-toolbar">
-          {!history && (
-            <MasterPicker
-              family="supplier"
-              label="Supplier filter"
-              inputId="purchase-supplier-filter"
-              state="all"
-              selection={
-                filters.supplierId
-                  ? { id: filters.supplierId, label: `Supplier ${filters.supplierId}` }
-                  : null
-              }
-              onPick={(row) => updateFilter('supplierId', row.id)}
-              clear={() => updateFilter('supplierId', null)}
-            />
-          )}
-          <MasterPicker
-            family="warehouse"
-            label="Warehouse filter"
-            inputId="purchase-warehouse-filter"
-            state="all"
-            selection={
-              filters.warehouseId
-                ? { id: filters.warehouseId, label: `Warehouse ${filters.warehouseId}` }
-                : null
-            }
-            onPick={(row) => updateFilter('warehouseId', row.id)}
-            clear={() => updateFilter('warehouseId', null)}
-          />
-          {!history && !filters.warehouseId && (
-            <div className="flex min-h-[var(--sr-control-min-block)] items-center gap-2">
-              <Checkbox
-                id="purchase-active-warehouses"
-                checked={filters.warehouseScope === 'active'}
-                onCheckedChange={(checked) =>
-                  updateFilter('warehouseScope', checked === true ? 'active' : null)
+        filterModalSize="lg"
+        filterContent={
+          list.applied ? (
+            <div className="grid gap-4">
+              {!history && (
+                <MasterPicker
+                  family="supplier"
+                  label="Supplier filter"
+                  inputId="purchase-draft-supplier"
+                  state="all"
+                  selection={
+                    draftFilters.supplierId
+                      ? { id: draftFilters.supplierId, label: `Supplier ${draftFilters.supplierId}` }
+                      : null
+                  }
+                  onPick={(row) => patchDraftFilter('supplierId', row.id)}
+                  clear={() => patchDraftFilter('supplierId', null)}
+                />
+              )}
+              <MasterPicker
+                family="warehouse"
+                label="Warehouse filter"
+                inputId="purchase-draft-warehouse"
+                state="all"
+                selection={
+                  draftFilters.warehouseId
+                    ? { id: draftFilters.warehouseId, label: `Warehouse ${draftFilters.warehouseId}` }
+                    : null
                 }
+                onPick={(row) => patchDraftFilter('warehouseId', row.id)}
+                clear={() => patchDraftFilter('warehouseId', null)}
               />
-              <Label htmlFor="purchase-active-warehouses">Active warehouses only</Label>
-            </div>
-          )}
-          <div className="grid w-full max-w-[12rem] gap-1.5">
-            <Label htmlFor="purchase-from">From</Label>
-            <Input
-              id="purchase-from"
-              type="date"
-              value={filters.from ?? ''}
-              onChange={(event) => updateFilter('from', event.target.value || null)}
-            />
-          </div>
-          <div className="grid w-full max-w-[12rem] gap-1.5">
-            <Label htmlFor="purchase-through">Through</Label>
-            <Input
-              id="purchase-through"
-              type="date"
-              value={filters.to ?? ''}
-              onChange={(event) => updateFilter('to', event.target.value || null)}
-            />
-          </div>
-          {view === 'orders' && (
-            <fieldset className="grid w-full gap-2 border-0 p-0">
-              <legend className="text-[length:var(--sr-type-label-size)] font-medium">
-                Statuses
-              </legend>
-              <div className="flex flex-wrap gap-3">
-                {PO_STATUSES.map((status) => (
-                  <div key={status} className="flex items-center gap-2">
-                    <Checkbox
-                      id={`purchase-status-${status}`}
-                      checked={filters.status?.split(',').includes(status) ?? false}
-                      onCheckedChange={(checked) => {
-                        const selected = new Set(filters.status?.split(',') ?? []);
-                        if (checked === true) selected.add(status);
-                        else selected.delete(status);
-                        updateFilter(
-                          'status',
-                          PO_STATUSES.filter((value) => selected.has(value)).join(',') || null,
-                        );
-                      }}
-                    />
-                    <Label htmlFor={`purchase-status-${status}`}>
-                      <StatusBadge label={purchaseStatusLabel(status)} />
-                    </Label>
-                  </div>
-                ))}
+              {!history && !draftFilters.warehouseId && (
+                <div className="flex min-h-[var(--sr-control-min-block)] items-center gap-2">
+                  <Checkbox
+                    id="purchase-active-warehouses"
+                    checked={draftFilters.warehouseScope === 'active'}
+                    onCheckedChange={(checked) =>
+                      patchDraftFilter('warehouseScope', checked === true ? 'active' : null)
+                    }
+                  />
+                  <Label htmlFor="purchase-active-warehouses">Active warehouses only</Label>
+                </div>
+              )}
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div className="grid gap-1.5">
+                  <Label htmlFor="purchase-from">From</Label>
+                  <Input
+                    id="purchase-from"
+                    type="date"
+                    value={draftFilters.from ?? ''}
+                    onChange={(event) => patchDraftFilter('from', event.target.value || null)}
+                  />
+                </div>
+                <div className="grid gap-1.5">
+                  <Label htmlFor="purchase-through">Through</Label>
+                  <Input
+                    id="purchase-through"
+                    type="date"
+                    value={draftFilters.to ?? ''}
+                    onChange={(event) => patchDraftFilter('to', event.target.value || null)}
+                  />
+                </div>
               </div>
-            </fieldset>
-          )}
-          {filters.purchaseOrderId && (
-            <p>
-              History for{' '}
-              <Link to={`/app/purchase-orders/${filters.purchaseOrderId}`}>
-                this purchase order
-              </Link>{' '}
-              <Button type="button" onClick={() => updateFilter('purchaseOrderId', null)}>
-                Remove order filter
-              </Button>
-            </p>
-          )}
-        </div>
+              {view === 'orders' && (
+                <fieldset className="grid w-full gap-2 border-0 p-0">
+                  <legend className="text-[length:var(--sr-type-label-size)] font-medium">
+                    Statuses
+                  </legend>
+                  <div className="flex flex-wrap gap-3">
+                    {PO_STATUSES.map((status) => (
+                      <div key={status} className="flex items-center gap-2">
+                        <Checkbox
+                          id={`purchase-status-${status}`}
+                          checked={draftFilters.status?.split(',').includes(status) ?? false}
+                          onCheckedChange={(checked) => {
+                            const selected = new Set(draftFilters.status?.split(',') ?? []);
+                            if (checked === true) selected.add(status);
+                            else selected.delete(status);
+                            patchDraftFilter(
+                              'status',
+                              PO_STATUSES.filter((value) => selected.has(value)).join(',') || null,
+                            );
+                          }}
+                        />
+                        <Label htmlFor={`purchase-status-${status}`}>
+                          <StatusBadge label={purchaseStatusLabel(status)} />
+                        </Label>
+                      </div>
+                    ))}
+                  </div>
+                </fieldset>
+              )}
+            </div>
+          ) : null
+        }
+        activeFilterCount={activeFilterCount}
+        onOpenFilters={resetFromApplied}
+        onApplyFilters={() => {
+          if (draft && list.applied) list.apply({ filters: draft });
+        }}
+        onClearFilters={clearFilters}
+        clearDisabled={activeFilterCount === 0 && !list.applied?.search}
+      />
+      {filters.purchaseOrderId && (
+        <p className="flex flex-wrap items-center gap-2 text-[length:var(--sr-type-small-size)]">
+          History for{' '}
+          <Link to={`/app/purchase-orders/${filters.purchaseOrderId}`}>this purchase order</Link>{' '}
+          <Button
+            type="button"
+            variant="outline"
+            size="compact"
+            onClick={() => {
+              if (list.applied) {
+                const next = { ...list.applied.filters };
+                delete next.purchaseOrderId;
+                list.apply({ filters: next });
+              }
+            }}
+          >
+            Remove order filter
+          </Button>
+        </p>
       )}
       {!params && (
         <InlineNotice tone="danger">
@@ -378,6 +411,7 @@ function PurchaseList({ view }: { view: 'orders' | 'receivable' | 'history' }) {
           rows={(query.data?.data ?? []) as PostedReceiptRow[]}
           columns={historyColumns}
           rowId={(row) => row.id}
+          filtersActive={filtersActive}
         />
       ) : (
         <ServerTable
@@ -386,6 +420,7 @@ function PurchaseList({ view }: { view: 'orders' | 'receivable' | 'history' }) {
           rows={(query.data?.data ?? []) as POListRow[]}
           columns={orderColumns(view === 'receivable')}
           rowId={(row) => row.id}
+          filtersActive={filtersActive}
         />
       )}
     </SectionCard>

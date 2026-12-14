@@ -15,6 +15,10 @@ import { SectionCard } from '../../../components/ui/card';
 import { StatusBadge } from '../../../components/ui/badge';
 import { PageHeader } from '../../../components/ui/page-header';
 import { FilterBar } from '../../../components/filters/FilterBar';
+import { useFilterDraft } from '../../../components/filters/useFilterDraft';
+import { countFilters } from '../../../components/filters/filterCounts';
+import { Label } from '../../../components/ui/label';
+import { Select } from '../../../components/ui/select';
 
 const policy = {
   defaultSort: 'name',
@@ -25,6 +29,12 @@ const policy = {
 };
 
 type Family = 'suppliers' | 'customers';
+
+const STATUS_OPTIONS = [
+  { value: 'active', label: 'Active' },
+  { value: 'archived', label: 'Archived' },
+  { value: 'all', label: 'All' },
+] as const;
 
 function toApiParams(applied: NonNullable<ReturnType<typeof useReadList>['applied']>) {
   const params = writeReadUrl(
@@ -41,7 +51,13 @@ export function ContactsListPage({ family }: { family: Family }) {
   const access = useAccess();
   const api = useCatalogApi();
   const list = useReadList(policy);
+  const { draft, setDraft, resetFromApplied } = useFilterDraft(list.applied?.filters);
+  const appliedFilters = list.applied?.filters;
+  const activeFilterCount = countFilters(appliedFilters);
+  const filtersActive = activeFilterCount > 0 || Boolean(list.applied?.search);
   const title = family === 'suppliers' ? 'Suppliers' : 'Customers';
+  const draftFilters = draft ?? appliedFilters ?? {};
+
   const query = useQuery({
     queryKey: [family, access.epoch, list.applied],
     enabled: access.phase === 'private' && list.applied !== null,
@@ -80,7 +96,11 @@ export function ContactsListPage({ family }: { family: Family }) {
         header: 'Status',
         cell: ({ row }) => <StatusBadge label={row.original.status} />,
       },
-      { accessorKey: 'addressCount', header: 'Addresses' },
+      {
+        accessorKey: 'addressCount',
+        header: 'Addresses',
+        meta: { align: 'right', variant: 'numeric' },
+      },
     ],
     [family],
   );
@@ -115,29 +135,40 @@ export function ContactsListPage({ family }: { family: Family }) {
             nativeEvent: {},
           } as unknown as ChangeEvent<HTMLInputElement>)
         }
-        filters={[
-          {
-            id: `${family}-status`,
-            label: 'Status',
-            value: list.applied?.filters.state ?? 'active',
-            options: [
-              { value: 'active', label: 'Active' },
-              { value: 'archived', label: 'Archived' },
-              { value: 'all', label: 'All' },
-            ],
-            onChange: (value) => {
-              if (!list.applied) return;
-              list.apply({ filters: { ...list.applied.filters, state: value } });
-            },
-          },
-        ]}
-        onClear={list.clear}
+        filterContent={
+          list.applied ? (
+            <div className="grid gap-1.5">
+              <Label htmlFor={`${family}-status`}>Status</Label>
+              <Select
+                id={`${family}-status`}
+                value={draftFilters.state ?? 'active'}
+                onChange={(event) =>
+                  setDraft({ ...draftFilters, state: event.target.value })
+                }
+              >
+                {STATUS_OPTIONS.map((option) => (
+                  <option key={option.value} value={option.value}>
+                    {option.label}
+                  </option>
+                ))}
+              </Select>
+            </div>
+          ) : null
+        }
+        activeFilterCount={activeFilterCount}
+        onOpenFilters={resetFromApplied}
+        onApplyFilters={() => {
+          if (draft && list.applied) list.apply({ filters: draft });
+        }}
+        onClearFilters={list.clear}
+        clearDisabled={activeFilterCount === 0}
       />
       <ServerTable
         caption={title}
         rows={(query.data?.data as (ContactRow | CustomerContactRow)[]) ?? []}
         columns={columns}
         rowId={(row) => row.id}
+        filtersActive={filtersActive}
         state={
           !list.applied
             ? 'gated'

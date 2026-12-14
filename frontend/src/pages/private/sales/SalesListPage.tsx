@@ -17,7 +17,10 @@ import { StatusBadge } from '../../../components/ui/badge';
 import { PageHeader } from '../../../components/ui/page-header';
 import { Input } from '../../../components/ui/input';
 import { Label } from '../../../components/ui/label';
+import { Checkbox } from '../../../components/ui/checkbox';
 import { FilterBar } from '../../../components/filters/FilterBar';
+import { useFilterDraft } from '../../../components/filters/useFilterDraft';
+import { countFilters } from '../../../components/filters/filterCounts';
 import { InlineNotice } from '../../../components/feedback/InlineNotice';
 
 const columns: ColumnDef<SOListRow>[] = [
@@ -56,6 +59,7 @@ const columns: ColumnDef<SOListRow>[] = [
     id: 'amount',
     header: 'Amount',
     enableSorting: false,
+    meta: { align: 'right', variant: 'numeric' },
     cell: ({ row }) => formatMoney(row.original.totalAmountMinor, row.original.currency),
   },
 ];
@@ -64,20 +68,27 @@ export function SalesListPage() {
   const access = useAccess(),
     api = useCatalogApi(),
     list = useReadList(salesPolicy);
+  const { draft, setDraft, resetFromApplied } = useFilterDraft(list.applied?.filters);
+  const appliedFilters = list.applied?.filters;
+  const activeFilterCount = countFilters(appliedFilters, {});
+  const filtersActive = activeFilterCount > 0 || Boolean(list.applied?.search);
+  const draftFilters = draft ?? appliedFilters ?? {};
+
   const params = list.applied ? salesApiParams(list.applied) : null;
   const query = useQuery({
     queryKey: ['sales-orders', access.epoch, params?.toString()],
     enabled: access.phase === 'private' && params !== null,
     queryFn: ({ signal }) => api.listSalesOrders(params!, signal),
   });
-  const filters = list.applied?.filters ?? {};
-  const filter = (key: string, value: string | null) => {
-    const next = { ...filters };
+
+  const patchDraftFilter = (key: string, value: string | null) => {
+    const next = { ...draftFilters };
     if (value) next[key] = value;
     else delete next[key];
     if (key === 'warehouseId') delete next.warehouseScope;
-    list.apply({ filters: next });
+    setDraft(next);
   };
+
   return (
     <div className="stack sr-enter">
       <PageHeader
@@ -92,61 +103,60 @@ export function SalesListPage() {
           </Button>
         }
       />
-      <SectionCard title="Filters" description="Search and narrow the sales order list.">
-        <div className="grid gap-[var(--sr-space-4)]">
-          <FilterBar
-            searchId="sales-search"
-            searchLabel="Search reference or customer"
-            searchValue={list.searchInput.value}
-            searchPlaceholder="Search reference or customer"
-            onSearchChange={(value) =>
-              list.searchInput.onChange({
-                target: { value },
-                nativeEvent: {},
-              } as unknown as ChangeEvent<HTMLInputElement>)
-            }
-            onClear={list.clear}
-          />
-          {list.applied && (
-            <div className="list-toolbar">
+      <FilterBar
+        searchId="sales-search"
+        searchLabel="Search reference or customer"
+        searchValue={list.searchInput.value}
+        searchPlaceholder="Search reference or customer"
+        onSearchChange={(value) =>
+          list.searchInput.onChange({
+            target: { value },
+            nativeEvent: {},
+          } as unknown as ChangeEvent<HTMLInputElement>)
+        }
+        filterModalSize="lg"
+        filterContent={
+          list.applied ? (
+            <div className="grid gap-4">
               <MasterPicker
                 family="customer"
                 label="Customer filter"
-                inputId="sales-customer-filter"
+                inputId="sales-draft-customer"
                 state="all"
                 selection={
-                  filters.customerId
-                    ? { id: filters.customerId, label: `Customer ${filters.customerId}` }
+                  draftFilters.customerId
+                    ? { id: draftFilters.customerId, label: `Customer ${draftFilters.customerId}` }
                     : null
                 }
-                onPick={(r) => filter('customerId', r.id)}
-                clear={() => filter('customerId', null)}
+                onPick={(r) => patchDraftFilter('customerId', r.id)}
+                clear={() => patchDraftFilter('customerId', null)}
               />
               <MasterPicker
                 family="warehouse"
                 label="Warehouse filter"
-                inputId="sales-warehouse-filter"
+                inputId="sales-draft-warehouse"
                 state="all"
                 selection={
-                  filters.warehouseId
-                    ? { id: filters.warehouseId, label: `Warehouse ${filters.warehouseId}` }
+                  draftFilters.warehouseId
+                    ? { id: draftFilters.warehouseId, label: `Warehouse ${draftFilters.warehouseId}` }
                     : null
                 }
-                onPick={(r) => filter('warehouseId', r.id)}
-                clear={() => filter('warehouseId', null)}
+                onPick={(r) => patchDraftFilter('warehouseId', r.id)}
+                clear={() => patchDraftFilter('warehouseId', null)}
               />
-              {!filters.warehouseId && (
-                <label className="inline-flex items-center gap-2 text-[length:var(--sr-type-small-size)]">
-                  <input
-                    type="checkbox"
-                    className="size-4 shrink-0 p-0 accent-[var(--sr-color-primary)]"
-                    checked={filters.warehouseScope === 'active'}
-                    onChange={(e) => filter('warehouseScope', e.target.checked ? 'active' : null)}
+              {!draftFilters.warehouseId && (
+                <div className="flex items-center gap-2">
+                  <Checkbox
+                    id="sales-active-warehouses"
+                    checked={draftFilters.warehouseScope === 'active'}
+                    onCheckedChange={(checked) =>
+                      patchDraftFilter('warehouseScope', checked === true ? 'active' : null)
+                    }
                   />
-                  Active warehouses only
-                </label>
+                  <Label htmlFor="sales-active-warehouses">Active warehouses only</Label>
+                </div>
               )}
-              <fieldset className="grid min-w-[16rem] gap-2">
+              <fieldset className="grid min-w-[16rem] gap-2 border-0 p-0">
                 <legend className="text-[length:var(--sr-type-label-size)] font-medium">
                   Statuses
                 </legend>
@@ -159,12 +169,15 @@ export function SalesListPage() {
                       <input
                         type="checkbox"
                         className="size-4 shrink-0 p-0 accent-[var(--sr-color-primary)]"
-                        checked={filters.status?.split(',').includes(s) ?? false}
+                        checked={draftFilters.status?.split(',').includes(s) ?? false}
                         onChange={(e) => {
-                          const set = new Set(filters.status?.split(',') ?? []);
+                          const set = new Set(draftFilters.status?.split(',') ?? []);
                           if (e.target.checked) set.add(s);
                           else set.delete(s);
-                          filter('status', SO_STATUSES.filter((s) => set.has(s)).join(',') || null);
+                          patchDraftFilter(
+                            'status',
+                            SO_STATUSES.filter((status) => set.has(status)).join(',') || null,
+                          );
                         }}
                       />
                       <StatusBadge label={s} className="capitalize" />
@@ -179,15 +192,22 @@ export function SalesListPage() {
                     id={`sales-ship-${key}`}
                     type="date"
                     className="w-auto"
-                    value={filters[key] ?? ''}
-                    onChange={(e) => filter(key, e.target.value || null)}
+                    value={draftFilters[key] ?? ''}
+                    onChange={(e) => patchDraftFilter(key, e.target.value || null)}
                   />
                 </div>
               ))}
             </div>
-          )}
-        </div>
-      </SectionCard>
+          ) : null
+        }
+        activeFilterCount={activeFilterCount}
+        onOpenFilters={resetFromApplied}
+        onApplyFilters={() => {
+          if (draft && list.applied) list.apply({ filters: draft });
+        }}
+        onClearFilters={list.clear}
+        clearDisabled={activeFilterCount === 0}
+      />
       {!params && (
         <InlineNotice tone="danger">Invalid filters. Clear them to load results.</InlineNotice>
       )}
@@ -196,6 +216,7 @@ export function SalesListPage() {
         rows={query.data?.data ?? []}
         columns={columns}
         rowId={(r) => r.id}
+        filtersActive={filtersActive}
         state={
           !params
             ? 'gated'

@@ -1,11 +1,7 @@
 import { Link } from 'react-router-dom';
 import type { SO } from '@stockroom/contracts';
+import { SimpleDataTable } from '../../components/tables/SimpleDataTable';
 import { formatMoney } from '../../lib/formatters';
-
-const th =
-  'border-b border-[var(--sr-color-border-subtle)] bg-[var(--sr-color-surface-muted)] px-[var(--sr-table-cell-padding-inline)] py-[var(--sr-table-cell-padding-block)] text-left font-medium text-[var(--sr-color-foreground-muted)]';
-const td =
-  'border-b border-[var(--sr-color-border-subtle)] px-[var(--sr-table-cell-padding-inline)] py-[var(--sr-table-cell-padding-block)] align-middle';
 
 export function SOFacts({ order }: { order: SO }) {
   const address = order.shippingAddress;
@@ -62,43 +58,45 @@ export function SOFacts({ order }: { order: SO }) {
         <Link to={`/app/customers/${order.customer.partyId}`}>Current customer</Link> ·{' '}
         <Link to={`/app/warehouses/${order.warehouse.warehouseId}`}>Current warehouse</Link>
       </p>
-      <div
-        className="overflow-auto rounded-[var(--sr-radius-md)] border border-[var(--sr-color-border-subtle)]"
-        role="region"
-        aria-label="Recorded sales lines"
-        tabIndex={0}
-      >
-        <table className="sr-table w-full border-collapse text-[length:var(--sr-type-small-size)]">
-          <caption className="border-b border-[var(--sr-color-border-subtle)] px-[var(--sr-table-cell-padding-inline)] py-2 text-left font-medium">
-            Recorded sales lines
-          </caption>
-          <thead>
-            <tr>
-              <th className={th}>Product / unit</th>
-              <th className={th}>Quantity</th>
-              <th className={th}>Unit price</th>
-              <th className={th}>Amount</th>
-            </tr>
-          </thead>
-          <tbody>
-            {order.lines.map((l) => (
-              <tr key={l.lineId} className="last:[&_td]:border-b-0">
-                <td className={td}>
-                  {l.product.sku} — {l.product.name} ({l.product.unit}){' '}
-                  <Link to={`/app/products/${l.product.productId}`}>Current product</Link>
-                </td>
-                <td className={`${td} tabular-nums`}>{l.quantity}</td>
-                <td className={`${td} tabular-nums`}>
-                  {formatMoney(l.unitPriceMinor, order.currency)}
-                </td>
-                <td className={`${td} tabular-nums`}>
-                  {formatMoney(l.lineAmountMinor, order.currency)}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <SimpleDataTable
+        caption="Recorded sales lines"
+        rows={order.lines}
+        rowId={(l) => l.lineId}
+        empty="No sales lines recorded."
+        columns={[
+          {
+            id: 'product',
+            header: 'Product / unit',
+            cell: (l) => (
+              <>
+                {l.product.sku} — {l.product.name} ({l.product.unit}){' '}
+                <Link to={`/app/products/${l.product.productId}`}>Current product</Link>
+              </>
+            ),
+          },
+          {
+            id: 'qty',
+            header: 'Quantity',
+            align: 'right',
+            variant: 'numeric',
+            cell: (l) => l.quantity,
+          },
+          {
+            id: 'price',
+            header: 'Unit price',
+            align: 'right',
+            variant: 'numeric',
+            cell: (l) => formatMoney(l.unitPriceMinor, order.currency),
+          },
+          {
+            id: 'amount',
+            header: 'Amount',
+            align: 'right',
+            variant: 'numeric',
+            cell: (l) => formatMoney(l.lineAmountMinor, order.currency),
+          },
+        ]}
+      />
       {order.confirmed && (
         <p className="text-[length:var(--sr-type-small-size)] text-[var(--sr-color-foreground-muted)]">
           Confirmed {order.confirmed.at} by {order.confirmed.actor.displayName}.
@@ -116,46 +114,45 @@ export function SOFacts({ order }: { order: SO }) {
         </p>
       )}
       {order.allocations.length > 0 && (
-        <div
-          className="overflow-auto rounded-[var(--sr-radius-md)] border border-[var(--sr-color-border-subtle)]"
-          role="region"
-          aria-label="Recorded commitments"
-          tabIndex={0}
-        >
-          <table className="sr-table w-full border-collapse text-[length:var(--sr-type-small-size)]">
-            <caption className="border-b border-[var(--sr-color-border-subtle)] px-[var(--sr-table-cell-padding-inline)] py-2 text-left font-medium">
-              Recorded bin allocations{' '}
-              {order.status === 'cancelled'
-                ? '(released)'
-                : order.status === 'shipped'
-                  ? '(consumed)'
-                  : '(committed)'}
-            </caption>
-            <thead>
-              <tr>
-                <th className={th}>Product</th>
-                <th className={th}>Recorded bin</th>
-                <th className={th}>Quantity</th>
-              </tr>
-            </thead>
-            <tbody>
-              {order.allocations.map((a) => (
-                <tr key={a.allocationId} className="last:[&_td]:border-b-0">
-                  <td className={td}>
-                    {order.lines.find((l) => l.lineId === a.salesOrderLineId)?.product.sku}
-                  </td>
-                  <td className={td}>
-                    {a.bin.code}{' '}
-                    <Link to={`/app/warehouses/${a.bin.warehouseId}/bins/${a.bin.binId}`}>
-                      Current bin
-                    </Link>
-                  </td>
-                  <td className={`${td} tabular-nums`}>{a.quantity}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <SimpleDataTable
+          caption={`Recorded bin allocations ${
+            order.status === 'cancelled'
+              ? '(released)'
+              : order.status === 'shipped'
+                ? '(consumed)'
+                : '(committed)'
+          }`}
+          rows={order.allocations}
+          rowId={(a) => a.allocationId}
+          empty="No allocations."
+          columns={[
+            {
+              id: 'product',
+              header: 'Product',
+              cell: (a) =>
+                order.lines.find((l) => l.lineId === a.salesOrderLineId)?.product.sku ?? '—',
+            },
+            {
+              id: 'bin',
+              header: 'Recorded bin',
+              cell: (a) => (
+                <>
+                  {a.bin.code}{' '}
+                  <Link to={`/app/warehouses/${a.bin.warehouseId}/bins/${a.bin.binId}`}>
+                    Current bin
+                  </Link>
+                </>
+              ),
+            },
+            {
+              id: 'qty',
+              header: 'Quantity',
+              align: 'right',
+              variant: 'numeric',
+              cell: (a) => a.quantity,
+            },
+          ]}
+        />
       )}
     </div>
   );

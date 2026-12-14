@@ -2,8 +2,9 @@ import { useState } from 'react';
 import { useInfiniteQuery } from '@tanstack/react-query';
 import { useAccess } from '../../app/providers/AccessContext';
 import { IdentitySelect } from '../../components/forms/IdentitySelect';
+import { Checkbox } from '../../components/ui/checkbox';
+import { Label } from '../../components/ui/label';
 import { useCatalogApi } from '../../lib/api/useCatalogApi';
-import type { ReadUrl } from '../../lib/query/readUrl';
 
 function StockSelector({
   family,
@@ -94,51 +95,52 @@ function StockSelector({
     />
   );
 }
+
 export function StockFilters({
-  applied,
-  change,
+  filters,
+  onChange,
 }: {
-  applied: ReadUrl;
-  change: (filters: Record<string, string>) => void;
+  filters: Record<string, string>;
+  onChange: (filters: Record<string, string>) => void;
 }) {
   const set = (key: string, value: string | null) => {
-    const filters = { ...applied.filters };
-    if (value) filters[key] = value;
-    else delete filters[key];
+    const next = { ...filters };
+    if (value) next[key] = value;
+    else delete next[key];
     if (key === 'warehouseId') {
-      delete filters.binId;
-      delete filters.warehouseScope;
+      delete next.binId;
+      delete next.warehouseScope;
     }
-    change(filters);
+    onChange(next);
   };
   return (
-    <div className="list-toolbar">
+    <div className="grid gap-4">
       <StockSelector
         family="product"
-        {...(applied.filters.productId ? { id: applied.filters.productId } : {})}
+        {...(filters.productId ? { id: filters.productId } : {})}
         choose={(value) => set('productId', value)}
       />
       <StockSelector
         family="warehouse"
-        {...(applied.filters.warehouseId ? { id: applied.filters.warehouseId } : {})}
+        {...(filters.warehouseId ? { id: filters.warehouseId } : {})}
         choose={(value) => set('warehouseId', value)}
       />
       <StockSelector
-        key={applied.filters.warehouseId ?? 'no-warehouse'}
+        key={filters.warehouseId ?? 'no-warehouse'}
         family="bin"
-        {...(applied.filters.binId ? { id: applied.filters.binId } : {})}
-        {...(applied.filters.warehouseId ? { warehouseId: applied.filters.warehouseId } : {})}
+        {...(filters.binId ? { id: filters.binId } : {})}
+        {...(filters.warehouseId ? { warehouseId: filters.warehouseId } : {})}
         choose={(value) => set('binId', value)}
       />
-      {!applied.filters.warehouseId && (
-        <label>
-          <input
-            type="checkbox"
-            checked={applied.filters.warehouseScope === 'active'}
-            onChange={(event) => set('warehouseScope', event.target.checked ? 'active' : null)}
-          />{' '}
-          Active warehouses only
-        </label>
+      {!filters.warehouseId && (
+        <div className="flex items-center gap-2">
+          <Checkbox
+            id="stock-active-warehouses"
+            checked={filters.warehouseScope === 'active'}
+            onCheckedChange={(checked) => set('warehouseScope', checked === true ? 'active' : null)}
+          />
+          <Label htmlFor="stock-active-warehouses">Active warehouses only</Label>
+        </div>
       )}
     </div>
   );

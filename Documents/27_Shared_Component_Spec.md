@@ -302,3 +302,14 @@ These primitives follow the existing strict-TypeScript, controlled-value, no-hid
 | D27-20 | Button sizes are `compact` 32px, `default`/`lg` 40px, `auth` 48px. Card/`SectionCard` comfortable padding is `--sr-space-5` (20px). `CardTitle` uses `--sr-type-card-*`. |
 
 Browser/AT verification of these surfaces remains P14 / document 34 and is NOT RUN by this addendum.
+
+## 16. Addendum — detail shell, definition list and filter modal (2026-12-14)
+
+| Decision | Selected rule |
+| --- | --- |
+| D27-21 | `components/layout/DetailPageShell` is the required private-record detail chrome: `PageHeader` (title/description/actions), optional status slot, optional KPI strip slot, then stacked children (`SectionCard` / feature panels). It never fetches data. |
+| D27-22 | `components/ui/definition-list` (`DefinitionList`) is the required labeled fact grid for detail identity/header sections (1–3 columns). |
+| D27-23 | **Supersedes the inline-select layout of D27-14 for non-search filters.** `components/filters/FilterBar` owns search (left) plus a filter trigger (right) with applied-count badge and optional chips. Non-search controls render inside `components/filters/FilterModal` as a draft; parent supplies `filterContent`, `onApplyFilters`, `onClearFilters` and `activeFilterCount`. Search remains URL-live; modal Apply/Clear owns non-search applied state per document 07/08 §6 and D08-26. |
+| D27-24 | `components/tables/ServerTable` column `meta` may declare `align` (`left`/`right`/`center`) and `variant` (`text`/`numeric`/`mono`). Shared `components/tables/tableStyles` supplies header/cell classes for nested detail tables. Visible result summary and filtered-empty copy are required; sticky header and horizontal scroll remain. |
+
+Browser/AT verification of these surfaces remains P14 / document 34 and is NOT RUN by this addendum.

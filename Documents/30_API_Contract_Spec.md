@@ -138,13 +138,13 @@ Source list rows intentionally omit full line/placement/address arrays: `SourceR
 | BinQuery nested bins | q,M; parent from path | code/asc; name |
 | InventoryQuery `/inventory`, current-inventory report | q,M,W,B,R,lowStock=true\|false | sku/asc; name,warehouse,bin,on-hand,reserved,available |
 | LowQuery low-stock report | q,W,R; active eligibility fixed | sku/asc; name,warehouse,available,threshold |
-| POQuery `/purchase-orders` | q,status(PO),supplierId,W,D(expectedDate) | expected-date/asc; reference |
-| ReceivableQuery `/receipts?view=receivable` | q,supplierId,W,D(expectedDate); eligible positive-open states fixed | expected-date/asc; reference |
-| ReceiptHistoryQuery `/receipts?view=history` | q,purchaseOrderId,warehouseId,D(postedAt) | posted-at/desc only |
-| SOQuery `/sales-orders` | q,status(SO),customerId,W,D(shipDate) | ship-date/asc; reference |
+| POQuery `/purchase-orders` | q,status(PO),supplierId,productId,W,D(expectedDate) | expected-date/asc; reference |
+| ReceivableQuery `/receipts?view=receivable` | q,supplierId,productId,W,D(expectedDate); eligible positive-open states fixed | expected-date/asc; reference |
+| ReceiptHistoryQuery `/receipts?view=history` | q,purchaseOrderId,supplierId,warehouseId,D(postedAt) | posted-at/desc only |
+| SOQuery `/sales-orders` | q,status(SO),customerId,productId,W,D(shipDate) | ship-date/asc; reference |
 | FulfillmentQuery `/shipments` view=to-pick\|ready-to-ship | q,customerId,warehouseId,D(shipDate); fixed Confirmed/Picked respectively | ship-date/asc only |
 | ShipmentHistoryQuery `/shipments?view=history` | q,customerId,warehouseId,salesOrderId,D(postedAt) | posted-at/desc only |
-| TransferQuery `/transfers` | q,status(transfer),productId,sourceWarehouseId,destinationWarehouseId,D(createdAt) | created-at/desc only |
+| TransferQuery `/transfers` | q,status(transfer),productId,warehouseId (source or destination),sourceWarehouseId,destinationWarehouseId,D(createdAt); warehouseId mutually exclusive with source/destination warehouse filters | created-at/desc only |
 | CountQuery `/stock-counts` | q,status(count),warehouseId,B,R,D(createdAt) | created-at/desc only |
 | MovementQuery `/movements`, movements report | q,W,B,R,movementType,D(postedAt) | posted-at/desc; asc permitted |
 | OutstandingQuery outstanding-purchases report | q,warehouseId,supplierId,R,D(expectedDate); positive eligible PO lines fixed | expected-date/asc; reference,sku,open-quantity |
@@ -516,3 +516,13 @@ Carry this contract into later transaction/seed/implementation records when requ
 ## Addendum — dashboard trends endpoint (2026-12-14)
 
 Section 12's `GET /dashboard` row additionally has a sibling: `GET /dashboard/trends` (P; `DashboardTrendsQuery = { warehouseId?, range?: '7'|'14'|'30'|'90' }`) returns `200 DashboardTrends = { warehouseScope, rangeDays, movementSeries: DashboardTrendsDay[0..90], operationSeries: DashboardOperationsDay[0..90] }`, using the same warehouse-scope resolution/errors (404 unknown, 409 FILTER_CONTEXT_CHANGED on an archived single selection) as `DashboardQuery`. `movementSeries` days are warehouse-scoped like the existing dashboard; `operationSeries` days are workspace-wide regardless of `warehouseId`, per document 23's companion addendum. Section 15's demo read register gains the matching `/dashboard/trends` entry alongside the existing `/dashboard` row. This is additive; it changes no existing `Dashboard`/`DashboardQuery` field or behavior.
+
+## Addendum — detail enrichment list filters (2026-12-14)
+
+§5 list query rows gain additive optional filters for detail related-list enrichment only; response row schemas are unchanged:
+
+- `POQuery` / `ReceivableQuery` / `SOQuery`: optional `productId` (orders containing that product line; Mongo path `lines.product.productId`).
+- `ReceiptHistoryQuery`: optional `supplierId` (posted receipts for that supplier; Mongo path `supplier.partyId`).
+- `TransferQuery`: optional `warehouseId` matching source **or** destination warehouse; mutually exclusive with `sourceWarehouseId` / `destinationWarehouseId`.
+
+No per-entity summary endpoints are introduced.

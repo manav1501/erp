@@ -15,6 +15,10 @@ import { SectionCard } from '../../../components/ui/card';
 import { StatusBadge, Badge } from '../../../components/ui/badge';
 import { PageHeader } from '../../../components/ui/page-header';
 import { FilterBar } from '../../../components/filters/FilterBar';
+import { useFilterDraft } from '../../../components/filters/useFilterDraft';
+import { countFilters } from '../../../components/filters/filterCounts';
+import { Label } from '../../../components/ui/label';
+import { Select } from '../../../components/ui/select';
 
 const policy = {
   defaultSort: 'code',
@@ -23,6 +27,12 @@ const policy = {
     state: (value: string) => ['active', 'archived', 'all'].includes(value),
   },
 };
+
+const STATUS_OPTIONS = [
+  { value: 'active', label: 'Active' },
+  { value: 'archived', label: 'Archived' },
+  { value: 'all', label: 'All' },
+] as const;
 
 function presentStatus(status: string) {
   if (status === 'active') return 'Active';
@@ -45,6 +55,12 @@ export function WarehousesListPage() {
   const access = useAccess();
   const api = useCatalogApi();
   const list = useReadList(policy);
+  const { draft, setDraft, resetFromApplied } = useFilterDraft(list.applied?.filters);
+  const appliedFilters = list.applied?.filters;
+  const activeFilterCount = countFilters(appliedFilters);
+  const filtersActive = activeFilterCount > 0 || Boolean(list.applied?.search);
+  const draftFilters = draft ?? appliedFilters ?? {};
+
   const query = useQuery({
     queryKey: ['warehouses', access.epoch, list.applied],
     enabled: access.phase === 'private' && list.applied !== null,
@@ -116,29 +132,40 @@ export function WarehousesListPage() {
             nativeEvent: {},
           } as unknown as ChangeEvent<HTMLInputElement>)
         }
-        filters={[
-          {
-            id: 'warehouses-status',
-            label: 'Status',
-            value: list.applied?.filters.state ?? 'active',
-            options: [
-              { value: 'active', label: 'Active' },
-              { value: 'archived', label: 'Archived' },
-              { value: 'all', label: 'All' },
-            ],
-            onChange: (value) => {
-              if (!list.applied) return;
-              list.apply({ filters: { ...list.applied.filters, state: value } });
-            },
-          },
-        ]}
-        onClear={list.clear}
+        filterContent={
+          list.applied ? (
+            <div className="grid gap-1.5">
+              <Label htmlFor="warehouses-status">Status</Label>
+              <Select
+                id="warehouses-status"
+                value={draftFilters.state ?? 'active'}
+                onChange={(event) =>
+                  setDraft({ ...draftFilters, state: event.target.value })
+                }
+              >
+                {STATUS_OPTIONS.map((option) => (
+                  <option key={option.value} value={option.value}>
+                    {option.label}
+                  </option>
+                ))}
+              </Select>
+            </div>
+          ) : null
+        }
+        activeFilterCount={activeFilterCount}
+        onOpenFilters={resetFromApplied}
+        onApplyFilters={() => {
+          if (draft && list.applied) list.apply({ filters: draft });
+        }}
+        onClearFilters={list.clear}
+        clearDisabled={activeFilterCount === 0}
       />
       <ServerTable
         caption="Warehouses"
         rows={query.data?.data ?? []}
         columns={columns}
         rowId={(row) => row.id}
+        filtersActive={filtersActive}
         state={
           !list.applied
             ? 'gated'

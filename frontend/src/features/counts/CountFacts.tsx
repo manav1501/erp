@@ -3,12 +3,10 @@ import { Link } from 'react-router-dom';
 import { Badge, StatusBadge } from '../../components/ui/badge';
 import { SectionCard } from '../../components/ui/card';
 import { InlineNotice } from '../../components/feedback/InlineNotice';
+import { DefinitionList } from '../../components/ui/definition-list';
+import { SimpleDataTable } from '../../components/tables/SimpleDataTable';
 
 const recordLink = 'font-medium no-underline hover:underline';
-const th =
-  'border-b border-[var(--sr-color-border-subtle)] bg-[var(--sr-color-surface-muted)] px-[var(--sr-table-cell-padding-inline)] py-[var(--sr-table-cell-padding-block)] text-left font-medium text-[var(--sr-color-foreground-muted)]';
-const td =
-  'border-b border-[var(--sr-color-border-subtle)] px-[var(--sr-table-cell-padding-inline)] py-[var(--sr-table-cell-padding-block)] align-top';
 
 export function countStatusLabel(status: string) {
   if (status === 'draft') return 'Draft';
@@ -31,26 +29,58 @@ export function CountFacts({ record: r }: { record: StockCount }) {
       }
     >
       <div className="stack">
-        <p>
-          Recorded location: {r.warehouse.code} — {r.warehouse.name} / {r.bin.code} {r.bin.name}.{' '}
-          <Link className={recordLink} to={`/app/warehouses/${r.warehouse.warehouseId}`}>
-            Current warehouse metadata
-          </Link>{' '}
-          ·{' '}
-          <Link
-            className={recordLink}
-            to={`/app/warehouses/${r.warehouse.warehouseId}/bins/${r.bin.binId}`}
-          >
-            Current bin metadata
-          </Link>
-        </p>
+        <DefinitionList
+          items={[
+            {
+              label: 'Recorded location',
+              value: (
+                <>
+                  {r.warehouse.code} — {r.warehouse.name} / {r.bin.code} {r.bin.name}.{' '}
+                  <Link className={recordLink} to={`/app/warehouses/${r.warehouse.warehouseId}`}>
+                    Current warehouse
+                  </Link>{' '}
+                  ·{' '}
+                  <Link
+                    className={recordLink}
+                    to={`/app/warehouses/${r.warehouse.warehouseId}/bins/${r.bin.binId}`}
+                  >
+                    Current bin
+                  </Link>
+                </>
+              ),
+              className: 'sm:col-span-2',
+            },
+            {
+              label: 'Initial capture',
+              value: r.initialCapturedAt,
+            },
+            {
+              label: 'Current capture / generation',
+              value: (
+                <>
+                  {r.capturedAt} / {r.snapshotGeneration}
+                </>
+              ),
+            },
+            {
+              label: 'Lines',
+              value: <span className="tabular-nums">{r.lines.length}</span>,
+            },
+            {
+              label: 'Adjustment reason',
+              value: r.reason ?? 'None',
+            },
+          ]}
+        />
         <p className="text-[length:var(--sr-type-small-size)] text-[var(--sr-color-foreground-muted)]">
-          Initial capture {r.initialCapturedAt}. Current recorded capture {r.capturedAt}, generation{' '}
-          {r.snapshotGeneration}. Recorded facts retain their original labels and units when current
-          records change or are archived.
+          Recorded facts retain their original labels and units when current records change or are
+          archived.
         </p>
         {r.eligibility && (
-          <InlineNotice tone={r.eligibility.fresh ? 'success' : 'warning'} role={r.eligibility.fresh ? 'status' : 'alert'}>
+          <InlineNotice
+            tone={r.eligibility.fresh ? 'success' : 'warning'}
+            role={r.eligibility.fresh ? 'status' : 'alert'}
+          >
             {r.eligibility.fresh
               ? 'The last observation matched the recorded stock baseline.'
               : 'The stock baseline is stale. Explicitly recount the whole scope and re-enter physical observations.'}{' '}
@@ -63,106 +93,111 @@ export function CountFacts({ record: r }: { record: StockCount }) {
             Eligibility is an observation and does not freeze stock.
           </InlineNotice>
         )}
-        <div
-          className="overflow-auto rounded-[var(--sr-radius-md)] border border-[var(--sr-color-border-subtle)]"
-          role="region"
-          aria-label="Entire fixed count — recorded physical observations"
-          tabIndex={0}
-        >
-          <table className="sr-table w-full border-collapse text-[length:var(--sr-type-small-size)]">
-            <caption className="sr-only">Entire fixed count — recorded physical observations</caption>
-            <thead>
-              <tr>
-                <th className={th} scope="col">
-                  Recorded product / unit
-                </th>
-                <th className={th} scope="col">
-                  Initial on hand / reserved
-                </th>
-                <th className={th} scope="col">
-                  Generation on hand / reserved
-                </th>
-                <th className={th} scope="col">
-                  Counted
-                </th>
-                <th className={th} scope="col">
-                  Signed variance
-                </th>
-                <th className={th} scope="col">
-                  Snapshot identity / revision
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {r.lines.map((l) => (
-                <tr key={l.lineId} className="hover:bg-[var(--sr-color-selection)]/60">
-                  <th className={td} scope="row">
+        <SimpleDataTable
+          caption="Entire fixed count — recorded physical observations"
+          rows={r.lines}
+          rowId={(l) => l.lineId}
+          empty="No count lines."
+          columns={[
+            {
+              id: 'product',
+              header: 'Recorded product / unit',
+              cell: (l) => (
+                <div className="grid gap-1">
+                  <span>
                     {l.product.sku} — {l.product.name} ({l.product.unit})
-                    <p className="mt-1 font-normal">
-                      <Link className={recordLink} to={`/app/products/${l.product.productId}`}>
-                        Current product metadata
-                      </Link>{' '}
-                      ·{' '}
-                      <Link
-                        className={recordLink}
-                        to={`/app/inventory?${new URLSearchParams({ warehouseId: r.warehouse.warehouseId, binId: r.bin.binId, productId: l.product.productId, state: 'all' })}`}
-                      >
-                        Current stock
-                      </Link>
-                    </p>
-                  </th>
-                  <td className={td}>
-                    {l.initialSnapshot.onHand} / {l.initialSnapshot.reserved}
-                  </td>
-                  <td className={td}>
-                    {l.snapshot.onHand} / {l.snapshot.reserved}
-                  </td>
-                  <td className={td}>
-                    {l.counted === null ? (
-                      <span className="text-[var(--sr-color-foreground-muted)]">Unentered</span>
-                    ) : (
-                      l.counted
-                    )}
-                  </td>
-                  <td className={td}>
-                    {l.variance === null ? (
-                      <span className="text-[var(--sr-color-foreground-muted)]">Unentered</span>
-                    ) : (
-                      <span
-                        className={
-                          l.variance > 0
-                            ? 'font-medium text-[var(--sr-color-success-foreground)]'
-                            : l.variance < 0
-                              ? 'font-medium text-[var(--sr-color-danger-foreground)]'
-                              : undefined
-                        }
-                      >
-                        {l.variance > 0 ? `+${l.variance}` : l.variance}
-                      </span>
-                    )}
-                  </td>
-                  <td className={td}>
+                  </span>
+                  <p>
+                    <Link className={recordLink} to={`/app/products/${l.product.productId}`}>
+                      Current product metadata
+                    </Link>{' '}
+                    ·{' '}
+                    <Link
+                      className={recordLink}
+                      to={`/app/inventory?${new URLSearchParams({ warehouseId: r.warehouse.warehouseId, binId: r.bin.binId, productId: l.product.productId, state: 'all' })}`}
+                    >
+                      Current stock
+                    </Link>
+                  </p>
+                </div>
+              ),
+            },
+            {
+              id: 'initial',
+              header: 'Initial on hand / reserved',
+              align: 'right',
+              variant: 'numeric',
+              cell: (l) => (
+                <>
+                  {l.initialSnapshot.onHand} / {l.initialSnapshot.reserved}
+                </>
+              ),
+            },
+            {
+              id: 'generation',
+              header: 'Generation on hand / reserved',
+              align: 'right',
+              variant: 'numeric',
+              cell: (l) => (
+                <>
+                  {l.snapshot.onHand} / {l.snapshot.reserved}
+                </>
+              ),
+            },
+            {
+              id: 'counted',
+              header: 'Counted',
+              align: 'right',
+              variant: 'numeric',
+              cell: (l) =>
+                l.counted === null ? (
+                  <span className="text-[var(--sr-color-foreground-muted)]">Unentered</span>
+                ) : (
+                  l.counted
+                ),
+            },
+            {
+              id: 'variance',
+              header: 'Signed variance',
+              align: 'right',
+              variant: 'numeric',
+              cell: (l) =>
+                l.variance === null ? (
+                  <span className="text-[var(--sr-color-foreground-muted)]">Unentered</span>
+                ) : (
+                  <span
+                    className={
+                      l.variance > 0
+                        ? 'font-medium text-[var(--sr-color-success-foreground)]'
+                        : l.variance < 0
+                          ? 'font-medium text-[var(--sr-color-danger-foreground)]'
+                          : undefined
+                    }
+                  >
+                    {l.variance > 0 ? `+${l.variance}` : l.variance}
+                  </span>
+                ),
+            },
+            {
+              id: 'snapshot',
+              header: 'Snapshot identity / revision',
+              variant: 'mono',
+              cell: (l) => (
+                <div className="grid gap-1">
+                  <span>
                     {l.snapshot.balanceId} / {l.snapshot.revision}
-                    {r.eligibility?.staleLineIds.includes(l.lineId) && (
-                      <p className="mt-1">
-                        <Badge tone="warning">Stale baseline</Badge>
-                      </p>
-                    )}
-                    {r.eligibility?.floorLineIds.includes(l.lineId) && (
-                      <p className="mt-1">
-                        <Badge tone="danger">Below current reservations</Badge>
-                      </p>
-                    )}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <p>
-          Saved adjustment reason: {r.reason ?? 'None'}. Any nonzero line requires a reason, even when
-          positive and negative variances sum to zero.
-        </p>
+                  </span>
+                  {r.eligibility?.staleLineIds.includes(l.lineId) && (
+                    <Badge tone="warning">Stale baseline</Badge>
+                  )}
+                  {r.eligibility?.floorLineIds.includes(l.lineId) && (
+                    <Badge tone="danger">Below current reservations</Badge>
+                  )}
+                </div>
+              ),
+            },
+          ]}
+        />
         {r.review && (
           <InlineNotice tone="info" role="status">
             Reviewed {r.review.at} by {r.review.actor.displayName}; saved revision{' '}

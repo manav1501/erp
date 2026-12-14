@@ -14,12 +14,13 @@ import {
   type FulfillmentView,
 } from '../../../features/sales/fulfillmentPolicy';
 import { Button } from '../../../components/ui/button';
-import { SectionCard } from '../../../components/ui/card';
 import { StatusBadge } from '../../../components/ui/badge';
 import { PageHeader } from '../../../components/ui/page-header';
 import { Input } from '../../../components/ui/input';
 import { Label } from '../../../components/ui/label';
 import { FilterBar } from '../../../components/filters/FilterBar';
+import { useFilterDraft } from '../../../components/filters/useFilterDraft';
+import { countFilters } from '../../../components/filters/filterCounts';
 import { InlineNotice } from '../../../components/feedback/InlineNotice';
 
 type Row = {
@@ -96,13 +97,19 @@ function FulfillmentList({ view }: { view: FulfillmentView }) {
       };
     },
   });
-  const filters = list.applied?.filters ?? {};
-  const filter = (key: string, value: string | null) => {
-    const next = { ...filters };
+  const { draft, setDraft, resetFromApplied } = useFilterDraft(list.applied?.filters);
+  const appliedFilters = list.applied?.filters;
+  const activeFilterCount = countFilters(appliedFilters, {});
+  const filtersActive = activeFilterCount > 0 || Boolean(list.applied?.search);
+  const draftFilters = draft ?? appliedFilters ?? {};
+  const patchDraftFilter = (key: string, value: string | null) => {
+    const next = { ...draftFilters };
     if (value) next[key] = value;
     else delete next[key];
-    list.apply({ filters: next });
+    setDraft(next);
   };
+  const clearFilters = () =>
+    navigate(view === 'to-pick' ? '/app/shipments' : `/app/shipments?view=${view}`);
   const columns: ColumnDef<Row>[] = [
     {
       id: 'reference',
@@ -211,58 +218,54 @@ function FulfillmentList({ view }: { view: FulfillmentView }) {
           </Link>
         </Button>
       </nav>
-      <SectionCard title="Filters" description="Search the current fulfillment view.">
-        <div className="grid gap-[var(--sr-space-4)]">
-          <FilterBar
-            searchId="fulfillment-search"
-            searchLabel={`Search ${
-              history
-                ? 'shipment or sales-order reference'
-                : 'sales-order reference or recorded customer'
-            }`}
-            searchValue={list.searchInput.value}
-            searchPlaceholder={
-              history
-                ? 'Search shipment or sales-order reference'
-                : 'Search sales-order reference or recorded customer'
-            }
-            onSearchChange={(value) =>
-              list.searchInput.onChange({
-                target: { value },
-                nativeEvent: {},
-              } as unknown as ChangeEvent<HTMLInputElement>)
-            }
-            onClear={() =>
-              navigate(view === 'to-pick' ? '/app/shipments' : `/app/shipments?view=${view}`)
-            }
-          />
-          {list.applied && (
-            <div className="list-toolbar">
+      <FilterBar
+        searchId="fulfillment-search"
+        searchLabel={`Search ${
+          history
+            ? 'shipment or sales-order reference'
+            : 'sales-order reference or recorded customer'
+        }`}
+        searchValue={list.searchInput.value}
+        searchPlaceholder={
+          history
+            ? 'Search shipment or sales-order reference'
+            : 'Search sales-order reference or recorded customer'
+        }
+        onSearchChange={(value) =>
+          list.searchInput.onChange({
+            target: { value },
+            nativeEvent: {},
+          } as unknown as ChangeEvent<HTMLInputElement>)
+        }
+        filterModalSize="lg"
+        filterContent={
+          list.applied ? (
+            <div className="grid gap-4">
               <MasterPicker
                 family="customer"
                 label="Customer filter"
-                inputId="fulfillment-customer"
+                inputId="fulfillment-draft-customer"
                 state="all"
                 selection={
-                  filters.customerId
-                    ? { id: filters.customerId, label: `Customer ${filters.customerId}` }
+                  draftFilters.customerId
+                    ? { id: draftFilters.customerId, label: `Customer ${draftFilters.customerId}` }
                     : null
                 }
-                onPick={(r) => filter('customerId', r.id)}
-                clear={() => filter('customerId', null)}
+                onPick={(r) => patchDraftFilter('customerId', r.id)}
+                clear={() => patchDraftFilter('customerId', null)}
               />
               <MasterPicker
                 family="warehouse"
                 label="Warehouse filter"
-                inputId="fulfillment-warehouse"
+                inputId="fulfillment-draft-warehouse"
                 state="all"
                 selection={
-                  filters.warehouseId
-                    ? { id: filters.warehouseId, label: `Warehouse ${filters.warehouseId}` }
+                  draftFilters.warehouseId
+                    ? { id: draftFilters.warehouseId, label: `Warehouse ${draftFilters.warehouseId}` }
                     : null
                 }
-                onPick={(r) => filter('warehouseId', r.id)}
-                clear={() => filter('warehouseId', null)}
+                onPick={(r) => patchDraftFilter('warehouseId', r.id)}
+                clear={() => patchDraftFilter('warehouseId', null)}
               />
               {['from', 'to'].map((key) => (
                 <div key={key} className="grid gap-1.5">
@@ -273,29 +276,42 @@ function FulfillmentList({ view }: { view: FulfillmentView }) {
                     id={`fulfillment-date-${key}`}
                     type="date"
                     className="w-auto"
-                    value={filters[key] ?? ''}
-                    onChange={(e) => filter(key, e.target.value || null)}
+                    value={draftFilters[key] ?? ''}
+                    onChange={(e) => patchDraftFilter(key, e.target.value || null)}
                   />
                 </div>
               ))}
-              {filters.salesOrderId && (
-                <p className="flex flex-wrap items-center gap-2">
-                  History for{' '}
-                  <Link to={`/app/sales-orders/${filters.salesOrderId}`}>this sales order</Link>
-                  <Button
-                    type="button"
-                    variant="outline"
-                    size="compact"
-                    onClick={() => filter('salesOrderId', null)}
-                  >
-                    Remove order filter
-                  </Button>
-                </p>
-              )}
             </div>
-          )}
-        </div>
-      </SectionCard>
+          ) : null
+        }
+        activeFilterCount={activeFilterCount}
+        onOpenFilters={resetFromApplied}
+        onApplyFilters={() => {
+          if (draft && list.applied) list.apply({ filters: draft });
+        }}
+        onClearFilters={clearFilters}
+        clearDisabled={activeFilterCount === 0 && !list.applied?.search}
+      />
+      {appliedFilters?.salesOrderId && (
+        <p className="flex flex-wrap items-center gap-2 text-[length:var(--sr-type-small-size)]">
+          History for{' '}
+          <Link to={`/app/sales-orders/${appliedFilters.salesOrderId}`}>this sales order</Link>
+          <Button
+            type="button"
+            variant="outline"
+            size="compact"
+            onClick={() => {
+              if (list.applied) {
+                const next = { ...list.applied.filters };
+                delete next.salesOrderId;
+                list.apply({ filters: next });
+              }
+            }}
+          >
+            Remove order filter
+          </Button>
+        </p>
+      )}
       {!params && (
         <InlineNotice tone="danger">
           Invalid or incompatible filters. Clear them to load results.
@@ -312,6 +328,7 @@ function FulfillmentList({ view }: { view: FulfillmentView }) {
         columns={columns}
         rows={query.data?.rows ?? []}
         rowId={(r) => r.id}
+        filtersActive={filtersActive}
         state={
           !params
             ? 'gated'

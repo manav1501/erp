@@ -67,6 +67,7 @@ export const POQuerySchema = listQueryBase(['expected-date', 'reference'] as con
       )
       .optional(),
     supplierId: IdSchema.optional(),
+    productId: IdSchema.optional(),
     warehouseId: IdSchema.optional(),
     warehouseScope: z.literal('active').optional(),
     from: DaySchema.optional(),
@@ -86,6 +87,7 @@ export const POAppliedQuerySchema = z.strictObject({
   q: textSchema(100).nullable(),
   status: z.array(z.enum(PO_STATUSES)).max(6),
   supplierId: IdSchema.nullable(),
+  productId: IdSchema.nullable(),
   warehouseId: IdSchema.nullable(),
   warehouseScope: z.literal('active').nullable(),
   from: DaySchema.nullable(),
@@ -111,6 +113,7 @@ export const ReceiptHistoryQuerySchema = listQueryBase(['posted-at'] as const)
   .extend({
     view: z.literal('history'),
     purchaseOrderId: IdSchema.optional(),
+    supplierId: IdSchema.optional(),
     warehouseId: IdSchema.optional(),
     from: DaySchema.optional(),
     to: DaySchema.optional(),
@@ -130,6 +133,7 @@ export const ReceiptHistoryAppliedQuerySchema = z.strictObject({
   pageSize: z.union([z.literal(25), z.literal(50), z.literal(100)]),
   q: textSchema(100).nullable(),
   purchaseOrderId: IdSchema.nullable(),
+  supplierId: IdSchema.nullable(),
   warehouseId: IdSchema.nullable(),
   from: DaySchema.nullable(),
   to: DaySchema.nullable(),
@@ -173,6 +177,7 @@ export const SOQuerySchema = listQueryBase(['ship-date', 'reference'] as const)
       )
       .optional(),
     customerId: IdSchema.optional(),
+    productId: IdSchema.optional(),
     warehouseId: IdSchema.optional(),
     warehouseScope: z.literal('active').optional(),
     from: DaySchema.optional(),
@@ -192,6 +197,7 @@ export const SOAppliedQuerySchema = z.strictObject({
   q: textSchema(100).nullable(),
   status: z.array(z.enum(SO_STATUSES)).max(5),
   customerId: IdSchema.nullable(),
+  productId: IdSchema.nullable(),
   warehouseId: IdSchema.nullable(),
   warehouseScope: z.literal('active').nullable(),
   from: DaySchema.nullable(),

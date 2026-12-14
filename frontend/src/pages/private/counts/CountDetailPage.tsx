@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, RefreshCw } from 'lucide-react';
+import { ArrowLeft, Pencil, RefreshCw } from 'lucide-react';
 import { useAccess } from '../../../app/providers/AccessContext';
 import { useCatalogApi } from '../../../lib/api/useCatalogApi';
 import { CountFacts, countStatusLabel } from '../../../features/counts/CountFacts';
@@ -11,8 +11,8 @@ import { PostCountPanel } from '../../../features/counts/PostCountPanel';
 import { OperationHistoryPanel } from '../../../features/inventory/OperationHistoryPanel';
 import { Button } from '../../../components/ui/button';
 import { StatusBadge } from '../../../components/ui/badge';
-import { PageHeader } from '../../../components/ui/page-header';
 import { InlineNotice } from '../../../components/feedback/InlineNotice';
+import { DetailPageShell } from '../../../components/layout/DetailPageShell';
 
 export function CountDetailPage({ review = false }: { review?: boolean }) {
   const { countId } = useParams(),
@@ -26,23 +26,46 @@ export function CountDetailPage({ review = false }: { review?: boolean }) {
     r = query.data?.data;
   const open = r && ['draft', 'reviewed'].includes(r.status);
   return (
-    <div className="stack sr-enter">
-      <PageHeader
-        title={
-          <span className="inline-flex flex-wrap items-center gap-3">
-            {review ? 'Review saved count' : (r?.reference ?? 'Stock count')}
-            {r && <StatusBadge label={countStatusLabel(r.status)} />}
-          </span>
-        }
-        actions={
+    <DetailPageShell
+      title={review ? 'Review saved count' : (r?.reference ?? 'Stock count')}
+      status={r ? <StatusBadge label={countStatusLabel(r.status)} /> : undefined}
+      actions={
+        <>
           <Button asChild variant="outline" size="compact">
             <Link to="/app/counts">
               <ArrowLeft className="size-4" aria-hidden />
               Stock counts
             </Link>
           </Button>
-        }
-      />
+          <Button
+            type="button"
+            variant="outline"
+            size="compact"
+            onClick={() => {
+              void query.refetch();
+            }}
+          >
+            <RefreshCw className="size-4" aria-hidden />
+            Refresh
+          </Button>
+          {open && (
+            <Button asChild variant="outline" size="compact">
+              <Link to={`/app/counts/${r!.id}/edit`}>
+                <Pencil className="size-4" aria-hidden />
+                Edit entries
+              </Link>
+            </Button>
+          )}
+          {open && (
+            <Button asChild size="compact">
+              <Link to={`/app/counts/${r!.id}${review ? '' : '/review'}`}>
+                {review ? 'Count detail' : 'Review saved entries'}
+              </Link>
+            </Button>
+          )}
+        </>
+      }
+    >
       {query.isPending && (
         <InlineNotice tone="info">
           {query.isPaused ? 'Reconnect to load the count.' : 'Loading count…'}
@@ -55,33 +78,12 @@ export function CountDetailPage({ review = false }: { review?: boolean }) {
             : 'Count unavailable.'}
         </InlineNotice>
       )}
-      <Button
-        type="button"
-        variant="outline"
-        className="w-fit"
-        onClick={() => {
-          void query.refetch();
-        }}
-      >
-        <RefreshCw className="size-4" aria-hidden />
-        Refresh current count
-      </Button>
       {r && (
         <>
           <CountFacts record={r} />
           <CountCurrentLocation record={r} />
           {open && (
             <>
-              <div className="flex flex-wrap gap-2">
-                <Button asChild variant="outline">
-                  <Link to={`/app/counts/${r.id}/edit`}>Edit entries and reason</Link>
-                </Button>
-                <Button asChild>
-                  <Link to={`/app/counts/${r.id}${review ? '' : '/review'}`}>
-                    {review ? 'Count detail' : 'Review saved entries'}
-                  </Link>
-                </Button>
-              </div>
               <p className="max-w-[65ch] text-[length:var(--sr-type-small-size)] text-[var(--sr-color-foreground-muted)]">
                 Review uses saved values only. Material edits return a Reviewed count to Draft.
                 Physically coordinate handled or picked goods with their original assigned bins
@@ -99,6 +101,6 @@ export function CountDetailPage({ review = false }: { review?: boolean }) {
           {r.posted && <OperationHistoryPanel operationId={r.posted.operationId} />}
         </>
       )}
-    </div>
+    </DetailPageShell>
   );
 }

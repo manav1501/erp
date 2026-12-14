@@ -32,6 +32,7 @@ export function appliedPOQuery(input: POQuery): POAppliedQuery {
     q: input.q || null,
     status: input.status ?? [],
     supplierId: input.supplierId ?? null,
+    productId: input.productId ?? null,
     warehouseId: input.warehouseId ?? null,
     warehouseScope: input.warehouseScope ?? null,
     from: input.from ?? null,
@@ -51,6 +52,7 @@ export function appliedReceiptHistory(input: ReceiptHistoryQuery): ReceiptHistor
     pageSize: Number(input.pageSize ?? 25) as 25 | 50 | 100,
     q: input.q || null,
     purchaseOrderId: input.purchaseOrderId ?? null,
+    supplierId: input.supplierId ?? null,
     warehouseId: input.warehouseId ?? null,
     from: input.from ?? null,
     to: input.to ?? null,
@@ -68,6 +70,7 @@ export function listPurchasePage(
     const filter: Document = { workspaceId };
     for (const [collection, id, field] of [
       ['suppliers', applied.supplierId, 'supplier.partyId'],
+      ['products', applied.productId, 'lines.product.productId'],
       ['warehouses', applied.warehouseId, 'warehouse.warehouseId'],
     ] as const) {
       if (!id) continue;
@@ -157,6 +160,7 @@ export function listReceiptHistory(
     const filter: Document = { workspaceId };
     for (const [collection, id, field] of [
       ['purchase_orders', applied.purchaseOrderId, 'purchaseOrderId'],
+      ['suppliers', applied.supplierId, 'supplier.partyId'],
       ['warehouses', applied.warehouseId, 'warehouse.warehouseId'],
     ] as const) {
       if (!id) continue;

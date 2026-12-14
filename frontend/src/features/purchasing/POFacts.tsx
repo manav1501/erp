@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import type { PO } from '@stockroom/contracts';
 import { InlineNotice } from '../../components/feedback/InlineNotice';
 import { StatusBadge } from '../../components/ui/badge';
+import { SimpleDataTable } from '../../components/tables/SimpleDataTable';
 import { formatMoney } from '../../lib/formatters';
 
 const PURCHASE_STATUS_LABELS: Record<string, string> = {
@@ -29,11 +30,6 @@ function Fact({ term, children }: { term: string; children: ReactNode }) {
     </div>
   );
 }
-
-const head =
-  'border-b border-[var(--sr-color-border-subtle)] px-[var(--sr-table-cell-padding-inline)] py-[var(--sr-table-cell-padding-block)] text-left font-medium text-[var(--sr-color-foreground-muted)]';
-const cell =
-  'px-[var(--sr-table-cell-padding-inline)] py-[var(--sr-table-cell-padding-block)] align-middle';
 
 export function POFacts({ order, links = true }: { order: PO; links?: boolean }) {
   const address = order.supplierAddress;
@@ -88,75 +84,71 @@ export function POFacts({ order, links = true }: { order: PO; links?: boolean })
           open receivable remain zero.
         </InlineNotice>
       )}
-      <div
-        className="overflow-auto rounded-[var(--sr-radius-md)] border border-[var(--sr-color-border-subtle)]"
-        role="region"
-        aria-label="Recorded purchase lines"
-        tabIndex={0}
-      >
-        <table className="sr-table w-full border-collapse text-[length:var(--sr-type-small-size)]">
-          <caption className="border-b border-[var(--sr-color-border-subtle)] bg-[var(--sr-color-surface-muted)] px-[var(--sr-table-cell-padding-inline)] py-2 text-left font-medium caption-top">
-            Recorded purchase lines and current source progress
-          </caption>
-          <thead className="bg-[var(--sr-color-surface-muted)]">
-            <tr>
-              <th scope="col" className={head}>
-                Product / unit
-              </th>
-              <th scope="col" className={`${head} text-right`}>
-                Ordered
-              </th>
-              <th scope="col" className={`${head} text-right`}>
-                Received
-              </th>
-              <th scope="col" className={`${head} text-right`}>
-                Closed remainder
-              </th>
-              <th scope="col" className={`${head} text-right`}>
-                Open receivable
-              </th>
-              <th scope="col" className={`${head} text-right`}>
-                Unit cost
-              </th>
-              <th scope="col" className={`${head} text-right`}>
-                Line amount
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {order.lines.map((line, index) => (
-              <tr
-                key={line.lineId}
-                className={
-                  index % 2 === 1
-                    ? 'border-b border-[var(--sr-color-border-subtle)] bg-[var(--sr-color-surface-muted)]/40 last:border-0'
-                    : 'border-b border-[var(--sr-color-border-subtle)] last:border-0'
-                }
-              >
-                <td className={cell}>
-                  {line.product.sku} — {line.product.name} ({line.product.unit})
-                  {links && (
-                    <>
-                      {' '}
-                      <Link to={`/app/products/${line.product.productId}`}>Current product</Link>
-                    </>
-                  )}
-                </td>
-                <td className={`${cell} text-right tabular-nums`}>{line.ordered}</td>
-                <td className={`${cell} text-right tabular-nums`}>{line.received}</td>
-                <td className={`${cell} text-right tabular-nums`}>{line.closedRemainder}</td>
-                <td className={`${cell} text-right tabular-nums`}>{line.openReceivable}</td>
-                <td className={`${cell} text-right tabular-nums`}>
-                  {formatMoney(line.unitCostMinor, order.currency)}
-                </td>
-                <td className={`${cell} text-right tabular-nums`}>
-                  {formatMoney(line.lineAmountMinor, order.currency)}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <SimpleDataTable
+        caption="Recorded purchase lines and current source progress"
+        rows={order.lines}
+        rowId={(line) => line.lineId}
+        empty="No purchase lines recorded."
+        columns={[
+          {
+            id: 'product',
+            header: 'Product / unit',
+            cell: (line) => (
+              <>
+                {line.product.sku} — {line.product.name} ({line.product.unit})
+                {links && (
+                  <>
+                    {' '}
+                    <Link to={`/app/products/${line.product.productId}`}>Current product</Link>
+                  </>
+                )}
+              </>
+            ),
+          },
+          {
+            id: 'ordered',
+            header: 'Ordered',
+            align: 'right',
+            variant: 'numeric',
+            cell: (line) => line.ordered,
+          },
+          {
+            id: 'received',
+            header: 'Received',
+            align: 'right',
+            variant: 'numeric',
+            cell: (line) => line.received,
+          },
+          {
+            id: 'closed',
+            header: 'Closed remainder',
+            align: 'right',
+            variant: 'numeric',
+            cell: (line) => line.closedRemainder,
+          },
+          {
+            id: 'open',
+            header: 'Open receivable',
+            align: 'right',
+            variant: 'numeric',
+            cell: (line) => line.openReceivable,
+          },
+          {
+            id: 'cost',
+            header: 'Unit cost',
+            align: 'right',
+            variant: 'numeric',
+            cell: (line) => formatMoney(line.unitCostMinor, order.currency),
+          },
+          {
+            id: 'amount',
+            header: 'Line amount',
+            align: 'right',
+            variant: 'numeric',
+            cell: (line) => formatMoney(line.lineAmountMinor, order.currency),
+          },
+        ]}
+      />
       {(order.issued || order.cancelled || order.closure) && (
         <div className="grid gap-1 text-[length:var(--sr-type-small-size)] text-[var(--sr-color-foreground-muted)]">
           {order.issued && (

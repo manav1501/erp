@@ -46,6 +46,7 @@ export function mountShipmentHistoryRoutes(
       const applied = appliedFulfillment(parsed);
       const { rows, totalRows } = await listSalesPage(deps, current, {
         ...applied,
+        productId: null,
         warehouseScope: null,
         status: [applied.view === 'to-pick' ? 'confirmed' : 'picked'],
       });

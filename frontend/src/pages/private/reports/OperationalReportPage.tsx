@@ -25,8 +25,17 @@ import { Input } from '../../../components/ui/input';
 import { Label } from '../../../components/ui/label';
 import { PageHeader } from '../../../components/ui/page-header';
 import { FilterBar } from '../../../components/filters/FilterBar';
+import { useFilterDraft } from '../../../components/filters/useFilterDraft';
+import { countFilters } from '../../../components/filters/filterCounts';
+import { Select } from '../../../components/ui/select';
+import { Checkbox } from '../../../components/ui/checkbox';
 import { GroupBarChart } from '../../../components/charts';
 type Kind = 'low-stock' | 'outstanding-purchases';
+
+type ReportDraft = {
+  filters: Record<string, string>;
+  sort: string;
+};
 type Result<T, S> = {
   data: T[];
   meta: { page: Page | null; summary: S | null; observation: Observation | null };
@@ -45,28 +54,42 @@ function ReportScreen<T, S>({
   summary: (s: S) => React.ReactNode;
 }) {
   const access = useAccess(),
-    list = useReadList(reportPolicies[kind]),
+    policy = reportPolicies[kind],
+    list = useReadList(policy),
     params = list.applied ? reportApiParams(list.applied, kind) : null;
+  const appliedBundle: ReportDraft | null = list.applied
+    ? { filters: list.applied.filters, sort: list.applied.sort }
+    : null;
+  const { draft, setDraft, resetFromApplied } = useFilterDraft(appliedBundle);
+  const appliedFilters = list.applied?.filters;
+  const filterCount = countFilters(appliedFilters, {});
+  const sortActive = Boolean(list.applied && list.applied.sort !== policy.defaultSort);
+  const activeFilterCount = filterCount + (sortActive ? 1 : 0);
+  const filtersActive = activeFilterCount > 0 || Boolean(list.applied?.search);
+  const draftBundle = draft ?? appliedBundle;
+  const draftFilters = draftBundle?.filters ?? {};
+  const draftSort = draftBundle?.sort ?? policy.defaultSort;
+
   const query = useQuery({
-      queryKey: [
-        'reports',
-        access.epoch,
-        'private',
-        access.me?.workspace.id,
-        kind,
-        params?.toString(),
-      ],
-      enabled: access.phase === 'private' && params !== null,
-      queryFn: ({ signal }) => read(params!, signal),
-    }),
-    filters = list.applied?.filters ?? {};
-  const filter = (key: string, value: string | null) => {
-    const next = { ...filters };
+    queryKey: [
+      'reports',
+      access.epoch,
+      'private',
+      access.me?.workspace.id,
+      kind,
+      params?.toString(),
+    ],
+    enabled: access.phase === 'private' && params !== null,
+    queryFn: ({ signal }) => read(params!, signal),
+  });
+
+  const patchDraftFilter = (key: string, value: string | null) => {
+    const next = { ...draftFilters };
     if (value) next[key] = value;
     else delete next[key];
     if (key === 'warehouseId') delete next.warehouseScope;
     if (key === 'warehouseScope') delete next.warehouseId;
-    list.apply({ filters: next });
+    setDraft({ filters: next, sort: draftSort });
   };
   return (
     <section className="stack sr-enter">
@@ -100,87 +123,105 @@ function ReportScreen<T, S>({
                 nativeEvent: {},
               } as unknown as ChangeEvent<HTMLInputElement>)
             }
-            filters={
-              list.applied
-                ? [
-                    {
-                      id: 'report-sort',
-                      label: 'Sort',
-                      value: list.applied.sort,
-                      options: reportPolicies[kind].sorts.map((s) => ({
-                        value: s,
-                        label: s.startsWith('-') ? `${s.slice(1)} descending` : `${s} ascending`,
-                      })),
-                      onChange: (value) => list.apply({ sort: value }),
-                    },
-                  ]
-                : []
-            }
-            onClear={list.clear}
-          />
-          {list.applied && (
-            <div className="grid gap-4 md:grid-cols-2">
-              <MasterPicker
-                family="warehouse"
-                inputId="report-warehouse"
-                label="Warehouse filter"
-                state={kind === 'low-stock' ? 'active' : 'all'}
-                selection={
-                  filters.warehouseId ? { id: filters.warehouseId, label: filters.warehouseId } : null
-                }
-                onPick={(r) => filter('warehouseId', r.id)}
-                clear={() => filter('warehouseId', null)}
-              />
-              {kind === 'low-stock' && (
-                <div className="flex items-center gap-2">
-                  <input
-                    id="report-all-active"
-                    type="checkbox"
-                    checked={filters.warehouseScope === 'active'}
-                    onChange={(e) => filter('warehouseScope', e.target.checked ? 'active' : null)}
-                  />
-                  <Label htmlFor="report-all-active">Explicit All active warehouses</Label>
-                </div>
-              )}
-              <MasterPicker
-                family="product"
-                inputId="report-product"
-                label="Product filter"
-                state={kind === 'low-stock' ? 'active' : 'all'}
-                selection={
-                  filters.productId ? { id: filters.productId, label: filters.productId } : null
-                }
-                onPick={(r) => filter('productId', r.id)}
-                clear={() => filter('productId', null)}
-              />
-              {kind === 'outstanding-purchases' && (
-                <>
+            filterModalSize="lg"
+            filterContent={
+              list.applied ? (
+                <div className="grid gap-4">
+                  <div className="grid gap-1.5">
+                    <Label htmlFor="report-sort">Sort</Label>
+                    <Select
+                      id="report-sort"
+                      value={draftSort}
+                      onChange={(event) =>
+                        setDraft({ filters: draftFilters, sort: event.target.value })
+                      }
+                    >
+                      {policy.sorts.map((s) => (
+                        <option key={s} value={s}>
+                          {s.startsWith('-') ? `${s.slice(1)} descending` : `${s} ascending`}
+                        </option>
+                      ))}
+                    </Select>
+                  </div>
                   <MasterPicker
-                    family="supplier"
-                    inputId="report-supplier"
-                    label="Supplier filter"
-                    state="all"
+                    family="warehouse"
+                    inputId="report-draft-warehouse"
+                    label="Warehouse filter"
+                    state={kind === 'low-stock' ? 'active' : 'all'}
                     selection={
-                      filters.supplierId ? { id: filters.supplierId, label: filters.supplierId } : null
+                      draftFilters.warehouseId
+                        ? { id: draftFilters.warehouseId, label: draftFilters.warehouseId }
+                        : null
                     }
-                    onPick={(r) => filter('supplierId', r.id)}
-                    clear={() => filter('supplierId', null)}
+                    onPick={(r) => patchDraftFilter('warehouseId', r.id)}
+                    clear={() => patchDraftFilter('warehouseId', null)}
                   />
-                  {['from', 'to'].map((k) => (
-                    <div key={k} className="grid gap-1">
-                      <Label htmlFor={`report-date-${k}`}>Expected delivery date {k}</Label>
-                      <Input
-                        id={`report-date-${k}`}
-                        type="date"
-                        value={filters[k] ?? ''}
-                        onChange={(e) => filter(k, e.target.value || null)}
+                  {kind === 'low-stock' && (
+                    <div className="flex items-center gap-2">
+                      <Checkbox
+                        id="report-all-active"
+                        checked={draftFilters.warehouseScope === 'active'}
+                        onCheckedChange={(checked) =>
+                          patchDraftFilter('warehouseScope', checked === true ? 'active' : null)
+                        }
                       />
+                      <Label htmlFor="report-all-active">Explicit All active warehouses</Label>
                     </div>
-                  ))}
-                </>
-              )}
-            </div>
-          )}
+                  )}
+                  <MasterPicker
+                    family="product"
+                    inputId="report-draft-product"
+                    label="Product filter"
+                    state={kind === 'low-stock' ? 'active' : 'all'}
+                    selection={
+                      draftFilters.productId
+                        ? { id: draftFilters.productId, label: draftFilters.productId }
+                        : null
+                    }
+                    onPick={(r) => patchDraftFilter('productId', r.id)}
+                    clear={() => patchDraftFilter('productId', null)}
+                  />
+                  {kind === 'outstanding-purchases' && (
+                    <>
+                      <MasterPicker
+                        family="supplier"
+                        inputId="report-draft-supplier"
+                        label="Supplier filter"
+                        state="all"
+                        selection={
+                          draftFilters.supplierId
+                            ? { id: draftFilters.supplierId, label: draftFilters.supplierId }
+                            : null
+                        }
+                        onPick={(r) => patchDraftFilter('supplierId', r.id)}
+                        clear={() => patchDraftFilter('supplierId', null)}
+                      />
+                      {['from', 'to'].map((k) => (
+                        <div key={k} className="grid gap-1.5">
+                          <Label htmlFor={`report-date-${k}`}>Expected delivery date {k}</Label>
+                          <Input
+                            id={`report-date-${k}`}
+                            type="date"
+                            value={draftFilters[k] ?? ''}
+                            onChange={(e) => patchDraftFilter(k, e.target.value || null)}
+                          />
+                        </div>
+                      ))}
+                    </>
+                  )}
+                </div>
+              ) : null
+            }
+            activeFilterCount={activeFilterCount}
+            onOpenFilters={resetFromApplied}
+            onApplyFilters={() => {
+              if (draft && list.applied) {
+                list.apply({ filters: draft.filters, sort: draft.sort });
+              }
+            }}
+            onClearFilters={list.clear}
+            clearDisabled={activeFilterCount === 0}
+          />
         </CardContent>
       </Card>
       {!params && (
@@ -192,6 +233,7 @@ function ReportScreen<T, S>({
         columns={columns}
         rows={query.data?.data ?? []}
         rowId={rowId}
+        filtersActive={filtersActive}
         state={
           !params
             ? 'gated'
@@ -269,6 +311,7 @@ const lowColumns: ColumnDef<LowRow>[] = [
       outboundTransit: 'Outbound transit',
     }[key],
     enableSorting: false,
+    meta: { align: 'right' as const, variant: 'numeric' as const },
   })),
   {
     id: 'stock',
@@ -327,6 +370,7 @@ const outstandingColumns: ColumnDef<OutstandingRow>[] = [
       openReceivable: 'Open receivable',
     }[key],
     enableSorting: false,
+    meta: { align: 'right' as const, variant: 'numeric' as const },
   })),
 ];
 export function LowReportPage() {

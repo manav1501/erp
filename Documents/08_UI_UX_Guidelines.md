@@ -323,3 +323,12 @@ Exact token values, contrast recalculation and the `.dark` scoping mechanism rem
 | D08-24 | Dashboard and report summary presentation uses shared `KpiCard` and `ChartCard` wrappers around already-fetched API data. This pass is visual/structural only: no command palette, saved views, multi-sort, bulk toolbars or other power-user interaction features are added. |
 
 Token ownership remains document 26 §16; component ownership remains document 27 §15. Browser/AT verification remains P14 / document 34 and is NOT RUN by this addendum.
+
+## 18. Addendum — detail shell and filter modal (2026-12-14)
+
+| Decision | Selected rule |
+| --- | --- |
+| D08-25 | Private record detail pages use a shared `DetailPageShell` composition: page header and primary actions outside cards, optional status row, optional KPI strip (`KpiCard`), then titled `SectionCard` sections for identity facts (`DefinitionList`), primary lines/tables, related documents and operation history. Card-per-line stacks are replaced by tabular line presentation where line items exist. |
+| D08-26 | Server-driven list/report toolbars keep search on the left of `FilterBar` (URL-live, document 07). All non-search filters open through a filter icon into a draft `FilterModal`; Apply writes URL-owned applied state, Clear resets draft and applied filters. Active filter chips reflect applied state only. View switchers that define distinct list modes (e.g. receipt receivable/history, fulfillment to-pick/ready/history) remain page-level navigation. |
+
+Component prop contracts remain document 27. Browser/AT verification remains P14 / document 34 and is NOT RUN by this addendum.
