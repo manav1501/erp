@@ -201,24 +201,28 @@ export function ReceivePurchasePage() {
       />
       <POFacts order={baseline} />
       {query.isError && (
-        <p role="alert">
+        <InlineNotice tone="warning">
           Source refresh failed. The reviewed baseline and input are retained.{' '}
           <Button
             type="button"
+            variant="outline"
+            size="compact"
             onClick={() => {
               void query.refetch();
             }}
           >
             Retry source
           </Button>
-        </p>
+        </InlineNotice>
       )}
       {draft.newer && (
-        <p role="status">
+        <InlineNotice tone="info" role="status">
           Newer source progress is available. Your original revision, arrivals and bin choices are
           retained.{' '}
           <Button
             type="button"
+            variant="outline"
+            size="compact"
             disabled={busy || pending}
             onClick={() => {
               if (freshSource) {
@@ -231,7 +235,7 @@ export function ReceivePurchasePage() {
           >
             Discard arrivals and reload current source
           </Button>
-        </p>
+        </InlineNotice>
       )}
       {terminal && (
         <InlineNotice tone="danger">
@@ -239,25 +243,24 @@ export function ReceivePurchasePage() {
         </InlineNotice>
       )}
       {acceptedReceipt && (
-        <p role="status">
+        <InlineNotice tone="success" role="status">
           Receipt posted.{' '}
           <Link to={`/app/receipts/${acceptedReceipt}`}>Inspect the accepted receipt</Link>.{' '}
           <Link to={`/app/purchase-orders/${baseline.id}`}>
             Review current order progress before another receipt
           </Link>
           .
-        </p>
+        </InlineNotice>
       )}
       {pending && (
-        <p role="alert">
+        <InlineNotice tone="warning">
           The previous posting is pending or unresolved. Keep its original identity and use the
           inspection controls above. Editing or reloading cannot establish a no-effect outcome.
-        </p>
+        </InlineNotice>
       )}
       {receiptContext?.kind === 'receipt' && (
-        <div role="alert">
-          <p>Remaining quantities changed:</p>
-          <ul>
+        <InlineNotice tone="danger" title="Remaining quantities changed">
+          <ul className="grid gap-1">
             {receiptContext.lines.map((line) => (
               <li key={line.purchaseOrderLineId}>
                 {
@@ -268,7 +271,7 @@ export function ReceivePurchasePage() {
               </li>
             ))}
           </ul>
-        </div>
+        </InlineNotice>
       )}
       <FormErrorSummary {...(message ? { message } : {})} issues={issues} />
       <form onSubmit={prepare}>
