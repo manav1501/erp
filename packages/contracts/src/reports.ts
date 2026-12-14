@@ -40,6 +40,38 @@ export const DashboardSchema = z.strictObject({
   awaitingDispatchOrderCount: CountSchema,
   recentMovements: z.array(MovementSchema).max(10),
 });
+export const DashboardTrendsRangeSchema = z.enum(['7', '14', '30', '90']);
+export const DashboardTrendsQuerySchema = z
+  .strictObject({
+    ...scopeFields,
+    range: DashboardTrendsRangeSchema.optional(),
+  })
+  .refine(scopeValid, 'Choose a single warehouse scope.');
+export const DashboardTrendsDaySchema = z.strictObject({
+  date: DaySchema,
+  receipt: CountSchema,
+  shipment: CountSchema,
+  transferDispatch: CountSchema,
+  transferReceipt: CountSchema,
+  countAdjustment: CountSchema,
+});
+export const DashboardOperationsDaySchema = z.strictObject({
+  date: DaySchema,
+  purchaseReceive: CountSchema,
+  salesShip: CountSchema,
+  transferDispatch: CountSchema,
+  transferReceive: CountSchema,
+  countPost: CountSchema,
+});
+export const DashboardTrendsSchema = z.strictObject({
+  warehouseScope: z.strictObject({
+    kind: z.enum(['allActive', 'single']),
+    warehouseIds: z.array(IdSchema).max(3),
+  }),
+  rangeDays: z.union([z.literal(7), z.literal(14), z.literal(30), z.literal(90)]),
+  movementSeries: z.array(DashboardTrendsDaySchema).max(90),
+  operationSeries: z.array(DashboardOperationsDaySchema).max(90),
+});
 export const LOW_SORTS = ['sku', 'name', 'warehouse', 'available', 'threshold'] as const;
 export const LowQuerySchema = listQueryBase(LOW_SORTS)
   .extend({ ...scopeFields, productId: IdSchema.optional() })
@@ -203,6 +235,8 @@ export const ExportHeadersSchema = z.strictObject({
 export type ReportKind = z.infer<typeof ReportKindSchema>;
 export type Dashboard = z.infer<typeof DashboardSchema>;
 export type DashboardQuery = z.infer<typeof DashboardQuerySchema>;
+export type DashboardTrends = z.infer<typeof DashboardTrendsSchema>;
+export type DashboardTrendsQuery = z.infer<typeof DashboardTrendsQuerySchema>;
 export type LowRow = z.infer<typeof LowRowSchema>;
 export type LowAppliedQuery = z.infer<typeof LowAppliedQuerySchema>;
 export type OutstandingRow = z.infer<typeof OutstandingRowSchema>;

@@ -59,6 +59,34 @@ export function localDayStart(day: string, timezone: string): Date {
   }
   return invalid();
 }
+/** Calendar day (YYYY-MM-DD) containing an instant, resolved in the workspace timezone. */
+export function localDayKey(at: Date | number, timezone: string): string {
+  let formatter: Intl.DateTimeFormat;
+  try {
+    formatter = new Intl.DateTimeFormat('en-CA', {
+      timeZone: timezone,
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      era: 'short',
+    });
+  } catch {
+    return invalid();
+  }
+  const parts = formatter.formatToParts(at);
+  const get = (key: string) => parts.find((part) => part.type === key)?.value ?? '';
+  if (get('era') !== 'AD') return invalid();
+  return `${get('year').padStart(4, '0')}-${get('month')}-${get('day')}`;
+}
+
+/** Shift a calendar day label by whole days without crossing any timezone instant math. */
+export function shiftDay(day: string, deltaDays: number): string {
+  const date = utcDay(day);
+  date.setUTCDate(date.getUTCDate() + deltaDays);
+  if (date.getUTCFullYear() < 1 || date.getUTCFullYear() > 9999) invalid();
+  return date.toISOString().slice(0, 10);
+}
+
 export function eventDateRange(from: string | null, to: string | null, timezone: string) {
   const range: { $gte?: Date; $lt?: Date } = {};
   if (from) range.$gte = localDayStart(from, timezone);

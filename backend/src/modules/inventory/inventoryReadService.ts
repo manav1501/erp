@@ -32,7 +32,7 @@ import {
   type BalanceRecord,
   type MovementRecord,
 } from './postingModels.js';
-import { eventDateRange } from './localDay.js';
+import { eventDateRange, localDayKey, shiftDay } from './localDay.js';
 
 export function appliedInventoryQuery(query: InventoryQuery): InventoryAppliedQuery {
   return {
@@ -823,6 +823,104 @@ export async function readRecentMovements(scope: ReadScope, warehouseIds: Object
     .limit(10)
     .toArray();
   return rows.map(projectMovement);
+}
+
+export type MovementTrendDay = {
+  date: string;
+  receipt: number;
+  shipment: number;
+  transferDispatch: number;
+  transferReceipt: number;
+  countAdjustment: number;
+};
+
+function emptyMovementDay(date: string): MovementTrendDay {
+  return {
+    date,
+    receipt: 0,
+    shipment: 0,
+    transferDispatch: 0,
+    transferReceipt: 0,
+    countAdjustment: 0,
+  };
+}
+
+function dayKeys(fromInclusive: string, days: number): string[] {
+  return Array.from({ length: days }, (_, index) => shiftDay(fromInclusive, index));
+}
+
+/** Count stock movements by local calendar day and type for dashboard activity charts. */
+export async function readMovementTrend(
+  scope: ReadScope,
+  warehouseIds: ObjectId[],
+  rangeDays: 7 | 14 | 30 | 90,
+): Promise<MovementTrendDay[]> {
+  // "Today" is the workspace's local calendar day for the observed instant, not its UTC date.
+  const endDay = localDayKey(new Date(scope.observedAt), scope.timezone);
+  const startDay = shiftDay(endDay, -(rangeDays - 1));
+  if (!warehouseIds.length) return dayKeys(startDay, rangeDays).map(emptyMovementDay);
+  const postedAt = eventDateRange(startDay, endDay, scope.timezone);
+  const rows = await movementRecords(scope.deps.db)
+    .aggregate(
+      [
+        {
+          $match: {
+            workspaceId: scope.workspaceId,
+            'warehouse.warehouseId': { $in: warehouseIds },
+            type: {
+              $in: [
+                'purchaseReceipt',
+                'salesShipment',
+                'transferDispatch',
+                'transferReceipt',
+                'countAdjustment',
+              ],
+            },
+            postedAt,
+          },
+        },
+        {
+          $group: {
+            _id: {
+              day: {
+                $dateToString: { format: '%Y-%m-%d', date: '$postedAt', timezone: scope.timezone },
+              },
+              type: '$type',
+            },
+            count: { $sum: 1 },
+          },
+        },
+      ],
+      options(scope),
+    )
+    .toArray();
+  const series = new Map(dayKeys(startDay, rangeDays).map((date) => [date, emptyMovementDay(date)]));
+  for (const row of rows) {
+    const day = String(row._id.day);
+    const entry = series.get(day);
+    if (!entry) continue;
+    const count = Number(row.count) || 0;
+    switch (row._id.type) {
+      case 'purchaseReceipt':
+        entry.receipt += count;
+        break;
+      case 'salesShipment':
+        entry.shipment += count;
+        break;
+      case 'transferDispatch':
+        entry.transferDispatch += count;
+        break;
+      case 'transferReceipt':
+        entry.transferReceipt += count;
+        break;
+      case 'countAdjustment':
+        entry.countAdjustment += count;
+        break;
+      default:
+        break;
+    }
+  }
+  return [...series.values()];
 }
 function lowInventoryQuery(p: LowAppliedQuery): InventoryAppliedQuery {
   return { ...p, binId: null, lowStock: true, state: 'active', sort: 'sku' };
